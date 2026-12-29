@@ -16,6 +16,8 @@ audit: proof
 
 numerical:
 	$(PYTHON) numerics/check.py
+	$(PYTHON) numerics/coupled.py
+	$(PYTHON) numerics/radial.py
 
 paper:
 	mkdir -p build

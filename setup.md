@@ -51,6 +51,8 @@ lake env lean Audit.lean
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/check.py
+.venv/bin/python numerics/coupled.py
+.venv/bin/python numerics/radial.py
 mkdir -p build
 tectonic --keep-logs --outdir build paper/main.tex
 ```

@@ -34,11 +34,15 @@ independent proof and specifies feasibility and attainment conventions.
   than one. At fixed mean $h$ the $L^1$ infimum is $|h|$. The construction
   accommodates translated or dilated lists of levels and hence prescribed
   gaps as well. A pointwise negative floor would exclude sign changes.
-* The paper gives a Robin two-point formula, separated nodal partition
-  formulas and a sharp lower-member formula for coupled pairs. Other single
-  levels admit convergent grid bounds. It gives a dual characterization for
-  several absolute levels, a shooting reduction for finite exponents at
-  simple levels and sup norm formulas in specified regimes.
+* For fixed-mean single levels in $L^1$, the paper gives a Robin two-point
+  formula, separated nodal partition formulas and both members of every
+  periodic and antiperiodic pair. For the upper member the optimal signed
+  atoms form two equally spaced sets offset by half a cell.
+* For $1<p<\infty$ single levels reduce to shooting or three quadratures.
+  At a coupled double level with $q$ zeros the minimizing radial profile
+  repeats $q+1$ times below the free mean and $q-1$ times above it.
+  The sup norm problems admit explicit formulas or step matching equations.
+  The paper also gives a dual characterization for several absolute levels.
 * For the additive problem of [Li and Ao](https://doi.org/10.1016/j.jde.2026.114478),
   the spectral parameter multiplies the state alone. The manuscript treats
   maximizing measures for general separated conditions, inverse budgets and
@@ -59,7 +63,9 @@ make check
 
 The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
 `build/axioms.txt`. The source archive contains only the self-contained
-LaTeX file. The numerical script uses no external data.
+LaTeX file. The numerical scripts use no external data. In addition to the
+[basic checks](numerics/check.py), they test [coupled atomic and step
+weights](numerics/coupled.py) and [double-level quadratures](numerics/radial.py).
 
 ## What Lean checks
 
@@ -71,8 +77,11 @@ LaTeX file. The numerical script uses no external data.
 | [Measure](Spectral/Measure.lean) | Compact-space integrals, domination by two evaluations, atomic minimum |
 | [Stability](Spectral/Stability.lean) | Pointwise and integrated Green-kernel deficit |
 | [Recovery](Spectral/Recovery.lean) | Periodic kernel specialization, exact root and infimum given bracketing paths |
+| [Kernel](Spectral/Kernel.lean) | Explicit integrating factors in real $L^2$, kernel continuity and subcritical minimum over positive and negative mass budgets |
+| [Compact](Spectral/Compact.lean) | Compactness in uniform norm of the image of the Hilbert ball, attainment and continuity of the Rayleigh maximum |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
+| [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
 
 [Audit.lean](Audit.lean) reports axiom dependencies. The audit checks a
 specified list of declarations. The Sobolev realization, spectral and

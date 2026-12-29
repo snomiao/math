@@ -22,3 +22,15 @@ import Spectral
 #print axioms Spectral.compact_tests
 #print axioms Spectral.compare_maxmin
 #print axioms Spectral.weak_maxmin
+#print axioms Spectral.Coupled.cost_expand
+#print axioms Spectral.Coupled.cost_strict
+#print axioms Spectral.Coupled.gamma_anti
+#print axioms Spectral.Coupled.trace_factor
+#print axioms Spectral.Coupled.regular_min
+#print axioms Spectral.Circle.kernel_inner
+#print axioms Spectral.Circle.continuous_kernel
+#print axioms Spectral.Circle.minimum
+#print axioms Spectral.ball_compact
+#print axioms Spectral.level_continuous
+#print axioms Spectral.level_attained
+#print axioms Spectral.dominant_of_level

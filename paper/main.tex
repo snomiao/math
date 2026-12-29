@@ -33,8 +33,13 @@ We determine the full fixed-mean phase diagram for the least positive
 periodic Camassa--Holm eigenvalue, including the feasibility endpoint
 and exact smooth recovery. A squared-distance estimate with sharp deficit exponent controls
 concentration of both signs at the two-atom optimum. A two-point Green function formula handles Robin
-conditions, and partition formulas give every separated higher level and the lower
-member of every coupled pair.
+conditions, and a partition formula gives every separated higher level.
+We give sharp variation and sup norm formulas for both members of
+every periodic and antiperiodic pair.
+At the upper member a location variation forces a regular configuration
+of atoms, including the negative masses when necessary. For finite
+exponents above one we reduce the coupled problems to scalar shooting
+or three quadratures with a prescribed number of oscillations.
 For a signed Dirichlet weight, prescribing any finite list of consecutive
 positive eigenvalues up to common dilation or translation costs exactly
 the absolute mean in the infimum of the $L^1$ norm. The construction uses
@@ -71,6 +76,11 @@ for removing that restriction. We give an independent argument that also
 distinguishes smooth densities, signed measures and the closed relaxation.
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
+Zhang and Zhang \cite{zz} allow variation of a potential as well as an
+indefinite weight. Here the background $a^2$ is fixed. The additive
+extremal problems for zero-mean potentials discussed in
+\cite[Section 5.3]{zhang} are closely related, since fixing a weighted
+level locates zero in an ordinary additive spectrum.
 Li and Ao \cite{la} study \eqref{eq:add} under Neumann conditions with
 $q=\alpha+v$, $\int q\le h$. Their mass budget is $M=h-\alpha$.
 The distinction between the two equations matters because a change of
@@ -78,9 +88,11 @@ scale of $w$ rescales every eigenvalue, whereas a constant shift of $q$
 translates the spectrum.
 
 Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
-\ref{th:partition}, \ref{th:coupled}, \ref{th:wells} and \ref{th:atoms}.
-Section~\ref{sec:dual} gives variational answers when elementary formulas
-are unavailable. We use $+\infty$ for the infimum over an empty class.
+\ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
+\ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+Section~\ref{sec:dual} gives a common variational framework and
+Section~\ref{sec:pairp} treats the coupled shooting and quadrature
+problems. We use $+\infty$ for the infimum over an empty class.
 
 \subsection{Forms and counting}
 Write $H$ for the real $H^1$ form domain. We impose either separated
@@ -198,7 +210,19 @@ With $d(x,y)$ denoting circle distance, the Green function is
  G(x,y)=\frac{\cosh(a(1/2-d(x,y)))}{2a\sinh(a/2)}.
 \]
 It solves the homogeneous equation off the pole and its derivative
-has jump $-1$ there. Its diagonal is $g$, its minimum is
+has jump $-1$ there. For a second realization, the map $u\mapsto
+f=u'+au$ identifies the periodic energy space isometrically with
+$L^2(0,1)$. The cross term integrates to zero and the inverse is
+\begin{equation}\label{eq:feature}
+ u(t)=\int_0^1 f(x)K_t(x)\dd x,\qquad
+ K_t(x)=e^{a(x-t)}
+ \left(\mathbf 1_{[0,t]}(x)+\frac{1}{e^a-1}\right).
+\end{equation}
+Indeed this follows by solving the first order equation with equal
+end values. Extending the kernels by zero to the real line leaves all
+positive Rayleigh levels unchanged, by orthogonal projection.
+Direct integration gives $\int K_x K_y=G(x,y)$. Its diagonal is
+$g$, its minimum is
 $d_0=\csch(a/2)/(2a)$, and $g^2-d_0^2=D$.
 Thus $P\max B_N\ge1$ becomes
 \begin{equation}\label{eq:score}
@@ -316,7 +340,7 @@ positive, so the upper comparison is strict for every $N>0$.
 The common-hole approximation works including the endpoint atoms.
 \end{proof}
 
-\section{All separated higher levels}\label{sec:part}
+\section{Higher levels and coupled pairs}\label{sec:part}
 For a subinterval $J$ put Dirichlet conditions at its new cuts and
 inherit the conditions at the original ends. Define
 \[
@@ -422,6 +446,262 @@ Theorem~\ref{th:recovery}. This changes the cost by arbitrarily little.
 Let $P\downarrow\max(K_q,s)$. The exclusion for $q=1$ follows from
 the two tests in Theorem~\ref{th:recovery}.
 \end{proof}
+
+\subsection{The upper member and the number of atoms}
+The upper member has a different optimizer. One more positive atom is
+necessary. When a negative part is necessary as well, both signs form
+regular polygons on the circle.
+
+For integers $p\ge q$ set
+\begin{align}
+ C_{q,p}&=\frac{2pa(\cosh(a/p)-\cos(q\pi/p))}{\sinh(a/p)},&
+ \gamma_p&=\frac{\tanh(a/(2p))}{2pa} .\label{eq:constants}
+\end{align}
+In particular $C_{q,q}=K_q$. Write $p_*=q+1$ and $C_*=C_{q,p_*}$.
+
+\begin{theorem}[Upper coupled level]\label{th:upper}
+For $q\ge1$ and coupled sign $(-1)^q$, the scaled infimum at
+$\rho_{q+1}(W)=1$ and mass $s$ is
+\begin{equation}\label{eq:upper}
+ R_{q+1}(s)=
+ \begin{cases}
+ \sqrt{s^2+4(C_*-s)/\gamma_{p_*}},&s<C_*,\\
+ s,&s\ge C_* .
+ \end{cases}
+\end{equation}
+The value is the same for smooth sign-changing weights and for
+sign-changing measures. In the first regime the only minimizing measures,
+up to translation, are
+\begin{equation}\label{eq:polygon}
+ W_p(P,N)=\frac1p\sum_{j=0}^{p-1}
+     \left(P\delta_{j/p}-N\delta_{(j+1/2)/p}\right),
+ \quad p=p_*,\quad P-N=s,\quad P+N=R_{q+1}(s).
+\end{equation}
+The nullspace is two-dimensional. In the second regime the sign-changing
+infimum is unattained. There is no sign-changing minimizing density in
+either regime.
+\end{theorem}
+
+We prove the auxiliary one-sign threshold at the same time. The least
+mass of a nonnegative measure with $\rho_{q+1}\ge1$ is $C_*$, with the
+same characterization at $N=0$.
+
+\begin{lemma}[Reduction on an equally spaced set]\label{lem:chain}
+For $p\ge q+1$ the measure \eqref{eq:polygon} with $P>0$, $N\ge0$
+satisfies
+\[
+ \operatorname{sgn}\big(\rho_{q+1}(W_p)-1\big)
+ =\operatorname{sgn}\big(P-N+\gamma_p PN-C_{q,p}\big).
+\]
+At equality the ordinary form $Q_1$
+has $q-1$ negative directions and a two-dimensional kernel.
+\end{lemma}
+\begin{proof}
+With $h=1/(2p)$ let
+\[
+ H(h)=
+ \begin{pmatrix}\cosh(ah)&\sinh(ah)/a\\a\sinh(ah)&\cosh(ah)\end{pmatrix},
+ \qquad J(m)=\begin{pmatrix}1&0\\-m&1\end{pmatrix}.
+\]
+On each cell the energy with the repulsive midpoint term is strictly
+convex at fixed endpoint values. Its minimizer has transfer matrix
+$H(h)J(-N/p)H(h)=\left(\begin{smallmatrix}A&B\\D&A\end{smallmatrix}\right)$
+from just inside the left end to just inside the right end, where
+\[
+ A=\cosh(2ah)+\frac{N}{2pa}\sinh(2ah),\qquad
+ B=\frac{\sinh(2ah)}a+\frac{N}{pa^2}\sinh^2(ah)>0 .
+\]
+By integration by parts and determinant one the minimum at values
+$v_j,v_{j+1}$ is $(A(v_j^2+v_{j+1}^2)-2v_jv_{j+1})/B$.
+The remainder with zero endpoint data is positive and form orthogonal.
+Summing and subtracting the attractive endpoint terms gives, on the
+complexified value space with $v_p=(-1)^qv_0$, eigenvalues
+\[
+ \frac{2}{B}(Z-\cos\theta),\qquad
+ Z=A-\frac{PB}{2p},\qquad
+ \theta=\frac{(2k+q)\pi}{p}\pmod{2\pi},\quad 0\le k<p .
+\]
+Indeed the discrete exponential vectors diagonalize the twisted shift,
+also for $p=2$. In increasing order of absolute principal angle,
+exactly $q-1$ entries precede the two angles $\pm q\pi/p$.
+Finally,
+\[
+ Z-\cos(q\pi/p)=
+ \frac{\sinh(a/p)}{2pa}\bigl(C_{q,p}-(P-N)-\gamma_p PN\bigr).
+\]
+The index characterization of $Q_1$ gives the result.
+\end{proof}
+
+\begin{lemma}[Zero count and finiteness]\label{lem:finite}
+Let $j=q+1$. Suppose that $W$ satisfies $\rho_j(W)=1$ and that no
+measure with the same signed mass and at most the same variation has
+$\rho_j>1$. Then $W$ has finite support.
+\end{lemma}
+\begin{proof}
+First, for any finite measure the $q$th and $(q+1)$st ordinary levels
+of $Q_1$ have $q$ zeros per turn. The continuity proof above extends
+as follows. An eigenfunction with eigenvalue $\xi$ has continuous
+values and derivative of bounded variation with
+$\dd u'=(a^2-\xi)u\dd x-u\dd W$. Work on the lifted line with coupled
+sign, including the seam jump. The value and a one-sided derivative
+determine a unique solution by the integral equation on short intervals.
+In particular at a zero there is no jump and the derivative is nonzero.
+Along $tW$, $0\le t\le1$, min--max and the uniform form estimates of
+Proposition~\ref{prop:grid} (using variation for signed terms) give
+continuous eigenvalues and uniform $H^1$ bounds for normalized eigenvectors
+at any fixed index. A subsequence at converging parameters converges
+uniformly and weakly in $H^1$ to an eigenfunction at the limiting
+parameter. On a short interval around each limiting zero the oscillation
+of the derivatives is bounded by
+$(|a^2-\xi|+\norm W_{\TV})\sup |u|$ on that interval. This bound can
+be made smaller than half the absolute limiting derivative at the zero.
+One secant slope then fixes the sign of the derivative throughout the
+interval for the approximants. No other zeros can occur by uniform
+convergence. The connectedness and homotopy argument for
+Theorem~\ref{th:coupled} now applies. In particular a double zero
+eigenvalue containing index $j$ occupies exactly $q,q+1$, since the
+adjacent pair has a different zero count.
+
+Let $E$ be the full nonpositive spectral subspace of $Q_1$. The count
+just proved shows that $\dim E=j$. Suppose one Jordan part has infinite
+support and write it as $\mu$. There exists a nonzero signed measure
+$\sigma=g\mu$ with bounded $g$, of total mass zero, satisfying
+$\int uz\dd\sigma=0$ for all $u,z\in E$, and supported on more than
+$q$ points. Indeed choose more than $1+j(j+1)/2$ disjoint Borel
+sets, each containing $q+1$ disjoint positive-measure neighborhoods
+of distinct support points. Solve the homogeneous linear constraints
+for $g$ constant on these sets and zero elsewhere. At least one
+nonzero coefficient supplies the asserted support size.
+
+For sufficiently small $t\ne0$ the perturbed measure $W+t\sigma$
+keeps both Jordan masses and its form is unchanged on $E$.
+Its negative index is at most $j-1$ by hypothesis. Some nonzero
+$u\in E$ is orthogonal in $L^2$ to its entire negative space.
+Nonpositivity on $E$ forces this $u$ to be a null vector of both forms.
+Subtracting their weak equations gives $u\sigma=0$, since smooth local
+tests are allowed on every arc. This would force more than $q$ zeros.
+\end{proof}
+
+\begin{lemma}[Location and mass variations]\label{lem:regular}
+Under the hypotheses of Lemma~\ref{lem:finite} every optimizer has
+the form \eqref{eq:polygon} up to rotation, for some $p\ge q+1$.
+\end{lemma}
+\begin{proof}
+Let $Z_0$ be the nullspace. In a first variation we may move individual
+atoms and transfer nonnegative amounts of either Jordan part from any
+of its atoms to arbitrary points of the circle. More precisely, push
+$W+t\sigma$ forward by the lift $x\mapsto x+t f(x)$ for smooth periodic
+$f$, where $\sigma$ is any finite sum of the indicated transfers.
+For small positive $t$ this is a diffeomorphism and the variation
+budget cannot increase. Pulling the form back gives the derivative
+\begin{equation}\label{eq:location}
+ \int f'(a^2 u^2-u'^2)\dd x-\int u^2\dd\sigma .
+\end{equation}
+Indeed the derivative energy receives the factor $(1+tf')^{-1}$ and
+the bulk mass receives $1+tf'$. No derivative at an atom is required.
+A derivative negative definite on $Z_0$ would make the perturbed form
+negative definite on the whole $j$-dimensional space $E$ of
+Lemma~\ref{lem:finite}, by the Schur complement of its strictly
+negative block. This is impossible.
+
+Separate the convex cone of derivatives restricted to $Z_0$ from the
+open cone of negative definite forms. The separating matrix is positive
+semidefinite and nonzero. Diagonalizing it and absorbing the positive
+square roots into independent null vectors gives a vector $X=(u)$ or
+$X=(u,v)$ for which the sum of \eqref{eq:location} over its components
+is nonnegative for every allowed variation. It follows that
+\begin{enumerate}
+\item the positive atoms lie at global maxima of $|X|$ and negative
+atoms at global minima of $|X|$, by the transfers,
+\item $|X'|^2-a^2|X|^2=H_0$ is constant off the atoms, by testing
+with both $f$ and $-f$.
+\end{enumerate}
+The second conclusion follows also distributionally since every smooth
+mean-zero function is a derivative on the circle. The function $|X|$
+cannot be constant by the free equation on open gaps.
+
+In the one-component case the $q$ zeros are the minima. The constant
+$H_0$ is positive by simplicity of a zero. Thus $u'$ is nonvanishing
+on free arcs, and on a nodal interval only a global peak of $|u|$ can
+reverse the direction. There can be just one such peak per interval.
+There are at most $q$ positive atoms, contradicting $\rho_{q+1}=1$
+since the positive index is at most the number of positive atoms.
+
+For two components the Wronskian $\omega$ is nonzero and constant
+through the jumps, and $r_0=|X|$ is positive. On every free arc,
+\[
+ r_0'^2=a^2r_0^2+H_0-\omega^2/r_0^2=:F(r_0),\qquad
+ r_0''=a^2r_0+\omega^2/r_0^3>0.
+\]
+At an atom of strength $c$ the radial derivative jumps by $-c r_0$.
+Its square agrees on both sides, so a nonzero jump exactly reverses the
+radial velocity. Denote the extreme radii by $m_0<M_0$. All maxima are
+positive atoms by strict convexity. If any negative atom is present
+then $F(m_0)>0$. Since $F$ is strictly increasing, no smooth turning
+point is possible, and every minimum is a negative atom. Otherwise
+all minima are smooth and occur at the unique positive root of $F$.
+In either case every descent and ascent takes the same time
+$\int_{m_0}^{M_0} F(r)^{-1/2}\dd r$, finite also at a simple root.
+Positive strengths are all $2\sqrt{F(M_0)}/M_0$, and the negative ones,
+when present, are all $-2\sqrt{F(m_0)}/m_0$. This gives exactly the
+alternating configuration. The rank bound on positive evaluations
+gives $p\ge q+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+For fixed $q$, $C_{q,p}$ strictly increases with $p\ge q$ and
+$\gamma_p$ strictly decreases. Indeed with $x=a/(2p)$, $y=q\pi/(2p)$,
+\begin{equation}\label{eq:sinc}
+ C_{q,p}=a^2\frac{\tanh x}{x}
+ +(q\pi)^2\left(\frac{\sin y}{y}\right)^2
+                  \frac{2x}{\sinh(2x)},\qquad
+ \gamma_p=\frac{x\tanh x}{a^2}.
+\end{equation}
+The three positive quotients in the first formula decrease strictly
+on the relevant intervals by strict concavity of $\tanh$ and $\sin$
+and strict convexity of $\sinh$ there.
+
+First minimize the mass among nonnegative measures with
+$\rho_j\ge1$, $j=q+1$. Lemma~\ref{lem:chain} supplies a competitor,
+and compactness supplies a minimum. It has equality by scaling.
+No measure with the same mass and no larger variation can have strict
+inequality, since such a measure would be nonnegative and could be
+scaled down. Lemmas~\ref{lem:regular} and \ref{lem:chain} imply that
+the minimum is $C_*$ and require $p=p_*$.
+
+Next let $s<C_*$ and minimize variation with mean $s$ and
+$\rho_j\ge1$. There is a candidate by Lemma~\ref{lem:chain} at the
+radius in \eqref{eq:upper}. A minimum exists, with $P,N>0$ by the
+one-sign result. If $\rho_j>1$, shrinking both Jordan masses by
+the same sufficiently small amount preserves the strict comparison
+at smaller cost. This argument also excludes any strict competitor
+with the same mean and no larger cost. The two lemmas now require
+\[
+ PN=(C_{q,p}-s)/\gamma_p\ge (C_*-s)/\gamma_{p_*},
+\]
+with equality only for $p=p_*$. Since $r^2=s^2+4PN$, this proves
+the sharp value and rigidity. Vary the radius slightly on each side
+of the optimum in the regular configuration. Lemma~\ref{lem:chain}
+gives strict opposite comparisons, so smoothing in disjoint
+neighborhoods and varying the radius enforces exact equality.
+
+Finally if $s\ge C_*$, take $P=s+\epsilon$, $N=\epsilon$ in the
+configuration with $p=p_*$, obtaining $\rho_j>1$. Concentrate the
+entire positive mass at just one of the positive sites instead,
+keeping the negative part. Then $\rho_j=0$. Smoothing and interpolating
+the positive parts preserves both signs and variation $s+2\epsilon$.
+The mean bound concludes the proof.
+\end{proof}
+
+\begin{remark}
+For example, at the second antiperiodic level the one-sign threshold
+is $4a\coth(a/2)$ and the signed optimizer below it uses two positive
+and two negative atoms separated alternately by quarter turns. Setting
+$q=0$, $p=1$ in \eqref{eq:constants} gives the constants $A$ and $D/g$
+of the periodic principal calculation. The constant test still imposes
+the separate feasibility limit there.
+\end{remark}
+
 
 \section{Simultaneous gaps and ratios for indefinite weights}\label{sec:wells}
 In this section $w$ is unscaled. The next result handles exact equalities
@@ -1197,6 +1477,374 @@ This follows by taking the cosine on the attractive segment and the
 hyperbolic cosine on the other segment, each with zero derivative at
 its outer symmetry point.
 
+\section{Finite exponents and the sup norm for coupled pairs}\label{sec:pairp}
+Here $p$ denotes the norm exponent. We use $n$ for the number of
+repetitions of a profile, $q\ge1$ for the number of zeros, and
+$\sigma=(-1)^q$ for the coupled sign. The two indices are $q,q+1$,
+and $s_f=a^2+(q\pi)^2$. We always assume the feasibility conditions of
+Theorem~\ref{th:recovery}. At $s=s_f$ the cost is $|s|$ by the
+constant and that theorem.
+
+\subsection{The two first-variation alternatives}
+Call a problem \emph{scalar} when $s<s_f$ and $j=q$, or $s>s_f$
+and $j=q+1$. The two other cases with $s\ne s_f$ will lead to
+a pair of independent null vectors.
+
+\begin{lemma}\label{lem:rank}
+Let $W$ minimize the closed problem at a feasible $s\ne s_f$, with
+norm $r$. There is a nonzero vector $X=(u)$ or $X=(u,v)$ consisting
+of independent real null vectors such that, with $z=|X|^2$,
+$W$ maximizes
+\[
+ \operatorname{sgn}(s_f-s)\int zW
+\]
+over the ball of radius $r$ with mean $s$. The function $z$ is
+nonconstant. In the scalar cases one can take a single vector.
+For $1<p<\infty$,
+\begin{equation}\label{eq:vector}
+ W=w(z),\qquad w(t)=\psi(A+Bt),\qquad B(s_f-s)>0 ,
+\end{equation}
+with $\psi$ as in \eqref{eq:shoot}. For $p=\infty$ the weight takes
+the values $\pm r$ on opposite sides of a threshold of $z$, with
+the higher weight on the higher values of $z$ when $s<s_f$, and on
+the lower values when $s>s_f$.
+\end{lemma}
+\begin{proof}
+Strict convexity for finite $p$, and the equality case for the mean
+bound at $p=\infty$, imply $r>|s|$. As for Theorem~\ref{th:shoot},
+$\xi_j$ has a minimum of zero over this ball when $s<s_f$ and a
+maximum of zero when $s>s_f$. For any other point $V$ of the ball
+use the segment to $V$. The first variations on the kernel have
+matrix $-\int (V-W)u_i u_k$ in an orthonormal basis. In a scalar
+case each individual vector gives the required inequality, since
+we must keep the smallest splitting nonnegative, or the largest
+nonpositive, respectively. In the other cases the forbidden splitting
+is a definite matrix of the improving sign. Separating as in
+Lemma~\ref{lem:regular} gives the claimed sum of squares. Constancy
+of $z$ would force a constant weight by the argument for
+Theorem~\ref{th:recovery}. The support function computation in
+Theorem~\ref{th:shoot} or the threshold rule proves the rest.
+\end{proof}
+
+\begin{lemma}\label{lem:rankone}
+If the certificate in Lemma~\ref{lem:rank} has one component, the
+problem is scalar and the zero level is simple. For finite $p$ one
+may translate a zero to the origin and normalize $u'(0)=1$.
+Each arc then repeats up to sign with length $1/q$.
+\end{lemma}
+\begin{proof}
+First let $p$ be finite. The autonomous equation in
+\eqref{eq:vector} has the uniqueness property proved after
+\eqref{eq:shoot}. Successive zeros are simple and each positive
+arch increases strictly to its first peak, then is its own reflection
+there. Indeed a zero of the velocity cannot be an equilibrium, and
+reflection gives the next zero. The conserved energy forces the same
+absolute slope at all zeros. Thus on the half arch $[0,d]$,
+$d=1/(2q)$, one has $u(0)=0$, $u'(d)=0$ and $v=u'>0$ before $d$.
+The weight is continuous and strictly monotone on this interval.
+In the distributional sense
+\[
+ -v''+(a^2-W)v=u\,\dd W,\qquad v'(0)=0,\quad v(d)=0 ,
+\]
+where the left side is read as a measure. Test with the positive first
+Neumann--Dirichlet eigenfunction $\phi$ on the half arch. Its eigenvalue
+$\xi$ satisfies $\xi\int v\phi=\int u\phi\dd W$, so it has the sign
+of $s_f-s$. By reflection $\xi$ is the first Dirichlet eigenvalue
+on the full interval between peaks of $|u|$. If $\xi>0$, cutting at
+the $q$ peaks leaves a strictly positive form on a codimension-$q$
+space. There are at most $q$ nonpositive levels. If $\xi<0$, the
+$q$ disjoint first vectors give $q$ negative directions. The coupled
+zero count proves the claim in both cases.
+
+At $p=\infty$ and $s<s_f$ apply the first integral in
+Proposition~\ref{prop:switch} on the circle. Contacts are transverse,
+and between them the equation has constant coefficients. The arch and
+reflection argument still holds, and $W$ has a single positive jump
+inside the rising half arch since $r>|s|$. The integration by parts
+uses the one-sided derivative of $v$ and gives the same strict sign.
+For $s>s_f$ the threshold argument in Theorem~\ref{th:flat} gives
+harmonic arcs of frequency $k=\sqrt{r-a^2}$ between flat peaks with
+$W=a^2$ on them. The total flat length $L=1-q\pi/k$ is positive.
+From peak to peak each harmonic part has transfer $-I$, each flat
+part a shear, so the monodromy is
+$\sigma\left(\begin{smallmatrix}1&L\\0&1\end{smallmatrix}\right)$.
+In particular zero is simple as a coupled level. Redistribute the flat
+lengths continuously until all are equal. The level stays zero and
+simple, so its index cannot change. With equal flat lengths the
+Dirichlet problem between centers of consecutive flat peaks has
+strictly negative first eigenvalue. Indeed the inner harmonic interval
+of length $\pi/k$ alone has first Dirichlet level zero. Its
+zero-extended first vector cannot solve the larger weak problem,
+because of its derivative jumps. Cutting at the $q$ centers thus
+gives $q$ negative directions, as required.
+\end{proof}
+
+\subsection{A quadrature for double levels}
+For the two-component alternative choose orientation so the Wronskian
+$\omega$ is positive, and scale $X$ to $\max z=1$. Then
+$X=\sqrt z\,(\cos\theta,\sin\theta)$, with
+$\theta'=\omega/z$ and total angle $q\pi$ by zero counting.
+Write $l=\min z\in(0,1)$. For a specified function $w$ on $[l,1]$
+define
+\begin{align}
+ \bar w&=\frac1{1-l}\int_l^1 w(t)\dd t,\qquad
+ \omega=\sqrt{l(\bar w-a^2)},\label{eq:rad}\\
+ F(z)&=a^2(z-l)-\int_l^z w(t)\dd t
+                    +\omega^2(1/l-1/z),\\
+ I(f)&=\int_l^1\frac{f(z)}{\sqrt{z F(z)}}\dd z .\label{eq:quad}
+\end{align}
+A quadrature candidate must have $\bar w>a^2$, $F>0$ on $(l,1)$,
+and simple endpoint zeros, with $F'(l)>0>F'(1)$ using the inward
+limits of the derivative. The three scalar equations for $n$ cycles are
+\begin{equation}\label{eq:cond}
+ n I(1)=1,\qquad n I(\omega/z)=q\pi,\qquad n I(w)=s .
+\end{equation}
+
+\begin{theorem}[Finite exponents]\label{th:pairs}
+For $1<p<\infty$ the following prescriptions give the sharp scaled
+infima over smooth sign-changing weights.
+\begin{enumerate}
+\item In the scalar cases take the least norm in \eqref{eq:shoot}
+starting at $u(0)=0,\ u'(0)=1$, with first stationary point at
+$1/(2q)$, imposing the mean on the reflected and repeated weight.
+\item For $s<s_f$, $j=q+1$, take $n=q+1$. For $s>s_f$, $j=q$,
+take $n=q-1$. In each case take the least
+$(n I(|w|^p))^{1/p}$ over the three real parameters $l,A,B$ satisfying
+\eqref{eq:vector}--\eqref{eq:cond} and the candidate conditions above.
+\end{enumerate}
+The second prescription is always at a double eigenvalue. These are
+global minimum characterizations over solution sets. Uniqueness of
+shooting roots is not required.
+\end{theorem}
+
+\begin{proof}
+The scalar prescription follows from the two lemmas. Conversely,
+reflection of a scalar candidate gives a null vector, and the
+half-arch sign test locates its index. For the other cases the
+certificate necessarily has two components. The radial equation is
+\[
+ (\sqrt z)''=(a^2-w(z))\sqrt z+\omega^2 z^{-3/2}.
+\]
+Its first integral is $(\sqrt z)'^2=F(z)$ by evaluating at the
+minimum. Evaluation at the maximum gives \eqref{eq:rad}.
+At a stationary point with zero acceleration the weight would have
+value $a^2+\omega^2/z^2>0$. The force is then locally Lipschitz there
+and the solution would be constant. Thus both turning points are simple,
+and no intervening zero of $F$ is possible on an orbit ranging from
+$l$ to $1$. The repeated identical up and down arcs give
+\eqref{eq:cond}. Conversely invert the increasing half quadrature,
+reflect at the endpoints, and rotate with $\theta'=\omega/z$.
+The simple roots give zero velocity and the radial equation at each
+turn. The two independent components solve the required equation with
+the coupled sign, and their zero counts locate the pair.
+
+To count the possible cycles, replace $w$ in $F$ by its average.
+This gives
+\[
+ F_0(z)=\frac{\omega^2}{l}\frac{(z-l)(1-z)}z,\qquad
+ F(z)-F_0(z)=\int_l^z(\bar w-w(t))\dd t .
+\]
+For $F_0$ the angular integral is $\pi$, by
+$\int_l^1\dd z/(z\sqrt{(z-l)(1-z)})=\pi/\sqrt l$ (substitute
+$z=l+(1-l)\sin^2 t$ and then $\tan t$). The difference $F-F_0$
+is strictly positive in the interior for increasing $w$, strictly
+negative for decreasing $w$. Thus $n>q$ in the former case and
+$n<q$ in the latter.
+
+It remains to exclude $n>q+1$ when $s<s_f$. Write the radial
+profile and weight over a unit rescaled cell as $R(t)>0$ and $V(t)$,
+so $|X(x)|=R(nx)$ and $W(x)=V(nx)$ with period-one profiles.
+The total winding and the null equation give
+\begin{equation}\label{eq:fold}
+ n^2\int R'^2+\frac{(q\pi)^2}{\int R^{-2}}
+             +\int(a^2-V)R^2=0 ,
+\end{equation}
+where the integrals are over one unit cell.
+Use instead $n'=q+1$ repeats of $V$, preserving norm and mean.
+For each of the $q+1$ angles
+$\alpha=(-q,-q+2,\ldots,q)\pi/n'$ use the complex test of amplitude
+$R(n'x)$ and phase increment $\alpha$ per cell, with phase derivative
+proportional to $R(n'x)^{-2}$. It satisfies the coupled condition.
+Its form is given by the left side of \eqref{eq:fold} with $n'$ in
+place of $n$ and $(n'\alpha)^2$ in place of $(q\pi)^2$.
+It is strictly negative since $R$ is nonconstant. These vectors are
+form orthogonal by their distinct characters under cell translation.
+The complexified form has the same negative index as the real form,
+so $\xi_{q+1}<0$. Interpolating with the constant would reduce the
+cost, a contradiction.
+
+At high mean there is also an exact count. We prove it by varying
+the radius while keeping the double level. Write $R=\sqrt z$ now
+in the original coordinate, with a minimum at $0$, and set
+$\theta(0)=0$. At the maximum of $R$ the radial equation gives
+$w(1)>a^2+\omega^2$. Thus the decreasing weight is strictly positive
+everywhere, and $R,W$ are smooth even periodic functions. For an
+arbitrary smooth positive periodic radius $U$ put
+\[
+ \Omega(U)=\frac{q\pi}{\int U^{-2}},\qquad
+ \mathcal W(U)=a^2-\frac{U''}U+\frac{\Omega(U)^2}{U^4}.
+\]
+Rotating at speed $\Omega(U)/U^2$ keeps two independent coupled
+null vectors with total angle $q\pi$. In the direction $U=Re^{th}$
+the weight derivative at zero is
+\[
+ \mathcal L h=-h''-2(R'/R)h'
+         -\frac{4\omega^2}{R^4}(h-\bar h),\qquad
+ \bar h=\frac{\int h R^{-2}}{\int R^{-2}} .
+\]
+This operator is symmetric for the scalar product with weight $R^2$.
+In the angle coordinate it is
+$-(\omega^2/R^4)(\partial_\theta^2 h+4(h-\bar h))$.
+Hence its kernel is spanned by $1,\cos(2\theta),\sin(2\theta)$.
+The mean derivative $\int\mathcal L h$ is not identically zero.
+Otherwise symmetry would put $R^{-2}$ in this kernel, giving $q$
+cycles for the nonconstant radius, whereas $n<q$.
+
+Choose any odd smooth periodic $h$. The mean derivative vanishes for
+this direction. By the implicit function theorem we can add a second
+direction in the exponent with coefficient $O(t^2)$ to keep the mean
+exact. On this corrected path write dots for derivatives in $t$.
+The identity $\int U^2\dot{\mathcal W}=0$ holds everywhere along
+the path by the same derivative formula and symmetry. Differentiation
+at zero gives
+$\int R^2\ddot{\mathcal W}=-2\int R^2h\mathcal L h$.
+Since $W^{p-1}=A+B R^2$, minimality of $\int|\mathcal W|^p/p$
+therefore implies
+\begin{equation}\label{eq:hessian}
+ 0\le \int (p-1)W^{p-2}(\mathcal L h)^2
+                    -2B\int R^2 h\mathcal L h.
+\end{equation}
+
+On $[0,1/2]$ consider the regular Dirichlet eigenproblem
+\[
+ - (R^2 h')'-4\omega^2 R^{-2}h
+      =\lambda R^2 D h,\qquad
+ D=\frac{-2B R^2}{(p-1)W^{p-2}}>0 .
+\]
+Odd reflection gives smooth periodic eigenfunctions, satisfying
+$\mathcal L h=\lambda D h$ since $\bar h=0$. Translation of $R$
+gives $h=R'/R$ at $\lambda=-1$, by differentiating $W=w(R^2)$.
+This is eigenfunction number $n$, since its interior zeros are the
+$n-1$ intervening turns. Also $\sin(2\theta)$ gives $\lambda=0$
+at index $q$, since $\theta(1/2)=q\pi/2$ by reflection. If $n<q-1$,
+an intermediate eigenvalue lies strictly between $-1$ and zero.
+For this eigenfunction the right side of \eqref{eq:hessian} equals
+\[
+ \lambda(\lambda+1)\int (p-1)W^{p-2} D^2 h^2<0 .
+\]
+This contradiction proves $n=q-1$.
+
+\end{proof}
+
+\subsection{All coupled sup norm branches}
+\begin{theorem}\label{th:pairinf}
+At $p=\infty$ and $s<s_f$ put
+\[
+ d=(1+s/r)/2,\qquad k=\sqrt{r-a^2},\qquad b=\sqrt{r+a^2}.
+\]
+For $j=q$ the sharp cost is the least $r>\max(a^2,|s|)$ satisfying
+\begin{equation}\label{eq:switchlower}
+ k\tan\frac{kd}{2q}=b\coth\frac{b(1-d)}{2q},
+ \qquad 0<kd/q<\pi.
+\end{equation}
+For $j=q+1$ take $n=q+1$, $t=kd/n$, $v=b(1-d)/n$ and
+\[
+ M=\begin{pmatrix}\cosh v&\sinh v/b\\ b\sinh v&\cosh v\end{pmatrix}
+   \begin{pmatrix}\cos t&\sin t/k\\ -k\sin t&\cos t\end{pmatrix}.
+\]
+The sharp cost is the least $r>\max(a^2,|s|)$ satisfying
+\begin{equation}\label{eq:switchupper}
+ 0<t<\pi,\quad M_{12}>0,\quad
+ \cos t\cosh v+\tfrac12(b/k-k/b)\sin t\sinh v=\cos(q\pi/n).
+\end{equation}
+For both indices an optimal closed weight consists of $j$ identical
+cells with successive values $r,-r$ for fractions $d,1-d$.
+
+At $s>s_f$ the sharp costs are $a^2+k^2$, where
+\begin{align}
+ j=q+1:\quad &k=(s-a^2)/(q\pi),\label{eq:pairhigh}\\
+ j=q,\quad q\ge2:\quad
+ &s-s_f=\frac{(q-1)\pi(k-q\pi)^2}{k-(q-1)\pi},
+              \qquad k>q\pi.\label{eq:pairhigh2}
+\end{align}
+The last equation has exactly one such root. In all cases the costs
+are infima over smooth sign-changing weights.
+\end{theorem}
+\begin{proof}
+The scalar alternatives follow from Lemmas~\ref{lem:rank}
+and \ref{lem:rankone}. For the low-mean lower member, each rising
+half arch consists of a hyperbolic sine from the node and a cosine
+backwards from the peak. Matching logarithmic derivatives gives
+\eqref{eq:switchlower}. The converse follows by reflection and the
+half-arch index test. For the high-mean upper member the total
+nonflat length $q\pi/k$ gives \eqref{eq:pairhigh}, and the construction
+with equal flat lengths realizes it.
+
+For the other alternatives use the rank-two certificate and the
+notation of \eqref{eq:rad}. We have $r>a^2$ by the energy test.
+At low mean the step function $w$ increases from $-r$ to $r$.
+The first integral $(\sqrt z)'^2=F(z)$ continues to hold even if
+$W$ takes intermediate values at the threshold. The derivative of
+$z$ vanishes almost everywhere there, so the primitive of the step
+function has the required chain rule along $z$. On any level set of
+positive measure the radial equation imposes
+$W=a^2+\omega^2/z^2$ almost everywhere on that set.
+
+The threshold is strictly between $l$ and $1$. Indeed a threshold
+at $l$ would require a set of positive measure there since $r>|s|$.
+This gives $F'(l+)=a^2+\omega^2/l^2-r\le0$, incompatible with
+strict concavity of $F$ and its endpoint zeros. A threshold at $1$
+would give $F'(1-)=a^2+\omega^2+r>0$, also impossible.
+Strict concavity now gives positivity in the interior, and the
+simple endpoint turns are in constant-coefficient regions. The
+quadrature, comparison with $F_0$, and trial functions of
+\eqref{eq:fold} apply unchanged, forcing $n=q+1$.
+The complex solution $X_1+iX_2$ advances by $\theta_0=q\pi/n<\pi$
+on each cell. Its cell transfer $M$ has eigenvalue $e^{i\theta_0}$.
+Normalizing its initial value to one leaves positive imaginary part
+of its initial derivative. Thus $M_{12}>0$. Also $t<\pi$ because
+a harmonic interval of length $\pi/k$ already advances the angle by
+$\pi$. The half trace gives \eqref{eq:switchupper}.
+
+Conversely for a root of \eqref{eq:switchupper} use initial data
+$(1,(e^{i\theta_0}-M_{11})/M_{12})$. The determinant-one identity
+gives the required eigenvector and the Wronskian is positive.
+The argument advances by less than $\pi$ on each of the two pieces,
+since on each piece a nonzero real solution cannot have two zeros
+including endpoints. Thus its advance over one cell is $\theta_0$
+with no extra full turn. The total advance $q\pi$ gives the two
+claimed coupled levels.
+
+At high mean the threshold rule is decreasing. Above the threshold
+$\sqrt z$ would be strictly convex, with no possible maximum.
+The threshold must therefore equal $1$, and its level set has positive
+measure. There $W=a^2+\omega^2$, while on $z<1$ we have $W=r$.
+At the start of each excursion below $1$, choose coordinates so
+$X(0)=(1,0)$, $X'(0)=(0,\omega)$. Until the return,
+\[
+ X(x)=(\cos(kx),(\omega/k)\sin(kx)).
+\]
+Hence $0<\omega<k$, each excursion takes time $\pi/k$ and angle
+$\pi$, and there are finitely many excursions, say $n\ge1$.
+On the rest of the circle the angle has speed $\omega$, so
+\[
+ n<q,\qquad \omega=\frac{(q-n)\pi}{1-n\pi/k},\qquad k>q\pi .
+\]
+The mean becomes
+\[
+ s=a^2+kn\pi+\omega(q-n)\pi
+   =s_f+\frac{n\pi(k-q\pi)^2}{k-n\pi}.
+\]
+For $k>q\pi$ the last fraction increases strictly from zero to infinity
+in $k$, and increases strictly with $n$. The smallest $k$ thus occurs
+at $n=q-1$. Conversely use $W=r$ on a single interval of length
+$n\pi/k$ and $W=a^2+\omega^2$ elsewhere. The transfer over the two
+intervals is $(-1)^q I$, and the displayed complex solution continued
+by uniform rotation advances by $q\pi$. This realizes the pair.
+Theorem~\ref{th:recovery} completes the passage to smooth weights.
+\end{proof}
+
+
 \section{Verification and scope}
 \subsection{Numerical checks}
 The accompanying script \texttt{numerics/check.py} uses double precision
@@ -1242,9 +1890,28 @@ by diagonalizing the coupled Green matrix. Four flat-peak profiles from
 Theorem~\ref{th:flat} have outgoing boundary residual below $10^{-10}$.
 At $p=2$ and mean zero the first Dirichlet shooting system has a
 numerical candidate $(A,B)\simeq(-14.303075,133.375561)$ with norm
-$12.723104$. This checks stationarity only. Single-atom samples do not
-certify global optimality. None of the floating-point tests is used as
-a proof.
+$12.723104$.
+
+The script \texttt{numerics/coupled.py} checks \eqref{eq:upper}
+on $108$ combinations of $a,q,s$ by diagonalizing the signed Gram
+matrix. The maximum residual in the two predicted unit reciprocals
+was below $2\cdot10^{-11}$. None of $16\,200$ random or locally
+perturbed competitors exceeded the predicted upper member by more
+than $10^{-7}$. Interval elimination also checks the inertia and mean
+at $78$ step profiles from Theorem~\ref{th:pairinf}.
+For $p=2$ we have
+\[
+ zF(z)=(z-l)(1-z)(\omega^2/l+Bz/2).
+\]
+The script \texttt{numerics/radial.py} fixes $l$, uses the angle
+condition to find $Bl/(2\omega^2)$ and the period to find $\omega$,
+then computes the mean and norm. For $33$ examples we separately
+integrated the two-component initial value equation, starting at
+$(\sqrt l,0)$ with velocity $(0,\omega/\sqrt l)$. The boundary,
+angle, Wronskian, mean and norm residuals, with the scaling specified
+in the script, were below $10^{-9}$. The tests check candidate
+profiles and do not certify global optimality. None of the
+floating-point tests is used as a proof.
 
 \subsection{Formal statements}
 The accompanying Lean 4 development uses Mathlib v4.24.0. It is a
@@ -1253,9 +1920,12 @@ partial formalization. In namespace \texttt{Spectral},
 energy inequality and the attaining vector in a real inner product
 space. The theorem \texttt{measure\_minimum} handles positive and
 negative probability inputs with separate masses.
-\texttt{periodic\_measure} specializes it to the subcritical formula
-assuming a continuous family of evaluation vectors realizing the
-displayed periodic kernel, with an antipodal pair. The theorem \texttt{coupling\_deficit} integrates
+\texttt{periodic\_measure} specializes it to the subcritical formula.
+The theorem \texttt{Circle.minimum} uses the explicit $L^2$ vectors
+in \eqref{eq:feature}, with continuity and their inner products proved
+in Lean. The budget is the sum of two positive masses with arbitrary
+probability factors. Cancellation can only lower variation, and the
+attaining atoms are disjoint. The theorem \texttt{coupling\_deficit} integrates
 the stability bound in terms of the squared Green kernel before the
 comparison with distance.
 The theorem \texttt{weak\_maxmin} proves convergence of
@@ -1266,9 +1936,16 @@ scaling of ordered weak eigenvalues and the zero infimum for a prescribed ratio 
 feasibility, the scalar cap, an intermediate value recovery
 lemma with bracketing hypotheses, the nodal cost minimization, a box
 zero lemma assuming the fixed-point property, and the scalar separation
-estimate following \eqref{eq:local}. The construction of the Sobolev
-realization, differential equations, smoothing paths, spectral
-perturbation theory and compactness arguments remain mathematical
+estimate following \eqref{eq:local}. The file \texttt{Coupled.lean}
+proves the trace factorization, the strict comparisons in
+\eqref{eq:sinc} and the minimum among regular configurations under
+the trace constraint. The theorem \texttt{ball\_compact} proves
+compactness of the image of the energy ball in uniform norm by
+Banach--Alaoglu and Riesz representation. Theorems
+\texttt{level\_attained} and \texttt{level\_continuous} give
+attainment and continuity of the maximum over this ball.
+The identification with the differential equation, smoothing paths,
+spectral perturbation theory and higher-index arguments remain mathematical
 proofs in this article. The file \texttt{Audit.lean} lists dependencies
 of the indicated formal results.
 
@@ -1311,6 +1988,15 @@ N. Xie, K. Jiang and Z. Zhang,
 Sharp bounds for Dirichlet eigenvalue ratios of Sturm--Liouville equations
 and the related inverse problems, \emph{J. Differential Equations}
 \textbf{465} (2026), \href{https://doi.org/10.1016/j.jde.2026.114322}{114322}.
+\bibitem{zhang}
+M. Zhang, Minimization of the zeroth Neumann eigenvalues with integrable
+potentials, \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire}
+\textbf{29} (2012), 501--523.
+\bibitem{zz}
+Z. Zhang and Y. Zhang,
+Extremal norms of indefinite weight and potential for Sturm--Liouville
+equation from periodic and Dirichlet eigenvalues, \emph{Inverse Problems}
+\textbf{42} (2026), \href{https://doi.org/10.1088/1361-6420/aea361}{095013}.
 \bibitem{zq}
 M. Zhao and J. Qi,
 Optimal inverse problems of potentials for two given eigenvalues of
