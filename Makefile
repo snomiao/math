@@ -18,6 +18,7 @@ numerical:
 	$(PYTHON) numerics/check.py
 	$(PYTHON) numerics/coupled.py
 	$(PYTHON) numerics/radial.py
+	$(PYTHON) numerics/ratio.py
 
 paper:
 	mkdir -p build

@@ -34,13 +34,33 @@ and its derivative. The Lean proofs establish the exact infimum, its
 nonattainment and emptiness at and beyond the endpoint. The paper also
 treats signed measures, whose formalization has a narrower scope below.
 
+## Dirichlet ratios
+
+For the sign-changing version of Remark 5.6, a strictly negative
+pointwise bound would make the admissible class empty. With that
+bound removed, prescribe any ratio $\lambda_n/\lambda_m=R>1$ of
+positive levels, $1\le m<n$. **Every pair of strictly positive
+masses of the two signs is possible**, even for smooth weights with
+the two signs in separate halves of the interval.
+
+| Constraint | Exact attainable costs |
+| --- | --- |
+| Mean $h$ fixed | Every $L^1$ cost strictly above $\lvert h\rvert$ |
+| Mean zero or unrestricted | Every positive $L^p$ cost for $1\le p\le\infty$ |
+| $R\le 1$ | None |
+
+[Ratio.lean](Spectral/Ratio.lean) proves these ranges, including
+nonattainment of the lower endpoints. It uses the classical equation
+and counts the distinct positive levels below each target. Lean
+counts from zero, so the paper's first and third levels correspond
+to indices 0 and 2 in the source. The results hold for every $a>0$
+in $y''=a^2y+\lambda m y$.
+
 ## Other results in the manuscript
 
-* For Dirichlet data, replacing the strict floor in Remark 5.6 by a sign
-  change gives norm infimum zero for any positive eigenvalue ratio greater
-  than one. At fixed mean $h$ the $L^1$ infimum is $|h|$. The construction
-  accommodates translated or dilated lists of levels and hence prescribed
-  gaps as well. A pointwise negative floor would exclude sign changes.
+* For prescribed positive gaps or translated and dilated finite lists
+  of levels, the paper gives a different construction using narrow
+  wells. It implies the corresponding norm infima.
 * For fixed-mean single levels in $L^1$, the paper gives a Robin two-point
   formula, separated nodal partition formulas and both members of every
   periodic and antiperiodic pair. For the upper member the optimal signed
@@ -72,7 +92,8 @@ The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
 `build/axioms.txt`. The source archive contains only the self-contained
 LaTeX file. The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
-weights](numerics/coupled.py) and [double-level quadratures](numerics/radial.py).
+weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py)
+and [Dirichlet ratios at prescribed masses](numerics/ratio.py).
 
 ## What Lean checks
 
@@ -92,13 +113,19 @@ weights](numerics/coupled.py) and [double-level quadratures](numerics/radial.py)
 | [Bumps](Spectral/Bumps.lean), [Concentration](Spectral/Concentration.lean), [Mixture](Spectral/Mixture.lean), [Smooth](Spectral/Smooth.lean) | Smooth signed recovery at fixed mean and exact eigenvalue, including the one-sign limit |
 | [FirstOrder](Spectral/FirstOrder.lean), [Resolvent](Spectral/Resolvent.lean), [Classical](Spectral/Classical.lean) | Classical periodic solutions, Green integral and equivalence with the weak spectrum |
 | [Gluing](Spectral/Gluing.lean), [Camassa](Spectral/Camassa.lean) | Smooth extension across the seam and the fixed-mean result at any prescribed positive eigenvalue in the original sign convention |
+| [Minmax](Spectral/Minmax.lean), [Compression](Spectral/Compression.lean), [Ordered](Spectral/Ordered.lean), [Counting](Spectral/Counting.lean) | Variational levels, compression, existence and exact counting of positive modes |
+| [Dirichlet](Spectral/Dirichlet.lean), [DirichletODE](Spectral/DirichletODE.lean), [DirichletSpectrum](Spectral/DirichletSpectrum.lean) | Two Dirichlet ends, Green representation and equivalence with the classical equation |
+| [Simplicity](Spectral/Simplicity.lean), [DirichletIndex](Spectral/DirichletIndex.lean) | Uniqueness, simplicity, distinct counts and scaling |
+| [Increments](Spectral/Increments.lean), [PointApprox](Spectral/PointApprox.lean), [Approx](Spectral/Approx.lean), [Cluster](Spectral/Cluster.lean) | Approximation of arbitrary finite projection ranks by smooth nonnegative weights |
+| [Balance](Spectral/Balance.lean), [Path](Spectral/Path.lean), [Bracket](Spectral/Bracket.lean) | Continuity, control of both masses and an exact ratio by scalar interpolation |
+| [Exponent](Spectral/Exponent.lean), [Ratio](Spectral/Ratio.lean) | Exact cost ranges for sign-changing Dirichlet ratios, including the original sign convention |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
 
 [Audit.lean](Audit.lean) reports axiom dependencies. The audit checks a
 specified list of declarations. The full measure equality classification,
-higher spectral and nodal theory, construction of the wells, analytic
+higher coupled and nodal theory, construction of the wells, analytic
 perturbation arguments and general duality results remain on paper. The shooting tests are
 floating-point checks of candidates, with no claim of interval certification.
 

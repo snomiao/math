@@ -44,6 +44,8 @@ For a signed Dirichlet weight, prescribing any finite list of consecutive
 positive eigenvalues up to common dilation or translation costs exactly
 the absolute mean in the infimum of the $L^1$ norm. The construction uses
 exponentially decoupled wells and enforces all the target levels exactly.
+For any one prescribed ratio above one, smooth Dirichlet weights
+realize every pair of strictly positive masses of the two signs.
 Without a mean constraint even the $L^\infty$ cost tends to zero.
 For additive attractive potentials, every relaxed maximizer of a gap,
 or a ratio with uniformly positive denominator, under a positive mass
@@ -89,7 +91,7 @@ translates the spectrum.
 
 Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
 \ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
-\ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+\ref{th:range}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
 Section~\ref{sec:dual} gives a common variational framework and
 Section~\ref{sec:pairp} treats the coupled shooting and quadrature
 problems. We use $+\infty$ for the infimum over an empty class.
@@ -784,6 +786,94 @@ Thus replacing the floor in \cite[Remark 5.6]{cmz} by a sign change
 alone gives value zero. Adding a prescribed mean $h$ gives $|h|$ in
 $L^1$, even for odd numerators or a nonprincipal denominator. Prescribing
 a positive absolute eigenvalue in addition changes the problem.
+
+\subsection{The exact cost range for a Dirichlet ratio}
+
+For a single ratio with two Dirichlet ends there is a stronger result.
+The proof below uses just a scalar intermediate value theorem.
+
+\begin{theorem}[Prescribed masses of both signs]\label{th:range}
+Let $a>0$, $1\le m<n$ and $R>1$. For every $P,N>0$ there is a
+smooth $w$ satisfying
+\[
+ \int w_+=P,\quad \int w_-=N,\quad
+ \frac{\la_n(w)}{\la_m(w)}=R .
+\]
+One may take $w\ge0$ on $[0,1/2]$ and $w\le0$ on $[1/2,1]$.
+Thus at mean $s_0$ the set of possible $L^1$ costs for sign-changing
+weights is $(|s_0|,\infty)$. At zero or unrestricted mean the set of
+$L^p$ costs is $(0,\infty)$ for every $1\le p\le\infty$. These
+statements hold also with continuous weights. No such ratio is
+possible for $R\le1$.
+\end{theorem}
+\begin{proof}
+In the coordinates of \eqref{eq:feature} put
+\[
+ F_t(x)=e^{ax}\mathbf1_{[0,t]}(x),\quad
+ J(t)=\norm{F_t}_2^2=\frac{e^{2at}-1}{2a},\qquad
+ Y(t,s)=F_t-\frac{J(t)}{J(s)}F_s\quad(0<t<s\le1).
+\]
+The additional condition $u(0)=0$ is orthogonality to $F_1$.
+Hence the Dirichlet vector at $t$ is
+$D_t=e^{-at}Y(t,1)$, continuously extended by zero at both ends.
+It is also $K_t-G(t,0)K_0/g$. In particular its Green operator
+maps $f$ to the periodic solution $u$ of $-u''+a^2u=f$ minus
+$u(0)G(\cdot,0)/g$. Conversely, subtracting
+$(v'(1)-v'(0))G(\cdot,0)$ from a Dirichlet solution $v$ gives a
+periodic solution because the difference of the endpoint derivatives
+of $G(\cdot,0)$ is one. This identifies the spectrum of the form with
+the classical one as in \eqref{eq:weaklift}. Simplicity follows from
+uniqueness at zero initial data. For instance,
+$e^{-Cx}(v^2+v'^2)$ is nonincreasing for
+$C=\max|1+a^2-\la w|$.
+
+Fix $k$ and $\eta>0$. We first produce a nonnegative smooth $V_k$
+supported in $(0,1/2)$ for which $T_{V_k}$ is within $\eta$ in
+operator norm of an orthogonal projection of rank $k$. Indeed,
+$\ip{F_t}{F_y}=J(\min(t,y))$, so $Y(t,s)$ annihilates all $F_y$
+with $y\ge s$. Writing $z=J(t)/J(s)$ gives
+\[
+ \norm{Y(t,s)}^2=J(t)(1-z),\qquad
+ \norm{Y(t,1)-Y(t,s)}^2=J(t)\bigl(z-J(t)/J(1)\bigr).
+\]
+Starting with $s=1/2$, take successively $t<s$ with $z$ as small
+as needed, replacing $s$ by $t$ at each step. The resulting unit
+vectors $e=Y(t,s)/\norm{Y(t,s)}$ are orthogonal, and
+$bD_t$ with $b=e^{at}/\norm{Y(t,s)}$ is within $\sqrt{z/(1-z)}$
+of $e$. For a probability bump $\phi$ concentrated about $t$,
+\[
+ \norm{T_{b^2\phi}-e\otimes e}
+ \le\sup_{y\in\supp\phi}\norm{bD_y-e}\,\norm{bD_y+e}.
+\]
+This follows by factoring the difference of squares on each unit
+vector. Make the error at each step less than $\eta/k$ and add the
+densities.
+
+Choose $0<\delta<1/2$ with
+$\delta(1+R)<\min(1,R-1)$. Apply the construction for
+$k=m,n$ with $\eta=\delta/2$, denoting the projections by $\Pi_k$.
+Take a common $c>0$ so small that $b_k=P-c\int V_k>0$, and put
+\[
+ w_k=c V_k+b_k\phi_k-N\psi_k .
+\]
+Here $\phi_k,\psi_k$ are smooth probability bumps sufficiently near
+the left and right endpoints, respectively, supported in the open
+halves. Since $D_0=D_1=0$ we can ensure
+$\norm{T_{w_k}-c\Pi_k}\le c\delta$. Every convex combination
+$w(t)=(1-t)w_m+t w_n$ has the required two masses. At $t=0$
+we have $\rho_m\ge c(1-\delta)$, $\rho_n\le c\delta$.
+At $t=1$ both levels belong to $[c(1-\delta),c(1+\delta)]$.
+Throughout the path $\rho_m\ge c(1/2-\delta)$ by testing on the
+range of the projection with larger coefficient. The continuous
+function $\rho_m-R\rho_n$ thus changes sign, with both levels
+positive at any zero.
+
+For a prescribed $r>|s_0|$ take $P=(r+s_0)/2$ and $N=(r-s_0)/2$.
+Conversely both masses are positive for a sign-changing continuous
+weight. To prescribe any positive $L^p$ cost start with $P=N$ and
+scale the weight by a positive constant. The ratio is invariant.
+Finally, simplicity excludes $R\le1$.
+\end{proof}
 
 \subsection{Proof by bracketing}
 \begin{proof}[Proof of Theorem~\ref{th:wells}]
@@ -1935,6 +2025,21 @@ At $p=2$ and mean zero the first Dirichlet shooting system has a
 numerical candidate $(A,B)\simeq(-14.303075,133.375561)$ with norm
 $12.723104$.
 
+For Theorem~\ref{th:range}, \texttt{numerics/ratio.py} places the
+positive bumps at geometrically decreasing distances from the left
+end. Two further bumps adjust the masses. The test uses smooth bumps
+proportional to $\exp(-1/(1-u^2))$ on $|u|<1$, of half-width
+$5\cdot10^{-4}$ times the distance to the nearer endpoint. With
+$20$ Gauss--Legendre nodes per bump we solve the scalar equation in
+$t$ using the eigenvalues of the signed Green matrix. We then
+recompute the ratio at $44$ nodes per bump, keeping $t$ fixed.
+The $24$ cases combine $a=1/2,2$, the triples
+$(m,n,R)=(1,2,1.05),(1,3,3),(2,4,1.5),(3,5,7)$
+and $(s_0,r)=(-0.75,0.76),(0,2),(0.75,0.76)$.
+Maximum relative errors were below $10^{-10}$ and $10^{-6}$,
+respectively. Both endpoint distances are stored separately to
+avoid loss of relative accuracy near the right end.
+
 The script \texttt{numerics/coupled.py} checks \eqref{eq:upper}
 on $108$ combinations of $a,q,s$ by diagonalizing the signed Gram
 matrix. The maximum residual in the two predicted unit reciprocals
@@ -1996,9 +2101,24 @@ specialize them to $a=1/2$ with the prescribed $\Lambda,h$ and the
 sign convention of \cite{cmz}. Smoothness here means the restriction
 of a smooth one-periodic function on $\R$. The construction proves
 both signs, the mean and the eigenvalue equality for each recovery
-weight. The higher-index arguments, the multivariable well construction,
-and the perturbation theory for the additive problem remain proofs
-in this article. The file \texttt{Audit.lean} lists the declarations
+weight.
+
+For Theorem~\ref{th:range}, \texttt{positive\_indexed} counts the
+positive levels with multiplicity by successive compressions.
+The theorem \texttt{exact\_count} counts the distinct levels below
+a given positive eigenvalue in the simple case.
+In the namespace \texttt{Spectral.Dirichlet}, \texttt{spectrum\_eq}
+identifies the spectrum of the differential equation,
+\texttt{simple} proves simplicity and \texttt{classical\_index}
+identifies its ordered positive eigenvalues. Theorems
+\texttt{clusters}, \texttt{balance} and \texttt{ratio\_recovery}
+construct the trial weights and obtain an exact ratio.
+Theorems \texttt{fixed\_range} and \texttt{exponent\_range} give
+the exact sets of costs above, using the sign convention $m=-w$.
+The Lean indices in these theorems are one less than the indices
+in this article. The higher coupled and nodal arguments, the
+multivariable well construction and the additive perturbation theory
+remain proofs in this article. The file \texttt{Audit.lean} lists the declarations
 whose axiom dependencies are checked.
 
 \begin{thebibliography}{99}

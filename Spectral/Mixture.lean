@@ -30,11 +30,11 @@ theorem variation_of_nonneg {W : Density} (h : ∀ x, 0 ≤ W x) : variation W =
   unfold variation mass
   simp_rw [abs_of_nonneg (h _)]
 
-theorem test_lin {a : ℝ} (ha : 0 < a) (V W : Density) (s t : ℝ) (u : Space) :
-    test (kernel a) volume (s • V + t • W) u =
-      s*test (kernel a) volume V u + t*test (kernel a) volume W u := by
-  have hc := continuous_kernel ha
-  let F := fun x => ⟪u,kernel a x⟫_ℝ^2
+theorem test_affine {K : Point → Space} (hc : Continuous K) (V W : Density)
+    (s t : ℝ) (u : Space) :
+    test K volume (s • V + t • W) u =
+      s*test K volume V u + t*test K volume W u := by
+  let F := fun x => ⟪u,K x⟫_ℝ^2
   have hf : Continuous F := (continuous_const.inner hc).pow 2
   change (∫ x, (s*V x + t*W x)*F x) = _
   simp_rw [add_mul,mul_assoc]
@@ -42,6 +42,11 @@ theorem test_lin {a : ℝ} (ha : 0 < a) (V W : Density) (s t : ℝ) (u : Space) 
     (point_integrable (continuous_const.mul (W.continuous.mul hf))),integral_const_mul,
     integral_const_mul]
   rfl
+
+theorem test_lin {a : ℝ} (ha : 0 < a) (V W : Density) (s t : ℝ) (u : Space) :
+    test (kernel a) volume (s • V + t • W) u =
+      s*test (kernel a) volume V u + t*test (kernel a) volume W u :=
+  test_affine (continuous_kernel ha) V W s t u
 
 def mix (V W : Density) (t : ℝ) := (1-t) • V + t • W
 

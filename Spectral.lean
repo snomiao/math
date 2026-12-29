@@ -6,3 +6,4 @@ import Spectral.Coupled
 import Spectral.Kernel
 import Spectral.Compact
 import Spectral.Camassa
+import Spectral.Ratio
