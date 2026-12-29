@@ -239,19 +239,62 @@ $r\ge s$, with strict inequality for signed competitors. The segment
 from $s\dd x$ to $s\delta_x$ connects a value of $\rho_1$ below one
 to a value at least one, proving the relaxed assertion.
 
-For exact smooth recovery when $s<A$, bracket $R(s)$ by two nearby
-radii strictly above $|s|$. Formula~\eqref{eq:score} gives opposite
-strict comparisons for the antipodal pairs. Replace the two atoms by
-disjoint smooth unit bumps at fixed small width and vary the radius.
-The strict comparisons persist by norm convergence. Continuity gives an
-exact root, with mass and variation unchanged at each parameter.
-For $A\le s<C$ fix $N>0$ small, $P=s+N$. The pair at antipodes is
-strictly above level one. The weight $P\dd x-N\delta_y$ is strictly
-below it when $P<C$. Approximate the positive parts by smooth densities
-of mass $P$ vanishing in a common neighborhood of $y$ shrinking to $y$,
-and the negative atom by a smooth bump inside the hole. Interpolating the
-positive parts keeps both signs and variation $s+2N$. Send $N$ to zero.
+A common path works for both feasible regimes. Fix $r>R(s)$ and
+write $P=(r+s)/2$, $N=(r-s)/2$. Take $x=1/4$, $y=3/4$ and
+\[
+ \max(s,0)<p<\min(P,C),\qquad n=p-s.
+\]
+This interval is nonempty since $s<C$ and $r>|s|$. We have
+$gs+DPN>1$ in either regime. Thus the atomic weight at $x,y$ gives
+a strict comparison with one. Take disjoint nonnegative smooth unit
+bumps $\phi,\psi$ at $x,y$, supported away from the seam. For narrow
+enough bumps with $\psi(y)>p/n$ the two weights
+\[
+ W_0=p-n\psi,\qquad W_1=P\phi-N\psi
+\]
+satisfy $\rho_1(W_0)\le p/a^2<1<\rho_1(W_1)$. The last comparison
+only requires testing on the fixed representer from \eqref{eq:B}.
+Both have mass $s$, variation at most $r$, and strictly opposite
+signs at $x$ and $y$. These three properties persist along the segment.
+Continuity gives an exact root and $r\downarrow R(s)$ proves recovery.
 \end{proof}
+
+\subsection{The classical equation in energy coordinates}
+
+For clarity, we give the full correspondence in the coordinates
+used in the formal proof. For a continuous density $W$ and $t>0$
+a nonzero vector $z\in L^2(\R)$ satisfies
+\begin{equation}\label{eq:weaklift}
+ \ip{z}{v}=t\int_0^1 W(x)\ip{z}{K_x}\ip{v}{K_x}\dd x
+ \quad\text{for all }v\in L^2(\R)
+\end{equation}
+if and only if it is the lift $z=\int_0^1 f(x)K_x\dd x$ of a
+nonzero periodic solution $u$, with $f=tWu$. Indeed testing by $K_y$
+gives $u(y)=\ip{z}{K_y}=\int_0^1 G(y,x) f(x)\dd x$, where $f=tWu$.
+If $u$ vanished identically, testing by $z$ would give $z=0$.
+To identify the integral, put
+\[
+ I_c(x)=\int_0^x e^{cy}f(y)\dd y,\qquad
+ S_c f(x)=e^{-cx}\left(I_c(x)+\frac{I_c(1)}{e^c-1}\right),\qquad c\ne0.
+\]
+This is the unique periodic solution of $v'+cv=f$. Splitting the
+Green integral at $y$ gives $(S_a f-S_{-a}f)(y)/(2a)$, with derivative
+$-(S_a f+S_{-a}f)(y)/2$. The function and derivative have equal end
+values, and $-u''+a^2u=f$. Conversely for any such solution, $au-u'$
+and $-au-u'$ equal $S_a f$ and $S_{-a}f$, respectively, by the two
+first order equations. Thus the Green integral recovers $u$ and its
+lift satisfies \eqref{eq:weaklift}.
+
+The image of the closed unit ball under $z\mapsto\ip{z}{K_\cdot}$
+is compact in uniform norm. Indeed view the ball as a weak star compact
+dual ball by Riesz representation. Evaluation on this ball times the
+continuous kernel curve is jointly continuous, by the triangle inequality
+and the uniform norm bound on the functionals. Compactness of the
+parameter interval gives continuity into the uniform topology.
+Consequently the maximum of $\int W\ip{z}{K_\cdot}^2$ on the ball is
+attained and varies continuously with $W$ in uniform norm. If positive,
+its reciprocal is the first positive eigenvalue by polarization at a
+maximizing vector and testing \eqref{eq:weaklift} with $v=z$.
 
 \subsection{Quantitative rigidity at the two-atom optimum}
 Let $\mathcal A x=x+1/2$ on the circle. The next bound controls
@@ -1944,10 +1987,19 @@ compactness of the image of the energy ball in uniform norm by
 Banach--Alaoglu and Riesz representation. Theorems
 \texttt{level\_attained} and \texttt{level\_continuous} give
 attainment and continuity of the maximum over this ball.
-The identification with the differential equation, smoothing paths,
-spectral perturbation theory and higher-index arguments remain mathematical
-proofs in this article. The file \texttt{Audit.lean} lists dependencies
-of the indicated formal results.
+Theorems \texttt{Circle.spectrum\_eq} and
+\texttt{Circle.classical\_diagram} identify the weak and classical
+periodic density problems and prove the density conclusions of
+Theorem~\ref{th:periodic} for every $a>0$. Theorems
+\texttt{Circle.cm\_continuous} and \texttt{Circle.cm\_smooth}
+specialize them to $a=1/2$ with the prescribed $\Lambda,h$ and the
+sign convention of \cite{cmz}. Smoothness here means the restriction
+of a smooth one-periodic function on $\R$. The construction proves
+both signs, the mean and the eigenvalue equality for each recovery
+weight. The higher-index arguments, the multivariable well construction,
+and the perturbation theory for the additive problem remain proofs
+in this article. The file \texttt{Audit.lean} lists the declarations
+whose axiom dependencies are checked.
 
 \begin{thebibliography}{99}
 \bibitem{cm}

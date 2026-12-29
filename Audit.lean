@@ -34,3 +34,13 @@ import Spectral
 #print axioms Spectral.level_continuous
 #print axioms Spectral.level_attained
 #print axioms Spectral.dominant_of_level
+#print axioms Spectral.principal_iff
+#print axioms Spectral.Circle.cap
+#print axioms Spectral.Circle.strict_cost
+#print axioms Spectral.Circle.recover_smooth
+#print axioms Spectral.Circle.diagram
+#print axioms Spectral.Circle.spectrum_eq
+#print axioms Spectral.Circle.classical_diagram
+#print axioms Spectral.Circle.cm_formula
+#print axioms Spectral.Circle.cm_smooth
+#print axioms Spectral.Circle.cm_continuous

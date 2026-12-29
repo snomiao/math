@@ -27,6 +27,13 @@ near equality and smooth approximation preserving the spectral equality.
 the mean restriction in the measure theorem. The treatment here includes an
 independent proof and specifies feasibility and attainment conventions.
 
+The continuous and smooth **density** statements in this table are formalized
+in [Camassa.lean](Spectral/Camassa.lean). The positive spectrum is defined by
+the periodic differential equation with two real functions for the state
+and its derivative. The Lean proofs establish the exact infimum, its
+nonattainment and emptiness at and beyond the endpoint. The paper also
+treats signed measures, whose formalization has a narrower scope below.
+
 ## Other results in the manuscript
 
 * For Dirichlet data, replacing the strict floor in Remark 5.6 by a sign
@@ -79,14 +86,20 @@ weights](numerics/coupled.py) and [double-level quadratures](numerics/radial.py)
 | [Recovery](Spectral/Recovery.lean) | Periodic kernel specialization, exact root and infimum given bracketing paths |
 | [Kernel](Spectral/Kernel.lean) | Explicit integrating factors in real $L^2$, kernel continuity and subcritical minimum over positive and negative mass budgets |
 | [Compact](Spectral/Compact.lean) | Compactness in uniform norm of the image of the Hilbert ball, attainment and continuity of the Rayleigh maximum |
+| [Principal](Spectral/Principal.lean) | First positive weak eigenvalue from the Rayleigh maximum |
+| [Rows](Spectral/Rows.lean), [Uniform](Spectral/Uniform.lean) | Kernel row integral, constant vector and constant density comparison |
+| [Hat](Spectral/Hat.lean), [Cap](Spectral/Cap.lean), [Density](Spectral/Density.lean) | Local test functions, exclusion of the endpoint and strict cost inequality |
+| [Bumps](Spectral/Bumps.lean), [Concentration](Spectral/Concentration.lean), [Mixture](Spectral/Mixture.lean), [Smooth](Spectral/Smooth.lean) | Smooth signed recovery at fixed mean and exact eigenvalue, including the one-sign limit |
+| [FirstOrder](Spectral/FirstOrder.lean), [Resolvent](Spectral/Resolvent.lean), [Classical](Spectral/Classical.lean) | Classical periodic solutions, Green integral and equivalence with the weak spectrum |
+| [Gluing](Spectral/Gluing.lean), [Camassa](Spectral/Camassa.lean) | Smooth extension across the seam and the fixed-mean result at any prescribed positive eigenvalue in the original sign convention |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
 
 [Audit.lean](Audit.lean) reports axiom dependencies. The audit checks a
-specified list of declarations. The Sobolev realization, spectral and
-nodal theory, construction of the wells, analytic perturbation arguments
-and general duality results remain on paper. The shooting tests are
+specified list of declarations. The full measure equality classification,
+higher spectral and nodal theory, construction of the wells, analytic
+perturbation arguments and general duality results remain on paper. The shooting tests are
 floating-point checks of candidates, with no claim of interval certification.
 
 The software is licensed under Apache-2.0. The manuscript is separate from

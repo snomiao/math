@@ -5,3 +5,4 @@ import Spectral.Continuity
 import Spectral.Coupled
 import Spectral.Kernel
 import Spectral.Compact
+import Spectral.Camassa
