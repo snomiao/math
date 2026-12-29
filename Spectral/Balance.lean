@@ -10,19 +10,19 @@ namespace Spectral.Dirichlet
 open Circle
 
 theorem quiet_bumps {a η : ℝ} (ha : 0 < a) (he : 0 < η) :
-    ∃ (x y : Point) (P N : Density), x.val < 1/4 ∧ 3/4 < y.val ∧
-      Spike x (1/4) 1 P ∧ Spike y (1/4) 1 N ∧
+    ∃ (x y : Point) (P N : Density), x.val < 1/8 ∧ 7/8 < y.val ∧
+      Spike x (1/8) 1 P ∧ Spike y (1/8) 1 N ∧
       (∀ u, |form a P u| ≤ η*⟪u,u⟫_ℝ) ∧ (∀ u, |form a N u| ≤ η*⟪u,u⟫_ℝ) := by
   have hc := continuous_vector ha
   let F := fun x => ‖vector a x‖ * ‖vector a x‖
   have hf : Continuous F := hc.norm.mul hc.norm
   obtain ⟨d,hd,hl⟩ := Metric.continuous_iff.mp hf left η he
   obtain ⟨r,hr,hu⟩ := Metric.continuous_iff.mp hf right η he
-  let t := min (min d r) (1/4) / 2
-  have hi : 0 < min (min d r) (1/4) := lt_min (lt_min hd hr) (by norm_num)
+  let t := min (min d r) (1/8) / 2
+  have hi : 0 < min (min d r) (1/8) := lt_min (lt_min hd hr) (by norm_num)
   have ht : 0 < t := half_pos hi
-  have hs : t < min (min d r) (1/4) := half_lt_self hi
-  have hq : t < 1/4 := hs.trans_le (min_le_right _ _)
+  have hs : t < min (min d r) (1/8) := half_lt_self hi
+  have hq : t < 1/8 := hs.trans_le (min_le_right _ _)
   let x : Point := ⟨t,ht.le,by linarith⟩
   let y : Point := ⟨1-t,by linarith,by linarith⟩
   have hx : dist x left < d := by
@@ -34,15 +34,15 @@ theorem quiet_bumps {a η : ℝ} (ha : 0 < a) (he : 0 < η) :
     rw [Real.dist_eq,sub_right_comm,sub_self,zero_sub,abs_neg,abs_of_pos ht]
     exact hs.trans_le ((min_le_left _ _).trans (min_le_right _ _))
   have small (z : Point) (hp : 0 < z.val) (hq' : z.val < 1) (hz : F z < η) :
-      ∃ W, Spike z (1/4) 1 W ∧ ∀ u, |form a W u| ≤ η*⟪u,u⟫_ℝ := by
-    obtain ⟨W,hw,hb⟩ := packet hc hp hq' (by norm_num : (0:ℝ) < 1/4) 0
+      ∃ W, Spike z (1/8) 1 W ∧ ∀ u, |form a W u| ≤ η*⟪u,u⟫_ℝ := by
+    obtain ⟨W,hw,hb⟩ := packet hc hp hq' (by norm_num : (0:ℝ) < 1/8) 0
       (b := 1) (ε := η) (by simpa [F] using hz)
     exact ⟨W,hw,fun u => by simpa [form] using hb u⟩
   obtain ⟨P,hP,hp⟩ := small x ht (show t < 1 by linarith)
     (by simpa [F,left_value ha,Real.dist_eq] using hl x hx)
   obtain ⟨N,hN,hn⟩ := small y (show 0 < 1-t by linarith) (show 1-t < 1 by linarith)
     (by simpa [F,right_value ha,Real.dist_eq] using hu y hy)
-  exact ⟨x,y,P,N,hq,show 3/4 < 1-t by linarith,hP,hN,hp,hn⟩
+  exact ⟨x,y,P,N,hq,show 7/8 < 1-t by linarith,hP,hN,hp,hn⟩
 
 /-- A common separation of the signs ensures that variation is affine
 on the trial path. -/
@@ -75,16 +75,16 @@ theorem balance {a ε c δ : ℝ} {k : ℕ} {V : Density} {E : Submodule ℝ Spa
   obtain ⟨x,y,P,N,hx,hy,hP,hN,hp,hn⟩ := quiet_bumps ha he
   let W := c • V + (1:ℝ) • (b • P + (-d) • N)
   have right_eq (z : Point) (hz : 1/2 ≤ z.val) : W z = -(d*N z) := by
-    have hzx : 1/4 ≤ dist z x := by
+    have hzx : 1/8 ≤ dist z x := by
       rw [Subtype.dist_eq,Real.dist_eq]
-      exact le_trans (by linarith : (1:ℝ)/4 ≤ z.val-x.val) (le_abs_self _)
+      exact le_trans (by linarith : (1:ℝ)/8 ≤ z.val-x.val) (le_abs_self _)
     change c * V z + 1*(b*P z + (-d)*N z) = _
     rw [h.zero z hz,hP.zero z hzx]
     ring
   have away (z : Point) (hz : z.val ≤ 1/2) : N z = 0 := by
     apply hN.zero
     rw [Subtype.dist_eq,Real.dist_eq,abs_sub_comm]
-    exact le_trans (by linarith : (1:ℝ)/4 ≤ y.val-z.val) (le_abs_self _)
+    exact le_trans (by linarith : (1:ℝ)/8 ≤ y.val-z.val) (le_abs_self _)
   have signs : separated W := by
     constructor
     · intro z hz

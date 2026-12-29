@@ -2,8 +2,8 @@ PYTHON ?= .venv/bin/python
 TECTONIC ?= tectonic
 TEXFLAGS ?=
 
-.PHONY: check proof audit numerical paper source
-check: audit numerical paper source
+.PHONY: check proof audit audit-all numerical paper source
+check: audit audit-all numerical paper source
 
 proof:
 	lake build
@@ -14,11 +14,19 @@ audit: proof
 	cat build/axioms.txt
 	$(PYTHON) tools/check_audit.py
 
+audit-all: proof
+	mkdir -p build
+	lake env lean AuditAll.lean > build/modules.txt
+	tail -2 build/modules.txt
+	$(PYTHON) tools/check_modules.py
+
 numerical:
 	$(PYTHON) numerics/check.py
 	$(PYTHON) numerics/coupled.py
 	$(PYTHON) numerics/radial.py
 	$(PYTHON) numerics/ratio.py
+	$(PYTHON) numerics/barriers.py
+	$(PYTHON) numerics/means.py
 
 paper:
 	mkdir -p build

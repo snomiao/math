@@ -48,18 +48,24 @@ lean --version
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean AuditAll.lean
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/check.py
 .venv/bin/python numerics/coupled.py
 .venv/bin/python numerics/radial.py
 .venv/bin/python numerics/ratio.py
+.venv/bin/python numerics/barriers.py
+.venv/bin/python numerics/means.py
 mkdir -p build
 tectonic --keep-logs --outdir build paper/main.tex
 ```
 
-After installation, `make check` repeats the proof build, axiom report,
-numerical assertions and typesetting. The PDF is `build/main.pdf`.
+After installation, `make check` repeats the proof build, both axiom reports,
+numerical assertions and typesetting. For an incremental proof check,
+`make audit-all` checks all project declarations in a single dependency
+traversal. Use `make audit` for individual reports on the named results.
+The logs are `build/modules.txt` and `build/axioms.txt`. The PDF is `build/main.pdf`.
 For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
 paper/main.tex`. The source includes its own bibliography and figures.
 The arXiv source archive is produced with `make source`.

@@ -34,7 +34,7 @@ and its derivative. The Lean proofs establish the exact infimum, its
 nonattainment and emptiness at and beyond the endpoint. The paper also
 treats signed measures, whose formalization has a narrower scope below.
 
-## Dirichlet ratios
+## Dirichlet ratios and gaps
 
 For the sign-changing version of Remark 5.6, a strictly negative
 pointwise bound would make the admissible class empty. With that
@@ -56,11 +56,19 @@ counts from zero, so the paper's first and third levels correspond
 to indices 0 and 2 in the source. The results hold for every $a>0$
 in $y''=a^2y+\lambda m y$.
 
+[Gap.lean](Spectral/Gap.lean) also proves the attainable $L^1$ costs at
+mean $h$ are exactly $(|h|,\infty)$ for **any positive gap** between
+two prescribed indices. Its proof uses cells with one positive site
+and two negative barriers. A nonpositive gap is impossible.
+
 ## Other results in the manuscript
 
-* For prescribed positive gaps or translated and dilated finite lists
-  of levels, the paper gives a different construction using narrow
-  wells. It implies the corresponding norm infima.
+* For translated and dilated finite lists the paper gives a construction
+  using narrow wells. It permits every positive $L^p$ cost without a mean
+  constraint, for all the boundary conditions studied. At fixed negative
+  mean of $w$ in $-u''+a^2u=\lambda w u$, every cost above the absolute
+  mean is possible. The paper lists the zero and positive mean cases
+  separately, including the dependence on the lower index.
 * For fixed-mean single levels in $L^1$, the paper gives a Robin two-point
   formula, separated nodal partition formulas and both members of every
   periodic and antiperiodic pair. For the upper member the optimal signed
@@ -93,7 +101,9 @@ The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
 LaTeX file. The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
 weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py)
-and [Dirichlet ratios at prescribed masses](numerics/ratio.py).
+[Dirichlet ratios at prescribed masses](numerics/ratio.py),
+[exact rational enclosures for signed cells](numerics/barriers.py)
+and [fixed-mean level lists](numerics/means.py).
 
 ## What Lean checks
 
@@ -119,13 +129,18 @@ and [Dirichlet ratios at prescribed masses](numerics/ratio.py).
 | [Increments](Spectral/Increments.lean), [PointApprox](Spectral/PointApprox.lean), [Approx](Spectral/Approx.lean), [Cluster](Spectral/Cluster.lean) | Approximation of arbitrary finite projection ranks by smooth nonnegative weights |
 | [Balance](Spectral/Balance.lean), [Path](Spectral/Path.lean), [Bracket](Spectral/Bracket.lean) | Continuity, control of both masses and an exact ratio by scalar interpolation |
 | [Exponent](Spectral/Exponent.lean), [Ratio](Spectral/Ratio.lean) | Exact cost ranges for sign-changing Dirichlet ratios, including the original sign convention |
+| [Windows](Spectral/Windows.lean), [Notch](Spectral/Notch.lean), [BarrierCell](Spectral/BarrierCell.lean) | Localized trial spaces, integrating-factor coordinates and the three-site form |
+| [Localization](Spectral/Localization.lean), [Chain](Spectral/Chain.lean), [Signs](Spectral/Signs.lean), [Prescribe](Spectral/Prescribe.lean) | Smooth approximation, finite groups of levels, exact mean and cost |
+| [GapCompare](Spectral/GapCompare.lean), [GapTrial](Spectral/GapTrial.lean), [Gap](Spectral/Gap.lean) | Two-sided gap comparison and exact set of attainable costs |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
 
-[Audit.lean](Audit.lean) reports axiom dependencies. The audit checks a
-specified list of declarations. The full measure equality classification,
-higher coupled and nodal theory, construction of the wells, analytic
+[Audit.lean](Audit.lean) reports individual axiom dependencies for a
+specified list of declarations. [AuditAll.lean](AuditAll.lean) checks
+dependencies across every imported project declaration, and the build
+verifies that all project modules were included. The full measure equality classification,
+higher coupled and nodal theory, atomic splitting asymptotics, construction of the wells, analytic
 perturbation arguments and general duality results remain on paper. The shooting tests are
 floating-point checks of candidates, with no claim of interval certification.
 

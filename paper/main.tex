@@ -44,8 +44,8 @@ For a signed Dirichlet weight, prescribing any finite list of consecutive
 positive eigenvalues up to common dilation or translation costs exactly
 the absolute mean in the infimum of the $L^1$ norm. The construction uses
 exponentially decoupled wells and enforces all the target levels exactly.
-For any one prescribed ratio above one, smooth Dirichlet weights
-realize every pair of strictly positive masses of the two signs.
+For any prescribed ratio above one or positive gap, smooth Dirichlet
+weights realize every pair of strictly positive masses of the two signs.
 Without a mean constraint even the $L^\infty$ cost tends to zero.
 For additive attractive potentials, every relaxed maximizer of a gap,
 or a ratio with uniformly positive denominator, under a positive mass
@@ -91,7 +91,7 @@ translates the spectrum.
 
 Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
 \ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
-\ref{th:range}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+\ref{th:range}, \ref{th:gaprange}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
 Section~\ref{sec:dual} gives a common variational framework and
 Section~\ref{sec:pairp} treats the coupled shooting and quadrature
 problems. We use $+\infty$ for the infimum over an empty class.
@@ -875,6 +875,104 @@ scale the weight by a positive constant. The ratio is invariant.
 Finally, simplicity excludes $R\le1$.
 \end{proof}
 
+\subsection{A three-site construction for a fixed gap}
+
+A common scaling changes an absolute gap. We therefore need a
+quantitative estimate on the splitting of the first few levels.
+
+\begin{theorem}[Prescribed gap and both masses]\label{th:gaprange}
+With two Dirichlet ends and $1\le m<n$, let $G>0$. For every
+$P,N>0$ there exists a smooth weight with positive and negative masses
+$P,N$ and $\la_n-\la_m=G$. Equivalently, for a fixed mean $s_0$ the
+attainable $L^1$ costs are exactly $(|s_0|,\infty)$. This remains true
+for the larger class of continuous sign-changing weights.
+\end{theorem}
+\begin{proof}
+Use the coordinate $y=J(x)$ from Theorem~\ref{th:range} and
+$v(y)=e^{ax}u(x)$. Then $\E(u)=\int_0^{J(1)} |v_y|^2\dd y$.
+The term $\omega v(J(x))^2$ is produced by an atom
+$e^{2ax}\omega\delta_x$. Take a cell of length $4h$ in $y$, write
+$A,B,C$ for the three interior values at spacing $h$, and put
+\[
+ Q_q(v)=\frac{1-q}{h}(2qB^2-A^2-C^2),\qquad 0<q<1/4.
+\]
+The identity
+\[
+ q(2B-A-C)^2-2h Q_q(v)=(2qB-A-C)^2+(1-q)(A-C)^2
+\]
+shows that $Q_q$ is bounded above by $q$ times the projection energy
+onto the central hat of height one, zero outside the central two
+subintervals. This hat has energy $2/h$ and its pairing with $v$
+is $(2B-A-C)/h$. For the lower bound take the linear interpolant
+of $(0,q,1,q,0)$, zero outside the cell. Its quotient is
+\[
+ \frac{Q_q(v)}{\E(u)}=
+ \frac{q(1-q)^2}{(1-q)^2+q^2}\ \ge\ q(1-2q^2).
+\]
+The last inequality follows from $(1-q)^2+q^2\ge1/2$.
+
+Place $k$ such cells with disjoint interiors in a fixed subinterval.
+The hats are mutually orthogonal, as are the lower trial functions.
+The sum $Q^{(k)}$ of the signed forms has its first $k$ reciprocals
+in $[q(1-2q^2),q]$ and the rest zero. Its total variation as a measure
+in $x$ is bounded independently of $q$. Use $k=m$ in $(1/4,1/2)$
+and $k=n$ in $(1/2,3/4)$ in the original coordinate. Fix a common
+factor $b>0$ so small that the variation of each scaled measure
+is less than $\min(P,N)$. Smooth each site within its subinterval
+and put the missing positive mass near $0$ and the missing negative
+mass near $1$, in the outer quarters. By continuity of $D_x$ and its
+vanishing at the endpoints, we may arrange that
+\[
+ \norm{T_{w_k}-b Q^{(k)}}\le bq^3 ,
+\]
+identifying the forms with their operators. Each density is smooth.
+The two densities have compatible signs pointwise, so every convex
+combination retains both masses exactly.
+
+Write $z=bq$, $x_*=\rho_m$, $y_*=\rho_n$ along this segment.
+At the $m$-cell end, $x_*\ge z(1-3q^2)$ and $y_*\le zq^2$.
+At the $n$-cell end both belong to $[z(1-3q^2),z(1+q^2)]$.
+Along the segment the trial subspace belonging to the coefficient
+at least $1/2$ gives $x_*\ge z/4$, since the other model form
+vanishes on it. Take $q$ small enough that $16q^2<Gz<1$.
+Then $Gx_*y_*+y_*-x_*$ is strictly negative at the first end and
+strictly positive at the second. At a zero we have $y_*>0$ and
+$1/y_*-1/x_*=G$. This proves the assertion.
+\end{proof}
+
+\begin{proposition}[Splitting of the atomic levels]\label{prop:splitting}
+Tile the whole transformed interval by $k$ equal cells. In the
+preceding model take $q=t^2$ and multiply all masses by $t>0$.
+As $t\downarrow0$, the positive levels satisfy
+\[
+ \la_j=t^{-3}+t\sin^2\frac{j\pi}{2k}+O_k(t^3),\qquad 1\le j\le k .
+\]
+In particular $(\la_k-\la_1)/t\to\cos^2(\pi/(2k))$.
+\end{proposition}
+\begin{proof}
+Between sites $v$ is affine. With $\zeta=t^3\la$ the nodal recurrence
+has the form $v_{i+1}=d_i v_i-v_{i-1}$ with repeating coefficients
+\[
+ A,\ B,\ A,\ 2,\qquad
+ A=2+(1-q)\zeta/q,\qquad B=2-2(1-q)\zeta .
+\]
+The final coefficient $2$ at the right endpoint has no effect on
+its prescribed value. Write $T(d)=\left(\begin{smallmatrix}d&-1\\1&0
+\end{smallmatrix}\right)$. For $M=T(2)T(A)T(B)T(A)$,
+\[
+ D=\tfrac12\operatorname{tr} M=(A-1)(AB-2)-1,\qquad M_{21}=A(AB-2).
+\]
+The two Dirichlet conditions require $(M^k)_{21}=0$.
+Cayley--Hamilton gives $(M^k)_{21}=U_{k-1}(D)M_{21}$, where
+$U_{k-1}(\cos\theta)=\sin(k\theta)/\sin\theta$.
+Set $\zeta=1+q^2\xi$. After cancellation $D$ is analytic in $(q,\xi)$
+near $q=0$ and $D=1-2\xi+O(q)$ for bounded $\xi$.
+Thus $D=\cos(j\pi/k)$ for $j=1,\dots,k$ gives $k$ distinct roots
+$\xi=\sin^2(j\pi/(2k))+O(q)$ by the implicit function theorem.
+For $j=k$ the equation is $AB=2$ since $A>1$.
+These exhaust the positive levels by the preceding rank bound.
+\end{proof}
+
 \subsection{Proof by bracketing}
 \begin{proof}[Proof of Theorem~\ref{th:wells}]
 Put $b=L^{-1/3}$, $K=\sqrt{Lb}=L^{1/3}$, and
@@ -957,66 +1055,123 @@ point, and the strict signs rule out every boundary face. The fixed
 point is the required common zero.
 \end{proof}
 
-\subsection{Means with no Dirichlet end}
-\begin{proposition}\label{prop:means}
-Under any of our boundary conditions the following statements hold.
-\begin{enumerate}
-\item If $s_0=-\beta<0$, the same targets as in
-Theorem~\ref{th:wells} are possible at mean $s_0$ and with
-$\norm w_p=\beta+o(1)$ for every finite $p$. When $C/c<4$ this
-holds also for $p=\infty$.
-\item For $s_0\ge0$, one can prescribe $\la_{i+1}=t_i$ for
-$1\le i\le n$ at mean $s_0$ with $\norm w_1=s_0+o(1)$.
-Thus all the fixed-mean $L^1$ conclusions concerning a gap or ratio
-hold without a Dirichlet end if the smaller index is at least two.
-\item For $s_0>0$ and $n>1$, the $L^1$ infimum is $s_0$ for
-$\la_n/\la_1$ or $\la_n-\la_1$ strictly above the corresponding
-value for $w\equiv s_0$.
-\end{enumerate}
+\subsection{Exact costs for finite lists}
+
+\begin{lemma}[Raising a cost]\label{lem:raise}
+Let $w_\tau$ be a compact continuous family in $C[0,1]$ of smooth
+sign-changing weights with $\norm{w_\tau}_p<R$,
+$1\le p\le\infty$. One can replace it by a continuous family
+of smooth sign-changing weights with the same respective means and
+$\norm{w_\tau}_p=R$, making the changes in the operators $T_{w_\tau}$
+uniformly as small as desired.
+\end{lemma}
+\begin{proof}
+Choose a smooth zero-integral function $f$ supported on an interior
+interval of length $\sigma$ with $\norm f_p=1$.
+For each parameter, $\norm{w_\tau+c f}_p$ is continuous and convex in
+$c$, starts strictly below $R$ and reaches $R$ for a unique $c>0$.
+Indeed any secant from zero to a crossing has positive slope.
+The triangle inequality gives $c\le 2R$ and uniqueness gives continuous
+dependence by compactness. Equicontinuity and uniform strictness of
+both signs ensure that each occurs outside the chosen interval for
+small $\sigma$. On the energy unit ball $u^2$ has oscillation at most
+$2(1+1/a)\sqrt{\sigma}$ on this interval. Subtracting a constant in
+$\int fu^2$ proves the assertion, since $\norm f_1\le1$.
+\end{proof}
+
+\begin{theorem}[Mean and position in the list]\label{prop:means}
+Take the targets and boundary conditions of Theorem~\ref{th:wells}.
+The following table specifies the position of the prescribed levels
+and the range of exponents at fixed mean $s_0$.
+\[
+\begin{array}{llll}
+\toprule
+\text{mean}&\text{boundary}&\text{prescription}&p\\
+\midrule
+s_0<0 &\text{any}&\la_i=t_i&[1,\infty]\\
+s_0=0 &\text{a Dirichlet end}&\la_i=t_i&[1,\infty]\\
+s_0=0 &\text{any}&\la_{i+1}=t_i&[1,\infty]\\
+s_0>0 &\text{a Dirichlet end}&\la_i=t_i&1\\
+s_0>0 &\text{any}&\la_{i+1}=t_i&1\\
+\bottomrule
+\end{array}
+\]
+For each row, any $R>|s_0|$, any one of the indicated $p$ and
+all sufficiently large $L$, one may impose $\norm w_p=R$ exactly
+with $w$ smooth and sign-changing. Thus for the corresponding
+translated or dilated lists the full cost range is $(|s_0|,\infty)$.
+Without a mean constraint it is $(0,\infty)$ for any boundary
+conditions and any $p$.
+\end{theorem}
+\begin{proof}
+It suffices to construct the bracketing families of
+Theorem~\ref{th:wells} with the stated means, strict face comparisons
+and norms tending uniformly to $|s_0|$. Apply Lemma~\ref{lem:raise}
+before taking a box zero. The mean lower bound is strict by both
+signs and H\"older's inequality. The fourth row and the assertion
+without a mean follow directly from Theorem~\ref{th:wells}.
+
+For the first row put $\beta=-s_0>0$. Use fixed small $\epsilon$
+in the isolated-core construction with $\ell=\epsilon/\sqrt{Lb}$.
+The estimate $p(t)=O(b/\epsilon)$ is uniform in $b$ once $Lb$ is
+large, since $\ell\kappa=\epsilon\sqrt{t/L+a^2/(Lb)}$.
+Choose first $\epsilon$ for the second-direction exclusion, then
+a fixed $0<b<\beta/2$ small enough for all core heights to be below
+$\beta$. Use background $-b$ in the cells and let their half-length
+be $d=L^{-1/4}$. Since $\sqrt{Lb}\,d=\sqrt b\,L^{1/4}$, the error in
+\eqref{eq:decay} is now $O(b e^{-\gamma' L^{1/4}})=o(b/L)$.
+On the exterior choose a constant negative weight $-B$ to enforce
+the mean. The cells have total length $O(L^{-1/4})$, so
+$B=\beta+O(L^{-1/4})$ uniformly in the core parameters.
+The exterior form is strictly positive for both cuts. All comparisons
+therefore hold on the same core boxes. Smooth the jumps by a common
+short convolution, extending the exterior constant across the ends.
+This preserves the integral and the sup bound $\beta+o(1)$, with
+the strict face comparisons persisting by compactness.
+No restriction on $C/c$ is needed.
+
+For the two zero-mean rows use $b=L^{-3/4}$ and $K=\sqrt{Lb}=L^{1/8}$
+in the original fixed cells. The estimates hold because
+$e^{-\gamma K}=o(1/L)$. The mass missing to reach zero is
+$M=b+O(b/K)>0$. Add a smooth probability bump multiplied by $M$
+on an interval of width $d_0=\xi/K^2$ in a gap, where $\xi>0$ is
+fixed and $2C\xi<1$. Its height is $O(bK^2)=o(1)$.
+For the second row place it within distance $d_0$ of the Dirichlet end.
+The positive addition to the weight costs at most
+$CL M d_0\int |u'|^2$ in the pencil, with $CL M d_0<1$, so the
+exterior remains strictly positive. For the third row place the bump
+about a fixed interior point in a gap. On the codimension-one subspace
+vanishing at that point the same estimate holds. The gap with Neumann
+cuts thus contributes at most one nonpositive direction. A tent of
+height one and half-width $1/K$ at the point has energy including the
+negative background $O(K)$ and the bump contributes at least
+$cL M(1-O(K^{-1}))^2$ in magnitude. Thus the gap already contributes
+one negative direction with Dirichlet cuts. This proves the required
+shift of the count. Smoothing the core jumps within their cells
+preserves the mass and strict face signs.
+
+For the last row use the same construction in the interior gap with
+$M=s_0+b+O(b/K)$ and $d_0=\xi/[L(1+M)]$. The same estimates with the
+codimension-one constraint and the tent apply, and the variation is at
+most $s_0+O(b)$. All choices vary continuously with the parameters.
+\end{proof}
+
+\begin{proposition}\label{prop:largeprincipal}
+Suppose $s_0>0$ and $n>1$. The $L^1$ cost range at mean $s_0$ is
+$(s_0,\infty)$ for $\la_n/\la_1$ or $\la_n-\la_1$ strictly above
+the corresponding value for $w\equiv s_0$.
 \end{proposition}
 \begin{proof}
-For the first part take $b\in[\beta,\beta+L^{-1/4}]$, adding one
-parameter to the box, and set $\ell=\epsilon/\sqrt{cL\beta}$.
-The proof of Theorem~\ref{th:wells} is uniform on this interval with
-$K=\sqrt{Lb}$. Use fixed box coordinates in $[-1,1]$ multiplying
-the radii around the moving centers $p(t_i,b)$. The smoothed family
-can use a common mollifier preserving the mass of each indicator.
-The mean equals $-b$ plus a strictly positive $O(L^{-1/2})$ correction.
-Thus $-\beta-\int w$ has the required opposite face signs. All core
-heights are bounded and the modified set has length $O(L^{-1/2})$,
-so the assertion for finite exponents follows. For $C/c<4$ use
-$\epsilon=\pi/4$. At $t=cL$ one has $k\ell\to\pi/4$ uniformly,
-since $z\tan z=\ell\kappa\to\pi/4$. Thus the largest height in the
-boxes is at most $\beta+o(1)$ by monotonicity. The sole smallness
-requirement on the width, exclusion of a second core direction, still
-holds since
-\[
- CL(\beta+o(1))<4cL\beta=(\pi/(2\ell))^2 .
-\]
-In particular this applies to every translated finite list.
-
-For the second part use the original background $-b=-L^{-1/3}$.
-In a fixed gap add an atom of mass $s_0-\int w\ge b/2$ to the
-unadjusted family for large $L$, since the total core correction is
-$O(b/K)$. Cutting out this gap with Neumann ends adds at most one
-nonpositive direction at any target, by rank one. With Dirichlet ends
-it adds at least one negative direction. Indeed a height-one tent
-centered at the atom of half-width $1/K$ has positive energy including
-the background of order $O(K)$ and negative contribution of magnitude
-at least $cK^2/2$. Thus the face comparisons hold at the shifted indices.
-Smooth the atom preserving its parameter-dependent mass and the strict
-comparisons. This costs at most $s_0+O(b)$ in variation.
-
-For the last part interpolate from $s_0\dd x$ to $s_0\delta_x$ at
-an interior point. Along the open segment the constant positive
-part gives arbitrarily many positive levels. At the atomic limit
-$\rho_1$ stays positive while $\rho_n\to0$. Both observables therefore
-diverge. Choose a strictly bracketing subsegment with its constant
-component bounded below and approximate it by a smooth path. Insert
-small opposite signs with fixed mean as in Theorem~\ref{th:recovery}.
-The strict comparisons persist and $\rho_n$ stays bounded away from
-zero along the path by uniform operator convergence. The variation
-tends to $s_0$. The mean bound proves optimality.
+Interpolate from $s_0\dd x$ to $s_0\delta_x$ at an interior point.
+Along the open segment the constant positive part gives arbitrarily
+many positive levels. At the atomic limit $\rho_1$ stays positive
+while $\rho_n\to0$. Both observables therefore diverge. Choose a
+strictly bracketing subsegment with its constant component bounded
+below and approximate it by a smooth path. Insert small opposite signs
+with fixed mean as in Theorem~\ref{th:recovery}. The strict comparisons
+persist and $\rho_n$ stays bounded away from zero along the path by
+uniform operator convergence. The variation tends to $s_0$.
+Apply Lemma~\ref{lem:raise} before taking a crossing.
 \end{proof}
 
 \section{Attractive additive potentials}\label{sec:add}
@@ -2040,6 +2195,28 @@ Maximum relative errors were below $10^{-10}$ and $10^{-6}$,
 respectively. Both endpoint distances are stored separately to
 avoid loss of relative accuracy near the right end.
 
+For Proposition~\ref{prop:splitting}, \texttt{numerics/barriers.py}
+uses rational $t$ and exact integer recurrences for the signs of
+the leading minors of the tridiagonal pencil. The diagonal mass terms
+in the transformed coordinate are rational after multiplication by
+the grid spacing. At a positive trial level all off-diagonals are
+nonzero. Thus a zero interior minor is flanked by opposite signs and
+is omitted, as is a final zero for the strict negative count.
+Bisection encloses $(\la_k-\la_1)/t$ to width below $10^{-9}$
+for $k=2,5,12$ and $1/t=5,20,100,500,10000$.
+For $k=5$ and $t=10^{-4}$ it is about $0.90450851$.
+
+For the negative-mean construction in Theorem~\ref{prop:means},
+\texttt{numerics/means.py} uses $d=8L^{-1/4}$,
+$\epsilon=L/(4t_3)$, $b=\beta\epsilon/4$ and adjusts the exterior
+constant before smoothing. The lists $(L,16L,100L)$ and
+$(L,L+8,49L)$ were checked at $L=10^9,10^{11},10^{13}$ and
+$\beta=0.6,1$. Dirichlet, Dirichlet--Neumann, Neumann, Robin,
+periodic and antiperiodic counts gave the predicted changes in
+all $216$ numerical brackets. The half-widths were
+$\max(0.5,5\cdot10^{-12}t_i)$, except for the close pair where
+they were $2$.
+
 The script \texttt{numerics/coupled.py} checks \eqref{eq:upper}
 on $108$ combinations of $a,q,s$ by diagonalizing the signed Gram
 matrix. The maximum residual in the two predicted unit reciprocals
@@ -2116,10 +2293,19 @@ construct the trial weights and obtain an exact ratio.
 Theorems \texttt{fixed\_range} and \texttt{exponent\_range} give
 the exact sets of costs above, using the sign convention $m=-w$.
 The Lean indices in these theorems are one less than the indices
-in this article. The higher coupled and nodal arguments, the
-multivariable well construction and the additive perturbation theory
-remain proofs in this article. The file \texttt{Audit.lean} lists the declarations
-whose axiom dependencies are checked.
+in this article.
+
+For Theorem~\ref{th:gaprange}, \texttt{Four.cell} proves the local
+upper and lower estimates. Theorems \texttt{chains},
+\texttt{prescribe} and \texttt{gap\_recovery} combine the cells,
+smooth the signed forms and close the gap equation.
+Theorem \texttt{gap\_range} gives the exact cost set and emptiness for
+nonpositive gaps. The higher coupled and nodal arguments, atomic
+splitting asymptotics, multivariable well construction and additive
+perturbation theory remain proofs in this article.
+The file \texttt{Audit.lean} lists the declarations checked individually.
+The file \texttt{AuditAll.lean} checks the union of the transitive
+axiom dependencies of all imported project declarations.
 
 \begin{thebibliography}{99}
 \bibitem{cm}

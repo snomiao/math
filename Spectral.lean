@@ -7,3 +7,4 @@ import Spectral.Kernel
 import Spectral.Compact
 import Spectral.Camassa
 import Spectral.Ratio
+import Spectral.Gap

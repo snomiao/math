@@ -61,3 +61,13 @@ import Spectral
 #print axioms Spectral.Dirichlet.exponent_range
 #print axioms Spectral.Dirichlet.cm_fixed_mean
 #print axioms Spectral.Dirichlet.cm_ratio
+#print axioms Spectral.Dirichlet.Band.push
+#print axioms Spectral.Dirichlet.cell_upper
+#print axioms Spectral.Dirichlet.cell_lower
+#print axioms Spectral.Dirichlet.Four.cell
+#print axioms Spectral.Dirichlet.chains
+#print axioms Spectral.Dirichlet.prescribe
+#print axioms Spectral.Dirichlet.make_trials
+#print axioms Spectral.Dirichlet.gap_recovery
+#print axioms Spectral.Dirichlet.gap_range
+#print axioms Spectral.Dirichlet.cm_gap
