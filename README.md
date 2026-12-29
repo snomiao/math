@@ -61,7 +61,7 @@ mean $h$ are exactly $(|h|,\infty)$ for **any positive gap** between
 two prescribed indices. Its proof uses cells with one positive site
 and two negative barriers. A nonpositive gap is impossible.
 
-## Positive ground states and nonnegative mean
+## Ratios to the first positive level at nonnegative mean
 
 Write $w=-m$ and fix $\int w\ge0$. With two finite nonnegative Robin
 coefficients or periodic conditions the paper gives an open range
@@ -70,12 +70,19 @@ threshold for $\lambda_2/\lambda_1$ is about 3.443377 on the Neumann
 interval and 6.558608 on the circle. The threshold for
 $\lambda_3/\lambda_1$ on the circle is about 8.623053.
 
-For a periodic upper member the proof determines a unique set of
-parameters by three scalar equations. [angles.py](numerics/angles.py)
-checks the simultaneous and sequential solutions and independently
-tests the propagation of both eigenfunctions. At fixed positive mean
-the $L^1$ norm diverges as the ratio approaches the lower endpoint.
-At zero mean every positive norm occurs for each admissible ratio.
+The periodic and antiperiodic problems use the same length and mass
+equations. Two angle conditions select the first and target levels.
+The first antiperiodic pair permits the full range $[1,\infty)$.
+For higher antiperiodic pairs the lower endpoints are again strict.
+At $a=1/2$ they give $T_3\simeq1.783712$ and $T_4\simeq2.121750$.
+
+[angles.py](numerics/angles.py) checks the simultaneous and sequential
+solutions and tests the propagation of the eigenfunctions independently.
+At fixed positive mean the $L^1$ norm diverges as the ratio approaches
+a threshold greater than one. At zero mean every positive norm occurs
+for each admissible ratio. For either coupled sign, a ratio of one or
+a gap of zero occurs precisely within a pair, at every norm strictly
+above the absolute mean.
 
 ## Other results in the manuscript
 
@@ -149,6 +156,7 @@ and [fixed-mean level lists](numerics/means.py).
 | [Localization](Spectral/Localization.lean), [Chain](Spectral/Chain.lean), [Signs](Spectral/Signs.lean), [Prescribe](Spectral/Prescribe.lean) | Smooth approximation, finite groups of levels, exact mean and cost |
 | [GapCompare](Spectral/GapCompare.lean), [GapTrial](Spectral/GapTrial.lean), [Gap](Spectral/Gap.lean) | Two-sided gap comparison and exact set of attainable costs |
 | [Pruefer](Spectral/Pruefer.lean), [Cusp](Spectral/Cusp.lean) | Integrated angular speed bound for continuous controls and injectivity of the three periodic quadratures |
+| [Orbit](Spectral/Orbit.lean) | Identities for the squared radius, common potential and sign on the contact set |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |

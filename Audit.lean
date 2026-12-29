@@ -74,3 +74,7 @@ import Spectral
 #print axioms Spectral.Angle.angle_bound
 #print axioms Spectral.Angle.exact_bound
 #print axioms Spectral.Cusp.unique
+#print axioms Spectral.Orbit.common_profile
+#print axioms Spectral.Orbit.turning_polynomial
+#print axioms Spectral.Orbit.regular_difference
+#print axioms Spectral.Orbit.contact_sign

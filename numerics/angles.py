@@ -138,37 +138,99 @@ def upper_candidate(a, q, order=128, initial=None):
     return expit(res.x[0]), 1+exp(res.x[1]), 1+exp(res.x[2])
 
 
-def triangle_solver(a, q, order=160):
-    """Solve the decoupled monotone equations in x, y, L."""
+def coupled_parameters(a, q, n, order=160):
+    """Find r,y and the two angle parameters for n = q or q+1."""
+    assert q >= 2 and n in (q, q+1)
     t, w = roots_legendre(order)
     s = np.sin((t+1)*pi/4)**2
     w = w*pi/2
-    target = a/(q+1)
+    target = a/n
 
-    def length(x, y):
-        return w @ ((1-s)/np.sqrt((x+s)*(1+y-s)))
+    def length(r, y):
+        return w @ ((1-s)/np.sqrt((r+s)*(1+y-s)))
 
-    def energy(x, y):
-        return w @ (s*np.sqrt(1+y-s)/(x+s)**1.5)
+    def energy(r, y):
+        return w @ (s*np.sqrt(1+y-s)/(r+s)**1.5)
 
-    def balance(log_x, ret_y=False):
-        x = exp(log_x)
-        y = brentq(lambda j: energy(x, j)-length(x, j), 0., (100+x)**2)
+    def balance(log_r, ret_y=False):
+        r = exp(log_r)
+        y = brentq(lambda j: energy(r, j)-length(r, j), 0., (100+r)**2)
         if ret_y:
             return y
-        return length(x, y)-target
+        return length(r, y)-target
 
-    lx = brentq(balance, -12., 12., xtol=1e-13)
-    x = exp(lx)
-    y = balance(lx, True)
-    # Substitute tan(phi) = sqrt(L/(1+L))*tan(t), removing the Cauchy factor.
-    def angle(L):
-        z = L*s/(L+1-s)
-        f = (1-z)/np.sqrt((x+z)*(1+y-z))
-        return sqrt((1+L+y)*(x-L))/(1+L)*(w @ f)
+    lr = brentq(balance, -12., 12., xtol=1e-13)
+    r = exp(lr)
+    y = balance(lr, True)
 
-    L = brentq(lambda t: angle(t)-q*pi/(q+1), 0., x, xtol=1e-14)
-    return L/(1+L), 1+y/(1+L), 1+(x-L)/(1+L)
+    def angle(v):
+        z = v*s/(v+1-s)
+        f = (1-z)/np.sqrt((r+z)*(1+y-z))
+        return sqrt((1+v+y)*(r-v))/(1+v)*(w @ f)
+
+    x = brentq(lambda v: angle(v)-pi/n, 0., r, xtol=1e-14) if q % 2 else r
+    L = 0. if q == n else brentq(lambda v: angle(v)-q*pi/n, 0., r, xtol=1e-14)
+    assert abs(angle(L)-q*pi/n) < 1e-9 and abs(angle(x)-(q % 2)*pi/n) < 1e-9
+    return r, y, x, L
+
+
+def paired_transfer(a, q, n, params, order):
+    """Test the antiperiodic ground and target transfers of a common cell in the ground frame."""
+    assert q % 2 == 1
+    r, y, x, L = params
+    t = np.sin((np.arange(order)+.5)*pi/(2*order))**2
+    dt = (1-t)/np.sqrt((r+t)*(1+y-t))
+    dt /= 2*n*dt.sum()
+    p = a*np.sqrt(t*(1+y-t)*(r+t)/(1-t))/(x+t)
+
+    def spin(v):
+        return v*(1+v+y)*(r-v)/(1+v)
+
+    rot2 = a*a*spin(x)/(x+t)**2
+    assert abs(2*n*((p*p-rot2) @ dt)-a*a) < 1e-9
+    dt = np.r_[dt, dt[::-1]]
+    p = np.r_[p, -p[::-1]]
+    rot2 = np.r_[rot2, rot2[::-1]]
+    results = []
+    for v, target in ((x, pi/n), (L, q*pi/n)):
+        T = (1+x)/(1+v)
+        A = (T-1)*a*a+T*rot2
+        B = T*(T-1)
+        d = np.sqrt((T*p*p-A).astype(complex))
+        c = np.cosh(dt*d).real
+        s = (dt*np.sinc(1j*dt*d/pi)).real
+        mats = np.stack((c+T*p*s, s, -s*(A+B*p*p), c-T*p*s), axis=1).reshape(-1, 2, 2)
+        ref = a*sqrt(spin(v))/v if v else a*sqrt(r*(1+y))
+        D = np.diag([1., ref])
+        Y = D
+        for m in mats:
+            Y = m @ Y
+        out = np.linalg.solve(D, Y)
+        if v == 0:
+            err = np.max(abs(out[:, 1]-[0., -1.]))
+        else:
+            rotation = np.array([[cos(target), sin(target)], [-sin(target), cos(target)]])
+            err = np.max(abs(out-rotation))
+        results.append(err)
+    return np.array(results)
+
+
+def antiperiodic_checks():
+    print("a, q, n         ratio        ground error   target error")
+    for a in (.5, 2., 5., 10.):
+        for q in (3, 5, 7):
+            previous = 1.
+            for n in (q, q+1):
+                params = coupled_parameters(a, q, n, 192)
+                r, y, x, L = params
+                T = (1+x)/(1+L)
+                assert previous < T < sqrt((a*a+(q*pi)**2)/(a*a+pi*pi))
+                previous = T
+                coarse = paired_transfer(a, q, n, params, 1024)
+                errors = paired_transfer(a, q, n, params, 4096)
+                print(f"{a:4.1f} {q} {n}    {T:14.10f}     {errors[0]:.2e}       {errors[1]:.2e}")
+                assert max(errors) < 1e-6
+                assert np.all(errors < np.maximum(1e-10, .2*coarse))
 
 
 def upper_transfer(a, q, solution, order):
@@ -206,7 +268,9 @@ def periodic_checks():
             candidate = upper_candidate(a, q)
             refined = upper_candidate(a, q, 220)
             assert np.max(np.abs(np.subtract(candidate, refined))) < 1e-8
-            nested = triangle_solver(a, q)
+            r, y, x, L = coupled_parameters(a, q, q+1)
+            nested = (L/(1+L), 1+y/(1+L), (1+x)/(1+L))
+            assert abs(1+coupled_parameters(a, q, q)[2]-lower) < 1e-8
             assert np.max(np.abs(np.subtract(candidate, nested))) < 1e-8
             low, high, T = candidate
             assert 0 < low < 1 < high and lower < T < sqrt(1+(q*pi/a)**2)
@@ -236,3 +300,4 @@ def main():
 if __name__ == "__main__":
     main()
     periodic_checks()
+    antiperiodic_checks()
