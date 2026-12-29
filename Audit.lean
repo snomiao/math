@@ -71,3 +71,6 @@ import Spectral
 #print axioms Spectral.Dirichlet.gap_recovery
 #print axioms Spectral.Dirichlet.gap_range
 #print axioms Spectral.Dirichlet.cm_gap
+#print axioms Spectral.Angle.angle_bound
+#print axioms Spectral.Angle.exact_bound
+#print axioms Spectral.Cusp.unique

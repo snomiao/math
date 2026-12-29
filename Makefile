@@ -27,6 +27,7 @@ numerical:
 	$(PYTHON) numerics/ratio.py
 	$(PYTHON) numerics/barriers.py
 	$(PYTHON) numerics/means.py
+	$(PYTHON) numerics/angles.py
 
 paper:
 	mkdir -p build

@@ -57,6 +57,7 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/ratio.py
 .venv/bin/python numerics/barriers.py
 .venv/bin/python numerics/means.py
+.venv/bin/python numerics/angles.py
 mkdir -p build
 tectonic --keep-logs --outdir build paper/main.tex
 ```

@@ -61,6 +61,22 @@ mean $h$ are exactly $(|h|,\infty)$ for **any positive gap** between
 two prescribed indices. Its proof uses cells with one positive site
 and two negative barriers. A nonpositive gap is impossible.
 
+## Positive ground states and nonnegative mean
+
+Write $w=-m$ and fix $\int w\ge0$. With two finite nonnegative Robin
+coefficients or periodic conditions the paper gives an open range
+$(T_n,\infty)$ for $\lambda_n/\lambda_1$. For example at $a=1/2$ the
+threshold for $\lambda_2/\lambda_1$ is about 3.443377 on the Neumann
+interval and 6.558608 on the circle. The threshold for
+$\lambda_3/\lambda_1$ on the circle is about 8.623053.
+
+For a periodic upper member the proof determines a unique set of
+parameters by three scalar equations. [angles.py](numerics/angles.py)
+checks the simultaneous and sequential solutions and independently
+tests the propagation of both eigenfunctions. At fixed positive mean
+the $L^1$ norm diverges as the ratio approaches the lower endpoint.
+At zero mean every positive norm occurs for each admissible ratio.
+
 ## Other results in the manuscript
 
 * For translated and dilated finite lists the paper gives a construction
@@ -132,6 +148,7 @@ and [fixed-mean level lists](numerics/means.py).
 | [Windows](Spectral/Windows.lean), [Notch](Spectral/Notch.lean), [BarrierCell](Spectral/BarrierCell.lean) | Localized trial spaces, integrating-factor coordinates and the three-site form |
 | [Localization](Spectral/Localization.lean), [Chain](Spectral/Chain.lean), [Signs](Spectral/Signs.lean), [Prescribe](Spectral/Prescribe.lean) | Smooth approximation, finite groups of levels, exact mean and cost |
 | [GapCompare](Spectral/GapCompare.lean), [GapTrial](Spectral/GapTrial.lean), [Gap](Spectral/Gap.lean) | Two-sided gap comparison and exact set of attainable costs |
+| [Pruefer](Spectral/Pruefer.lean), [Cusp](Spectral/Cusp.lean) | Integrated angular speed bound for continuous controls and injectivity of the three periodic quadratures |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |

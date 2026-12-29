@@ -47,6 +47,9 @@ exponentially decoupled wells and enforces all the target levels exactly.
 For any prescribed ratio above one or positive gap, smooth Dirichlet
 weights realize every pair of strictly positive masses of the two signs.
 Without a mean constraint even the $L^\infty$ cost tends to zero.
+For nonnegative mean and finite Robin or periodic conditions,
+we find a sharp threshold for ratios to the first positive level.
+At upper periodic levels three monotone scalar equations determine it.
 For additive attractive potentials, every relaxed maximizer of a gap,
 or a ratio with uniformly positive denominator, under a positive mass
 budget has finite support for separated conditions. We give a convergent
@@ -91,7 +94,7 @@ translates the spectrum.
 
 Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
 \ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
-\ref{th:range}, \ref{th:gaprange}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+\ref{th:range}, \ref{th:gaprange}, \ref{th:groundratio}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
 Section~\ref{sec:dual} gives a common variational framework and
 Section~\ref{sec:pairp} treats the coupled shooting and quadrature
 problems. We use $+\infty$ for the infimum over an empty class.
@@ -1174,6 +1177,506 @@ uniform operator convergence. The variation tends to $s_0$.
 Apply Lemma~\ref{lem:raise} before taking a crossing.
 \end{proof}
 
+\section{Ratios to a positive ground state}\label{sec:ric}
+For a nonnegative mean the first level can obstruct the well
+construction. We give the exact feasibility boundary. Here the ends
+are both finite Robin, including Neumann, or periodic. Put
+$C=a^2+b_0+b_1$, taking $b_0=b_1=0$ on the circle. The variable $p$
+in this section is a logarithmic derivative. We write $r$ for a norm
+exponent.
+
+For $T>1$ put $\tau=T-1$, $A=\tau a^2$, $B=T\tau$. Define
+\begin{align}
+ F(\theta,p)&=\cos^2\theta+(A+Bp^2)\sin^2\theta
+                     +2Tp\sin\theta\cos\theta,\label{eq:ang}\\
+ H_d(\theta)&=\sup_{p\in\R}\frac{F(\theta,p)}{1+dp^2}
+ =\lambda_{\max}\begin{pmatrix}
+ \cos^2\theta+A\sin^2\theta&T\sin\theta\cos\theta/\sqrt d\\
+ T\sin\theta\cos\theta/\sqrt d&B\sin^2\theta/d
+ \end{pmatrix},\qquad d>0 .\nonumber
+\end{align}
+For $n\ge2$ write $\mathcal T_n(b_0,b_1)$ for the unique $T>1$ with
+\begin{equation}\label{eq:env}
+ \max_{d>0}\frac{1}{1+dC}
+  \int_{\pi/2+\arctan(\tau b_0)}^{(n-1)\pi+\pi/2-\arctan(\tau b_1)}
+      \frac{\dd\theta}{H_d(\theta)}=1 .
+\end{equation}
+For $q$ positive and even we will also need a number $\mathcal U_q$.
+In the following integrals set $t=\sin^2\phi$, $0\le\phi\le\pi/2$,
+and write $D(t)=(1-t)/\sqrt{(x+t)(1+y-t)}$.
+Find $x,y>0$ from
+\begin{equation}\label{eq:xy}
+ 2\int D(t)\dd\phi=\frac a{q+1}
+       =2\int\frac{t\sqrt{1+y-t}}{(x+t)^{3/2}}\dd\phi.
+\end{equation}
+Determine $0<L<x$ and then $\mathcal U_q$ by
+\begin{equation}\label{eq:L}
+ 2\frac{\sqrt{(1+L+y)(x-L)}}{1+L}
+       \int D\left(\frac{Lt}{1+L-t}\right)\dd\phi
+        =\frac{q\pi}{q+1},\qquad \mathcal U_q=\frac{1+x}{1+L}.
+\end{equation}
+
+\begin{theorem}\label{th:groundratio}
+Fix $\int w=s_0\ge0$ and $n\ge2$. For smooth sign-changing
+weights the range of $\la_n/\la_1$ is exactly $(T_n,\infty)$, where
+\[
+\begin{array}{ll}
+  T_n=\mathcal T_n(b_0,b_1)&\text{on the Robin interval},\\
+  T_q=\mathcal T_{q+1}(0,0),\quad T_{q+1}=\mathcal U_q
+     &\text{on the circle, }q=2,4,\ldots .
+\end{array}
+\]
+All the numbers are well defined. On the circle $1<T_q<T_{q+1}$.
+The same open ranges hold for continuous weights.
+At $s_0=0$ every admissible ratio occurs at every prescribed positive
+$L^r$ norm, $1\le r\le\infty$. At $s_0>0$ the variation tends to infinity
+along every sequence approaching $T_n$. Every positive principal gap
+$\la_n-\la_1$ occurs for each of the means considered here.
+\end{theorem}
+
+\subsection{Ground normalization and angular speed}
+Rescale $w$ to $W=\la_1 w$. The first eigenfunction $\psi$ is strictly
+positive by the absolute value test and uniqueness of the initial value
+problem. Indeed the first zero of the pencil has a nonnegative first
+vector, and a zero of that vector would also be a zero of its
+derivative. Write $p=\psi'/\psi$. Then
+\begin{equation}\label{eq:ground}
+ W=a^2-p'-p^2,\qquad \int W=C-\int p^2 .
+\end{equation}
+On the interval $p(0)=b_0$, $p(1)=-b_1$. On the circle $\int p=0$.
+For an arbitrary $p\in L^2$ with the latter constraint in the periodic
+case, use the compact form
+\[
+ \mathcal B_p(u)=\E(u)-\int(u'-pu)^2
+   =\sum b_i u(i)^2+\int\{(a^2-p^2)u^2+2puu'\}.
+\]
+Compactness follows by approximating $p$ in $L^2$ by smooth functions,
+integrating by parts and using $H^1\hookrightarrow C$. The scaled first
+level is exactly one, with simple eigenvector $\exp(\int_0^x p)$.
+For a smooth $p$ with the stated endpoint conditions $\mathcal B_p$ is
+exactly integration of $u^2$ against \eqref{eq:ground}. For general
+$p$ we need no traces. The form at $T$ is
+\begin{equation}\label{eq:groundform}
+ Q_T=\E-T\mathcal B_p
+  =\int \{(u'-Tp u)^2-(A+Bp^2)u^2\}-\tau\sum b_i u(i)^2.
+\end{equation}
+
+On the interval a null vector satisfies
+\begin{equation}\label{eq:uv}
+ u'=v+Tpu,\quad v'=-(A+Bp^2)u-Tpv,\quad
+ v(0)=-\tau b_0 u(0),\quad v(1)=\tau b_1 u(1).
+\end{equation}
+Both unknowns are absolutely continuous. The vector never vanishes,
+and a continuous lift $\theta=\arg(v+iu)$ satisfies
+$\theta'=F(\theta,p)$. Start at the lower limit in \eqref{eq:env}.
+The $n$th level occurs exactly at the upper limit. To see the ordering,
+normalize $u(0)=1$. The integral equation is differentiable in $T$,
+as follows by iterating with the integrable majorant on compact
+$T$-intervals. At an endpoint match, writing a dot for this derivative,
+\begin{align*}
+ (v\dot u-u\dot v)'&=(a^2+(2T-1)p^2)u^2+2puv,\\
+ (u^2+v^2)(1)\,\partial_T(\theta(1)+\arctan(\tau b_1))
+     &=\mathcal B_p(u)=\E(u)/T>0 .
+\end{align*}
+At $T=1$ the terminal angle is $\pi/2$. Thus the crossings are
+simple, upward and consecutive, also for $L^2$ controls.
+
+At any crossing the chain rule gives
+\begin{equation}\label{eq:angbound}
+ \int_{\theta(0)}^{\theta(1)}H_d^{-1}\dd\theta
+  =\int_0^1\frac{F(\theta,p)}{H_d(\theta)}\dd x
+  \le1+d\int_0^1p^2\dd x\le 1+dC .
+\end{equation}
+This argument allows reversals of the angle.
+The maximum in \eqref{eq:env} is interior. At $d\downarrow0$ the integral
+is $O(\sqrt d)$ by $H_d\ge(\cos^2\theta+B\sin^2\theta/d)/2$.
+At $d\uparrow\infty$ it is bounded by the integral of
+$(\cos^2\theta+A\sin^2\theta)^{-1}$.
+The estimates are locally uniform in $T>1$. Hence the maximum is
+continuous. It decreases strictly, since the interval shrinks weakly
+and $H_d$ increases strictly away from the axes by choosing the sign
+of $p$ to agree with $\sin\theta\cos\theta$. It tends to zero as
+$T\to\infty$ by the last integral bound, whose value per period is
+$\pi/\sqrt A$. For fixed $d$ at $T\downarrow1$ the limiting $H_d$ is
+$O(|\cos\theta|)$ near $\pi/2$. Fatou's lemma on the moving interval
+gives divergence. This proves existence and uniqueness in \eqref{eq:env}.
+
+
+At the root fix any maximizing $d$. Off the axes of the angle, the
+maximizing direction of the two-by-two matrix has both coordinates
+nonzero and is simple. Let $p_*(\theta)$ be the unique maximizing
+control there. Differentiating the reciprocal maximum in $d$ gives
+$p_*^2/F(\theta,p_*)$, since the derivative with respect to the
+control vanishes. Locally the derivative is dominated by
+$1/(dH_d)$. Combining stationarity in \eqref{eq:env} with its value,
+\begin{equation}\label{eq:twoeq}
+ \int\frac{\dd\theta}{F(\theta,p_*)}=1,\qquad
+ \int\frac{p_*^2\dd\theta}{F(\theta,p_*)}=C .
+\end{equation}
+Use the first integrand as $\dd x/\dd\theta$. Its integral from
+the initial angle is strictly increasing, absolutely continuous and
+has positive derivative almost everywhere. Its inverse is absolutely
+continuous, by change of variables on the open quadrants and summation
+over their finitely many endpoints. This constructs an $L^2$ control
+$p=p_*(\theta(x))$ giving the desired crossing.
+
+A continuous $p$ with the prescribed traces cannot attain the bound.
+Equality forces both the full budget and pointwise maximization by
+continuity. A positive $b_0$ or $b_1$ gives the wrong sign for the
+maximizing direction at that endpoint. With both zero, the value
+$p(0)=0$ at angle $\pi/2$ requires $d\ge B/A=T/a^2$.
+The first diagonal entry then dominates the second at every angle,
+so $dp^2\le1$ away from the axes by the top eigenvector equation.
+The axes take zero time since equality gives $\theta'>0$ there.
+This would give $\int p^2\le1/d<a^2$.
+
+For a periodic eigenfunction with $q$ zeros, $q$ even and positive,
+the angle advances $q\pi$ in one turn. Each zero is a positive
+crossing of a multiple of $\pi$. Thus \eqref{eq:angbound} gives
+the Neumann threshold $\mathcal T_{q+1}(0,0)$, since the integrand
+has period $\pi$. In \eqref{eq:twoeq} use the equivalent angular
+range $[0,q\pi]$. The control is odd under $\theta\mapsto\pi-\theta$,
+whereas $F$ is even under this reflection. In particular $\int p=0$.
+The logarithmic derivative of $(u^2+v^2)^{1/2}$ in $x$ is
+\[
+ (1-A-Bp^2)\sin\theta\cos\theta+
+        Tp(\sin^2\theta-\cos^2\theta).
+\]
+It too is odd under reflection. The state therefore returns after
+$q$ half turns. The $q$ nodal pieces give $q$ nonpositive directions.
+For a continuous maximizing $p$ some point has angle $\pi/2$ modulo
+$\pi$. Even existence of a finite maximizer there requires $d\ge B/A$,
+already excluded.
+
+\subsection{Compactification for the upper periodic member}
+To minimize the ratio at $n=q+1$ we allow
+\begin{equation}\label{eq:controls}
+ \int p=0,\qquad \kappa\ge p^2\dd x,\qquad \int\dd\kappa\le a^2,
+ \qquad
+ Q_T=\int\{(u'-Tpu)^2-Au^2\}-B\int u^2\dd\kappa .
+\end{equation}
+Here and below the measure is periodic. The threshold of a control
+at index $j$ is the first $T\ge1$ at which the nonpositive index
+reaches $j$, with value infinity if there is none. For fixed
+$(p,\kappa)$ the form
+\[
+ Q_T/T=\E/T-\mathcal B_p-(T-1)\int u^2\dd(\kappa-p^2\dd x)
+\]
+decreases strictly, with a strictly positive multiple of $\E$ in the
+difference at any two distinct parameters. At $T=1$ its kernel is
+one-dimensional.
+
+The control set is sequentially compact for weak $L^2$ and weak star
+measure convergence, by lower semicontinuity with nonnegative
+continuous multipliers. The primitives $P(x)=\int_0^x p$ converge
+uniformly by their common H\"older bound. In $u=e^{TP}f$ coordinates
+the form becomes
+\[
+ \int e^{2TP}(f'^2-A f^2)-B\int e^{2TP} f^2\dd\kappa ,
+\]
+which is continuous in form norm, jointly for bounded $T$, by
+compactness of the embedded unit ball. The transformed form is coercive
+plus compact, so strict index inequalities persist and having at least
+$j$ nonpositive directions is a closed condition. In particular the
+least threshold is attained and exceeds one. It is finite by taking
+$p=0$, $\kappa=a^2\dd x$. At the minimum the $j$th level is zero.
+The mass is $a^2$, as adding a small constant density with slack
+would make the form negative on a $j$-dimensional subspace.
+
+We record the zero count also for these controls. A null vector has
+$u'=v+Tpu$ and
+\begin{equation}\label{eq:bv}
+ \dd v=-Tp v\dd x-u(A\dd x+B\dd\kappa).
+\end{equation}
+Here $u$ is continuous, $v$ has bounded variation, and the state is
+unique from either one-sided initial value. Indeed in the transformed
+variables $f,e^{TP}v$ the equation has continuous positive leading
+coefficient and measure potential. Its integral system is a contraction
+on short arcs of small mass and length, with larger atoms treated by
+the explicit shear in \eqref{eq:bv}. At a zero the flux is continuous
+and nonzero, giving an isolated simple crossing. If there are no zeros
+the ground state identity obtained by writing a test as $u$ times a
+function makes the form nonnegative with simple kernel. Otherwise cut
+at a zero. For $m$ zeros on the circle the Dirichlet cut has $m$
+nonpositive directions by the nodal pieces. It has at most $m-1$
+negative directions by imposing the other $m-1$ zeros and using the
+ground state identity on each arc, first for interior tests and then
+by density. Its kernel is simple by uniqueness. Thus it has exactly
+$m-1$ negative directions. The cut has codimension one, so periodic
+null levels lie at positions $m$ or $m+1$. Since $m$ is even, a null
+level at $q$ or $q+1$ has $q$ zeros.
+
+Every control of full mass is approximable by smooth periodic
+controls with $\int p_j=0$, $\int p_j^2=a^2$, and
+$p_j^2\dd x\to\kappa$ weak star. First approximate $p$ strongly in
+$L^2$ by smooth mean-zero $f_j$ with $\int f_j^2\le a^2$.
+For $\sigma=\kappa-p^2\dd x$ of positive mass, distribute
+$a^2-\int f_j^2$ in proportion to $\sigma$ on a half-open partition
+of mesh tending to zero. Inside each interval put a smooth function
+orthogonal to $1,f_j$ with squared norm equal to the allocated mass,
+using three disjoint bumps. Their sum tends weakly to zero by testing
+against continuous functions. The cross terms with $f_j$ tend weakly
+to zero as measures by the same oscillation estimate. Adding this sum
+to $f_j$ gives the claim. For zero defect just normalize $f_j$.
+One may also multiply the approximants by constants tending to one
+from below. Form convergence after the substitution above and strict
+decrease of $Q_T/T$ give convergence at every finite threshold by
+testing just below and just above it. In particular the lower threshold
+in the preceding subsection is unchanged by relaxation.
+
+
+\subsection{First variations of the periodic controls}
+Fix a minimizer of the relaxed upper threshold and its value $T$.
+Allow also a change of variable with derivative $g>0$, both $g$ and
+$1/g$ bounded, $\int g=1$. In the original parameter of the change
+write $z$ for the transformed control times $g$, and $\mu$ for the
+pulled back measure. The feasible set is convex, since it is given by
+\[
+ \int z=0,\quad \mu\ge(z^2/g)\dd x,\quad \int\dd\mu\le a^2
+\]
+and the conditions on $g$. The transformed form is
+$\int (u'-Tzu)^2/g-A\int gu^2-B\int u^2\dd\mu$.
+Conversely integrating $g$ gives a bi-Lipschitz change to an admissible
+control, so no such competitor has $q+1$ negative directions.
+
+There is a vector $U$ of one or two independent real null solutions
+such that, for $V=U'-TpU$, $R=|U|$, $w_*=U\cdot V$, the functional
+\begin{equation}\label{eq:lincontrol}
+ \int (|V|^2+A R^2)g+2T\int w_* z+B\int R^2\dd\mu
+\end{equation}
+is maximized at $(1,p,\kappa)$. Indeed, restrict the first derivatives
+towards feasible triples to the real kernel. Their convex set contains
+zero and misses the open cone of negative definite matrices. Otherwise
+the form on the direct sum of the negative space and kernel would
+be negative definite for small positive steps, by completing the square
+in its negative block. Separation gives a nonzero positive semidefinite
+matrix with nonnegative pairing against every derivative. Diagonalize
+it and absorb the positive square roots into the solutions. Direct
+differentiation gives \eqref{eq:lincontrol}, with a minus sign in
+the derivative. Normalize $\max R=1$.
+
+For clarity, the multipliers for the integral constraints are ordinary
+finite-dimensional ones. Take the supremum of \eqref{eq:lincontrol}
+at given $(\int g,\int z)$ and upper bound on $\int\dd\mu$,
+retaining only positivity and the pointwise constraint. This value
+is concave and finite in a neighborhood of $(1,0,a^2)$, by constant
+trials and $\int|z|\le(\int g\int\dd\mu)^{1/2}$. A supporting plane
+there gives multipliers $H,2\beta,\nu$, with $\nu\ge0$ by monotonicity.
+Subtract the corresponding linear terms. The resulting homogeneous
+functional is nonpositive for every triple and zero at the optimum,
+by scaling. Arbitrary excess measure gives $\nu\ge B$ and forces
+$\sigma$ to be supported where $\nu=B R^2$. Taking $z=gp$ and
+$\mu=gp^2\dd x$ with arbitrary $g$ gives equality of the integrand
+almost everywhere. Varying $p$ by bounded functions there yields
+\begin{equation}\label{eq:pcontrol}
+ (\nu-BR^2)p=T w_*-\beta,\qquad
+ H=|V|^2+A R^2+(\nu-BR^2)p^2 .
+\end{equation}
+Indeed the first equality follows from the variations, and the second
+uses it in the integrand. Since $(\nu+TR^2)p=T R R'-\beta$,
+integration after division by $\nu+TR^2$ gives $\beta=0$.
+
+Put $b=B/\nu\in(0,1]$, $Z=R^2$ and
+$\alpha(Z)=(1-bZ)/(1+bZ/\tau)$. Then
+\begin{equation}\label{eq:ham}
+ p=\frac{b R R'}{\tau+b Z},\qquad
+ w_*=\alpha(Z) R R',\qquad H=\alpha(Z)R'^2+\omega^2/Z+A Z ,
+\end{equation}
+where $\omega=\det(U,V)$ is constant by \eqref{eq:bv}, taken positive
+by orientation in dimension two. In dimension one put $\omega=0$ and
+omit the fraction, including at zeros. The last equality uses the
+orthogonal decomposition of $V$ along and perpendicular to $U$.
+Off the contact set $E_*=\{bZ=1\}$ the equations are smooth, since
+the first relation of \eqref{eq:pcontrol} solves for $p$ there.
+
+\subsection{Absence of a defect measure}
+At each contact point both traces of $w_*$ are zero. Indeed $w_*$ has
+bounded variation, and $\alpha(Z)$ is at most a constant times the
+square root of the distance to the point, by $U\in H^1$. A nonzero
+trace in \eqref{eq:ham} would contradict $R'\in L^2$. The jump relation
+in \eqref{eq:bv} now excludes atoms of $\sigma$. Hence $V,w_*$ are
+continuous. On $E_*$ the signed measure $\dd w_*$ vanishes, since a
+continuous function of bounded variation has zero derivative measure
+on its zero set. For the latter assertion restrict to intervals with
+endpoints in that set and subtract all complementary open intervals,
+whose increments also vanish. This proves the assertion on intervals
+and hence on Borel sets. Since $R'=p=0$ almost everywhere on $E_*$,
+\[
+ \dd w_*=(|V|^2-AZ-Bp^2 Z)\dd x-BZ\dd\sigma
+   \quad\Longrightarrow\quad
+ B\dd\sigma=(\omega^2-A)\mathbf 1_{E_*}\dd x.
+\]
+
+A constant $R$ would give $p=0$, $R=1$ and uniform $\kappa=a^2\dd x$
+by this identity and the mass. The threshold would be
+$T_0=\sqrt{1+(q\pi/a)^2}$. This is too large. Use $p=0$ and put
+equal shares of $a^2$ at the $q+1$ equally spaced points starting at
+zero. At $T_0$ test with
+\[
+ (1+\epsilon\cos(2(q+1)\pi x))e^{ij\pi x},
+      \qquad j=-q,-q+2,\ldots,q.
+\]
+They are form orthogonal by the distinct characters under translation
+by $1/(q+1)$. At $\epsilon=0$ all forms are nonpositive. The derivative
+is $-2B a^2$ for every test. Thus for small $\epsilon>0$ the complexified
+form, hence also the real form, has $q+1$ negative directions.
+
+Now let $\ell=\min Z<1$. In dimension two $\ell>0$ by independence,
+and in dimension one $\ell=0$ by the zero count. At a positive minimum
+$R'=0$, so $H=A(\ell+h)$ and $\omega^2=A\ell h$ for some $h$,
+with $h\ge1$ by \eqref{eq:ham} along the orbit. The same identities
+hold for $\ell=0$ by taking $h=H/A$. If $E_*$ had positive length
+then $H=\omega^2+A$ there would give $h=1$ and $\omega^2=A\ell<A$,
+contradicting nonnegativity of $\sigma$. Thus $\sigma=0$.
+Off the contacts we have
+\begin{equation}\label{eq:zcusp}
+ Z'^2=\frac{4A(Z-\ell)(h-Z)}{\alpha(Z)},\qquad
+ \frac{p^2}{a^2}=\frac{b^2(Z-\ell)(h-Z)}{(\tau+bZ)(1-bZ)} .
+\end{equation}
+For $b<1$ the ordinary maximum would give $h=1$.
+But $h=1$ implies $p^2<a^2$ almost everywhere, violating the full
+budget. Consequently $b=1$ and $h>1$. In particular the optimal
+control is essentially unbounded near a maximum.
+
+\subsection{Rank and the number of arcs}
+In dimension one write $U=u,V=v$. For every real $r$,
+\begin{equation}\label{eq:complete}
+ H+\nu r^2-\{v^2+(A+B r^2)u^2+2Truv\}=(\nu-Bu^2)(r-p)^2 .
+\end{equation}
+The angular bound is therefore attained with $d=\nu/H$.
+Since $\theta$ advances $q\pi$, the upper threshold would be the
+lower one. In fact this coincidence is impossible even independently
+of the rank. When the periodic nonpositive index is at least $q+1$,
+every cut with Dirichlet conditions has at least $q$ nonpositive
+directions by codimension one. Start the solution at the cut with
+$u=0,v=1$. Its terminal angle is at least $q\pi$. Indeed by $T=1$
+the Dirichlet form is positive definite and the angular endpoint is
+in $(0,\pi)$, as $v$ stays positive. The same differentiation as in
+\eqref{eq:uv} gives only upward crossings of multiples of $\pi$.
+At the lower threshold \eqref{eq:angbound} then forces exact equality
+on every cut, with the same maximizing $d$.
+Near angle zero the maximizing direction is unique, continuous and
+has $p_*(0)=0$. Hence the right average of $p$ at each cut is zero.
+This contradicts $\int p^2=a^2$ by differentiation of integrals.
+The upper threshold is strictly larger and $U$ has two components.
+
+
+Thus $0<\ell<1$. The polar angle of $U$ has derivative $\omega/Z$
+and advances $q\pi$ in a turn. Every component of $\{Z<1\}$ is a
+full trip from $1$ down to $\ell$ and back. Indeed its minimum is
+$\ell$ by \eqref{eq:zcusp} and there is no intermediate turning
+point. At $\ell$ the radial acceleration is strictly positive, as
+follows by differentiating \eqref{eq:zcusp} on a monotone arc and
+taking the limit in the smooth system. Thus there is no waiting at a
+minimum. The components have equal positive length and the contact set
+has measure zero. Let $k$ be their number. The angle per trip is
+\[
+ \sqrt{\ell h}\int_\ell^1
+ \frac{\sqrt{\alpha(Z)}\dd Z}{Z\sqrt{(Z-\ell)(h-Z)}}<\pi.
+\]
+For the comparison drop $\sqrt{\alpha}$, extend to $h$ and substitute
+$Z=\ell+(h-\ell)\sin^2\phi$ followed by $\tan\phi$. Thus $k>q$.
+
+To exclude $k>q+1$, write $R(x)=R_0(kx)$, $p(x)=p_0(kx)$ with
+period-one profiles. The radial action is
+$J_0=\int(kR_0'-Tp_0 R_0)^2>0$, by
+$R'-TpR=\alpha R'$ and nonconstancy. From the null solutions,
+\[
+ J_0+\frac{(q\pi)^2}{\int R_0^{-2}}
+          -\int (A+Bp_0^2)R_0^2=0 .
+\]
+Set $k'=q+1$. Use $\widetilde p=(k'/k)p_0(k'x)$ and
+$\dd\widetilde\kappa=p_0(k'x)^2\dd x$, admissible in
+\eqref{eq:controls}. Test with amplitude $R_0(k'x)$ and phase
+derivative $j\pi R_0(k'x)^{-2}/\int R_0^{-2}$,
+$j=-q,-q+2,\ldots,q$. On each test the first term is multiplied by
+$(k'/k)^2$, the second does not increase and the last is unchanged.
+All tests are strictly negative and mutually form orthogonal by
+translation by $1/k'$. This contradicts minimality. Hence $k=q+1$.
+
+\subsection{Three monotone equations}
+On the rising arc put $Z=\ell+(1-\ell)t$ with $t=\sin^2\phi$.
+Define
+\[
+ x=\frac{\tau+\ell}{1-\ell},\qquad y=\frac{h-1}{1-\ell},\qquad
+ L=\frac{\ell}{1-\ell}.
+\]
+By \eqref{eq:zcusp}, the time element is $D(t)\dd\phi/a$ and the
+control is
+\[
+ p=a\sqrt{\frac{t(1+y-t)}{(x+t)(1-t)}} .
+\]
+On the return arc the sign reverses. Length and budget give
+\eqref{eq:xy}. The angle increment, obtained by multiplying the
+time element by $\sqrt{A\ell h}/Z$ and doubling, is
+\[
+ 2\sqrt{\frac{L(1+L+y)(x-L)}{1+L}}
+   \int\frac{D(t)}{L+t}\dd\phi .
+\]
+Writing $\tan\phi=\sqrt{L/(1+L)}\tan\psi$ and then renaming the
+integration variable gives \eqref{eq:L}.
+
+These equations determine the parameters uniquely. In \eqref{eq:xy}
+the left integral decreases strictly with both $x,y$, and the right
+one decreases strictly with $x$ and increases strictly with $y$.
+Thus two different $x$ cannot give the same pair of integral values.
+For a direct algorithm, fix $x$ and match the two integrals by varying
+$y$. At $y=0$ the second integrand is the first times $t/(x+t)$,
+and at large $y$ the second integral diverges. The common value is
+continuous and strictly decreasing in $x$, by the same order argument.
+It tends to zero at infinity by the first integral at $y=0$, and to
+infinity at zero by the second integral at $y=0$, which diverges
+logarithmically. In \eqref{eq:L} the prefactor decreases strictly,
+$D$ decreases strictly on $(0,1)$ and $Lt/(1+L-t)$ increases with $L$.
+The endpoint values of the left side are $\pi$ and $0$ by dominated
+convergence. This also gives existence without solving a simultaneous
+nonlinear system. Since an optimizer exists, its threshold is exactly
+the displayed $\mathcal U_q$. Its control is determined up to
+translation by the two arcs, and is unbounded. In particular no
+continuous weight attains the threshold.
+
+\subsection{Smooth recovery and exact ranges}
+For finite Robin ends approximate the $L^2$ control in
+\eqref{eq:twoeq} strongly by smooth ones with the prescribed traces.
+One may prescribe squared norms $C$ or $C-\epsilon_j$ with
+$\epsilon_j\downarrow0$. Indeed use interior smooth approximations
+and disjoint endpoint corrections of vanishing $L^2$ norm, scaling
+the interior part to supply the remaining norm. On the circle use
+the periodic approximations already proved. The associated $W_j$ of
+\eqref{eq:ground} have $\la_1=1$ and ratios converging to the bounds.
+They have both signs eventually. If $W_j\ge0$ on a subsequence, then
+$\norm{W_j}_1=\int W_j\to0$, impossible since $\rho_1=1$.
+For $s_0=0$ use the exact squared norm, and for $s_0>0$ use
+$w_j=s_0 W_j/\epsilon_j$. The latter gives
+$\la_1(w_j)=\epsilon_j/s_0\to0$, and hence gaps tending to zero.
+
+Conversely at fixed $s_0>0$ any sequence approaching the threshold
+satisfies $\la_1(w_j)s_0\to0$. For Robin and for the lower periodic
+member this follows from \eqref{eq:angbound} with the maximizing $d$
+at the limit. For the upper member take a compactified limit and use
+the full mass property of every minimizer. Thus the variation diverges
+by the uniform bound $\rho_1(w)\le G\norm w_1$,
+$G=\sup_{\E(u)\le1}\norm u_\infty^2<\infty$.
+
+To reach large ratios and gaps, use a smooth approximation of
+$P\delta_x-N\delta_y$ with $P,N>0$, $P-N=s_0$, and distinct interior
+points. The two evaluations are independent. In the limit $\rho_1$
+is strictly positive while $\rho_n$ tends to zero. Choose $x,y$ at
+positive and negative values, respectively, of a weight giving the
+lower comparison. The interpolation then has both signs throughout,
+and every $\rho_n$ is positive since a positive open interval supports
+arbitrarily many independent tests. Continuity gives every intermediate
+value. At zero mean a positive scalar multiple preserves the ratio
+and permits every positive norm, or scales any one positive gap to a
+prescribed value. This proves Theorem~\ref{th:groundratio}.
+In particular, at zero mean the cost of a gap $g>0$ obeys
+\begin{equation}\label{eq:gapobstruction}
+ \norm w_r\ge\norm w_1>\frac{T_n-1}{gG}.
+\end{equation}
+The divergence at positive mean also distinguishes the feasibility
+threshold from the threshold for the cost $s_0$ in $L^1$.
+
+
 \section{Attractive additive potentials}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
@@ -2217,6 +2720,21 @@ all $216$ numerical brackets. The half-widths were
 $\max(0.5,5\cdot10^{-12}t_i)$, except for the close pair where
 they were $2$.
 
+For Theorem~\ref{th:groundratio} the script \texttt{numerics/angles.py}
+uses the top spectral projector in \eqref{eq:ang}, splitting at every
+axis. In six Robin or Neumann tests we recomputed the terminal angle
+with exact transfers of \eqref{eq:uv} on piecewise constant controls
+from $8192$ midpoint nodes per panel. The absolute angular errors
+were below $9\cdot10^{-6}$. For $q=2,4,6$ and $a=1/2,2,5$,
+direct simultaneous quadrature in $(\ell,h,T)$ and the sequential
+solution of \eqref{eq:xy}--\eqref{eq:L} agreed to within $10^{-8}$.
+We also propagated both columns of the fundamental matrix over one
+radial cell with $8192$ steps per half. In the frame given at the
+minimum by $\operatorname{diag}(\sqrt\ell,\sqrt{Ah})$ the largest
+entrywise discrepancy from the expected rotation was below $10^{-7}$.
+For $a=1/2$ this gives $(T_2,T_3)\simeq(6.558608,8.623053)$
+on the circle and $T_2\simeq3.443377$ under Neumann conditions.
+
 The script \texttt{numerics/coupled.py} checks \eqref{eq:upper}
 on $108$ combinations of $a,q,s$ by diagonalizing the signed Gram
 matrix. The maximum residual in the two predicted unit reciprocals
@@ -2300,7 +2818,16 @@ upper and lower estimates. Theorems \texttt{chains},
 \texttt{prescribe} and \texttt{gap\_recovery} combine the cells,
 smooth the signed forms and close the gap equation.
 Theorem \texttt{gap\_range} gives the exact cost set and emptiness for
-nonpositive gaps. The higher coupled and nodal arguments, atomic
+nonpositive gaps.
+
+For Theorem~\ref{th:groundratio}, \texttt{Angle.angle\_bound}
+proves \eqref{eq:angbound} for continuous controls and differentiable
+angles satisfying \eqref{eq:ang} and the quadratic budget.
+In the same namespace \texttt{exact\_bound} checks \eqref{eq:complete}.
+Injectivity of the integral values is proved by \texttt{Cusp.unique}
+in \eqref{eq:xy}--\eqref{eq:L} on $x>L>0$, $y>0$.
+The construction and relaxation of the controls,
+the higher coupled and nodal arguments, atomic
 splitting asymptotics, multivariable well construction and additive
 perturbation theory remain proofs in this article.
 The file \texttt{Audit.lean} lists the declarations checked individually.
