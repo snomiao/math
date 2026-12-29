@@ -1,0 +1,79 @@
+# Toolchain and reproduction guide
+
+Run commands at the repository root. No publisher files, accounts or input
+data are needed. The first build downloads public dependencies. The tested
+host was Apple silicon macOS. Linux users can use the corresponding native
+releases. All build targets run without a graphical session.
+
+| Purpose | Tested software | Version pin |
+| --- | --- | --- |
+| Source checkout | Git 2.54.0 | Any recent Git with HTTPS |
+| Lean version management | [elan](https://github.com/leanprover/elan/releases/tag/v4.5.0) 4.5.0 | No global default required |
+| Proofs | Lean 4.24.0, Lake 5.0.0 | `lean-toolchain` |
+| Libraries | Mathlib v4.24.0 and dependencies | `lakefile.toml` and `lake-manifest.json` |
+| Numerical checks | CPython 3.12.15, [uv](https://github.com/astral-sh/uv/releases) 0.13.1 | Python 3.12 |
+| Linear algebra and integration | NumPy 2.6.0, SciPy 1.18.1 | `numerics/requirements.txt` |
+| Manuscript | [Tectonic](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) 0.17.0 | Standard LaTeX with TikZ |
+| Build orchestration | Make | Optional |
+
+## Install
+
+If Git, elan, uv and Tectonic are already on your PATH, skip the
+installation commands. On macOS with Homebrew, `brew install elan-init uv
+tectonic` is one option. For the exact tested elan and Tectonic versions
+on Apple silicon, the following commands keep binaries and caches in
+ignored directories. Install Git and uv first.
+
+```sh
+mkdir -p .tools
+export ELAN_HOME="$PWD/.tools/elan"
+export TECTONIC_CACHE_DIR="$PWD/.tools/tex-cache"
+export PATH="$ELAN_HOME/bin:$PWD/.tools:$PATH"
+curl -fL https://github.com/leanprover/elan/releases/download/v4.5.0/elan-aarch64-apple-darwin.tar.gz -o .tools/elan.tar.gz
+tar -xzf .tools/elan.tar.gz -C .tools
+.tools/elan-init -y --no-modify-path --default-toolchain none
+curl -fL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-aarch64-apple-darwin.tar.gz -o .tools/tex.tar.gz
+tar -xzf .tools/tex.tar.gz -C .tools
+```
+
+For a fresh shell using the local installation, run
+`source tools/env.sh` from the root. This only sets variables in that
+shell. Closing it restores your normal environment.
+
+## Build and verify
+
+```sh
+elan toolchain install "$(cat lean-toolchain)"
+lean --version
+lake exe cache get
+lake build
+lake env lean Audit.lean
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r numerics/requirements.txt
+.venv/bin/python numerics/check.py
+mkdir -p build
+tectonic --keep-logs --outdir build paper/main.tex
+```
+
+After installation, `make check` repeats the proof build, axiom report,
+numerical assertions and typesetting. The PDF is `build/main.pdf`.
+For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
+paper/main.tex`. The source includes its own bibliography and figures.
+The arXiv source archive is produced with `make source`.
+
+## Troubleshooting
+
+* Allow several gigabytes for Lean and Mathlib, and network access to
+  GitHub and the Mathlib cache. Use the committed manifest for ordinary
+  builds. If downloads stop, retry `lake exe cache get` before building.
+* If Lean reports a version mismatch, run `elan show` in the checkout and
+  compare it with `lean-toolchain`. An explicit toolchain override can
+  take precedence over the project pin.
+* Tectonic fetches fonts and packages on demand. After one successful
+  online build, use `tectonic --only-cached --outdir build paper/main.tex`
+  to check the local cache.
+* Python assertions are part of the checks. Run without `-O`. A standard
+  Python 3.12 virtual environment with pip can replace uv.
+* The isolated install writes to `.tools`, `.lake`, `.venv` and `build`.
+  To roll it back, close the shell and move those directories out of the
+  checkout if they were created for this build.

@@ -1,0 +1,84 @@
+# Reverse spectral optimization
+
+[Manuscript](paper/main.tex) · [Toolchain guide](setup.md) · [Lean entry point](Spectral.lean) · [Numerical checks](numerics/check.py)
+
+This repository contains a research manuscript, a partial Lean 4 formalization
+and numerical experiments for signed Sturm–Liouville weights and attractive
+additive potentials. The paper is a draft for mathematical review. No author
+names or submission metadata have been assigned.
+
+## Principal periodic problem
+
+Use the sign convention of [Chu, Meng and Zhang](https://doi.org/10.1016/j.aim.2025.110766).
+For the equation $y''=y/4+\lambda m y$ on one period, fix the lowest
+positive periodic eigenvalue $\Lambda$ and write $s=-\Lambda\int m$.
+Let $A=\tanh(1/4)$. The manuscript gives the following infimum over
+continuous sign-changing weights, also valid for smooth weights.
+
+| Mean parameter | Infimum of $\Lambda\lVert m\rVert_1$ |
+| --- | --- |
+| $s<A$ | $\sqrt{s^2+4(1-s/A)}$ |
+| $A\le s<1/4$ | $s$ |
+| $s\ge1/4$ | Empty feasible class |
+
+The paper treats the two-atom equality case, stability of the two signs
+near equality and smooth approximation preserving the spectral equality.
+[Qi and Zheng](https://doi.org/10.1016/j.jde.2026.114818) report removing
+the mean restriction in the measure theorem. The treatment here includes an
+independent proof and specifies feasibility and attainment conventions.
+
+## Other results in the manuscript
+
+* For Dirichlet data, replacing the strict floor in Remark 5.6 by a sign
+  change gives norm infimum zero for any positive eigenvalue ratio greater
+  than one. At fixed mean $h$ the $L^1$ infimum is $|h|$. The construction
+  accommodates translated or dilated lists of levels and hence prescribed
+  gaps as well. A pointwise negative floor would exclude sign changes.
+* The paper gives a Robin two-point formula, separated nodal partition
+  formulas and a sharp lower-member formula for coupled pairs. Other single
+  levels admit convergent grid bounds. It gives a dual characterization for
+  several absolute levels, a shooting reduction for finite exponents at
+  simple levels and sup norm formulas in specified regimes.
+* For the additive problem of [Li and Ao](https://doi.org/10.1016/j.jde.2026.114478),
+  the spectral parameter multiplies the state alone. The manuscript treats
+  maximizing measures for general separated conditions, inverse budgets and
+  grid error bounds.
+
+The subspace and grid characterizations leave global optimization to be
+performed for the particular input. They do not provide elementary closed
+forms for every index, norm or combination of constraints.
+
+## Reproduce
+
+Install the tools and dependencies as described in [setup.md](setup.md).
+If using a checkout-local installation, start with `source tools/env.sh`.
+
+```sh
+make check
+```
+
+The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
+`build/axioms.txt`. The source archive contains only the self-contained
+LaTeX file. The numerical script uses no external data.
+
+## What Lean checks
+
+| File | Formal scope |
+| --- | --- |
+| [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
+| [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
+| [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |
+| [Measure](Spectral/Measure.lean) | Compact-space integrals, domination by two evaluations, atomic minimum |
+| [Stability](Spectral/Stability.lean) | Pointwise and integrated Green-kernel deficit |
+| [Recovery](Spectral/Recovery.lean) | Periodic kernel specialization, exact root and infimum given bracketing paths |
+| [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
+| [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
+
+[Audit.lean](Audit.lean) reports axiom dependencies. The audit checks a
+specified list of declarations. The Sobolev realization, spectral and
+nodal theory, construction of the wells, analytic perturbation arguments
+and general duality results remain on paper. The shooting tests are
+floating-point checks of candidates, with no claim of interval certification.
+
+The software is licensed under Apache-2.0. The manuscript is separate from
+the software license. Bibliographic links refer to the original publications.
