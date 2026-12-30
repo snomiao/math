@@ -181,6 +181,17 @@ norm ball and bounds the grid error by a constant times the cell
 width. Some of these bounds
 require finite-dimensional global optimization.
 
+**A positive interval of means.** At fixed norm $r$ and $1<p\le\infty$,
+allow any mean $s_0\in[d,e]\subset(0,r)$. For every choice of
+boundary conditions and indices the largest ratio, smallest ratio
+and largest gap bounds all come from $d$. For the smallest gap,
+minimize the fixed-mean lower bound on $[d,e]$. Every value strictly
+inside either range occurs for a smooth sign-changing weight.
+The paper gives an explicit error bound for discretizing the mean.
+The proof divides the weight by its mean and uses the perturbation
+theorem to show strict improvement with the resulting budget
+$r/s_0$, except at the lower bound for coincident levels.
+
 The perturbation argument treats repeated levels by comparing the
 entire two eigenspaces. For zero mean and two strictly positive finite
 Robin coefficients the first ratio threshold is attained in the
@@ -409,7 +420,7 @@ the same sharp upper bounds at the prescribed mean and exact norm.
 No continuous sign-changing weight attains them.
 
 At $p=\infty$ take Neumann index $n=q+1$ for any $q\ge1$, or
-the **upper** periodic index $n=q+1$ for even $q\ge2$. Use
+either periodic index $n=q,q+1$ for even $q\ge2$. Use
 $V=w/r$, $s=s_0/r$, $A=\lambda_1(V)$ and $B=\lambda_n(V)$.
 The gap for $w$ is $(B-A)/r$ and the ratio is $B/A$.
 
@@ -417,10 +428,16 @@ The gap for $w$ is $(B-A)/r$ and the ratio is $B/A$.
   reflection. On a single interval at one endpoint $V$ decreases
   strictly from a value below $a^2/B$. It jumps to one and
   stays there. Four scalar equations determine the unique solution.
-* The periodic maximizer is unique up to rotation. Cutting at
-  the selected site and its antipode gives the Neumann problem
-  with $a/2$ and index $q/2+1$. The ratio is unchanged and the
-  periodic gap is four times the reduced gap.
+* Both periodic maximizers are unique up to rotation. Cut at
+  the ground minimum and its antipode and rescale to unit length.
+  This replaces $a$ by $a/2$, preserves the ratio and divides
+  the gap by four. At the **upper** member $n=q+1$ the result
+  is the Neumann problem with index $q/2+1$.
+* At the **lower** member $n=q$ the two higher levels coincide.
+  The Neumann mode at index $q/2+1$ and the Dirichlet mode
+  at index $q/2$ must have the same eigenvalue. Five scalar
+  equations determine a single connected interval with $V<1$.
+  The proof controls how a perturbation splits the double level.
 * Both upper bounds increase strictly with $r$ at fixed $s_0$.
   For a target above the constant-weight value, inverting the
   corresponding equation gives the infimal sup norm. Every
@@ -451,7 +468,7 @@ In both cases the correction detects the small positive density
 on the long interval where $V<1$. Near maximal mean write
 $\delta=1-s$.
 
-Put $B_0=a^2+q^2\pi^2$. In the normalized weight $V=w/r$ the
+For the Neumann problem put $B_0=a^2+q^2\pi^2$. In the normalized weight $V=w/r$ the
 deficit $1-V$ is supported on an interval of length
 $b=\delta/h+O(\delta^2)$, with
 
@@ -467,6 +484,21 @@ On the Neumann interval even the best constant deficit adjacent
 to one endpoint loses a strictly positive multiple of $b^7$ to
 leading order. The paper gives the coefficient and a stability
 bound for all competitors.
+
+For the lower periodic member the length with $V<1$ tends
+to a number strictly between $1/(2q)$ and $1/q$ as $s\uparrow1$.
+The height of the deficit tends to zero. The improvement over
+the constant weight of the same mean is quadratic in $1-s$,
+with a positive coefficient given in the paper for each objective.
+For $a=1/2$, $n=q=2$ and $r=1$, the
+[three-mode calculation](numerics/double_upper.py) gives
+the following values in the original circle coordinates.
+
+| Mean | Gap | Length for gap | Ratio | Length for ratio |
+| --- | ---: | ---: | ---: | ---: |
+| $0.1$ | $1196.094424$ | $0.909246$ | $486.071343$ | $0.909153$ |
+| $0.5$ | $88.910923$ | $0.667285$ | $179.232133$ | $0.666367$ |
+| $0.9$ | $43.988237$ | $0.526464$ | $159.366797$ | $0.524998$ |
 
 ### Attainment and asymptotics
 
@@ -667,6 +699,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [independent shooting and threshold constants](numerics/cap_branch.py),
 [high-mean transitions and asymmetric competitors](numerics/full_mean.py),
 [the positive-mean maximizing branch and its curvature](numerics/upper.py),
+[the double periodic level and its two endpoint limits](numerics/double_upper.py),
 [high-mean maxima and the best constant interval](numerics/high_max.py),
 [nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
@@ -729,6 +762,11 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Shape](Spectral/Shape.lean) | Pairwise distance in mass coordinates, sharp quantile bound, almost-everywhere uniqueness, common shift and centering of cumulative sums |
 | [PositiveUpper](Spectral/PositiveUpper.lean) | Integrated Riccati barrier, positivity test, conserved energy derivative, common turning height and strict gain from the residual at two minima |
 | [ContactCurvature](Spectral/ContactCurvature.lean) | Free slope bounds, contact square completions and integrated estimates for the strict second variation given the spectral and primitive identities |
+| [MeanWindow](Spectral/MeanWindow.lean) | Radial interpolation, a modulus for extrema, strict comparison given a feasible improvement, the equality case and filling a range of means |
+| [DoubleAngle](Spectral/DoubleAngle.lean) | Angular test with both atoms, mode moments, velocity equations, endpoint jumps, pairing and angle bounds from the trace condition |
+| [DoubleFree](Spectral/DoubleFree.lean) and [DoublePhase](Spectral/DoublePhase.lean) | Free slope comparison and quantitative surplus from the normalized phase and derivative identities, including both signs of the higher slope correction |
+| [DoubleCost](Spectral/DoubleCost.lean) | Hyperbolic integral bound, two estimates on the scaled contact, geometric constants and absorption of the ground term |
+| [DoubleUpper](Spectral/DoubleUpper.lean) | Primitive flux identity, weighted integral comparison and strict curvature from the Hessian, endpoint and cost bounds |
 | [HighMean](Spectral/HighMean.lean) | Selection by the squared primitive of an arbitrary probability measure, contact geometry, first integral and optimal correction to the length of a constant interval |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |

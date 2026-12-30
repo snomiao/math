@@ -19,6 +19,12 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.MeanWindow
+import Spectral.DoubleUpper
+import Spectral.DoubleAngle
+import Spectral.DoublePhase
+import Spectral.DoubleFree
+import Spectral.DoubleCost
 import Spectral.ContactCurvature
 import Spectral.PositiveUpper
 import Spectral.HighMean

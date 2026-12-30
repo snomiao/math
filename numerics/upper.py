@@ -59,7 +59,7 @@ def problem(a, q, s, ratio, par, order=128, data=False):
 
 
 def jacobian(f, x):
-    return np.stack([f(x+1j*d*1e-25).imag/1e-25 for d in np.eye(4)], axis=1)
+    return np.stack([f(x+1j*d*1e-25).imag/1e-25 for d in np.eye(len(x))], axis=1)
 
 
 def initial(a, q, s, ratio):

@@ -29,43 +29,34 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a Sturm--Liouville equation with signed weight and positive
-constant background $a^2$, we determine the ranges of gaps and
-ratios of two positive eigenvalues at prescribed mean and $L^p$
-norm. With Dirichlet ends every ratio above one and every positive
-gap occur at any two positive sign masses. With Neumann ends or
-periodic conditions, ratios to the first level have a strict lower
-threshold at nonnegative mean. The least norm at positive mean
-diverges there with exponent $7/3-1/p$ for the Neumann and lower
-periodic levels. We give the leading constants and the change
-of exponent at the second level with two positive Robin coefficients.
+For $-u''+a^2u=\lambda wu$ with $a>0$, we determine the
+ranges of gaps and ratios of two positive levels for smooth
+sign-changing weights at prescribed mean and $L^p$ norm.
+With Dirichlet ends every ratio above one and every positive gap
+occur at any two positive sign masses. With Neumann or periodic
+conditions, ratios to the first level have a strict lower threshold
+at nonnegative mean. For Neumann and lower periodic levels the
+least norm at positive mean diverges there with exponent $7/3-1/p$.
+We give the leading constants and the change of exponent for
+the second level with two positive Robin coefficients.
 
-At nonnegative mean, reflection reduces the principal minima for
-these indices to a short interval. At fixed sign masses a strictly convex curve gives
-the minimum gap and a stability estimate. Under a sup norm cap,
-the gap-minimizing mean jumps to zero at $a/q\simeq0.712739$,
-where $q$ counts passages between peaks. For the ratio, a negative
-contact appears at small positive mean. The first two corrections
-have orders $3/7$ and $5/7$ and opposite signs.
-Near maximal mean, two shape changes in the minimizing weight
-produce jumps in the second and fifth derivatives of the sharp
-values with respect to the background parameter.
+For these Neumann and periodic indices a short interval determines
+the principal minima. Under a sup norm cap, the gap-minimizing
+nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
+$q$ counts passages between peaks. Near maximal mean the sharp
+values have jumps in their second and fifth derivatives in the
+background parameter.
 
-At every positive mean and $p>1$, the sharp upper bounds
-from the first level under Neumann or periodic conditions
-are approached by sign-changing densities and attained in
-the relaxation only by strictly positive weights. Under a
-sup norm cap every Neumann maximizer, and each periodic
-maximizer for the upper member of a pair, is unique up to
-symmetry. Four scalar equations determine the sharp values.
+At every positive mean and $p>1$, all relaxed Neumann and periodic
+maximizers from the first level are strictly positive. Under a sup
+norm cap they are unique up to symmetry. The lower periodic member
+forces a double eigenvalue and a system of five equations.
+Four suffice at every other index.
 
-We also determine the variation cost at prescribed mean for the
-least positive periodic Camassa--Holm eigenvalue and the gap
-across zero. For attractive Neumann potentials with a mass budget,
-the largest gap from the first level is realized by a single atom
-in the measure relaxation. The same conclusion holds for ratios
-with uniformly positive denominator and for excess weights above
-a positive floor.
+We also determine the variation cost for the principal periodic
+Camassa--Holm level and the gap across zero at prescribed mean.
+For attractive Neumann potentials with a mass budget a single
+atom maximizes every gap from the first level.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -191,6 +182,13 @@ Theorems~\ref{th:capupper}, \ref{th:highstable} and
 \ref{th:highseven} quantify selection, stability and the
 improvement over the best constant endpoint interval near
 maximal mean.
+The lower periodic member requires a second variation that
+allows for splitting. Theorem~\ref{th:lowerupper} forces
+a double eigenvalue and bounds the angular advance of a pair
+of solutions. Theorem~\ref{th:doubleunique} proves global
+uniqueness for the five equations in Corollary~\ref{cor:lowerquad}.
+In this case the deficit occupies a positive limiting fraction
+of the circle even as the mean tends to the cap.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -2399,6 +2397,40 @@ Call the indices a pair if $m=q$, $n=q+1$ and the conditions are
 coupled with sign $(-1)^q$. Call the case principal if $m=1$ and
 there is no Dirichlet end.
 
+The table locates the main forward results. The short interval reductions concern
+$n=q+1$ with Neumann conditions or $n=q$ with even $q$ on the
+circle.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{.34\linewidth}p{.6\linewidth}@{}}
+\toprule
+Question & Where to find the bound\\
+\midrule
+Two positive levels at given indices &
+Theorem~\ref{th:forward} gives the endpoints,
+Proposition~\ref{prop:forwardgrid} a grid error and
+Theorem~\ref{th:open} the strict comparisons.\\
+Mean in an interval &
+Corollaries~\ref{cor:meanwindow} and \ref{cor:cone} cover
+positive intervals and the nonnegative half-line.\\
+Principal minima at $p=1$ &
+Theorems~\ref{th:cell}, \ref{th:meanends} and
+\ref{th:transition} give the short interval, endpoint rule
+and change of optimal mean.\\
+Principal minima at $p>1$ &
+Theorem~\ref{th:half} gives the reduction and
+Theorem~\ref{th:capphase} treats the gap at the sup norm.\\
+Principal maxima at $p>1$ &
+Theorem~\ref{th:positiveupper} gives the sign.
+Theorems~\ref{th:globalunique} and \ref{th:doubleunique}
+give the Neumann and periodic sup norm systems.\\
+Prescribed ratio or gap &
+Corollary~\ref{cor:budget} inverts the range at fixed mean.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \begin{theorem}[Forward ranges]\label{th:forward}
 The following are the sharp lower and upper bounds on $\mathcal A$.
 Every strictly intermediate value of either observable is attained.
@@ -3314,6 +3346,90 @@ persists. Theorem~\ref{th:forward} now gives the same upper
 bound for each class, and positivity of all maximizers excludes
 signed continuous attainment.
 \end{proof}
+
+\subsection{A positive interval of allowed means}
+
+\begin{corollary}[Strict order and a modulus in the mean]
+\label{cor:meanwindow}
+Fix any boundary conditions of Theorem~\ref{th:forward}, indices
+$m<n$, $1<p\le\infty$ and norm $r>0$. Write $R_\pm(s)$ and
+$G_\pm(s)$ for the sharp upper $(+)$ and lower $(-)$ bounds
+at mean $s\in(0,r)$. All four are locally Lipschitz. The functions
+\[
+      R_+(s),\quad sG_+(s)
+        \quad\text{are strictly decreasing, and}\quad
+      R_-(s),\quad sG_-(s)
+        \quad\text{are strictly increasing}
+\]
+with the sole exception of the two lower functions for a pair,
+which are $1,0$. As $s\uparrow r$ the bounds converge to those
+of the constant weight $r$. Both upper functions displayed
+above tend to infinity as $s\downarrow0$.
+
+Thus on any closed interval $[d,e]\subset(0,r)$ both upper
+bounds and the lower ratio bound are given by the values at $d$.
+For the lower gap take $\min_{[d,e]}G_-(s)$. Every value strictly
+between the respective bounds occurs at exact norm with a smooth
+sign-changing weight of allowed mean. Endpoint attainment is
+tested at the optimizing means by Theorem~\ref{th:forward}.
+
+For an explicit modulus put $U=r/s$, and take
+$1<U_2\le U_1$. For each of the four displayed functions the
+absolute difference between the values at $r/U_1,r/U_2$ is at most
+\begin{equation}\label{eq:meanmod}
+     L(1+1/a)^2\frac{U_1+1}{U_1-1}(U_1-U_2)
+\end{equation}
+with $L$ in the corresponding last two rows of
+Proposition~\ref{prop:forwardgrid} at mean one and norm $U_1$.
+\end{corollary}
+
+\begin{proof}
+Divide each weight by $s$. This fixes the mean at one, gives
+budget $U$ and replaces the gap by $s$ times the gap. The ratio
+is unchanged. The closed relaxed sets are nested. If $U_2<U_1$,
+an extremizer at $U_2$ has slack at $U_1$, so both strict
+comparisons in Theorem~\ref{th:open} apply whenever its levels
+are distinct. For a coupled pair the minimum follows from
+Corollary~\ref{cor:equal}, and the maximum is strictly larger.
+Indeed the constant weight one has slack and adding a small
+multiple of $\cos(2q\pi x)$ separates its two modes at
+$q,q+1$ by \eqref{eq:mat} in the cosine and sine basis at
+frequency $q\pi$. This proves all the strict assertions.
+
+For $w$ in the larger ball put
+\[
+           v=1+\frac{U_2-1}{U_1-1}(w-1).
+\]
+This belongs to the smaller ball and
+$\norm{w-v}_1\le(U_1+1)(U_1-U_2)/(U_1-1)$ by the triangle
+inequality. The energy unit ball has $\norm u_\infty\le1+1/a$,
+so min--max and the two derivative bounds in
+Proposition~\ref{prop:forwardgrid} give \eqref{eq:meanmod}.
+Weak compactness, with weak star compactness at infinity,
+gives the limit at $U=1$, where only the constant is feasible.
+Arbitrarily large ratios and gaps are possible at mean one
+for smooth weights by the $p=1$ cases of
+Theorem~\ref{th:forward}. Each such weight has finite cost at
+the chosen exponent, giving the other limit.
+
+Finally $G_+(s)>0$ decreases strictly. For the gap, the open
+intervals $(G_-(s),G_+(s))$ have positive length and continuous
+ends. Their union over $[d,e]$ is connected, being the image of
+$[d,e]\times(0,1)$ under linear interpolation. The ratio
+intervals are nested. Apply Theorem~\ref{th:forward} at a
+mean giving the proposed value strictly between its endpoints.
+\end{proof}
+
+\begin{remark}
+For $p=1$ the two upper bounds are infinite throughout the
+same interval. In the principal cases with $T_n>1$ the
+strict order of $R_-(s),sG_-(s)$ still holds. Apply the same
+slack argument to the compact optimizers of \eqref{eq:gapfun}
+and \eqref{eq:ratiofun} at positive mean. In all remaining
+cases both lower bounds are constant at $1,0$. For the gap
+itself, Theorem~\ref{th:meanends} shows why both ends of
+the mean interval can matter.
+\end{remark}
 
 \subsection{When only the sign of the mean is prescribed}
 Let $K^+_r$ consist of the same relaxed weights as $K_r$, now with
@@ -9552,7 +9668,8 @@ atoms. A second diagonal choice makes the spectral errors
 $o(\delta^3)$ and preserves the stated limits.
 \end{proof}
 
-\subsection{One contact at every positive mean for the sup norm}
+\section{Sharp upper bounds from the first level under a sup norm cap}
+\subsection{One contact at every positive mean}
 \label{sec:globalupper}
 
 The upper bounds for the first level admit a short system of
@@ -10687,6 +10804,1029 @@ The bounded quotient $\xi=(\delta/j_*-b)/b^3$ has a removable
 analytic singularity at zero since $b$ has a simple zero.
 Analyticity of the loss improves its remainder to $O(b^8)$,
 as asserted.
+\end{proof}
+
+\section{Maximization at the lower periodic member}
+\label{sec:lowerupper}
+
+Return to the full circle and take $q=2m\ge2$, $n=q$, so the
+higher level in the objective is the \emph{lower} member of a
+periodic pair. Retain $z,V,A,B,c,\kappa,\delta$ from
+Theorem~\ref{th:globalupper} with this change of index.
+
+\subsection{The maximizing profile and its five equations}
+
+\begin{theorem}[One contact and a double level]\label{th:lowerupper}
+At every relaxed maximum of $G$ or $R$, $B$ is double.
+The density has a single contact, symmetric about the unique
+ground minimum. It is analytic, positive, less than $z/A$ and
+strictly decreasing away from the minimum on the contact.
+It jumps to one on its free complement. The higher profile in
+the maximizing variation has rank two. If its angle advances
+by $2\phi$ on the contact, then
+\begin{equation}\label{eq:lowerangle}
+                           \pi/4<\phi<\pi/2 .
+\end{equation}
+All these upper bounds are strict suprema in the continuous
+and smooth classes, with or without the change of sign.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:positiveupper}, $V$ is strictly positive,
+with norm one and $z<A<B$. Normalize $u>0$ by $\int V u^2=1$.
+As in the proof of that theorem use a positive semidefinite
+matrix of trace one on the higher eigenspace in a real
+$\int V f g$ orthonormal basis. Let $\mathbf y$ consist of
+the components of this basis multiplied by the square root
+of the matrix. We take two components, padding by zero in
+the simple case. Set
+\[
+ X=u^2,\quad Y=|\mathbf y|^2,\quad
+ F=Y-\kappa X,\quad d=\max F,\quad
+ L=\det(\mathbf y,\mathbf y').
+\]
+The equations make $L$ constant. Choose the orientation so
+$L\ge0$. As before $V$ minimizes $\int VF$ in the ball
+with prescribed mean. Consequently $d\ge0$ and $V=1$ off
+the closed set $\mathcal C=\{F=d\}$. This includes the case
+of constant $F$. In particular $\mathcal C$ has positive
+measure. On it $Y=d+\kappa X>0$ and
+$\mathbf y\cdot\mathbf y'=\kappa uu'$.
+
+\smallskip\noindent\emph{Contact geometry.}
+The energy in Theorem~\ref{th:globalupper} remains constant
+with squares of higher quantities replaced by squared lengths.
+The minimum $u_0$ of $u$ lies in $\mathcal C$ by strict
+concavity on the free set. Write $X_0=u_0^2$, $Y_0=d+\kappa X_0$,
+$D=BY-\kappa AX$ on $\mathcal C$, and $D_0=BY_0-\kappa AX_0$.
+Using $|\mathbf y'|^2=(\kappa^2 X u'^2+L^2)/Y$ and evaluating
+the energy at a ground minimum gives, everywhere on $\mathcal C$,
+\begin{equation}\label{eq:lowerturn}
+ u'^2=(X-X_0)\frac{z(B-A)Y-A L^2/Y_0}{D}.
+\end{equation}
+The expression
+$\mathcal V=(|\mathbf y'|^2-\kappa u'^2+zd)/D$ on this set
+is continuous and equals $V$ almost everywhere there by
+twice differentiating on the level set. Substitution from
+\eqref{eq:lowerturn} gives
+\begin{equation}\label{eq:lowerV}
+ \mathcal V=\frac{(zd+L^2/Y_0)D_0}{D^2},\qquad
+                \mathcal V(X_0)<z/A.
+\end{equation}
+Here and below $\mathcal V(X_0)$ denotes the formula at $X=X_0$.
+For the strict inequality, a value at least $z/A$ would give
+$u''\le C(u-u_0)$ almost everywhere, on the contact by the
+smooth formula and off it by concavity. Starting from a
+minimum, integration twice forces $u=u_0$ on a short interval
+and hence everywhere, contrary to $\int V<\norm V_\infty=1$.
+This also proves
+\begin{equation}\label{eq:loweromega}
+       \omega_0=L/Y_0,\qquad A\omega_0^2<z(B-A).
+\end{equation}
+In particular the numerator factor in \eqref{eq:lowerturn}
+is strictly positive. Its quotient by $D$ is nondecreasing
+in $X$, since $Y/D$ is nondecreasing and $D$ increasing.
+Thus $u'^2$ on the contact increases strictly with $X$.
+
+The free set has only finitely many components. At an endpoint
+of any free arc the limit of $F''$ from that arc is
+$2D(\mathcal V-1)$, uniformly negative by
+\eqref{eq:lowerV}. On a free arc $F''$ is a fixed continuous
+function of the mode data, which are uniformly continuous.
+Thus a sufficiently short free arc would have $F''<0$
+throughout with $F'=0$ at both ends. This is impossible.
+Discard isolated contact points by joining neighboring free arcs.
+The entire circle cannot be contact, since $u''>0$ there.
+Every nondegenerate contact is analytic by \eqref{eq:lowerV},
+with $u''>0$. Every intervening free arc has equal ground
+values and opposite nonzero slopes at its ends by
+\eqref{eq:lowerturn} and conservation of $u'^2+(A-z)u^2$.
+Each contact therefore has a unique ground minimum, with
+the same $u_0$. Its density decreases strictly as $u$ rises,
+since $zd+L^2/Y_0>0$ by positivity on the contacts.
+
+\smallskip\noindent\emph{A second-order test with a multiple level.}
+Let $\mathbf f$ be the original orthonormal higher basis and
+$S$ the chosen matrix, so $Y=\mathbf f^\top S\mathbf f$.
+For smooth zero-mean $k$ supported in contact interiors the
+first matrix of $B-cA$ is
+\[
+ \mathcal M(k)=-B\int k(\mathbf f\mathbf f^\top
+                                      -\kappa X I)\dd x .
+\]
+Its image is precisely the hyperplane
+$\operatorname{tr}(S M)=0$ in the symmetric matrices.
+Indeed any annihilator $T$ makes
+$\mathbf f^\top(T-\operatorname{tr}(T)S)\mathbf f$
+constant on the contacts. On an open contact this constant
+must vanish. Otherwise twice differentiating and using the
+mode equations makes the corresponding quadratic expression
+in $\mathbf f'$ a nonconstant affine function of $V$,
+whereas its derivative is zero since the original expression
+is constant. A quadratic expression in $\mathbf f$ vanishing
+on an interval has zero matrix, by the nonzero Wronskian
+in dimension two or by uniqueness in dimension one.
+This proves the image assertion.
+
+Let $h$ be a signed measure on the closed contacts with
+\begin{equation}\label{eq:lowertangent}
+ \int\dd h=\int X\dd h=0,\qquad
+ \int y_i f_j\dd h=0\quad\text{for all }i,j .
+\end{equation}
+Take velocities $v_A,v_i$ solving
+\[
+ Q_A(v_A,v)=A\int uv\dd h,\qquad
+ Q_B(v_i,v)=B\int y_i v\dd h .
+\]
+We claim that a necessary condition at a maximum is
+\begin{equation}\label{eq:lowertrace}
+                 cQ_A(v_A)-\sum_i Q_B(v_i)\le0 .
+\end{equation}
+First suppose $h$ is smooth with compact support in contact
+interiors and the entire first matrix vanishes. In the
+normalization used here the left side is the trace against $S$
+of the second-order matrix from \eqref{eq:second} for $B-cA$.
+If this trace is positive, the image assertion gives a
+second-order correction $k$ making the matrix a positive
+multiple of the identity. Thus $V+\epsilon h+\epsilon^2 k$
+improves the lower member, preserving the mean and cap for
+small $\epsilon$. For the ratio use the sign of $B-cA$.
+
+If the first matrix is nonzero, $S$ has rank one on a
+two-dimensional space. Choose the sign of $h$ so that the
+other direction improves strictly at first order. On the
+one-dimensional kernel the second-order coefficient is still
+the left side of \eqref{eq:lowertrace}. Indeed eliminate the
+spectral complement as in \eqref{eq:second} and then the
+other direction in the block. In the latter elimination the
+off-diagonal entries are $O(\epsilon^2)$ and the remaining
+diagonal discrepancy is of order $\epsilon$, so the change
+is $O(\epsilon^3)$ on the branch with zero first variation.
+Positivity would again improve both levels relative to $cA$.
+Finally approximate a measure $h$ by smooth interior variations
+as in Theorem~\ref{th:globalupper}. Preserve all the moments
+against $1,X,f_i f_j$ exactly. This is possible because the
+finite-dimensional range of the moment map on the smooth
+variations is closed and therefore contains the limiting vector.
+Correct the approximants by a fixed linear right inverse on
+this range, with corrections tending to zero. The forms then
+converge in norm and the velocities modulo the kernels
+converge by inversion on the complements. This proves the claim.
+
+\smallskip\noindent\emph{Exclusion of two contacts.}
+Use consecutive minima and $J$ as in \eqref{eq:globalshift}.
+Let $\mathcal J$ denote positive rotation by $\pi/2$. The
+adapted variation and higher velocities are
+\begin{equation}\label{eq:lowershift}
+ h=\left(\mathbf1_J\left(V-\frac{z+\omega_0^2}{B}\right)\right)',
+ \qquad \mathbf v=\mathbf1_J(\mathbf y'-\omega_0\mathcal J\mathbf y).
+\end{equation}
+At each cut $\mathbf y'=\omega_0\mathcal J\mathbf y$, so
+$\mathbf v$ belongs to the form domain. In the calculation
+of \eqref{eq:globalweak} the additional term from the
+rotation is
+$-\omega_0[(\mathcal J\mathbf y)'v]_{x_0}^{x_1}
+=\omega_0^2[\mathbf y v]_{x_0}^{x_1}$.
+Thus the two components solve the required equations and
+testing against the higher basis gives the last conditions
+of \eqref{eq:lowertangent}. The difference from $h_A$ is
+\[
+   \left(\frac zA-\frac{z+\omega_0^2}B\right)
+                         (\delta_{x_0}-\delta_{x_1}),
+\]
+with nonzero coefficient by \eqref{eq:loweromega}.
+The first two conditions in \eqref{eq:lowertangent} follow.
+Since $\mathbf y\cdot\mathcal J\mathbf y=0$, the same pairing
+as before gives
+$\sum_i Q_B(v_i)=cQ_A(\mathbf1_J u')<cQ_A(v_A)$,
+contradicting \eqref{eq:lowertrace}.
+More precisely, with $\mathcal L$ as in \eqref{eq:globalgain},
+\begin{equation}\label{eq:lowergain}
+ cQ_A(v_A)-\sum_i Q_B(v_i)
+  =c\left(z-\frac{A(z+\omega_0^2)}B\right)^2 u_0^4\mathcal L .
+\end{equation}
+This follows from the same ground transformation with the
+new coefficient of the pair of atoms. The left side is a
+second-order Taylor coefficient, hence has no factor two.
+
+There is therefore one contact, even about the minimum by
+the autonomous equation and the equal endpoint heights.
+The free arc is constant. If $L=0$ the higher profile is a
+single square. Its mode has zero slope at the minimum and
+hence also at its antipode. Folding gives a solution of
+\eqref{eq:globalquad}--\eqref{eq:globalmom} with Neumann
+parameters $a/2,m$ in place of $a,q$, by the zero count.
+Theorem~\ref{th:globalunique} makes this the Neumann maximizer.
+Its reflection must then maximize the upper periodic member
+by Theorem~\ref{th:globalupper}, with the folded higher mode
+at that upper level. This is impossible since the folded mode
+here is at the lower member and the upper maximizer has simple
+higher level. Thus $L>0$, $S$ is positive definite and $B$
+is double.
+
+\smallskip\noindent\emph{An angular variation.}
+Use $t=\arg\mathbf y$ on the contact, choosing $t=0$ at its
+center by an orthogonal change of the two components. Then
+$t'=L/Y$, $-\phi\le t\le\phi$, $Y,X$ are even functions
+of $t$, and $\mathbf y=\sqrt{Y}\,e(t)$ with
+$e(t)=(\cos t,\sin t)$. The total advance on the circle is
+$q\pi$ by the zero count. Suppose $\phi\ge\pi/2$. On the
+real angular line put
+\[
+ H(t)=\mathbf1_{[-\phi,\phi]}(t)\sin(\pi t/\phi),
+ \qquad \nu=H''+4H .
+\]
+Here $\nu$ is a nonzero finite odd measure, including the
+derivative jumps at both ends. It annihilates $\cos(2t)$
+and $\sin(2t)$ by integration by parts. Pull $\nu/Y$ back
+to the contact as $h$. Oddness gives its zero mean and
+zero ground moment. Since products of components of $e$
+are linear combinations of $1,\cos(2t),\sin(2t)$,
+\eqref{eq:lowertangent} holds by invertibility of $S$.
+
+For the angular calculation set $k=\pi/\phi$. The action
+of the measure on a continuous function $f$ is
+\begin{equation}\label{eq:angularmeasure}
+ \int f\dd\nu=(4-k^2)\int_{-\phi}^{\phi}\sin(kt) f(t)\dd t
+                             +k(f(\phi)-f(-\phi)).
+\end{equation}
+An explicit solution simplifies the test. Put, on the contact,
+\[
+ b_1(t)=-2(1+\cos(kt))/k,\qquad
+ \mathbf g=-H e+b_1 e',\qquad
+ \mathbf v=(B/L)\sqrt Y\,\mathbf g(t).
+\]
+Extend $\mathbf g$ and $\mathbf v$ by zero. Both are continuous
+at the two ends. In the interior $b_1'=2H$ and $e''=-e$, so
+\[
+ \mathbf g'=(-k\cos(kt)-b_1)e+H e',\qquad
+ \mathbf g''+\mathbf g=(k^2-4)H e.
+\]
+The interior derivative is $k e$ at \emph{both} ends.
+Including the two jumps therefore gives
+$\mathbf g''+\mathbf g=-e\,\nu$ as distributions.
+The radial equation
+$(\sqrt Y)''=(z-BV)\sqrt Y+L^2/Y^{3/2}$ gives
+\[
+ Q_B(\sqrt Y\,g,\sqrt Y\,f)
+              =L\int(g'f'-gf)\dd t
+\]
+for $g$ supported on the contact, with derivatives on the
+right in the angular variable. Thus the components of
+$\mathbf v$ solve the required weak equations. Since
+$e\cdot\mathbf g=-H$, we obtain
+\[
+ \sum_i Q_B(v_i)
+   =\frac{B^2}L\int e\cdot\mathbf g\dd\nu
+   =-\frac{B^2}L\int H\dd\nu
+   =\frac{B^2}L(k^2-4)\phi\le0 .
+\]
+Since $h\ne0$ and $u>0$, the ground right side is a nonzero functional
+and $Q_A(v_A)>0$. This contradicts \eqref{eq:lowertrace},
+proving $\phi<\pi/2$.
+
+On the half circle from the minimum to its antipode the
+higher components $f=\sqrt Y\cos t$, $g_1=\sqrt Y\sin t$
+obey Neumann and Dirichlet conditions respectively at both
+ends by reflection. At the interface put
+$\rho=Y'/(2Y)>0$, $\omega=L/Y$ and $J=\sqrt{B-z}$.
+Free propagation conserves $f'g_1'+J^2 f g_1$, which vanishes
+at the antipode. Thus
+\begin{equation}\label{eq:lowerorth}
+ \rho\omega\cos(2\phi)
+       +(\rho^2+J^2-\omega^2)\sin\phi\cos\phi=0.
+\end{equation}
+Since $\omega^2\le\omega_0^2<z(B-A)/A<B-z$, this proves
+$\phi>\pi/4$. The jump and the approximation assertions
+follow as in Theorem~\ref{th:globalupper}.
+\end{proof}
+
+\begin{corollary}[Five equations for the lower member]\label{cor:lowerquad}
+In this corollary and the next two results use the \emph{folded}
+parameters. Write $a$ for half the original background parameter,
+$z=a^2$, and $A,B$ for one quarter of the original levels.
+The half circle now has length one. Keep $s=1-\delta$ and
+$m=q/2$, and set $k=\sqrt{A-z}$, $J=\sqrt{B-z}$.
+Use unknowns
+\[
+ z<A<B,\quad 0<g<1,\quad
+ 0<\nu=\frac{A\omega_0^2}{z(B-A)}<1,\quad\eta>0,
+ \qquad \omega_0>0 .
+\]
+Use $U,M,D_1$ from \eqref{eq:globalquad}. Starting at $x=0$
+take $0\le\xi\le\eta$ on the contact and set
+\begin{equation}\label{eq:lowerquad}
+ \frac{\dd x}{\dd\xi}=
+    \frac{\sqrt{D_1}}{\sqrt{z(B-A)(M^2-\nu)}},\qquad
+ V=\frac{(z(1-g)+\omega_0^2)(B-gA)}{D_1^2},
+ \qquad \phi=\omega_0\int_0^b M^{-2}\dd x ,
+\end{equation}
+where $b=x(\eta)<1$. Require $\pi/4<\phi<\pi/2$.
+With primes in $x$ at $b$ put
+\[
+ p=U'/U,\quad \rho=M'/M,\quad
+ \omega=\omega_0/M^2,\quad \ell=1-b,\quad T_*=(m-1/2)\pi .
+\]
+Solve \eqref{eq:lowerorth}, the two moment equations
+\eqref{eq:globalmom} and the two phases
+\begin{equation}\label{eq:lowerphase}
+ k\ell=\arctan(p/k),\qquad
+ J\ell=T_*+\arctan((\rho+\omega\cot\phi)/J).
+\end{equation}
+In the free part of the integrals use $V=1$,
+$U(b+t)=U(b)(\cos kt+(p/k)\sin kt)$ and
+\begin{equation}\label{eq:lowerfree}
+ M(b+t)^2=M(b)^2
+  \left[\left(\cos Jt+\frac{\rho}{J}\sin Jt\right)^2
+                         +\frac{\omega^2}{J^2}\sin^2 Jt\right].
+\end{equation}
+Then the sharp upper values in the original problem are
+the largest $4(B-A)$ or $B/A$ among solutions of the respective
+system at unit cap.
+\end{corollary}
+
+\begin{proof}
+At a maximum set $U=u/u_0$, $M^2=Y/Y_0$,
+$g=\kappa X_0/Y_0$. In fact $g<1$ since a constant $F$
+is impossible by the contact geometry and $\int VF=1-\kappa$.
+The formulas follow from \eqref{eq:lowerturn}--\eqref{eq:loweromega}
+in the folded coordinate. Both higher components start the free
+arc with positive values. The odd component has logarithmic
+derivative $\rho+\omega\cot\phi>0$ there, and has its $m$th
+positive zero at the terminal endpoint. This gives the second
+phase of \eqref{eq:lowerphase}. Equation \eqref{eq:lowerfree}
+follows by propagating the two components.
+
+Conversely $V$ on the contact is positive and at most
+$(z(1-g)+\omega_0^2)/(B-gA)<z/A<1$. From \eqref{eq:lowerquad}
+one obtains by differentiation
+\[
+ U''=(z-AV)U,\qquad M''=(z-BV)M+\omega_0^2/M^3 .
+\]
+Hence $M\cos t,M\sin t$ solve the higher equation for
+$t'=\omega_0/M^2$, $t(0)=0$. The ground phase gives a
+positive Neumann mode. The odd higher mode ends at zero by
+\eqref{eq:lowerphase}, and the even mode then has zero slope
+there by \eqref{eq:lowerorth} and the nonzero Wronskian.
+Reflection therefore gives a double periodic level, with
+index determined by the $2m$ zeros of the odd mode.
+The moments give feasibility and the higher normalization.
+Every solution is a competitor and a maximizing solution
+exists by Theorem~\ref{th:lowerupper}.
+\end{proof}
+
+\subsection{Limits at zero and maximal mean}
+
+\begin{theorem}[Small mean at the lower member]\label{th:lowerzero}
+In the folded parameters of Corollary~\ref{cor:lowerquad}
+there is just one solution of each system for all sufficiently
+small $s>0$. Consequently the maximizing density is unique up
+to rotation there. Write $P=a\tanh a$, $C=\cosh a$, and take
+$g_*=0$ for the gap or $1/(1+C^2)$ for the ratio. Define
+\[
+ N=\int_0^1\frac{\dd x}{1+g_*\sinh^2(ax)},\qquad
+ \omega_*=\frac{\pi}{2N}.
+\]
+The folded maxima satisfy
+\begin{equation}\label{eq:lowerzero}
+ \begin{aligned}
+ G_{\max}&=\frac{T_*^2}{s^2}
+          +\frac{2z+\pi^2/2-P}{s}+O(1),\\
+ R_{\max}&=\frac{T_*^2}{Ps}
+       +1+\frac NP\left(z+\frac{\omega_*^2}{1-g_*}\right)
+                      -\frac{2T_*^2}{3}+O(s).
+ \end{aligned}
+\end{equation}
+The expansions converge near zero. The corresponding function
+in \eqref{eq:globalW} is
+\[
+        W(x)=\frac{z(1-g_*)+\omega_*^2}{T_*^2(1+g_*\sinh^2(ax))^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider any solutions with $s\downarrow0$. The free length
+$\ell\le s$ tends to zero. Since $U$ is convex on the contact,
+$1\le U\le\cosh(ax)$ and $0<U'/U\le a$ away from zero there,
+by comparison. Thus $M\le C$ and
+$\pi/4<\phi<\pi/2$ bounds $\omega_0$ above and away from zero.
+The phases give $T_*<J\ell<m\pi$ and $\ell k^2\le p$,
+so $V=O(\ell^2)$ throughout the contact by
+\eqref{eq:lowerquad}. In particular $s=\ell+O(\ell^2)$
+and $U\to\cosh(ax)$ in $C^1$ there. We have
+$k\ell\to0$ and $K=\ell k^2\to P$. The second phase gives
+$H=\ell J\to T_*$ and \eqref{eq:lowerorth} forces
+$\phi\to\pi/2$ since $J\to\infty$.
+Divide the normalization equation by $\ell$. The contact
+integrals tend to zero after this division, and the free
+terms give
+$g C^2=\kappa_*(1+g\sinh^2 a)/2$ in the limit by
+\eqref{eq:lowerfree}, with $\kappa_*=0$ or $1$ as in
+Theorem~\ref{th:globalzero}. Thus $g\to g_*$,
+$\omega_0\to\omega_*$ and $\eta\to a$.
+
+Use $\ell$ as parameter with unknowns $\eta,K,H,g,\omega_0$.
+The equations are analytic at the limiting values. In detail
+use the ground equation for $K$ from Theorem~\ref{th:globalzero},
+the odd phase in \eqref{eq:lowerphase}, the divided normalization,
+the contact length, and \eqref{eq:lowerorth} multiplied by
+$\ell^2$. At zero the first four determine successively
+$\eta=a$, $K=P$, $H=T_*$ and $g=g_*$ with nonzero diagonal
+derivatives. The last becomes $T_*^2\sin\phi\cos\phi=0$
+with $\phi=\omega_0 N$, determining $\omega_0$ simply.
+Thus all the solutions belong to one analytic branch, also
+in $s$ by $s=\ell+O(\ell^2)$. Existence is known. Finally
+$V=\ell^2 W+O(\ell^3)$ and
+$\rho+\omega\cot\phi=\kappa_* P/2+O(\ell)$.
+The expansion of $A,B$ in Theorem~\ref{th:globalzero}
+therefore applies with this $W$ and $T_*$. For the ratio
+$T_*^2(I+D)=(z+\omega_*^2/(1-g_*))N$ and for the gap
+$T_*^2I=z+\pi^2/4$, yielding \eqref{eq:lowerzero}.
+\end{proof}
+
+\begin{theorem}[A contact of positive limiting length]\label{th:lowerfull}
+For all sufficiently small $\delta>0$ the systems in
+Corollary~\ref{cor:lowerquad} again have just one solution
+each. Use the folded notation
+\[
+ T=m\pi,\qquad B_0=z+T^2,\qquad
+ \kappa_0=\begin{cases}z/B_0,&G,\\1,&R,\end{cases}
+ \qquad r_*^2=\frac{4z\kappa_0 T^2}{B_0-\kappa_0 z}.
+\]
+The limiting length $b_*$ is the unique root in
+$(\pi/(4T),\pi/(2T))$ of
+\begin{equation}\label{eq:lowerlimit}
+ \int_0^{b_*}\left(1+C_*\cosh(r_* x)\right)\cos(2Tx)\dd x=0,
+ \qquad C_*=\frac{(1-b_*)r_*}{\sinh(r_* b_*)}.
+\end{equation}
+In fact $b=b_*+O(\delta)$ and, uniformly on the contact,
+\[
+              1-V(x)=\delta(1+C_*\cosh(r_*x))+O(\delta^2).
+\]
+For $\ell_*=1-b_*$ put
+\[
+ D_*=\ell_*\left(\frac{2\ell_*^2}3-\frac{1}{2T^2}
+                       -\frac{\ell_*}T\cot(2T b_*)\right)>0 .
+\]
+The folded upper bounds are analytic at $\delta=0$ and satisfy
+\begin{equation}\label{eq:lowerfull}
+ \begin{aligned}
+ G_{\max}&=\frac{T^2}{1-\delta}
+               +\frac{z^2 D_*}{2}\delta^2+O(\delta^3),\\
+ R_{\max}&=\frac{B_0}{z}
+               +\frac{B_0 D_*}{2}\delta^2+O(\delta^3).
+ \end{aligned}
+\end{equation}
+Here $b_*$ and $D_*$ use the corresponding $\kappa_0$ in
+each line. In particular the gain over the constant density
+of the same mean is strictly quadratic in both cases.
+\end{theorem}
+
+\begin{proof}
+For any solutions with $\delta\downarrow0$ the levels tend
+to $z,B_0$ by $L^1$ convergence of the weights. In fact the
+ground and first variations of the double higher cluster give
+\begin{equation}\label{eq:lowerAB}
+ A=z+z\delta+O(\delta^2),\qquad B=B_0+B_0\delta+O(\delta^2),
+ \qquad \int_0^b(1-V)\cos(2Tx)\dd x=O(\delta^2).
+\end{equation}
+Indeed use the separate Neumann and Dirichlet levels of
+the reflected problem with limiting modes $\sqrt2\cos(Tx)$,
+$\sqrt2\sin(Tx)$. Their first-order difference must vanish
+up to $O(\delta^2)$ and their average gives the stated coefficient.
+The errors are uniform by form norm bounds as in
+Theorem~\ref{th:capupper}. The ground data are
+$U=1+O(\delta)$, $U'=O(\delta)$ by integration from zero.
+Thus $M^2=1+O(\delta)$ on the contact and $\omega_0$ is
+bounded by \eqref{eq:loweromega}. The lower angle bound keeps
+$b$ away from zero. The formula $V=V(0)(D_1(0)/D_1)^2$
+makes $V=1+O(\delta)$ uniformly there by averaging.
+Consequently $\omega_0=T+O(\delta)$ by \eqref{eq:lowerquad},
+$M^2=1+O(\delta)$ also on the free part by
+\eqref{eq:lowerfree}, and $g=\kappa_0+O(\delta)$ by
+normalization. All limiting lengths lie in
+$[\pi/(4T),\pi/(2T)]$.
+
+Use the spatial system on the contact with $U(0)=1$, $U'(0)=0$,
+\[
+ U''=(z-AV)U,\quad
+ V=V(0)\left(\frac{B-gA}{B-gA+g(B-A)(U^2-1)}\right)^2,
+ \quad \omega_0^2=V(0)(B-gA)-z(1-g).
+\]
+The five variables are
+\[
+         \frac{A-z}{\delta},\quad
+         \frac{B-B_0}{\delta},\quad
+         C=\frac{1-V(0)}{\delta}-1,\quad b,\quad g .
+\]
+Propagate the modes at these trial parameters, starting the
+two higher modes at $(1,0)$ and $(0,\omega_0)$ in value and
+slope respectively. The equations are the three terminal
+conditions (Neumann for the first two modes and Dirichlet
+for the third), the mass and the normalization using $M^2$
+equal to the sum of the two higher squares. After division of
+the three terminal residuals and the mass residual by $\delta$
+the system is analytic at zero since these residuals vanish
+identically there. The first-order terminal equations follow
+by testing the differentiated equations against the three
+limiting modes. Up to invertible row operations together with
+the mass equation they give the first two variables $z,B_0$,
+and the cosine moment in \eqref{eq:lowerAB} divided by $\delta$
+at zero. The normalization gives $g=\kappa_0$ independently.
+
+With these three variables fixed at their limiting values put
+$U=1+\delta U_1+O(\delta^2)$, $1-V=\delta W+O(\delta^2)$
+on the contact. At first order
+\[
+ W=1+C+(r_*^2/z)U_1,\qquad U_1''=z(W-1),\qquad
+                   U_1(0)=U_1'(0)=0 .
+\]
+Hence $W=1+C\cosh(r_*x)$. The mass equation determines
+$C=(1-b)r_*/\sinh(r_* b)$ simply. The cosine moment becomes
+\eqref{eq:lowerlimit}. Its left side is positive at $\pi/(4T)$
+and negative at $\pi/(2T)$ since the increasing part gives
+greater weight to the negative half wave. Its derivative
+in $b$ with $C$ determined by the mass is
+\[
+ (1+C\cosh(r_* b))\left(\cos(2Tb)-
+ \frac{\int_0^b\cosh(r_* x)\cos(2Tx)\dd x}
+      {\int_0^b\cosh(r_* x)\dd x}\right)<0 .
+\]
+All solutions therefore approach the same nonsingular root.
+The implicit function theorem and existence give the unique
+analytic branch in these variables. The original coordinate
+$\eta$ is determined by $U(b)=\cosh\eta$ with $\eta>0$.
+
+For the coefficients let $M^2=1+\delta Y_1+O(\delta^2)$ on
+the entire folded interval. On the limiting contact
+$Y_1=2\kappa_0 U_1$. On the free interval, in distance $t$
+from $b_*$, we have
+\begin{align*}
+ U_1(b_*+t)-U_1(b_*)&=z(\ell_* t-t^2/2),\\
+ Y_1(b_*+t)-Y_1(b_*)&=\frac{\kappa_0 z\ell_*}{T}
+      \left(\sin(2Tt)+\cot(2Tb_*)(1-\cos(2Tt))\right).
+\end{align*}
+The second line follows from \eqref{eq:lowerfree},
+$Y_1'(b_*)=2\kappa_0 z\ell_*$ and $Y_1'(1)=0$.
+At moving endpoints these formulas give the same first
+variations since the unperturbed profiles are constant.
+Integration gives
+$\int_0^1(2\kappa_0 U_1-Y_1)=\kappa_0 zD_*$.
+By \eqref{eq:lowerAB}, $\kappa=\kappa_0+O(\delta^2)$.
+Thus after normalization
+\[
+ d=1-\kappa_0+\delta(1-\kappa_0+\kappa_0 zD_*)+O(\delta^2).
+\]
+The slope formula \eqref{eq:globalslope} holds along this
+curve, since the higher level stays double and the trace
+against its chosen matrix gives the common derivative.
+It yields \eqref{eq:lowerfull} by integration.
+Finally $T\ell_*>\pi/2$ and $\cot(2Tb_*)<0$ prove $D_*>0$.
+\end{proof}
+
+\subsection{Curvature for a double higher level}\label{sec:doublecurve}
+
+For the folded system write $u=U/(\int VU^2)^{1/2}$.
+Normalize the even and odd higher components $f_1,f_2$ by
+a \emph{common} factor so that
+$\int V(f_1^2+f_2^2)=1$. Write $X=u^2$, $Y=f_1^2+f_2^2$,
+$\theta=\kappa X/Y$. Both components are positive in the
+interior of the contact, by \eqref{eq:lowerangle}. Let $B_1,B_2$
+denote their separate Neumann and Dirichlet levels in the
+folded problem and $\sigma_i=\int V f_i^2$.
+Consider signed variations $h$ supported on $[0,b]$ satisfying
+\begin{equation}\label{eq:doubletangent}
+ \int\dd h=0,\qquad \int u^2\dd h=n,\qquad
+              \int f_i^2\dd h=\kappa n\sigma_i \quad(i=1,2).
+\end{equation}
+They preserve the equality of the two higher levels to first
+order. All second derivatives below are in the fixed direction
+$h$, with $c$ and $\sigma_i$ frozen.
+
+We begin with the free interval. Denote its length by $\ell$.
+For a varying energy $E$ set
+\[
+ \begin{gathered}
+ P(E)=\sqrt{E-z}\tan(\ell\sqrt{E-z}),\qquad
+ Q(E)=-\sqrt{E-z}\cot(\ell\sqrt{E-z}),\\
+ S(E)=\frac{f_1(b)^2 P(E)+f_2(b)^2 Q(E)}{Y_b}.
+ \end{gathered}
+\]
+The coefficients in $S$ are fixed. With $p,\rho,\omega$
+the interface data in Corollary~\ref{cor:lowerquad}, put
+\[
+ \begin{gathered}
+ \theta=\theta_b=\rho/p,\quad R=p\ell,\quad
+ x=k\ell,\quad y=J\ell,\quad v=\omega/J,\\
+ f=P'(A)/\ell,\quad e=S'(B)/\ell,\quad F=f-1,\quad
+ D=1-e,\quad \Delta=f-\kappa e .
+ \end{gathered}
+\]
+In the next lemma $\theta$ is the terminal value. We have
+$0<x<\pi/2$, $(m-1/2)\pi<y<m\pi$ and $0<v<1$.
+
+\begin{lemma}[Free interval estimate]\label{lem:doublefree}
+Put $t=A/B$ and $W(\theta)=1/(1-\theta)+2/\theta$.
+At every solution of the folded system $\Delta>0$ and
+\begin{equation}\label{eq:doublefree}
+ W(\theta)\Delta^2+\frac{\kappa^2}{\theta}\frac{R S''(B)}{\ell^3}
+                   > t\frac{R P''(A)}{\ell^3}.
+\end{equation}
+For the gap we will also need the following quantitative
+version. With $W_2(\theta)=1/(1-\theta)+4/\theta$, the left
+side of \eqref{eq:doublefree} minus the right side exceeds
+\begin{equation}\label{eq:doublesurplus}
+        (1-t)\left((1-t)e^2 W(\theta)
+                        +\frac{17}{30}R W_2(\theta)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The formulas \eqref{eq:globalPder} also hold for $Q$.
+For the ground slope they give
+\begin{equation}\label{eq:doubleF}
+ 1+2F=\frac{R(1+R)}{x^2},\qquad
+ F>\frac{R(4+R)}6,\qquad
+         \frac{R P''(A)}{\ell^3}<F(1+2F).
+\end{equation}
+Indeed $1-x\cot x>x^2/3$ follows by differentiating
+$(1-x^2/3)\sin x-x\cos x$ and using $\sin x>x\cos x$.
+This gives the middle inequality. For the last use
+$R P''(A)/\ell^3=(1+2F)(R f-F/2)/(1+R)$.
+
+The two higher logarithmic slopes $P(B),Q(B)$, with weights
+$f_i(b)^2/Y_b$, have mean $\rho$ and variance $\omega^2$
+by the angular decomposition. Set
+$\tau=-1-\ell(P(B)+Q(B))=2y\cot(2y)-1$.
+Averaging \eqref{eq:globalPder} yields
+\begin{equation}\label{eq:doubleD}
+ \begin{aligned}
+ D&=\frac{\theta R\tau}{2y^2}
+    =\frac12\left(1-v^2-\frac{\theta R(1+\theta R)}{y^2}\right),\\
+ \frac{R S''(B)}{\ell^3}
+    &=\frac{R(D+2\theta R e)}{2y^2}-\frac{v^2 D}{\theta}.
+ \end{aligned}
+\end{equation}
+For the second identity the covariance of the two slopes
+with their energy derivatives is
+$-\omega^2\tau/(2J^2)$ by subtracting the two formulas
+for the first derivatives. Also $e>0$ from the free integrals.
+
+If $D\ge0$ then $e\le1<f$, $\Delta\ge F+D$ and
+$\theta\ge\kappa e/f$. To see the last assertion, on the
+contact $Y/Y_b\ge X/X_b$ by $Y=d+\kappa X$. Dividing
+the two unit normalizations by $Y_b,X_b$ gives
+\[
+ \theta=\kappa\frac{\ell e+\int_0^b VY/Y_b}
+                       {\ell f+\int_0^b VX/X_b}\ge\kappa e/f .
+\]
+Thus $\Delta/(1-\theta)\ge f$. Since $v^2\le1-2D\le e^2$,
+the difference in \eqref{eq:doublefree} is bounded below
+by the positive expression
+\[
+ (F+D)f+2(F+D)^2-D f^2-F(1+2F)
+      =(1-D)F^2+3FD+2D^2 .
+\]
+
+Suppose now $D=-u<0$. Then $\tau<0$ forces $y^2>5$.
+This is immediate for $m>1$. On $(\pi,2\pi)$ the function
+$x\cot x$ is decreasing, and
+$2\sqrt5\cot(2\sqrt5)>1$ since
+$3\pi/2-2\sqrt5>1/(2\sqrt5)$ and $\tan h>h$ for
+$0<h<\pi/2$. Set $C=R(1+R)/(2y^2 F)$. By \eqref{eq:doubleF},
+\[
+ 0<u< C\theta F,\quad C<\frac{3(1+R)}{5(4+R)},\quad C<\frac12.
+\]
+For the last inequality,
+$y^2 C=x^2+x^2/(2F)<x^2+3x\cot x/4<\pi^2/4$.
+Indeed $x\cot x\le(\pi/2)(\pi/2-x)$ by
+$\sin x\ge2x/\pi$. In particular $\Delta\ge F-u>0$.
+Also $2\theta R e-u>0$, directly for $\theta R\ge1/2$,
+and otherwise from $u<\theta R(1+\theta R)/(2y^2)$.
+
+Here $e=1+u<f$, so again $\theta\ge\kappa e/f$ and
+$\Delta/(1-\theta)\ge f$. Set $Z=F-u$, so
+$\Delta=Z+(1-\kappa)e$. For $F\le1/2$ the bound on $C$
+gives $C<3/14$. The left side of \eqref{eq:doublefree} is
+at least
+\[
+        Z f+2Z^2+u v^2.
+\]
+Indeed \eqref{eq:doubleD} supplies at least $\kappa^2 u v^2$
+and the mixed term $4Z(1-\kappa)e$ supplies the balance
+since $Z>u$. Using $v^2\ge1+2u-2CF$, the excess of this
+last display over $F(1+2F)$ is at least
+\[
+ F^2-(5+2C)Fu+4u^2\ge F^2(1-5C+2C^2)>0 .
+\]
+
+For the remaining ranges even $W(\theta)Z^2$ suffices.
+Use the following bounds $C\le c$,
+$W(\theta)(1-c\theta)^2>K$:
+\[
+\begin{array}{c|ccc}
+ F&(1/2,1]&(1,2]&(2,\infty)\\ \hline
+ c&13/50&3/10&1/2\\
+ K&4&3&5/2
+\end{array}
+\]
+The first line follows from $R<\sqrt{4+6F}-2$ and the
+two bounds for $C$. For the second, subtract
+$c^2(1-\theta)(\theta-3/4)^2$ from
+$(2-\theta)(1-c\theta)^2-K\theta(1-\theta)$.
+In all three columns the result is a quadratic with positive
+leading coefficient and negative discriminant. Thus
+$W(\theta)Z^2>K F^2\ge F(1+2F)$, completing the proof.
+
+For \eqref{eq:doublesurplus} let $Z=f-e$ throughout and
+$\kappa=t$. Since $\Delta/(1-\theta)\ge f$,
+\begin{equation}\label{eq:doublekeep}
+ W\Delta^2\ge Z f+2Z^2
+        +(1-t)\big((1-t)e^2 W+e Z W_2\big).
+\end{equation}
+Indeed keep $Z\Delta/(1-\theta)$ for the first term and
+expand the rest. If $D\ge0$, the first two terms suffice in
+the preceding proof. If $D=-u<0$ and $F\le1/2$, the possible
+loss $(1-t^2)uv^2$ is covered by $(1-t)F(1+2F)$ in the ground
+comparison since $2u<F$. If $D<0$ and $F>1/2$, the same
+estimate \eqref{eq:doublekeep} with $W Z^2$ in place of the
+first two terms follows by direct expansion. It remains to
+check $eZ\ge17R/30$. For $0\le D<1/2$,
+\[
+ eZ=(1-D)(F+D)\ge\min(F,F/2+1/4)>3R/5
+\]
+by \eqref{eq:doubleF} and $R^2/12+1/4\ge R/\sqrt{12}$.
+For $D=-u<0$,
+$eZ\ge F-u>R(4+R)/6-R(1+R)/10\ge17R/30$.
+\end{proof}
+
+\begin{lemma}[Cost of the ground primitive]\label{lem:doublecost}
+On the contact set
+$C(x)=X(x)^{-1}\int_0^x VX$.
+In the free notation of Lemma~\ref{lem:doublefree},
+\begin{equation}\label{eq:doublecost}
+ \frac{2t p}{\ell^2}\int_0^b \frac{X}{X_b}C(x)^2\dd x
+    <(1-t)e^2 W(\theta)+\frac{17}{30}R W_2(\theta).
+\end{equation}
+Here $p,\theta$ denote the two interface data.
+\end{lemma}
+
+\begin{proof}
+Write $\mu=z/A<1$, $h=\sqrt{z(1-t)}$ and $D_0=y^2-x^2$,
+so $h\ell=\sqrt{\mu t D_0}$. In this proof use $s$ for
+the contact coordinate $h$ times distance from the center,
+with right end $s_b$. Restore $\xi$ of \eqref{eq:lowerquad},
+so $U=\cosh\xi$. Put $\theta(s)=gU^2/M^2$.
+The key bound is the following inequality between length
+elements:
+\begin{equation}\label{eq:doublelength}
+ \dd s\le \dd\xi+\dd\sigma,\qquad
+ \dd\sigma=\frac{\nu}{M^2}\dd s,\qquad
+ \sigma(s_b)=\sqrt{\nu t}\,\phi<\frac{\pi}{2}\sqrt t ,
+\end{equation}
+where $\sigma(0)=0$. Indeed by \eqref{eq:lowerquad},
+$\dd\xi/\dd s=\sqrt{(1-\nu/M^2)/(1-t\theta(s))}
+\ge1-\nu/M^2$, and $\nu h/\omega_0=\sqrt{\nu t}$.
+Moreover
+\[
+ j(\xi)=\int_0^\xi\frac{\cosh^2 u}{\cosh^2\xi}\dd u
+       =\tfrac12(\tanh\xi+\xi\sech^2\xi)\le c_0=5/8 .
+\]
+Its maximum is $\xi/2$ at $\xi\tanh\xi=1$, where
+$\xi<5/4$ since $\exp(5/2)>9$.
+Thus $h C\le\mu(c_0+\sigma)$ by $V\le\mu$,
+\eqref{eq:doublelength} and monotonicity of $U$. A second
+application of \eqref{eq:doublelength} gives
+\[
+ h^3\int_0^b(X/X_b)C^2\dd x\le\mu^2 K(\sqrt t),\qquad
+ K(v)=c_0(c_0+\pi v/2)^2+
+                  \frac{(c_0+\pi v/2)^3-c_0^3}{3}.
+\]
+Indeed the $\dd\xi$ term uses $j(\eta)\le c_0$ and the other
+term uses $X/X_b\le1$. The convex polynomial $K$ satisfies
+$K(0)<1/4$, $K(1)<13/2$ by $\pi<22/7$.
+Also $p/h\le1/\sqrt{1-\theta}$ by the derivative of $\xi$.
+Hence the left side of \eqref{eq:doublecost} is at most
+\begin{equation}\label{eq:doublecost2}
+ \frac{2 R\sqrt\mu\,K(\sqrt t)}{\sqrt t\,D_0^{3/2}}
+       \le\frac{13R}{D_0^{3/2}}+
+                      \frac{1-t}{2D_0\sqrt{1-\theta}} .
+\end{equation}
+For the term with $K(0)$ use
+$R\le\sqrt{tD_0}/\sqrt{1-\theta}$.
+
+We finish by proving
+\[
+ W_2(\theta) D_0^{3/2}>23,\qquad
+ W(\theta) D_0\sqrt{1-\theta}>2 .
+\]
+For $y\ge\sqrt5$ we have $D_0>5/2$. Otherwise $m=1$
+and $\theta R<-y\cot y\le y^2-\pi^2/4$ by the odd phase.
+For the last inequality use $\cos(y-\pi/2)>3/4$ and
+$y/(y+\pi/2)<3/4$. Also
+$\pi^2/4-x^2\ge(\pi^2/2)/(R+2)$ since
+$(\pi^2/4-x^2)\sin x-2x\cos x\ge0$. This function vanishes
+at $0,\pi/2$ and its derivative changes sign just once from
+positive to negative. We obtain
+\[
+ D_0\ge\frac{\pi^2/2}{R+2}+\theta R
+     \ge \sqrt2\pi\sqrt\theta-2\theta .
+\]
+For $\theta\le1/2$ this gives $D_0>(29/10)\sqrt\theta$,
+so $W_2 D_0^{3/2}>4(29/10)^{3/2}2^{1/4}>23$.
+For $\theta\ge1/2$ the lower bound increases and is above
+two, so use $W_2\ge9$. The second claimed estimate follows
+in both cases from $W=(2-\theta)/(\theta(1-\theta))$.
+Since $e=(1+v^2+\theta R(1+\theta R)/y^2)/2>1/2$
+and $13/23<17/30$, \eqref{eq:doublecost2} proves the lemma.
+\end{proof}
+
+\begin{theorem}[Global uniqueness at the lower periodic member]
+\label{th:doubleunique}
+Each system in Corollary~\ref{cor:lowerquad}
+has a unique solution for every $a>0$, $0<s<1$. The maximizing
+profile on the circle is unique up to rotation. Both sharp
+values are real analytic in $(a,s)$, with strictly negative
+derivatives in $s$.
+\end{theorem}
+
+\begin{proof}
+We first give the curvature argument in a form which exhibits
+the additional integral for the gap. Return to spatial notation
+$p=u'/u$, $\rho=Y'/(2Y)$, $\theta=\kappa X/Y$ and $w=p-\rho$.
+On the contact $p'>0$. Indeed $p'(0)=z-AV(0)>0$ and
+$(X p')'=-A X V'\ge0$. Thus
+\begin{equation}\label{eq:doublelog}
+ w=(1-\theta)p,\quad \theta'=2w\theta,\quad
+                   w'+2\rho w=(1-\theta)p'>0 .
+\end{equation}
+At the free interface the quantities in Lemma~\ref{lem:doublefree}
+now carry subscript $b$ as needed.
+
+Let $h$ satisfy \eqref{eq:doubletangent}. The separate levels
+satisfy \eqref{eq:globalsecond}, with $P$ replaced by $Q$
+for the Dirichlet level. In the odd mode equation the integral
+starts at zero with the odd solution vanishing simply. The
+primitive is $O(x^2)$ for a finite measure, and the term
+$v(x)^2 f_2'(x)/f_2(x)$ in the transformation tends to zero
+since the mode derivative $v$ has zero value and bounded slope.
+Use the two primitives
+\[
+ \xi=\frac{\int_{[0,x]}Y(\dd h-\kappa n V\dd x)}Y,\quad
+ \zeta=\frac{\int_{[0,x]}X(\dd h-\kappa n V\dd x)}X,\qquad
+ C(x)=\frac{\int_0^x XV}{X(x)} .
+\]
+The actual ground primitive in \eqref{eq:globalsecond} is
+$\zeta-(1-\kappa)n C$. By Cauchy--Schwarz the weighted
+higher contact terms together dominate $\int_0^b Y\xi^2$.
+For $\kappa=1$ the ground primitive is unchanged and we
+increase its coefficient in the subtracted integral from $t$
+to one. For
+$\kappa=t$, convexity of the square gives
+\[
+ t(\zeta-(1-t)n C)^2\le\zeta^2+t(1-t)n^2 C^2 .
+\]
+Consequently, with all the following integrals over $[0,b]$,
+\begin{align}
+ \frac{c A''[h,h]-\sum_i\sigma_i B_i''[h,h]}{2B^2}
+ \ \ge\ &
+ \int(Y\xi^2-\kappa X\zeta^2)
+   +\kappa(1-\kappa)n^2\left(\frac1B-t\int X C^2\right)\nonumber\\
+ &+\frac{n^2}2\left(\kappa^2 Y_b S''(B)-\kappa t X_b P''(A)\right).
+                                                        \label{eq:doubleH}
+\end{align}
+
+Put $K=X(\xi-\zeta)$, $M_X=\int VX/X_b$ and
+$H=\ell\Delta+(1-\kappa)M_X$. Then
+\[
+ K'=2wX\xi,\qquad K(0)=0,\quad K(b)=-n X_b H.
+\]
+The last identity uses the full primitive at the interface
+and the free masses. Even for atoms, $K$ is absolutely continuous
+and $K=O(x^2)$ as $x\downarrow0$, since $\xi$ is bounded and
+$w$ vanishes simply. By \eqref{eq:doublelog} the same integration
+by parts as in \eqref{eq:globalparts} gives
+\[
+ \int X(\xi^2-\zeta^2)=\frac{K(b)^2}{2w_b X_b}
+       +\int\frac{(1-\theta)p'}{2w^2 X}K^2 .
+\]
+Use $X/X_b=\theta(1-\theta_b)/
+(\theta_b(1-\theta))$ and $p\le p_b$ to sharpen
+\eqref{eq:globalSchwarz} to
+\[
+ \int\frac{4w^2X^2}{Y-\kappa X}
+  =\frac2\kappa\int Xp\,\theta'
+  \le \frac{X_b p_b}{\kappa}\theta_b .
+\]
+
+Indeed $X/X_b\le\theta/\theta_b$ on the contact.
+Cauchy--Schwarz and the formula for $K(b)$ give
+\begin{equation}\label{eq:doubleI}
+ \int(Y\xi^2-\kappa X\zeta^2)
+       \ge\frac{\kappa X_b n^2}{2p_b} W(\theta_b) H^2 .
+\end{equation}
+If $n=0$, equality here forces $\xi=0$ almost everywhere,
+hence $h=0$ by the primitive formula and the zero total mass.
+For $\kappa=1$ the extra term in \eqref{eq:doubleH} vanishes
+and $H=\ell\Delta$. When $n\ne0$, divide the right side of
+\eqref{eq:doubleH} by $\kappa X_b n^2\ell^2/(2p_b)$.
+For the gap $\kappa=t$, use $H\ge\ell\Delta$ and drop the
+positive term involving $1/B$. The remaining negative term
+from the ground primitive after this division has magnitude
+\[
+       (1-t)\frac{2t p_b}{\ell^2}\int (X/X_b) C^2 .
+\]
+It is strictly smaller than \eqref{eq:doublesurplus} by
+Lemma~\ref{lem:doublecost}. Thus Lemma~\ref{lem:doublefree}
+in both cases gives
+\begin{equation}\label{eq:doubleneg}
+          \sum_i \sigma_i B_i''[h,h]-cA''[h,h]<0
+                           \qquad (h\ne0).
+\end{equation}
+
+To prove nonsingularity of the matching equations, use a
+kernel vector as in Theorem~\ref{th:globalunique}. The two
+higher conditions are equivalent to the terminal odd value
+and even derivative, also to first order. Indeed the odd phase
+is simple as a function of the free angle and the conserved
+pairing in \eqref{eq:lowerorth} has a nonzero coefficient of
+the terminal even derivative when the terminal odd value is
+zero. The derivative of the family of trial weights is a
+measure $h$ supported on the contact, including the moving
+boundary. The three spectral derivatives are the derivatives
+of the trial levels since the terminal residuals vanish to
+first order. The two higher derivatives agree, and averaging
+with $\sigma_i$ gives the moment equations
+\eqref{eq:doubletangent} since $Y-\kappa X$ is constant on
+the contact.
+
+Normalize each higher mode separately, writing
+$e_i=f_i/\sqrt{\sigma_i}$. Along the trial family also let
+$\sigma_i$ vary according to the common normalization.
+As in Theorem~\ref{th:globalunique}, the derivative of
+$B\sum_i\sigma_i e_i^2-c A X$ is constant on the contact
+by the moment equation, with $c$ held fixed since the ratio
+derivative vanishes. On testing this derivative against $h$,
+the terms with $\dot\sigma_i$ cancel because the two
+$\int e_i^2\dd h$ agree and $\sum_i\dot\sigma_i=0$.
+Consequently the left side of \eqref{eq:doubleneg} vanishes.
+This forces $h=0$. The jump gives $\dot b=0$, and the
+spectral derivatives give $\dot A=\dot B=0$. To see that
+all parameter derivatives vanish, note that the ground initial
+value solution has zero derivative in the parameter direction.
+In $V=V(0)(1+\gamma(U^2-1))^{-2}$ the two coefficients
+$V(0)$ and $\gamma=g(B-A)/(B-gA)$ are then fixed to first
+order since $U$ is nonconstant. Thus $\dot g=0$ and
+\eqref{eq:lowerquad} gives $\dot\omega_0=0$. Finally
+$U(b)=\cosh\eta$ gives $\dot\eta=0$.
+
+The solutions above compact subintervals of $0<s<1$ form a
+compact set. As before, finite limiting levels $z<A<B$ follow
+from the mean, the cap and separated oscillation. The free
+phase bounds $\ell$ away from zero and $b\ge1-s$. The
+normalizations keep $g$ away from zero and the angular
+inequality keeps $\omega_0$ away from zero. At a limiting
+solution with $\nu=1$ the spatial contact equation would
+give $U=1$ throughout by uniqueness, contradicting the ground
+phase. If $g=1$ in the limit then $M=U$ on the contact,
+so normalization requires $f=\kappa e$ on the free interval.
+This is impossible since $f>e$ in the proof of
+Lemma~\ref{lem:doublefree}. The argument for $f>e$ uses only
+$0<\theta_b\le1$, $v<1$ and the free phases and hence holds
+also at this limit. For clarity, the phase cannot approach
+its open endpoints in \eqref{eq:lowerangle}, by
+\eqref{eq:lowerorth} with $\rho,\omega>0$ and $\omega<J$.
+Finally $\eta$ is bounded by $U\le\cosh a$ and cannot approach
+zero by the ground phase. These limiting arguments use the
+spatial initial value equations, which remain regular also
+at $\nu=1$ and $g=1$.
+
+Thus the number of solutions is locally constant. By
+Theorem~\ref{th:lowerzero} it is one. Analyticity follows
+by the implicit function theorem. The derivatives in $s$ are
+$-Bd$ and $-(B/A)d$ as in Theorem~\ref{th:lowerfull}.
+Here $d>0$ since $g<1$. For the original, unfolded levels
+the gap derivative includes the additional factor four.
+\end{proof}
+
+\begin{corollary}\label{cor:doubleinverse}
+Corollary~\ref{cor:globalinverse} extends to the lower periodic
+member. Use the folded parameters, divide the gap target by
+four and replace the two limiting expansions by
+\eqref{eq:lowerzero}. In detail, in folded units the targets
+are $H>T^2/s_0$ or $H>1+T^2/z$, respectively, and with
+$L_* = 1+(N/P)(z+\omega_*^2/(1-g_*))-2T_*^2/3$ using
+the ratio constants,
+\[
+ r_H=\begin{cases}
+ (s_0^2 H-s_0(2z+\pi^2/2-P))/T_*^2+O(H^{-1}),&\text{gap},\\
+ s_0 P(H-L_*)/T_*^2+O(H^{-1}),&\text{ratio}.
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Use the same derivative calculation with $F=Y-\kappa X$,
+which is nonconstant, and the two slopes just proved.
 \end{proof}
 
 \section{Attractive additive potentials and positive weight floors}\label{sec:add}
@@ -13691,6 +14831,77 @@ difference agreed with \eqref{eq:globalslope} to relative
 error below $10^{-9}$. These floating point comparisons
 test the formulas independently of the proof of uniqueness.
 
+The solver \texttt{numerics/double\_upper.py} for
+Corollary~\ref{cor:lowerquad} uses the change of variables
+\[
+                 \sinh\xi=\sqrt{(1-\nu)/(g+1-\nu)}\sinh x .
+\]
+It uses the first three logarithmic coordinates of the
+preceding calculation and the logarithms of $(1-\nu)/\nu$
+and the upper limit in $x$. It integrates with $96$ Gauss
+nodes and checks with $160$. In the folded units take
+\[
+\begin{split}
+ \mathcal S=\{&(0.25,1),(0.5,1),(1,1),(1,2),(2,1),(3,1),(4,2)\},\\
+ (a,m)\in\mathcal S\cup\{&(0.05,1),(5,1),(8,1),(10,1),(10,3),
+        (10,10),\\
+        &(20,1),(30,3),(50,1),(100,2)\}.
+\end{split}
+\]
+At $20$ means from $0.001$ to $0.999$ for both objectives,
+the largest scaled residual of the $680$ systems was below
+$5\cdot10^{-12}$. In the original circle units with
+$a=1/2,n=2$ and unit cap the results are
+\[
+\begin{array}{c|rr|rr}
+ s&G_{\max}& b_G&R_{\max}& b_R\\ \hline
+ 0.1&1196.094424&0.909246&486.071343&0.909153\\
+ 0.5&88.910923&0.667285&179.232133&0.666367\\
+ 0.9&43.988237&0.526464&159.366797&0.524998
+\end{array}
+\]
+Here $b$ is also the contact length on the full circle.
+For $\mathcal S$ the errors in the first corrections of
+\eqref{eq:lowerzero} and \eqref{eq:lowerfull} are tested
+along with the endpoint densities or limiting length.
+Reducing the distance to each endpoint from $10^{-3}$ to
+$10^{-4}$ reduced the combined normalized error in each test
+by a factor greater than seven.
+
+For $\mathcal S$ and $s=0.1,0.3,0.5,0.7,0.9$, integration
+in physical distance propagates the three modes and their
+variations. Use the same density $2x/b^2$ as above and
+choose the two endpoint atoms to give zero total mass and
+equal first variations of $B_1,B_2$. For the even higher
+mode, which may be very small at $b$, the primitive
+integral uses subintervals graded on the scale
+$|f_1(b)/f_1'(b)|$. All $70$ weighted curvatures had the
+strict sign in \eqref{eq:doubleneg}. The second derivatives
+from the primitive and from the terminal conditions agreed
+within $2\cdot10^{-11}$ after division by one plus the
+absolute predicted value. The relative slope error from
+the five-point difference was below $4\cdot10^{-10}$.
+
+Finally tile four reflected halves and use
+\eqref{eq:lowershift} on the first two. At the double
+eigenvalue the transfer matrix is the identity with zero
+first variation. Left multiplication of its second Taylor
+coefficient by the negative inverse energy derivative gives
+the matrix of second-order eigenvalue shifts. Subtract the
+ground shift times $cI$. Test its trace against the two
+normalized mode masses. To cancel the splitting we also
+compute the first matrices for two corrections. With $r$
+the transformed contact coordinate divided by its upper
+limit, they have densities $30r^2(1-r)^2$ times $2r-1$
+or $1$ against $\dd r$, on the two contact halves in the
+shifted pair. Reflect the first evenly and the second oddly.
+Solve for zero off-diagonal entry and equal diagonal entries.
+For $\mathcal S$ and $s=0.3,0.5,0.7$ all $42$ corrected
+matrices were within $7\cdot10^{-9}$ of the identity in
+maximum entry norm after division by \eqref{eq:lowergain}.
+These checks concern the formulas and give no certification
+of global uniqueness.
+
 For Theorem~\ref{th:capupper}, \texttt{numerics/high\_max.py}
 checks \eqref{eq:highA} and the second-order upper-level
 coefficient using transfer matrices for short saturated intervals
@@ -13894,6 +15105,13 @@ zero mean. Namespace \texttt{ForwardBounds} proves the four
 Lipschitz estimates of Proposition~\ref{prop:forwardgrid} from
 the reciprocal level errors, including the origin in the first row.
 
+For Corollary~\ref{cor:meanwindow}, \texttt{MeanWindow}
+checks the radial comparison in a real normed space,
+the estimate for the maximum from a Lipschitz bound, strict
+order given a mean preserving improvement, the constant lower
+bound when realized and filling the interior from continuous
+endpoints. These lemmas use unit mean after scaling.
+
 For Theorem~\ref{th:open}, namespace \texttt{Contrast} formalizes
 the continuous conservation law, the auxiliary product equation,
 constancy of $\Omega^2$, \eqref{eq:intertwine} and vanishing of
@@ -14053,6 +15271,29 @@ and nonzero primitive. Inputs include the primitive identities
 and boundary terms, the integrations by parts and the spectral
 derivative formulas. The Jacobian argument, continuation and
 the small-mean expansion are on paper.
+
+At the lower periodic member, \texttt{DoubleAngle} defines
+\eqref{eq:angularmeasure} including its two point terms.
+It verifies nonvanishing, all three quadratic moments,
+the interior velocity equations, both endpoint values and
+derivatives, the pairing and \eqref{eq:lowerangle} from
+the energy test and free orthogonality.
+For Lemma~\ref{lem:doublefree}, \texttt{DoubleFree} and
+\texttt{DoublePhase} prove \eqref{eq:doubleF}, the three
+polynomial estimates, \eqref{eq:doublekeep} and the free
+comparison with \eqref{eq:doublesurplus} from the phase,
+derivative and normalization identities.
+For Lemma~\ref{lem:doublecost}, \texttt{DoubleCost} proves
+the hyperbolic bound, the two integral comparisons after
+rescaling, the polynomial and geometric estimates and the
+final absorption. Inputs include the length and slope bounds.
+The namespace \texttt{DoubleUpper} checks the two square
+estimates, the derivative used in integration by parts, the
+sharpened dual integral inequality and strict curvature given
+\eqref{eq:doubleH}, the boundary estimates and the nonzero
+primitive test. The spectral reduction and construction of
+the second-order correction, weak equations, continuation,
+and the limiting expansions remain analytic arguments.
 
 For Theorems~\ref{th:capupper}--\ref{th:highseven},
 \texttt{HighMean} proves the two identities in

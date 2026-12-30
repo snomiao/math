@@ -53,6 +53,7 @@ numerical: floor-check
 	$(PYTHON) numerics/cap_branch.py
 	$(PYTHON) numerics/full_mean.py
 	$(PYTHON) numerics/upper.py
+	$(PYTHON) numerics/double_upper.py
 	$(PYTHON) numerics/high_max.py
 	$(PYTHON) numerics/pole.py
 	$(PYTHON) numerics/small.py

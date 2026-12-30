@@ -16,6 +16,7 @@ releases. All build targets run without a graphical session.
 | Linear algebra, integration and high precision | NumPy 2.6.0, SciPy 1.18.1, mpmath 1.3.0 | `numerics/requirements.txt` |
 | Manuscript | [Tectonic](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) 0.17.0 | Standard LaTeX with TikZ |
 | Build orchestration | Make | Optional |
+| Formatting new Python checks | Ruff 0.17.8 | Optional, run with `uvx --from 'ruff==0.17.8' ruff` |
 
 ## Install
 
@@ -83,6 +84,7 @@ build/floor
 .venv/bin/python numerics/cap_branch.py
 .venv/bin/python numerics/full_mean.py
 .venv/bin/python numerics/upper.py
+.venv/bin/python numerics/double_upper.py
 .venv/bin/python numerics/high_max.py
 .venv/bin/python numerics/pole.py
 .venv/bin/python numerics/small.py
@@ -124,6 +126,7 @@ from the repository root with the same virtual environment.
 | `cap_branch.py` | Direct propagation on 60 profiles, two threshold formulas, the second correction and Neumann index scaling |
 | `full_mean.py` | Three transitions at high mean, the seventh-order gain and asymmetric mass and shape changes on the interval and circle |
 | `upper.py` | Neumann phase equations at positive mean, derivatives at moving boundaries, transfer tests with cut atoms and small-mean corrections |
+| `double_upper.py` | Five matching equations for the lower periodic member, three spatial modes, split integration at near zeros and tests of the two endpoint expansions |
 | `high_max.py` | Selection of one site, matched maximizing profiles, periodic reflection and comparison with the optimal constant endpoint interval |
 | `pole.py` | Finite-exponent half-line profiles at nine exponents, with two truncations and a check of the scaling identity |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
