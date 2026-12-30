@@ -352,6 +352,48 @@ is linear in $\delta$. For the coupled ends the formulas distinguish
 the two members of a pair and account for the interaction between
 frequencies when one divides the other.
 
+## Neumann gaps and ratios for attractive potentials
+
+For $-u''-(\alpha+v)u=\eta u$, take $v\ge0$ and $\int v\le M$.
+The [introduction of Li and Ao](https://www.sciencedirect.com/science/article/abs/pii/S0022039626003852)
+formulates the comparison of $\eta_1$ with $\eta_{2k}$ at
+$M=h-\alpha$. The manuscript gives a single-atom theorem for every
+upper index $n=q+1\ge2$, every $M>0$ and every $c>0$.
+The sharp maximum of $\eta_n-c\eta_1$ over measures is
+
+$$
+(c-1)\alpha+\max_{0\le x\le1/(2q)}\left(t(x)^2+c\,k(x)^2\right).
+$$
+
+The two wave numbers are given by
+
+$$
+\begin{aligned}
+k(\tanh(kx)+\tanh(k(1-x)))&=M,\\
+t\sin t + M\cos(tx)\cos(t(1-x))&=0,\qquad
+(q-\tfrac12)\pi<t\le q\pi.
+\end{aligned}
+$$
+
+Only $M\delta_x$ at a winning site or its reflection attains the bound.
+For the gap take $c=1$. When $-\alpha>k(0)^2$ maximize
+$(t(x)^2-\alpha)/(-k(x)^2-\alpha)$ on the same interval for the ratio.
+In each case it suffices to compare finitely many stationary points
+and the two ends. Smooth potentials approach the bounds.
+
+For small budgets the winning point starts at the first zero of
+the free upper mode. The manuscript gives its first displacement,
+the second-order value and a stability estimate, also for weights
+with a positive floor. At $M\ge8q\pi$ only the two endpoints win
+for the additive gap and positive-denominator ratio.
+The general separated theory gives finite support, inverse budgets
+and linear error estimates for grid discretization.
+
+The two-site exclusion uses an [integer coefficient proof](numerics/curvature.py).
+Its transformation and reproduction rule are in the manuscript.
+The [transfer tests](numerics/attractive.py) independently compare the
+curvature with finite differences and test the predicted maxima.
+
 ## Other results in the manuscript
 
 * For translated and dilated finite lists the paper gives a construction
@@ -373,10 +415,6 @@ frequencies when one divides the other.
   repeats $q+1$ times below the free mean and $q-1$ times above it.
   The sup norm problems admit explicit formulas or step matching equations.
   The paper also gives a dual characterization for several absolute levels.
-* For the additive problem of [Li and Ao](https://doi.org/10.1016/j.jde.2026.114478),
-  the spectral parameter multiplies the state alone. The manuscript treats
-  maximizing measures for general separated conditions, inverse budgets and
-  grid error bounds.
 
 The subspace and grid characterizations leave global optimization to be
 performed for the particular input. They do not provide elementary closed
@@ -402,6 +440,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [Robin endpoint transitions](numerics/partition.py),
 [the cross-zero bounds and boundary atoms](numerics/forward.py),
 [periodic transfer, inverse costs and two-sided stability](numerics/cross.py),
+[the endpoint curvature certificate](numerics/curvature.py),
+[Neumann maximizing sites and transfer equations](numerics/attractive.py),
 [the second-order comparison](numerics/contrast.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
@@ -449,6 +489,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [FreeBalance](Spectral/FreeBalance.lean) | Optimization of the gap across zero over both masses on a variation ball and the quantitative mean estimate |
 | [CrossRange](Spectral/CrossRange.lean) | All attainable gaps across zero with fixed sign masses or fixed variation, normalized balance and antipodal transfer roots |
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
+| [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
+| [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |
 | [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
 | [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
 | [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |

@@ -19,6 +19,8 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.AtomicCurvature
+import Spectral.Attractive
 import Spectral.CrossBounds
 import Spectral.CrossRange
 import Spectral.Small

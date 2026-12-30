@@ -69,7 +69,10 @@ at every pair of strictly positive sign masses. A construction with
 narrow wells prescribes finite lists up to dilation or translation.
 For attractive additive potentials under a mass budget we prove
 finite support of relaxed maximizers of gaps and of ratios with
-uniformly positive denominator for separated ends.
+uniformly positive denominator for separated ends. For Neumann
+comparisons with the first level every maximizing measure is
+a single atom at every upper index and every budget. The
+location is determined by a finite search.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -172,7 +175,12 @@ optimizer stays positive.
 For the single-level problem see Theorem~\ref{th:periodic},
 Corollaries~\ref{cor:robinone} and \ref{cor:partition}, and
 Theorems~\ref{th:coupled} and \ref{th:upper}. Section~\ref{sec:add}
-treats the additive problem. Section~\ref{sec:dual} gives a common
+treats the additive problem. Theorem~\ref{th:alladd} reduces
+all Neumann comparisons with the first level to one atom.
+Theorems~\ref{th:addsmall} and \ref{th:addlarge} locate the
+maximizing sites in two budget regimes. The small-budget
+argument also applies to weights with a fixed positive lower bound.
+Section~\ref{sec:dual} gives a common
 variational framework and Section~\ref{sec:pairp} treats the coupled
 shooting and quadrature problems. We use $+\infty$ for the infimum
 over an empty class.
@@ -7032,7 +7040,11 @@ conditions. Define
 \begin{proposition}\label{prop:grid}
 For either coupled or separated conditions, moving each point of $\mu$
 a distance at most $h$, or redistributing its mass within that distance,
-changes every $\eta_j$, $j\le n$, by at most $E_h=2MSU\sqrt h$.
+changes every $\eta_j$, $j\le n$, by at most
+\[
+   E_h=2MS\min\{U\sqrt h,\sqrt n\,L h\},
+           \qquad L=U+(H_M+|\alpha|+M)S .
+\]
 If $\eta_m\ge d>0$ on the ball, the gap and ratio change by at most
 $2E_h$ and $(d^{-1}+H_M d^{-2})E_h$, respectively.
 \end{proposition}
@@ -7045,6 +7057,12 @@ form bound. Compact embedding gives discrete spectrum. On the span of
 the first $n$ modes $F_\mu(u)\le e_n-\alpha$, hence $z\le U$,
 $\norm{u}_\infty\le S$ and $|\eta_j|\le H_M$ for $j\le n$.
 On this span $|u(x)^2-u(y)^2|\le2SU\sqrt{|x-y|}$.
+For each individual normalized mode the measure equation
+$\dd u_j'=-(\eta_j+\alpha)u_j\dd x-u_j\dd\mu$ on $(0,1)$
+bounds the total variation of $u_j'$ by $(H_M+|\alpha|+M)S$.
+Its $L^2$ bound now gives $\norm{u_j'}_\infty\le L$.
+In an orthonormal basis of such modes the sum of absolute
+coefficients is at most $\sqrt n$, giving the second modulus.
 Test the perturbed min--max formula on the original first $j$ modes and
 then reverse the roles. The ratio claim follows by subtracting fractions.
 The same span estimates and the finite-net argument of Section~1 give
@@ -7060,7 +7078,16 @@ exact interval transfer matrices with linear derivative jumps at atoms.
 This procedure also works for a nonnegative excess weight
 $w=B+v$, $B>0$, in \eqref{eq:w}. Indeed on $\E(u)\le1$ one has
 $\norm{u}_\infty\le1+1/a$, so the error on $\rho_j$ is at most
-$2M(1+1/a)\sqrt h$. Since $\rho_j\ge B/(e_n+a^2)$ for $j\le n$,
+$2M(1+1/a)\sqrt h$. This time $\rho_j\ge B/(e_n+a^2)$ for $j\le n$.
+On the first $n$ modes we can again replace $\sqrt h$ by the
+smaller of $\sqrt h$ and $\sqrt n\,L_B h$, where
+\[
+  L_B=1+\left(a^2+\frac{e_n+a^2}{B}(B+M)\right)(1+1/a).
+\]
+Indeed the same derivative argument applies to each energy-normalized
+mode, using $\dd u_j'=a^2u_j\dd x-\rho_j^{-1}u_j\dd w$.
+Testing in both directions on energy-orthonormal spans proves
+the claim including multiplicities. With the lower bound on $\rho_j$,
 inversion and ratios are uniformly continuous, with explicit bounds by
 subtraction. This gives converging bounds even without the even-index
 alignment used in \cite{cmratio,xjz}.
@@ -7214,6 +7241,809 @@ $v=M f_+^{p'-1}/\norm{f_+}_{p'}^{p'-1}$, $p'=p/(p-1)$, since it
 maximizes the first variation over the ball. For $p=\infty$ it equals
 $M$ on $f>0$ and zero on $f<0$, up to null sets. No prescription on
 the zero set follows from first variation alone.
+
+\subsection{A single atom at every Neumann budget}\label{sec:alladd}
+
+We next solve the additive first-to-higher problem under Neumann
+conditions. The indices $n=2k$ and the positive-denominator regime
+are the ones in the gap and ratio problems of \cite{la}. We use
+all $n\ge2$ and all positive supporting slopes. Write
+$\theta_j=\eta_j+\alpha$, $n=q+1$, $T=q\pi$, $x_0=1/(2q)$.
+For $M>0$ and $0\le x\le x_0$ define $k(x)>0$, $t(x)$ by
+\begin{align}
+ k(\tanh(kx)+\tanh(k(1-x)))&=M, \label{eq:allk}\\
+ t\sin t+M\cos(tx)\cos(t(1-x))&=0,\qquad
+                  T-\pi/2<t\le T .\label{eq:allt}
+\end{align}
+Put $K=k(0)$, $t_e=t(0)$, so $K\tanh K=M$ and
+$t_e\tan(T-t_e)=M$.
+
+\begin{theorem}[All budgets and upper indices]\label{th:alladd}
+For Neumann ends, $c>0$ and $M>0$,
+\begin{equation}\label{eq:allmax}
+ \max_{\mu\ge0,\ \int\dd\mu\le M}(\theta_n-c\theta_1)
+        =\max_{0\le x\le x_0}\{t(x)^2+c k(x)^2\}.
+\end{equation}
+The maximizing measures are exactly $M\delta_x$ at the maximizing
+points on the right and their reflections. For the gap use $c=1$.
+For the ratio, if $s=-\alpha>K^2$, the answer is
+\[
+ \max_{0\le x\le x_0}\frac{t(x)^2+s}{s-k(x)^2}
+\]
+with the same rule for the maximizers. In both problems the search is
+over a finite set of stationary points and endpoints. The suprema over
+continuous or smooth densities agree and are unattained.
+\end{theorem}
+
+The proof uses three reductions. A cut at a zero of the upper
+mode localizes all the mass to one outer nodal interval. A transfer
+between adjacent atoms with movable left site excludes any pair
+starting at an interior point. At a Neumann endpoint a different
+second derivative is needed. We prove its sign by an integral
+comparison for the ground mode and a polynomial inequality for
+the upper mode.
+
+\begin{lemma}[Cut at a zero]\label{lem:addcut}
+Let $\mu$ maximize the left side of \eqref{eq:allmax}.
+After reflection its support lies in $[0,z]$, where $z$ is the
+first zero of the upper eigenfunction. Writing
+$\theta_1=-k^2$, $\theta_n=t^2$, one has
+\[
+ k\ge k(x_0),\qquad t_e\le t\le T,\qquad
+ z=1-\frac{T-\pi/2}{t}\le x_0 .
+\]
+If the support contains more than one point, $z$ is outside it.
+The ground mode has strictly negative left derivative at any
+support point preceded by another one.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{th:atoms} the measure is finite atomic of mass $M$.
+For a single atom \eqref{eq:allk} follows from the logarithmic
+derivative jump and \eqref{eq:allt} from propagation from one end.
+The upper level for a single atom has wave number in $(T-\pi,T]$
+by rank-one interlacing, and there is at most one root in
+$(T-\pi/2,T]$, by the same interlacing with the next level
+and simplicity. For $x\le x_0$ the characteristic function times
+$(-1)^q$ is negative at $T-\pi/2$ and nonnegative at $T$.
+At $x_0$ the unperturbed upper mode has a zero and stays unchanged.
+The endpoint atom minimizes the ground level. Comparing with
+these two trials and using the free upper bound gives the
+inequalities for $k,t$.
+
+Let $u>0$ be the ground mode, and cut the interval at any upper
+zero $s$. On at least one side the derivative of $u$ pointing
+from $s$ into the side is nonpositive, since
+$u'(s+)-u'(s-)=-\mu\{s\}u(s)$. Denote that side by $I$,
+its length by $l$, its mass excluding $s$ by $m$, and put
+$B=k\tanh(kl)$. The contribution to the shifted energy on this
+side is
+\[
+ E_I=\int_I (u'^2+k^2u^2)\dd x-\int_{I\setminus\{s\}}u^2\dd\mu
+       =-u(s)\partial_I u(s)\ge0 .
+\]
+Also $E_I\ge (B-m)\max_I u^2$ by the endpoint evaluation bound
+on length $l$. Thus $E_I\ge(B-m)u(s)^2$. Move all $m$ to $s$
+and replace $u$ on $I$ by the free hyperbolic solution with value
+$u(s)$ and zero derivative at the far end. Its contribution is
+exactly $(B-m)u(s)^2$, so the ground level cannot rise.
+If $m>0$ the improvement is strict unless $m=B$ and the mass
+was at the far endpoint. Indeed if $m<B$, equality requires
+both the hyperbolic extremizer peaking at $s$ and all $m$ at
+its maximum. If $m=B$, equality still requires the trace
+extremizer peaking at an end and all $m$ there.
+
+The upper level cannot fall. First add $m$ at the zero, which
+preserves the mode and its index by simplicity, then remove the
+old mass. In the exceptional endpoint case this last step gives
+strict increase by the first variation. Consequently $m=0$.
+Applying the argument at every upper zero confines the support
+to the closure of a single nodal interval.
+
+If this interval is interior, both outer intervals are free and
+the support lies in $[x_0,1-x_0]$. At a maximum of $u$ use its
+integral equation with the Neumann kernel of $-\partial_x^2+k^2$.
+Each column has a strict maximum on the diagonal, where its height
+at $y$ is
+\[
+             \frac1{k(\tanh(ky)+\tanh(k(1-y)))}.
+\]
+On the indicated strip this is at most its height at $x_0$.
+Since $k\ge k(x_0)$ equality is necessary, forcing a single mass
+at $x_0$ or its reflection. These sites belong also to an outer
+interval. We may therefore assume all mass lies in $[0,z]$.
+The free right side gives the displayed formula for $z$.
+
+On $[0,z)$ take the upper mode positive. It is strictly decreasing
+away from zero, by concavity and the jumps. If $0<s\le z$ has
+mass strictly to its left and $u'(s-)\ge0$, move all that mass
+to $s$ as above. This time the first level of the left interval
+$[0,z]$ with Dirichlet cut at $z$ strictly increases. Indeed
+along the linear transfer it starts positive and has positive
+derivative as long as it is positive, by the same strict decrease
+of its positive mode. The right interval with the Dirichlet cut
+has $q-1$ levels below $t^2$ and its next level is $t^2$.
+Gluing costs at most one in the negative index. Equality of a
+full level to $t^2$ is impossible since the right solution would
+force a zero at $z$ and the left problem no longer has that level.
+This proves the left derivative assertion.
+
+For later use, the derivative of a normalized simple level when
+a mass $m$ moves through an interior point $b$ is
+\begin{equation}\label{eq:moving}
+       -m u_j(b)(u_j'(b-)+u_j'(b+)).
+\end{equation}
+Subtract the two weak equations tested on the other mode.
+Dividing the difference of the two evaluations of the product
+by the displacement uses one left and one right derivative,
+by free propagation on the intervening interval and convergence
+of the Cauchy data. In particular the formula holds at a zero.
+If $z$ carries a mass, stationarity gives
+$\mu\{z\}=2k\tanh(k(1-z))$. Since $z\le x_0\le1/2$ this is at
+least $k(\tanh(kx_0)+\tanh(k(1-x_0)))\ge M$, as required.
+\end{proof}
+
+\begin{lemma}[An interior site cannot precede another]\label{lem:addmove}
+In the orientation of Lemma~\ref{lem:addcut}, at most one
+support point lies in $(0,z)$.
+\end{lemma}
+\begin{proof}
+Suppose $a_1<a_2$ are consecutive sites there. Rescale their
+distance to one. Thus the new wave numbers $K,L$ are the old
+$k,t$ times $a_2-a_1$, and all jump strengths are multiplied by
+the same distance. Denote the strength at $a_1$ by $h$. All
+slopes in this proof use the rescaled coordinate.
+Let $A,B$ be the ratios of the values at $a_2$ to the values
+at $a_1$ of the ground and upper modes respectively. The
+first variation with respect to mass gives
+\[
+ 0<B<A<1,\qquad
+ A^2-wB^2=1-w,\qquad
+ w=\frac{u_n(a_1)^2}{c u_1(a_1)^2}\in(0,1).
+\]
+Indeed $B<1$ and $c u_1^2-u_n^2$ has the same strictly positive
+maximum at both sites. The sums of the left and right logarithmic
+derivatives at $a_1$ are $-w S,-S$ by \eqref{eq:moving}, where
+$S>h$ by strict decrease of the upper mode on its left.
+Starting at $a_1$ with value one, the two solutions on this segment are
+\[
+ a(v)=\cosh(Kv)-p\frac{\sinh(Kv)}K,\qquad
+ b(v)=\cos(Lv)-r\frac{\sin(Lv)}L,\qquad
+ p=\frac{h+wS}2,\quad r=\frac{h+S}2 .
+\]
+In particular $0<h<r<L\cot L<1$ since $L<\pi/2$ and $B>0$.
+Also $p\le K$ by propagation of the positive ground mode
+backwards from the right Neumann end. In fact the forward
+logarithmic derivative is at least $-K$, since otherwise
+free propagation keeps it below $-K$ as long as the mode
+stays positive, and the jumps only decrease it.
+By convexity of the exponential,
+$A=a(1)\ge e^{-p}\ge e^{-K}$ and $A>e^{-1}$.
+
+Vary $h$, compensating with the mass at $a_2$, and move $a_1$
+to vary the distance $l$ from $a_2$, initially $l=1$.
+For this calculation use the coordinate from $a_2$ towards
+$a_1$. At fixed spectral parameter let $P$ be the logarithmic
+derivative just before the moving site obtained from the fixed
+right exterior, and $R$ the logarithmic derivative just after it
+obtained from the fixed left exterior. Thus
+$F=P-R-h$ vanishes for a matched level. Both functions are
+regular here because neither mode vanishes at the sites.
+For either mode use the row of data
+\[
+\begin{array}{c|cccc}
+ & C & H & \kappa & s\\ \hline
+ \text{ground}& A&wS&K^2&\sinh K/K\\
+ \text{upper}& B&S&-L^2&\sin L/L
+\end{array}
+\]
+where $H=P+R$ at the matched configuration. Directly,
+\begin{align*}
+ F_h&=C^2-1, &F_l&=-hH,\\
+ F_{hh}&=-2s C^3, & F_{hl}&=-(H+h)C^2,\qquad
+ F_{ll}=2h((3H^2+h^2)/4-\kappa).
+\end{align*}
+Indeed normalize propagation at $a_2$ to start with value one.
+Its initial slope has derivative one in $h$. At the moving site
+the value is $1/C$ and its $h$ derivative is $s$. The Wronskian
+gives $P_h=C^2$, and the length derivatives follow from
+$P_l=\kappa-P^2$, $R_l=\kappa-R^2$.
+
+Write $F_1,F_n$ for the two residuals. Keep the upper level
+fixed by solving $F_n=0$ for $l(h)$. Then $l'=-D$,
+$D=(1-B^2)/(hS)>0$. At the original configuration
+$\nabla F_1=w\nabla F_n$. The second derivative of $F_1$
+along the constraint, divided by two, is therefore the half
+Hessian of $F_1-wF_n$ on $(1,-D)$, namely
+\begin{equation}\label{eq:addhess}
+ -\frac{\sinh K}{K}A^3+w\frac{\sin L}{L}B^3
+       +(1-w)hD-hD^2 I,\qquad
+ I=K^2+w L^2-\frac{1-w}{4}(h^2+w S^2).
+\end{equation}
+
+To determine its sign put $f=a^2-w b^2$ on this segment.
+Then $f(0)=f(1)=1-w$, $f'(0)=-(1-w)h$,
+$f''(0)=2I+(1-w)h^2$ and
+\[
+ f''(0)-f''(v)=4K^2(1-a(v)^2)+4wL^2(1-b(v)^2).
+\]
+Integrate against $1-v$ using the chord bound for $a^2$ and
+$b(v)\le1$. This gives
+\[
+ I\ge (1-w)h(1-h/2)+\tfrac23 K^2(1-A^2)
+       >\frac{(1-w)h}{4A}.
+\]
+For the strict inequality, if $A\ge1/2$ use $h<1$. Otherwise
+$K\ge-\log A>\log 2>2/3$, so $I/((1-w)h)>1/2+2/9>e/4$.
+The first two terms in \eqref{eq:addhess} sum to at most
+$-A(1-w)$. Completing the square in $D$ now gives strict
+negativity. Thus $F_1<0$ for a small nonzero change on the
+constraint. The derivative of this matching residual with
+respect to the spectral parameter is strictly negative at the
+root, by the Wronskian identity giving minus the squared norm
+divided by the squared value at the site. Hence the ground
+level decreases while the upper level is unchanged, a contradiction.
+\end{proof}
+
+\begin{lemma}[Endpoint and interior mass]\label{lem:addtwo}
+A measure supported on exactly two points, one at the endpoint
+and one in $(0,z)$, cannot maximize \eqref{eq:allmax}.
+\end{lemma}
+\begin{proof}
+Rescale the distance between the two sites to one and write
+the interval as $[0,1+d]$. Denote the scaled strengths at
+$0,1$ by $m,h$, and the scaled levels by $-K^2,T_1^2$.
+We have $d\ge1$, $0<T_1<\pi/2$, $dT_1>\pi/2$ by
+Lemma~\ref{lem:addcut} and the free right interval.
+On the segment between the sites the modes with value one
+at zero are
+\[
+ f(v)=\cosh(Kv)-m\frac{\sinh(Kv)}K,\qquad
+ g_1(v)=\cos(T_1v)-m\frac{\sin(T_1v)}{T_1}.
+\]
+Set $A=f(1)$, $B=g_1(1)$, $P=-f'(1-)/A$,
+$Q=-g_1'(1-)/B$. Again $0<B<A<1$. Moreover
+\begin{equation}\label{eq:addends}
+ 0<P,\qquad P+h=K\tanh(Kd),\qquad K\tanh K<m<K .
+\end{equation}
+Lemma~\ref{lem:addcut} gives $P>0$. Free propagation gives the
+identity and $K\tanh K<m$. For $m<K$ compare the ground level
+with the level for the single endpoint mass $m$ on this interval.
+
+The two stationarity conditions, in mass and location, imply
+\begin{equation}\label{eq:addcontact}
+ \frac{(2P+h)A^2}{1-A^2}=\frac{(2Q+h)B^2}{1-B^2}.
+\end{equation}
+Indeed in the original normalization
+$c u_1(0)^2(1-A^2)=u_n(0)^2(1-B^2)$ and
+\eqref{eq:moving} gives the equality with the factors
+$(2P+h)A^2,(2Q+h)B^2$ instead. The left side of
+\eqref{eq:addcontact} is
+\[
+ 2(K\coth K-m)-(2m-h)\frac{A^2}{1-A^2}
+\]
+by direct substitution. On the right replace $K\coth K$ by
+$T_1\cot T_1$ and $A$ by $B$. Since $K\coth K>1>T_1\cot T_1$
+and $A>B$, necessarily $h<2m$. Also $m<T_1\cot T_1<1$.
+When $h>3m/2$, \eqref{eq:addends} gives
+$K>3m/2$, $\tanh K<2/3$ and $m<(\log 5)/3<27/50$.
+
+Now vary $m$ with $m+h$ fixed, leaving both locations fixed.
+Write $\lambda_j$ for the scaled levels during this variation.
+At the candidate the derivatives $\lambda_1',\lambda_n'$ are
+both negative by $A,B<1$. Put
+\[
+ Z_j=\frac{\lambda_j''}{2\lambda_j'},\qquad
+ e=\begin{cases}0&h\le 3m/2,\\1&3m/2<h<2m.\end{cases}
+\]
+We prove
+\begin{equation}\label{eq:addcurv}
+        Z_n\le \frac1{2m}+\frac e5< Z_1 .
+\end{equation}
+This contradicts maximality because
+$\lambda_n'=c\lambda_1'$ implies
+$\lambda_n''-c\lambda_1''=2\lambda_n'(Z_n-Z_1)>0$.
+
+\smallskip\noindent\emph{Ground curvature.}
+Use $f$ also for the whole ground mode of value one at zero.
+Let $I=\int_0^{1+d} f^2$, $\alpha_0=1-A^2$,
+$J(v)=\int_0^v f^2$, so $\lambda_1'=-\alpha_0/I$.
+For $b=(\partial_m f)/f$ the differentiated equation gives
+\[
+ f^2 b'=-1+\alpha_0 J(v)/I\quad(0<v<1),\qquad
+ Z_1=\frac1{\alpha_0}\int_0^{1+d} f^2(b')^2\dd v .
+\]
+For the second identity, test the differentiated weak equation
+on $\partial_m f$, and the undifferentiated one on $fb^2$.
+Subtraction gives
+$\int f^2(b')^2=-I\lambda_1''/2$ upon differentiating the
+first variation, including the derivative of $I$.
+On $[0,1]$ the logarithmic slope $-f'/f$ decreases from $m$
+to $P$, by $m<K$. Its average with weight $f^2$ over $[0,v]$
+is at least that over $[0,1]$. Thus
+$1-f(v)^2\ge\alpha_0 J(v)/J(1)\ge\alpha_0 J(v)/I$.
+The first segment alone gives
+\begin{align*}
+ Z_1&\ge\frac{J(1)}{\alpha_0}
+   =\frac1{2m}+\frac{K^2-m^2}{m\alpha_0}
+              \int_0^1 f(v)\frac{\sinh(Kv)}K\dd v \\
+ &\ge\frac1{2m}+\frac{K^2-m^2}{2m^2}\left(\frac12-\frac m3\right).
+\end{align*}
+Indeed $f'+mf=(K^2-m^2)\sinh(Kv)/K$,
+$f(v)\ge1-mv$ and $\alpha_0\le2m$.
+This proves the strict half of \eqref{eq:addcurv}, including
+$e=1$ by $K>3m/2$ and $m<27/50$.
+
+\smallskip\noindent\emph{Upper curvature.}
+Use a variable wave number $t$ near $T_1$. In this calculation
+$s=t^2$, $X=t\cot t$, and a dot denotes $t\partial_t$, with
+$m,h$ fixed, so $\dot s=2s$, $\dot X=X-s-X^2$.
+Define the polynomials
+\begin{align*}
+ u&=X-m,& A_0&=s+m^2,& V&=A_0+2mu,\\
+ Y&=A_0+(m+h)u,& L&=su^2+Y^2,& N&=(A_0-m)(s+X^2)-hu^2,\\
+ D&=dL+N.&&&&
+\end{align*}
+Just after the second site the Cauchy data are
+$(\sin t/t)(u,-Y)$. Consequently
+\[
+ \Phi(t,m)=dt+\arctan\frac{Y}{tu}=q\pi,\qquad
+ \Phi_m=t\frac{V}{L},\qquad \Phi_t=D/L .
+\]
+Here $m+h$ is fixed in the subscript $m$. Differentiation uses
+$u_m=-1$, $Y_m=m-h$ and $Y+uY_m=V$.
+At the root, $\Phi_t>0$ by $\lambda_n'<0$ and $\Phi_m>0$.
+Differentiate $\lambda_n'=-2t\Phi_m/\Phi_t$ along the root:
+\[
+ Z_n=\frac{\Phi_{mm}}{2\Phi_m}
+     -\frac{\Phi_{mt}+\Phi_m/(2t)}{\Phi_t}
+     +\frac{\Phi_m\Phi_{tt}}{2\Phi_t^2}.
+\]
+Substitution gives
+\begin{align*}
+ Z_n&=\frac uV+\frac{su+(h-m)Y}{L}-\frac{C}{2LD^2},\\
+ C&=((3V+2\dot V)L-2V\dot L)D-V(\dot N L-N\dot L).
+\end{align*}
+Thus the required upper estimate is nonnegativity of
+\begin{equation}\label{eq:addpoly}
+ \mathcal P=\{5[A_0L-2mV(su+(h-m)Y)]+2emVL\}D^2+5mVC,
+\end{equation}
+after multiplication by $10mVLD^2>0$.
+
+Here is a finite integer coefficient proof, with the complete
+reproduction rule. Write $z=\sqrt{1-X}$, $y=s/z^2$, $r=h/m$,
+$w=dz$. Then
+\[
+ 0<z<1,\quad 2\le y\le3,\quad w\ge9/10 .
+\]
+Indeed $X\ge\cos t\ge1-t^2/2$, and
+$(1-t^2/3)\sin t-t\cos t\ge0$ since its derivative is
+$t(\sin t-t\cos t)/3\ge0$. Use $dt>\pi/2$ to bound $w$.
+For $e=0$ take $b=1$ and $0\le r\le3/2$. For $e=1$ take
+$b=27/50$ and $3/2\le r\le2$. In each case $(z,m/b)$ is in the
+unit square. Split it into two triangles by using respectively
+$(z,m/b)=(i,ij)$ and $(ij,j)$ with $0\le i,j\le1$.
+
+Expand $z^2\mathcal P$ by substituting
+$(s,X,m,h,d)=(z^2y,1-z^2,m,mr,w/z)$, then use the two triangles.
+No negative power remains. Substitute $w=(9+v)/10$ and multiply
+by $10^2$. For each of the four bounded variables $i,y,j,r$,
+replace an exponent $k$ in a monomial by the polynomial
+\begin{equation}\label{eq:addsubst}
+        b_0^{n-k}(l+u_0 v)^k(1+v)^{n-k},
+\end{equation}
+where $[l/b_0,u_0/b_0]$ is the corresponding interval,
+$n$ is the degree in that variable, and each variable gets its
+own indeterminate $v$. This maps $[0,\infty)$ onto the interval
+up to its right endpoint and clears the positive denominator.
+The degrees and counts of nonzero coefficients are as follows.
+All nonzero coefficients are positive.
+\[
+\begin{array}{cccc}
+ e&\text{triangle}& \deg_{i,y,j,r,v_w}&\text{count}\\ \hline
+ 0&1&(23,7,14,6,2)&40320\\
+ 0&2&(22,7,23,6,2)&61792\\
+ 1&1&(24,7,15,6,2)&45696\\
+ 1&2&(22,7,24,6,2)&65688
+\end{array}
+\]
+To verify the counts one can use the following recurrence on
+integer arrays, implemented in \texttt{numerics/curvature.py}.
+Before the triangle substitution each term
+$c s^\alpha X^\beta m^\gamma h^\delta d^\epsilon$ contributes
+\[
+ c(-1)^j\binom{\beta}{j}
+ \quad\text{at}\quad
+ (2+2\alpha+2j-\epsilon,\alpha,\gamma+\delta,\delta,\epsilon),
+ \qquad 0\le j\le\beta
+\]
+in the variables $z,y,m,r,w$. For $e=1$ multiply an entry
+of $m$ degree $k$ by $27^k50^{15-k}$. Add the third index to
+the first for triangle one, the first to the third for triangle
+two. Apply the binomial expansion in $w$, then for each bounded
+variable replace its coefficient vector by the sum of the
+vectors in \eqref{eq:addsubst} weighted by the old entries.
+This verifies \eqref{eq:addpoly}, completing \eqref{eq:addcurv}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:alladd}]
+Lemmas~\ref{lem:addcut}, \ref{lem:addmove} and
+\ref{lem:addtwo} leave exactly one site, necessarily in
+$[0,x_0]$ after reflection. This proves \eqref{eq:allmax}.
+For the ratio take $c$ equal to the optimal ratio. Its
+maximizers maximize the corresponding difference.
+The branches in \eqref{eq:allk}--\eqref{eq:allt} are analytic
+on a neighborhood of $[0,x_0]$ by simplicity, including at a
+zero of the mode. Indeed the characteristic function from
+propagation has nonzero level derivative at a zero by the
+Wronskian identity. Neither objective can be constant there.
+Otherwise the endpoint would maximize the difference for
+the corresponding $c$, so $c u_1(0)^2-u_n(0)^2>0$ by
+Theorem~\ref{th:atoms}. But its right derivative as a function
+of position is
+\[
+       -M^2(c u_1(0)^2-u_n(0)^2)<0
+\]
+for the difference, by \eqref{eq:moving} with the exterior
+derivative zero. Analyticity and compactness now give finiteness.
+Approximation and nonattainment follow from Theorem~\ref{th:atoms}.
+\end{proof}
+
+\begin{corollary}[Endpoint threshold]\label{cor:addswitch}
+For fixed $q,M$ set
+\[
+ c_*=\max_{0<x\le x_0}
+      \frac{t(x)^2-t_e^2}{K^2-k(x)^2}.
+\]
+This is a finite positive number attained away from zero.
+For $c>c_*$ only endpoints maximize, at $c=c_*$ both endpoint
+and interior sites maximize, and below it every maximizer is
+interior. The maximizing distance from the nearer endpoint is
+nonincreasing in $c$, for any choice at ties.
+\end{corollary}
+\begin{proof}
+The denominator is strictly increasing, by \eqref{eq:allk},
+and both functions in the quotient vanish at zero with positive
+right derivatives by \eqref{eq:moving}. The quotient extends
+continuously. At its supremum the endpoint maximizes the
+difference, so its strict right derivative shows the supremum
+is larger than the value of the extended quotient at zero.
+The claims now follow by comparing with the endpoint and adding
+the two optimality inequalities at two slopes.
+\end{proof}
+
+\subsection{All Neumann indices at small budgets}\label{sec:addsmall}
+
+The locations of the free nodes matter beyond the first variation.
+We now give an independent small-budget argument that treats
+additive potentials and excess weights together, using $\theta_j$
+for the eigenvalues of the form equation
+\begin{equation}\label{eq:joint}
+  \int u'\varphi'\dd x-\rho\int u\varphi\dd\mu
+     =\theta\left(\int u\varphi\dd x+\tau\int u\varphi\dd\mu\right),
+   \qquad \rho>0,\quad\tau\ge0 .
+\end{equation}
+Take $\rho=1,\tau=0,\theta_j=\eta_j+\alpha$ in the additive
+problem. For \eqref{eq:w} with $w=B\dd x+\mu$, $B>0$, take
+$\rho=a^2/B,\tau=1/B,\theta_j=B\la_j-a^2$.
+Use $n=q+1$ with integer $q\ge1$, $T=q\pi$, $E=T^2$,
+$x_0=1/(2q)$, and set $D(x)=x^2-x+1/3$.
+
+\begin{theorem}[One moving atom]\label{th:addsmall}
+For $c$ in a compact subinterval of $(0,\infty)$ and all
+sufficiently small $M>0$, the maximum of
+$\theta_n-c\theta_1$ over $\mu\ge0$ of mass at most $M$
+is attained only at
+\[
+                   M\delta_{x(M,c)},\qquad M\delta_{1-x(M,c)} .
+\]
+The point $x(M,c)$ is analytic near $M=0$, and
+\begin{align}
+ x(M,c)&=x_0-
+  \frac{c\rho^2(1-2x_0)}{4E(\rho+\tau E)}M+O(M^2),
+                  \label{eq:addpoint}\\
+ \max(\theta_n-c\theta_1)
+   &=E+c\rho M+c(\rho^2D(x_0)-\rho\tau)M^2+O(M^3).
+                  \label{eq:addexp}
+\end{align}
+For $q=1$ the two points coincide at $1/2$ for all these budgets.
+For every fixed $s>0$ the same assertion about the support holds
+for the maximum of $(\theta_n+s)/(\theta_1+s)$, with $c$ equal
+to this maximum. It is analytic in $M$ and has expansion
+\begin{equation}\label{eq:addrat}
+ \frac{E+s}s
+ \left(1+\frac{\rho}{s}M+
+       \left(\frac{\rho^2D(x_0)-\rho\tau}{s}
+                    +\frac{\rho^2}{s^2}\right)M^2\right)+O(M^3).
+\end{equation}
+The suprema over smooth densities agree with these maxima and
+are unattained.
+\end{theorem}
+
+For evaluation set $h(\theta)=\rho+\tau\theta$.
+At the selected point $x$, $\theta_1=-k^2$,
+$\theta_n=t^2$ are specified by
+\begin{equation}\label{eq:addatom}
+ \begin{split}
+   k(\tanh(kx)+\tanh(k(1-x)))&=M h(-k^2),\\
+   t\sin t+M h(t^2)\cos(tx)\cos(t(1-x))&=0,\qquad t\to T .
+ \end{split}
+\end{equation}
+The second equation follows by propagation from one end, so
+it includes a node at the mass. The first also follows from
+the logarithmic derivative jump. The maximizing location solves
+the stationary equation for $t^2+c k^2$ on the indicated local
+branch.
+
+\begin{proof}
+Normalize each mode by $\int u_j^2\dd x+\tau\int u_j^2\dd\mu=1$.
+In a neighborhood of the zero measure in the form norm the
+simple modes and levels vary analytically. Indeed the derivative
+of the form equation and normalization with respect to the level
+and mode is invertible at each free simple mode by the complement
+decomposition. The maps in \eqref{eq:joint} are continuous
+polynomials on these spaces. The first $n$ levels stay in their
+respective neighborhoods by min--max, since the form perturbations
+are $O(M)$ in the $H^1$ norm. These observations also give
+uniform Taylor remainders and continuity under weak star convergence
+on small measure balls. The derivative of the objective with
+respect to $\mu$ is integration against
+\begin{equation}\label{eq:addsense}
+        F=c h(\theta_1)u_1^2-h(\theta_n)u_n^2 .
+\end{equation}
+Its uniform limit at zero, allowing $c$ to vary by retaining it
+in the formula, is $c\rho-2h(E)\cos^2(Tx)$. Thus every maximizing
+measure has mass $M$ and its support lies in arbitrarily small
+neighborhoods of the free nodes
+$Z=\{(2i+1)/(2q):0\le i<q\}$. Moreover $F$ equals its maximum
+on the support.
+
+For a finite signed measure $\nu$ write $\mu=M\nu$.
+The free Neumann inverse on the orthogonal complement of the
+constants has kernel
+\[
+       G(x,y)=\frac{x^2+y^2}{2}-\max(x,y)+\frac13 ,
+\]
+as follows by differentiation and the zero integral in $x$.
+Normalize the ground mode temporarily by $\int u_1\dd x=1$.
+For $\nu$ of bounded variation, putting $b=\int\dd\nu$ gives
+\begin{align}
+ u_1(x)&=1+\rho M\int G(x,y)\dd\nu(y)+O(M^2),\nonumber\\
+ \theta_1&=-\rho b M+
+     \left(\rho\tau b^2-\rho^2\iint G\dd\nu\dd\nu\right)M^2+O(M^3).
+                                           \label{eq:addsmalllevel}
+\end{align}
+The first line is the projected equation to first order, and the
+second follows by testing \eqref{eq:joint} with one.
+The errors are uniform for bounded variation, with the mode
+error in $H^1$.
+
+Write $J(\mu)=\theta_n-c\theta_1$ and
+$H=D^2J(0)$, the Hessian as a functional of the measure form.
+We claim that for every probability measure $\nu$,
+\begin{equation}\label{eq:variance}
+ \int J(M\delta_x)\dd\nu(x)-J(M\nu)
+  =\frac{M^2}4\iint
+       \big\{H[D_{xy},D_{xy}]+O(M|x-y|)\big\}\dd\nu(x)\dd\nu(y) .
+\end{equation}
+Indeed expand $J$ from $M\nu$ to $M\delta_x$. Averaging cancels
+the first derivative. Replacing the second derivative by $H$
+in the integral remainder costs
+$O(M^3\norm{\delta_x-\nu}_{\rm form}^2)$.
+The squared form norm is bounded by $C\int |x-y|\dd\nu(y)$,
+by the $H^1$ modulus of continuity for products and
+Cauchy--Schwarz. Here measure integrals can be taken in the
+space of bounded forms because $x\mapsto\delta_x$ is continuous
+in that norm. Expanding the symmetric bilinear form after
+averaging gives \eqref{eq:variance}.
+
+Use a small fixed neighborhood $U$ of radius $\epsilon$ about $Z$.
+On $U\times U$,
+\begin{equation}\label{eq:varsign}
+ H[D_{xy},D_{xy}]=2c\rho^2|x-y|+O(\epsilon |x-y|).
+\end{equation}
+In fact \eqref{eq:addsmalllevel} and
+$G(x,x)+G(y,y)-2G(x,y)=|x-y|$ give the ground contribution exactly.
+Writing $v=\sqrt2\cos(Tx)$ for the free upper mode, its contribution
+in absolute value is $O(\norm{vD_{xy}}_{(H^1)^*}^2)$. To see this,
+the differentiated mode equation on the complement of $v$ has
+right side $h(E)vD_{xy}$, and the parallel component is fixed
+by the derivative of the normalization, hence bounded by the
+same dual norm. Differentiating
+$-h(\theta_n)\int u_n^2\dd D_{xy}$ once more gives the estimate.
+On $U\times U$ the dual norm is bounded by
+\[
+  C\big(\epsilon\sqrt{|x-y|}+\min(\epsilon,|x-y|)\big) .
+\]
+This follows by adding and subtracting $v(x)\varphi(y)$
+in the evaluation on a test $\varphi$. It proves
+\eqref{eq:varsign}. On the entire square the Hessian on
+$D_{xy}$ is $O(|x-y|)$ by the form norm bound.
+
+Every maximizing probability is supported in $U$ for small $M$.
+Choose $\epsilon$ sufficiently small and then $M$ sufficiently
+small in \eqref{eq:variance}--\eqref{eq:varsign}. The left side
+is nonpositive at a maximum, whereas the right side is strictly
+positive unless $\nu$ is a point mass.
+
+Finally the two levels at a single atom are analytic in $(x,M)$
+near each $(x_i,0)$, $x_i\in Z$, by \eqref{eq:addatom}, using $k^2$ as variable.
+After subtracting $E$ and dividing by $M$, the objective at zero
+mass is $c\rho-2h(E)\cos^2(Tx)$, with second derivative
+$-4E h(E)$ at every $x_i$. Apply the implicit function theorem to its
+derivative at each node. The coefficient of $M^2$ in the upper level has
+zero value and zero derivative at every $x_i$. Indeed $\theta_n\le E$ by comparison
+of the forms at $E$, with equality at each free node by the
+unchanged eigenfunction and simplicity. Thus the second-order
+value on the branch from $x_i$ is determined by $D(x_i)$ alone,
+which is largest precisely at the two exterior nodes. This proves
+\eqref{eq:addpoint} and \eqref{eq:addexp}. Symmetry gives the
+assertion at $q=1$. For ratios the equation for the maximizing
+$c$ is $\max(\theta_n-c\theta_1)=(c-1)s$, with derivative
+of the difference in $c$ equal to $-s$ at $M=0$. This gives
+\eqref{eq:addrat}. Smooth approximation and the equality
+description finish the proof.
+\end{proof}
+
+\begin{corollary}[Costs of displacement and splitting]\label{cor:addstab}
+Use the data of Theorem~\ref{th:addsmall} and $J(\mu)=\theta_n-c\theta_1$.
+Let $Z_M$ be the set of the $q$ local maximizing sites just
+constructed, $X_M$ the subset giving the largest value, and
+$d(x,S)$ distance to a set. For a probability measure $\nu$,
+$0\le m\le M$ and all sufficiently small $M>0$, the deficit
+$\max_{\int\dd\mu\le M}J(\mu)-J(m\nu)$ is comparable above
+and below to
+\begin{equation}\label{eq:adddef}
+ M-m+M\int d(x,Z_M)^2\dd\nu(x)
+ + M^2\left(\int d(x,X_M)^2\dd\nu(x)
+                  +\iint |x-y|\dd\nu(x)\dd\nu(y)\right).
+\end{equation}
+The constants can be chosen uniformly as in
+Theorem~\ref{th:addsmall}. The estimate holds also for the
+ratio deficit, with sites evaluated at the winning ratio.
+\end{corollary}
+\begin{proof}
+First $m=M$. For a single site the two distance terms are
+equivalent to the deficit by the uniform negative curvature
+of $(J(M\delta_x)-E)/M$ near each node and the strictly smaller
+second-order value at each nonwinning node. Off $U$, the
+first-order deficit is bounded below by a positive constant
+times $M$, by the uniform expansion. Average this single-site
+comparison. By \eqref{eq:variance} and \eqref{eq:varsign} the
+additional difference between the average objective and the
+actual value is bounded above by a constant times the last
+double integral with its factor $M^2$. It is bounded below
+by a positive constant times that same term minus
+$O(M^2\nu(U^c))$. This error is absorbed by the single-site
+deficit off $U$.
+
+The optimal value grows with derivative bounded above and below
+by positive constants by analyticity and \eqref{eq:addexp}.
+This gives the cost $M-m$. For $m\ge M/2$ use the full-mass
+comparison at $m$ and note that every site moves by $O(M-m)$
+from $m$ to $M$, so the resulting squared-distance errors are
+absorbed, in both directions, by a multiple of $M-m$.
+For $m<M/2$ this first term already controls the rest and the
+objective difference is $O(M)$. For the winning ratio $c$,
+divide the deficit by $\theta_1(m\nu)+s$, bounded above and
+away from zero.
+\end{proof}
+
+\subsection{Endpoint rigidity for large additive budgets}
+
+For the additive Neumann problem the opposite budget regime
+also admits a single-site answer. The following sufficient size
+condition is chosen for ease of verification.
+
+\begin{theorem}[Endpoint atoms at all upper indices]\label{th:addlarge}
+Take $n=q+1$, $T=q\pi$, $\theta_j=\eta_j+\alpha$ and $M\ge8T$.
+Let $K>0$ and $t_e\in(T-\pi/2,T)$ solve
+\[
+          K\tanh K=M,\qquad t_e\tan(T-t_e)=M .
+\]
+For every $c\ge1$,
+\[
+        \max_{\mu\ge0,\ \int\dd\mu\le M}
+                 (\theta_n-c\theta_1)=t_e^2+cK^2 .
+\]
+The maximizers are precisely $M\delta_0,M\delta_1$.
+Thus the maximum gap is $t_e^2+K^2$, and if $-\alpha>K^2$
+the maximum ratio is $(t_e^2-\alpha)/(-K^2-\alpha)$.
+The corresponding suprema over smooth nonnegative densities
+are not attained.
+\end{theorem}
+\begin{proof}
+At an endpoint atom the equations follow from the Robin condition
+induced by the atom. The positive mode from the opposite Neumann
+end with frequency $t_e$ has $q$ zeros. Both roots are unique
+by monotonicity, using $t>\pi/2$ in the trigonometric equation.
+
+Let another measure reach at least the stated value. By the
+ground bound and the free upper bound,
+$\theta_1=-k^2$, $\theta_n=t^2$, with
+$0\le k\le K$ and $t_e\le t\le T$. Write $D=K^2-k^2$.
+Necessarily
+\begin{equation}\label{eq:challenge}
+       D\le cD\le t^2-t_e^2<\pi T,\qquad
+                 k\ge0.98M,\qquad k\ge24 .
+\end{equation}
+The bounds on $k$ follow already from $D<T^2$ and $K\ge M$.
+Let $x$ maximize the positive ground solution. Reflect to have
+$x\le1/2$. Put
+\[
+   S=M-\int\dd\mu+\int y\dd\mu(y),\qquad
+   G_k(x,y)=\frac{\cosh(k\min(x,y))\cosh(k(1-\max(x,y)))}
+                           {k\sinh k}.
+\]
+Testing the ground integral equation at $x$ and bounding the
+solution by its maximum gives
+\[
+      k\tanh k\le\int\frac{G_k(x,y)}{G_k(0,0)}\dd\mu(y).
+\]
+For $y\le1/2$ the kernel is bounded by $G_k(y,y)$.
+The relative loss $1-G_k(y,y)/G_k(0,0)$ is concave on this
+half interval and has endpoint values $0,(1-\sech k)/2$.
+For $y\ge1/2$ the kernel is at most $G_k(1/2,1/2)$.
+Thus $1-G_k(x,y)/G_k(0,0)\ge0.49y$ throughout.
+Since $(v\tanh v)'\le1.01$ for $v\ge24$, we get
+\begin{equation}\label{eq:anchored}
+            0.49 S\le M-k\tanh k\le1.01(K-k),\qquad
+            S\le\frac{13D}{12M}<\frac{13\pi}{96}<0.43 .
+\end{equation}
+
+Normalize the upper solution by $Y(1)=1$. Propagating from
+the right, including any endpoint masses, gives
+\[
+ \begin{split}
+ Y(x)&=\cos(t(1-x))-\int_{(x,1]}\frac{\sin(t(y-x))}{t}Y(y)\dd\mu(y),\\
+ 0&=t\sin t+\int_{[0,1]}\cos(ty)Y(y)\dd\mu(y).
+ \end{split}
+\]
+It follows that $\norm{Y-\cos(t(1-\cdot))}_\infty\le S/(1-S)$.
+The identity
+$\cos t-\cos(ty)\cos(t(1-y))=-\sin(ty)\sin(t(1-y))$
+then gives
+\[
+       |t\sin t+M\cos t|\le
+                       TS+MS/(1-S)\le 2MS .
+\]
+On the other hand, setting $Q=T-t$, we have
+\[
+ (-1)^q(t\sin t+M\cos t)
+    =\sqrt{M^2+t_e^2}\sin(t-t_e)-(t-t_e)\sin Q
+    \ge(2M/\pi-1)(t-t_e).
+\]
+As $2M/\pi-1\ge 15M/(8\pi)$, this proves
+\[
+             t^2-t_e^2\le 7TS\le \frac{91 T}{12M}D<D
+             \qquad\text{if }D>0 .
+\]
+This contradicts \eqref{eq:challenge}, so $D=0$.
+Equation~\eqref{eq:anchored} then gives full mass at zero.
+Undo reflection and use the maximizing ratio for $c$ in the
+positive-denominator case. Approximation gives the assertion
+about densities.
+\end{proof}
+
+\begin{corollary}[Large-budget deficit]\label{cor:addlargestab}
+With the data of Theorem~\ref{th:addlarge}, if
+$d=t_e^2+cK^2-(\theta_n-c\theta_1)\le T/4$, then
+\[
+    M-\int\dd\mu+\min_{b\in\{0,1\}}\int |x-b|\dd\mu(x)
+                 \le\frac{104}{5M}d .
+\]
+For fixed data the power one of the deficit is sharp.
+\end{corollary}
+\begin{proof}
+We still have $D\le\pi T+T/4$ and $k\ge0.98M$.
+Use \eqref{eq:anchored} up to $S\le13D/(12M)$, which now gives
+$S<0.46$. If $\theta_n>t_e^2$, the same residual estimate works
+since $1/8+1/(1-0.46)<2$. Otherwise $\theta_n-t_e^2\le 7TS$
+holds trivially. Therefore
+$d\ge(1-91/96)D=5D/96$. This proves the assertion.
+An atom displaced a distance $\epsilon$ from zero has deficit
+$O(\epsilon)$ by the simple equations \eqref{eq:addatom} at
+the endpoint, whereas the left side is $M\epsilon$.
+\end{proof}
 
 \section{General norms and several prescribed levels}\label{sec:dual}
 We return to the signed problem and use $\int w=s_0$ without scaling.
@@ -8294,6 +9124,43 @@ relative slope errors $0.00442$, $0.00111$ and $0.000276$ or less
 for $\delta=0.002,0.0005,0.000125$. These tests check the expansions
 and explicit trials, without certifying global numerical optimality.
 
+For Theorem~\ref{th:alladd}, \texttt{numerics/attractive.py}
+computes the ground wave number from the largest eigenvalue
+of the symmetrized Neumann Green matrix, and the upper one by
+propagation of the phase of $(u,-u'/t)$. For an atom of mass
+$m$ at phase $\varphi$, the phase increment is the argument of
+\[
+  1+(m/t)\sin\varphi\cos\varphi
+              +\mathrm i(m/t)\cos^2\varphi .
+\]
+For a multisite trial it suffices to bound the upper level from
+above by $\max(\theta_n,t_e^2)$. If the phase at $t_e$ already
+reaches $q\pi$, the script uses $t_e^2$, otherwise it solves for
+the crossing in $[t_e,T]$. At any such crossing the phase
+derivative is positive by the Wronskian formula.
+For $q=1,2,3,6$ the one-site levels agreed with
+\eqref{eq:allk}--\eqref{eq:allt} to relative error below
+$10^{-13}$. At seven budgets and $c=0.3,1,2$, none of $4032$
+multisite trials exceeded the predicted maximum.
+The script also recomputes $Z_n$ in \eqref{eq:addcurv} by
+five-point differences along a mass transfer with $d=4q$,
+$q=1,2,4$, $m=0.06,0.1,0.15$, $h/m=0.3,1,1.7$.
+At step $0.002$ absolute errors in $27$ tests were below
+$2\cdot10^{-9}$. The integer certificate for
+\eqref{eq:addpoly} is separate.
+
+For \eqref{eq:addpoint}--\eqref{eq:addrat} use $q=2,4$,
+$(\rho,\tau)=(1,0),(0.8,0.4)$, $c=1.5$ and ratio shift $s=0.7$.
+At $M=0.002$ the relative errors in the site displacement
+were below $0.0022$. The errors in the quadratic coefficient
+in \eqref{eq:addexp} after division by $c$ were below
+$0.000066$. The relative errors in the ratio were below $4\cdot10^{-8}$.
+The loss for splitting equally between the exterior free nodes,
+divided by $c\rho^2 M^2(1-2x_0)/4$, was within $0.0023$ of one.
+At $M=8q\pi$, $q=1,2,5$, moving the endpoint atom by $10^{-6}/M$
+gave relative errors below $3\cdot10^{-6}$ in the first-order
+deficit in Corollary~\ref{cor:addlargestab}.
+
 \subsection{Formal statements}
 The accompanying Lean 4 development uses Mathlib v4.24.0. It is a
 partial formalization. In namespace \texttt{Spectral},
@@ -8514,6 +9381,29 @@ full-line bound from the variation and slack estimates and the
 optimal allocation in this case. The limiting arguments, profile
 recovery and nonintegral powers in the other allocations are
 outside these formal statements.
+
+In namespace \texttt{Attractive}, \texttt{cut} proves the shifted
+energy comparison of Lemma~\ref{lem:addcut} from the flux and
+trace bounds. For Lemma~\ref{lem:addmove}, \texttt{difference}
+verifies the Hessian identity \eqref{eq:addhess} from the two
+contacts, and \texttt{chord\_strict} and
+\texttt{hessian\_negative} prove strict negativity given the
+integrated chord bound and the segment estimates. For
+Lemma~\ref{lem:addtwo} Lean verifies the restriction $h<2m$
+from the contact equations, the ground curvature comparison
+using the initial-segment integral inequality, the change of
+variables for the upper estimate, and the final contradiction
+given the sign in \eqref{eq:addpoly}. The differentiations
+of the spectral equations are on paper and the coefficient
+signs are checked by integer arithmetic in Python.
+
+For Theorem~\ref{th:addsmall} the same namespace checks
+the identity for the Green kernel on dipoles, centering and
+integrating a kernel estimate, and concentration at a point from
+the averaged deficit. For Theorem~\ref{th:addlarge} it gives
+the distance bound from the ground comparison, the rise of
+the upper level given the transfer residual estimate, and the
+two constants in the final deficit argument.
 
 The construction and relaxation of the controls,
 the higher coupled and nodal arguments, atomic

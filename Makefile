@@ -31,6 +31,8 @@ numerical:
 	$(PYTHON) numerics/partition.py
 	$(PYTHON) numerics/forward.py
 	$(PYTHON) numerics/cross.py
+	$(PYTHON) numerics/curvature.py
+	$(PYTHON) numerics/attractive.py
 	$(PYTHON) numerics/contrast.py
 	$(PYTHON) numerics/near.py
 	$(PYTHON) numerics/peaks.py
