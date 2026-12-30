@@ -60,7 +60,9 @@ levels.
 
 In the inverse direction we determine the fixed-mean cost for the
 least positive periodic Camassa--Holm eigenvalue, including the
-feasibility endpoint and smooth recovery. We evaluate the variation
+feasibility endpoint and smooth recovery. For the gap across zero
+we determine every attainable cost at prescribed mean and separate
+the losses due to dispersion and displacement. We evaluate the variation
 costs for separated ends and both members of each coupled pair.
 For Dirichlet ends every ratio above one and every positive gap occur
 at every pair of strictly positive sign masses. A construction with
@@ -106,6 +108,9 @@ either sign of a prescribed mean still leaves its value as data.
 Optimizing over all sign balances at fixed norm is a different problem.
 We give the change of parameters in Corollary~\ref{cor:cross} below.
 We claim no priority for the sign extension or the cross-zero bound.
+We record a factor of two in comparing normalizations with
+the introduction in the publisher's preview, with an independent
+transfer calculation in Remark~\ref{rem:normalization}.
 Here we separate the feasibility endpoint, the two types of
 nonattainment and exact smooth recovery at a prescribed mean.
 Our forward results in Section~\ref{sec:forward} compare two
@@ -429,17 +434,27 @@ $b=g s_0$, $d=DPN$ and $J=\sqrt{b^2+4d}$. At these prescribed masses,
 The same antipodal measures $P\delta_x-N\delta_{x+1/2}$ attain all
 three bounds. Equality in any one forces this form. All bounds are
 strict for densities and simultaneously sharp among smooth densities.
-The gap is unbounded above even with both masses fixed.
+The range of the gap is exactly $(J/d,\infty)$ for both continuous
+and smooth signed densities, and $[J/d,\infty)$ for signed measures.
 \end{corollary}
 \begin{proof}
 Apply \eqref{eq:score} at $W=t w$ with $t=\la_1(w)$ to obtain
 $1\le bt+dt^2$. Interchange the signs for the other edge. Both
 positive roots are realized by \eqref{eq:B}, and the extremal sets
 argument following \eqref{eq:score} proves rigidity. Approximate the
-atoms by disjoint smooth unit bumps times their masses. For the upper
-assertion bring the centers together with the widths smaller than
-half their separation. The limit has at most one sign, so at least
-one of $\rho_1(\pm w)$ tends to zero.
+atoms by disjoint smooth unit bumps times their masses.
+
+To reach any larger gap, suppose by symmetry $P\ge N$.
+Take unit bumps $\phi,\psi,\chi$ about $x,x+1/2,x+\epsilon$,
+respectively, of radius at most $\epsilon/3$. As $\epsilon\downarrow0$
+the weights $P\phi-N\psi$ approach the optimal pair. For
+$P\phi-N\chi$ the weak star limit is nonnegative, hence
+$\rho_1(N\chi-P\phi)\to0$. The gap at this second weight tends
+to infinity. For small fixed $\epsilon$ the path
+$P\phi-N((1-t)\psi+t\chi)$ thus brackets the target and
+preserves both masses. Each reciprocal level stays positive
+by a test supported where its weight is positive. Continuity
+and the intermediate value theorem finish the proof.
 \end{proof}
 
 Here is an explicit comparison with the two expressions $L(h),L(1-h)$
@@ -453,7 +468,7 @@ $\eta=N/r$. Then
 These are the two expressions with $(\alpha,\tau,h)=(g,a,\eta)$,
 interchanged if the signs are reversed. This algebraic comparison
 does not require choosing an orientation for the class in
-\cite[(3.2)]{qz}. Thus the balance parameter
+\cite[(3.2)]{qz}. In these coordinates the balance parameter
 at fixed $r$ encodes the signed mean, with $1/2$ the zero-mean case.
 In particular it cannot be identified with the dimensional mean
 $h=\int m$ in \cite{cmz}, for which $s_0=-h$.
@@ -471,6 +486,246 @@ Indeed $J\ge2\sqrt d$ gives $\Delta_0^2 PN\ge16a^2$ and
 $4PN=r^2-s_0^2$. Equal masses $R/2$ at opposite poles give
 equality. In particular every minimizing sequence uses the full
 budget in the limit and its mean tends to zero.
+
+\begin{remark}[Normalization of the gap]\label{rem:normalization}
+The introduction visible in the publisher's preview of \cite{qz}
+displays $4\tau/r$ for the infimum with
+$\int|w|=r$ and $\Lambda=\la_1-\la_{-1}$.
+With these definitions $4\tau/r$ is the magnitude of each edge
+at the antipodal optimum. The gap is twice that value.
+For a direct check set $a=\tau$ and use state $(u,u'/a)$.
+The free half-period transfer and the jump for a mass $m$ are
+\[
+ H=\begin{pmatrix}\cosh(a/2)&\sinh(a/2)\\
+                    \sinh(a/2)&\cosh(a/2)\end{pmatrix},
+ \qquad B_m=\begin{pmatrix}1&0\\-\la m/a&1\end{pmatrix}.
+\]
+The full transfer has determinant one and
+\begin{equation}\label{eq:crosscheck}
+  \operatorname{tr}(B_{-r/2}H B_{r/2}H)-2
+       =\sinh^2(a/2)\left(4-\frac{\la^2 r^2}{4a^2}\right).
+\end{equation}
+The only periodic levels are $\pm4a/r$. Corollary~\ref{cor:cross}
+and \eqref{eq:imbalance} prove sharpness over the entire sphere.
+The numerical comparison here concerns the introductory display.
+The preview omits the full statements of Section 3, Remark 4 and
+Theorem 4.1, so we leave their exact formulations open.
+\end{remark}
+
+\begin{corollary}[Inverse cost of the gap across zero]\label{cor:crossinv}
+At any prescribed mean $s_0\in\R$ and gap $z>0$ the attainable
+variations of smooth signed densities are exactly
+$(r_0,\infty)$, where
+\begin{equation}\label{eq:crossinv}
+ r_0=\sqrt{s_0^2+\frac{16a^2}{z^2}
+                    \left(2+\sqrt{4+z^2g^2s_0^2}\right)} .
+\end{equation}
+The same holds for continuous signed densities. For signed measures
+the endpoint is included and forces antipodal masses. Without a mean
+constraint the threshold is $8a/z$, with the same endpoint rules.
+\end{corollary}
+\begin{proof}
+Here $d=(r^2-s_0^2)/(16a^2)>0$. The strict inequality $z>J/d$
+is equivalent to $z^2d^2-4d-g^2s_0^2>0$. Its positive root in
+$d$ gives \eqref{eq:crossinv}. Apply Corollary~\ref{cor:cross}
+and minimize $r_0$ in $s_0$.
+\end{proof}
+
+\subsection{Two-sided stability for the two edges}\label{sec:crossstab}
+
+The second moments in Theorem~\ref{th:stab} measure the misalignment
+of the signs. Spreading either sign separately has a larger effect at
+small scales. We give a uniform expansion that also allows a vanishing
+fraction of the mass to stay far from both poles.
+
+Use the circle group, put $\ell(x)=d(0,x)$ and
+$L(x)=g-G(0,x)$. For $w=P\mu-N\nu$ with $\mu,\nu$ probabilities
+take independent $X,X'$ of law $\mu$ and $Y,Y'$ of law $\nu$,
+all four independent. Write $\mathbb E$ for expectation.
+Choose $x_0,y_0$ minimizing $\mathbb E\ell(X-x_0)$ and
+$\mathbb E\ell(Y-y_0)$, respectively. Set
+\begin{align*}
+ A_\mu&=\mathbb E\ell(X-X'),\qquad
+ A_\nu=\mathbb E\ell(Y-Y'),\qquad
+ \delta=\ell(y_0-x_0-1/2),\\
+ \mathcal D&=A_\mu+A_\nu+\delta^2,\qquad
+ R_\pm=(J\pm b)/2,\qquad \rho_\pm=\rho_1(\pm w).
+\end{align*}
+The two means of the distances to the chosen centers are at most
+$A_\mu,A_\nu$ by averaging, and at least half these quantities by
+the triangle inequality. Thus $\mathcal D$ is comparable to
+$A_\mu+A_\nu+\mathbb E\ell(Y-X-1/2)^2$ for any such choices.
+
+\begin{theorem}[Dispersion and displacement]\label{th:crossstab}
+Fix $P,N,a>0$. Let $v$ be the positive energy-unit maximizing
+vector for $P\delta_0-N\delta_{1/2}$ and set
+\[
+  U(x)=v(0)^2-v(x)^2,\qquad V(x)=v(1/2+x)^2-v(1/2)^2.
+\]
+Both are even and comparable to $\ell(x)$. As $\mathcal D\to0$,
+\begin{equation}\label{eq:crossstab}
+ \begin{split}
+ R_+-\rho_+={}&
+  \frac P2\mathbb E U(X-X')+\frac N2\mathbb E V(Y-Y')
+       +\frac{PNd_0^2a^2}{J}\delta^2+O(\mathcal D^{3/2}).
+ \end{split}
+\end{equation}
+The analogous expansion holds for $R_--\rho_-$ by interchanging
+the signs, including their masses and the vector used to define
+$U,V$. On the whole class of probabilities each deficit is bounded
+above and below by positive multiples of $\mathcal D$.
+All estimates are uniform for $P,N,a$ in compact subsets of
+$(0,\infty)$. In particular the gap excess over $J/d$ is
+comparable to $\mathcal D$ near the optimum.
+\end{theorem}
+\begin{proof}
+Write $K_s$ for the evaluation vector in the periodic energy space.
+It has inner products $G(s,t)$. In particular
+$\norm{K_s-K_t}^2=2L(s-t)$ and
+$L(x)=\ell(x)/2+O(\ell(x)^2)$ near zero. The positive vector
+satisfies
+\begin{equation}\label{eq:antirepr}
+ R_+ v=P v(0)K_0-Nv(1/2)K_{1/2}.
+\end{equation}
+Indeed a maximizer may be replaced by its absolute value.
+A nonnegative solution vanishing at a point has zero one-sided
+derivatives there since the jump vanishes, and is then trivial.
+The positive eigenvalue is simple by the rank-one positive part.
+Reflection gives evenness. The derivative from the left at $1/2$
+is $-Nv(1/2)/(2R_+)<0$ and the derivative from the right at
+zero is $-Pv(0)/(2R_+)<0$. Between them $v''=a^2v>0$.
+This proves the claimed comparisons and shows that
+\begin{equation}\label{eq:cuspsmooth}
+ U-\frac{2P v(0)^2}{R_+}L,\qquad
+ V-\frac{2N v(1/2)^2}{R_+}L
+\end{equation}
+are even, vanish at zero and are $C^{1,1}$ near zero, since
+the one-sided first derivatives there cancel. We only use
+Lipschitz continuity elsewhere, allowing the corner at $1/2$.
+
+Translate $x_0$ to zero and write $y_0=h$, $A=A_\mu+A_\nu$.
+Use $K\otimes K$ for $u\mapsto\ip{u}{K}K$ and put
+\[
+ T_0=P K_0\otimes K_0-N K_h\otimes K_h,\qquad E=T_w-T_0 .
+\]
+When $\delta$ is small the top eigenvalue $R$ of $T_0$ is simple
+and separated uniformly from zero and the negative eigenvalue.
+Its unit vector $v_h$ is chosen positive. The two-dimensional
+equation gives
+\[
+ R=\frac{b+\sqrt{J^2-4PNd_0^2\sinh^2(a\delta)}}{2}
+   =R_+-\frac{PNd_0^2a^2}{J}\delta^2+O(\delta^4).
+\]
+The coefficients of $v_h$ in $K_0,K_h$ vary smoothly in $h$
+near $1/2$, by the nonsingular Gram matrix and the simple root.
+In particular the vector as a function on the circle is uniformly
+Lipschitz. We have $\norm E=O(\sqrt A)$ by the difference estimate
+on evaluation vectors and Cauchy--Schwarz. The compression of $E$
+to $\operatorname{span}\{K_0,K_h\}$ is $O(A)$, by testing on
+products of uniformly Lipschitz functions from its unit ball.
+
+The simple eigenvalue expansion now gives
+\begin{equation}\label{eq:crosspert}
+ \rho_+=R+\ip{v_h}{E v_h}+R^{-1}\norm{E v_h}^2+O(A^{3/2}).
+\end{equation}
+Indeed the quadratic term uses $(R-T_0)^{-1}$ on $v_h^\perp$
+and zero on $v_h$. Replacing that operator by $R^{-1}I$ costs
+$O(A^2)$ since the difference is supported on the two-dimensional
+span. For the cubic remainder, eliminate the orthogonal component
+of the eigenvector by inverting the perturbed equation on
+$v_h^\perp$. The inverse there changes by $O(\norm E)$ since
+$|\rho_+-R|\le\norm E$ and the spectral separation is uniform.
+
+Put $\xi=\mathbb E K_X-K_0$, $\zeta=\mathbb E K_Y-K_h$.
+By the Lipschitz estimate
+\[
+ E v_h=P v_h(0)\xi-Nv_h(h)\zeta+O(A).
+\]
+Here $\norm\xi,\norm\zeta=O(\sqrt A)$ and
+$\ip{\xi}{\zeta}=O(A_\mu A_\nu)$. To check the last bound, the
+mixed difference of $G$ at $(X,Y),(X,h),(0,Y),(0,h)$ is bounded
+by $C\ell(X)\ell(Y-h)$. For two small displacements this follows
+from the bounded mixed derivative near the antipodal pair. When
+one displacement is bounded below, use the Lipschitz estimate
+in the other variable. Independence gives the product bound.
+Also
+\[
+ \norm{\xi}^2=2\mathbb E L(X)-\mathbb E L(X-X'),\qquad
+ \norm{\zeta}^2=2\mathbb E L(Y-h)-\mathbb E L(Y-Y').
+\]
+
+In the contribution of $E$ in \eqref{eq:crosspert} replace
+$v_h(0),v_h(h)$ by $v(0),v(1/2)$ and $R$ by $R_+$ in the
+quadratic term. The resulting error is $O(\delta A)$.
+For the linear term,
+\[
+ -\ip{v_h}{E v_h}=
+ P\mathbb E U(X)+N\mathbb E V(Y-h)+O(\delta A).
+\]
+For example the increment $v_h(0)^2-v_h(x)^2$ differs from
+$U(x)$ by $O(\delta\ell(x))$. In the representation
+\eqref{eq:antirepr} with $h$ replacing $1/2$, the coefficients
+change by $O(\delta)$. Only the second kernel moves, and its
+increment changes by $O(\delta\ell(x))$ by the same mixed
+difference argument. For the other increment first translate
+$h$ to the origin.
+
+
+Finally each function $F$ in \eqref{eq:cuspsmooth} satisfies
+\[
+ |F(s-t)-F(s)-F(t)|\le C\ell(s)\ell(t)
+\]
+by integrating the Lipschitz first derivative for small arguments
+and using evenness and global Lipschitz continuity otherwise.
+Taking independent copies therefore gives
+\[
+ P\mathbb E U(X)-\frac{P^2v(0)^2}{R_+}\norm{\xi}^2
+     =\frac P2\mathbb E U(X-X')+O(A_\mu^2)
+\]
+and the same identity for $N,V,Y-h,\zeta$. This proves
+\eqref{eq:crossstab} since $\delta A=O(\mathcal D^{3/2})$.
+
+For the global lower bound use compactness of the two probability
+spaces in the weak star topology and continuity of the reciprocal
+levels. The only equality cases are the antipodal pairs. This also
+holds for decompositions with possible cancellation, since the
+extremal test $\int u^2\dd w\le P\max u^2-N\min u^2$ and its
+equality argument use the two measures as presented. The comparison
+of $\mathcal D$ with the continuous three expectations proves
+uniform separation off every small neighborhood of equality.
+The upper bound away from equality is immediate by boundedness.
+The argument is uniform for parameters in compact subsets by
+the same compactness and the explicit kernels. For the gap,
+subtract the reciprocals separately, using $R_\pm>0$.
+\end{proof}
+
+\begin{corollary}[Balance, concentration and budget]\label{cor:budgetstab}
+For fixed $a,R>0$ on the ball $P+N=r\le R$ the gap excess
+$\Delta_0-8a/R$ is comparable near zero to
+\begin{equation}\label{eq:crossbudget}
+ R-r+s_0^2+A_\mu+A_\nu+\delta^2 .
+\end{equation}
+Each power is sharp even with smooth recovery.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:imbalance} small excess forces $r\to R$, $s_0\to0$.
+The excess at optimal locations is
+\[
+ \frac Jd-\frac{8a}R
+ =
+ \frac{8a}{r}\frac{\sqrt{1+(4a^2g^2-1)(s_0/r)^2}}
+                       {1-(s_0/r)^2}-\frac{8a}R ,
+\]
+comparable to $R-r+s_0^2$ there. Apply Theorem~\ref{th:crossstab}
+to the remaining excess. Conversely small \eqref{eq:crossbudget}
+puts both reciprocals near their positive limits.
+Vary just the total size, just the imbalance, split either atom
+into two equal neighbors symmetrically, or displace only one
+pole. In the splitting tests choose the original pole as a center.
+These examples isolate the five orders. Smooth with sufficiently
+narrow disjoint bumps, using arbitrarily small error in the
+continuous expectations and levels.
+\end{proof}
 
 \subsection{Robin endpoints}
 \begin{theorem}\label{th:robin}
@@ -7864,6 +8119,21 @@ $1.56696768$. Replacing the measure by its cell averages on
 $128,512,2048$ equal cells and counting by exact interval elimination
 gave ratio excesses of approximately $0.00906,0.00145,0.000259$.
 
+The independent transfer in \texttt{numerics/cross.py} checks
+\eqref{eq:crosscheck} at $a=1/2,1,3$ and $r=0.35,1,5$. The
+inverse cost in \eqref{eq:crossinv} is tested on $27$ triples
+$(a,s_0,z)$ by a signed Green matrix, followed by an exact-mass
+transfer between sites at $1.5$ times that cost.
+For \eqref{eq:crossstab} the script compares the two reciprocal
+deficits and the gap excess with their leading terms. It uses
+the same three backgrounds and $(P,N)=(1,1),(1/4,3/4),(2,1)$.
+Each trial either displaces one pole by $\epsilon$, splits both
+poles symmetrically on the scale $\epsilon^2$, or combines
+displacement and asymmetric splitting with distant masses of
+order $\epsilon^2$. At $\epsilon=2^{-10}$ the largest relative
+errors were below $6\cdot10^{-6}$ for each of the first two
+tests and $0.002$ in the third.
+
 For \eqref{eq:sum2}, \texttt{numerics/contrast.py} uses a constant
 periodic weight $w=1$, $a=1.5$, and the antiperiodic example in
 \eqref{eq:examplephase}, with $b\simeq1.47559543$,
@@ -8105,6 +8375,18 @@ fixed, including the passage to the classical equations.
 Theorems \texttt{imbalance}, \texttt{all\_measures} and
 \texttt{all\_smooth} check \eqref{eq:imbalance}, the unrestricted
 minimum on the variation ball and the unattained smooth infimum.
+Theorems \texttt{fixed\_range}, \texttt{sphere\_range} and
+\texttt{ball\_range} give the full classical ranges, using
+the positive patch test, a uniform modulus on the energy ball and
+the disjoint path of smooth bumps. The comparison of the two
+displayed expressions, the transfer roots and the inverse cost
+are checked in \texttt{read\_balance}, \texttt{trace\_roots}
+and \texttt{inverse\_range}. For Theorem~\ref{th:crossstab},
+\texttt{kernel\_variance} proves the squared displacement identity,
+and \texttt{cancel} integrates the mixed difference estimate to
+combine the two perturbation terms. The local profile regularity
+and spectral expansion remain analytic arguments.
+
 In the Dirichlet case \texttt{forward\_fixed} proves the two forward
 ranges and \texttt{forward\_zero\_ratio} handles all exponents at
 zero mean. Namespace \texttt{ForwardBounds} proves the four

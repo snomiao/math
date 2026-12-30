@@ -33,15 +33,11 @@ $L(h),L(1-h)$ displayed at the start of their
 [§4](https://www.sciencedirect.com/science/article/abs/pii/S0022039626007254),
 up to swapping signs. At fixed $r$, varying $\eta$ over $(0,1)$
 varies the mean over $(-r,r)$. With just a norm ceiling, the
-fraction specifies the normalized mean. Maximizing the norm at
-fixed fraction minimizes the gap across zero by scaling. Varying
-the fraction as well gives the sharp infimum $8a/r$ for a norm
-ceiling $r$, at equal masses. The public preview omits the full
-definition (3.2) and Remark 4. The comparison uses the displayed
+fraction specifies the normalized mean. The public preview omits the
+full definition (3.2) and Remark 4. The comparison uses the displayed
 formulas and leaves the orientation of their $h$ unspecified.
-It claims no priority for extending the sign range or for the bound
-on the gap across zero. The feasibility endpoint, attainment by class,
-stability estimate and smooth recovery are addressed explicitly here.
+We claim no priority for allowing both signs of the mean or for
+studying the gap across zero.
 
 The continuous and smooth **density** statements in this table are formalized
 in [Camassa.lean](Spectral/Camassa.lean). The positive spectrum is defined by
@@ -49,6 +45,40 @@ the periodic differential equation with two real functions for the state
 and its derivative. The Lean proofs establish the exact infimum, its
 nonattainment and emptiness at and beyond the endpoint. The paper also
 treats signed measures, whose formalization has a narrower scope below.
+
+## Periodic gap across zero
+
+For $-u''+a^2u=\lambda w u$ let $z=\lambda_1(w)-\lambda_{-1}(w)$,
+where the two levels are nearest zero. Write $g=\coth(a/2)/(2a)$.
+For any real mean $s_0=\int w$ and any $z>0$ the possible norms
+$r=\lVert w\rVert_1$ of smooth sign-changing periodic densities are exactly
+
+$$
+r>\sqrt{s_0^2+\frac{16a^2}{z^2}\left(2+\sqrt{4+z^2g^2s_0^2}\right)}.
+$$
+
+Continuous densities have the same range. Signed measures also attain the
+endpoint, only at a pair of antipodal masses. If the mean is free, all
+gaps in $(8a/r,\infty)$ occur at exact norm $r$ and already at mean zero.
+The range is the same under a norm ceiling for densities.
+
+**Normalization check.** The [publisher’s introduction](https://www.sciencedirect.com/science/article/abs/pii/S0022039626007254)
+displays $4\tau/r$ for the infimum at $\int|w|=r$. With its equation
+and gap convention, the optimal pair of masses $\pm r/2$ gives
+levels $\pm 4\tau/r$. Their difference is $8\tau/r$.
+The paper checks this by two independent calculations, a Green
+matrix and a transfer over the period. This comparison is confined
+to the introduction. The full statement of Theorem 4.1 is absent
+from the preview.
+
+The deficit near equality distinguishes the cost of spreading either
+sign, linear in its mean pairwise distance, from the cost of moving
+the two centers away from antipodal spacing, quadratic in the displacement.
+The expansion includes small amounts of mass far from the centers.
+[CrossRange](Spectral/CrossRange.lean) proves the full open ray for the
+classical equation by transferring mass between disjoint smooth bumps.
+[CrossBounds](Spectral/CrossBounds.lean) verifies the inverse formula
+and the integral identities for the stability expansion.
 
 ## Dirichlet ratios and gaps
 
@@ -371,6 +401,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [fixed-mean level lists](numerics/means.py),
 [Robin endpoint transitions](numerics/partition.py),
 [the cross-zero bounds and boundary atoms](numerics/forward.py),
+[periodic transfer, inverse costs and two-sided stability](numerics/cross.py),
 [the second-order comparison](numerics/contrast.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
@@ -416,6 +447,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [ForwardGrid](Spectral/ForwardGrid.lean) | All four error constants for the observables in reciprocal coordinates, including the cone vertex |
 | [CrossGap](Spectral/CrossGap.lean), [CrossDensity](Spectral/CrossDensity.lean) | Periodic gap across zero with fixed sign masses, simultaneous atomic equality, strict density bounds and classical smooth recovery |
 | [FreeBalance](Spectral/FreeBalance.lean) | Optimization of the gap across zero over both masses on a variation ball and the quantitative mean estimate |
+| [CrossRange](Spectral/CrossRange.lean) | All attainable gaps across zero with fixed sign masses or fixed variation, normalized balance and antipodal transfer roots |
+| [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
 | [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
 | [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |

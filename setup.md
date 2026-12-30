@@ -60,6 +60,7 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/angles.py
 .venv/bin/python numerics/partition.py
 .venv/bin/python numerics/forward.py
+.venv/bin/python numerics/cross.py
 .venv/bin/python numerics/contrast.py
 .venv/bin/python numerics/near.py
 .venv/bin/python numerics/peaks.py
@@ -88,6 +89,7 @@ from the repository root with the same virtual environment.
 | Script in `numerics/` | What it checks |
 | --- | --- |
 | `forward.py` | Signed Green matrices, Robin shooting with boundary atoms and exact cell elimination |
+| `cross.py` | Periodic transfer at antipodes, exact inverse costs, splitting and displacing signed masses |
 | `contrast.py` | Reduced matrices against the full perturbed Fourier spectra |
 | `near.py` | Near-constant expansions and direct transfer or Fourier calculations |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
