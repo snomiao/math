@@ -59,6 +59,7 @@ numerical: floor-check
 	$(PYTHON) numerics/modes.py
 	$(PYTHON) numerics/reflection.py
 	$(PYTHON) numerics/phase_width.py
+	$(PYTHON) numerics/resonance.py
 	$(PYTHON) numerics/high_max.py
 	$(PYTHON) numerics/pole.py
 	$(PYTHON) numerics/small.py

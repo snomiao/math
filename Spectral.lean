@@ -19,6 +19,8 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.Resonance
+import Spectral.Isospectral
 import Spectral.ModeReflection
 import Spectral.ModeSix
 import Spectral.ModeMix

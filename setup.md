@@ -15,6 +15,7 @@ releases. All build targets run without a graphical session.
 | Interval proof for the positive floor | Apple Clang 21.0.0 | C++17 with signed `__int128` |
 | Linear algebra, integration and high precision | NumPy 2.6.0, SciPy 1.18.1, mpmath 1.3.0 | `numerics/requirements.txt` |
 | Symbolic Fourier calculations | SymPy 1.14.0 | `numerics/requirements.txt` |
+| Finite fields and [real ball polynomials](https://python-flint.readthedocs.io/en/latest/arb_poly.html) | python-flint 0.9.0 with FLINT 3.6.0 | `numerics/requirements.txt` |
 | Manuscript | [Tectonic](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) 0.17.0 | Standard LaTeX with TikZ |
 | Build orchestration | Make | Optional |
 | Formatting new Python checks | Ruff 0.17.8 | Optional, run with `uvx --from 'ruff==0.17.8' ruff` |
@@ -91,6 +92,7 @@ build/floor
 .venv/bin/python numerics/modes.py
 .venv/bin/python numerics/reflection.py
 .venv/bin/python numerics/phase_width.py
+.venv/bin/python numerics/resonance.py
 .venv/bin/python numerics/high_max.py
 .venv/bin/python numerics/pole.py
 .venv/bin/python numerics/small.py
@@ -138,6 +140,7 @@ from the repository root with the same virtual environment.
 | `modes.py` | Fourier compression with a multiplier for equal even and odd levels, single and mixed frequencies and phase differences |
 | `reflection.py` | Exact eighth-order coefficient, phase curvature and widths of the two intervals of broken symmetry |
 | `phase_width.py` | Both sine and cosine modes, phase derivative at three prescribed angles and comparison of two truncations |
+| `resonance.py` | Polynomial common factors through index 200 and a certified count of both kinds of phase change through index 64 |
 | `high_max.py` | Selection of one site, matched maximizing profiles, periodic reflection and comparison with the optimal constant endpoint interval |
 | `pole.py` | Finite-exponent half-line profiles at nine exponents, with two truncations and a check of the scaling identity |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
@@ -147,7 +150,8 @@ from the repository root with the same virtual environment.
 | `certificate.py` | Rational enclosures of the two sharp infima, the minimizing ratio and the universal transition |
 
 Run Python without `-O`. Several Python scripts use floating point to
-propose cuts. The interval certificates use integer acceptance tests.
+propose cuts. The interval certificates check the results with
+integer arithmetic or rigorous real balls.
 The precise inputs to the narrower enclosures are also in the paper.
 
 The ratio interval check should finish with 446 boxes at maximum depth
@@ -157,6 +161,17 @@ The fourth-order symbolic check uses SymPy. It should report 21, 20,
 73 and 87 terms in the four polynomials. The sixth-order check uses
 only the standard library. It should report a positive coefficient
 near 0.147425 and a phase difference near 0.555365.
+
+The higher phase check uses the python-flint wheel. It works with
+coefficients in finite fields and then isolates all real roots above
+one using Descartes' rule and ball arithmetic. Run it separately with
+`.venv/bin/python numerics/resonance.py`. The expected output is
+
+```text
+Both reductions through 200, largest prime 100271
+Gap roots, negative curvature 935 462
+Ratio roots, negative curvature 781 383
+```
 
 `make floor-check` runs the positive-floor proof separately. The C++
 program uses integer arithmetic throughout, rounding endpoints outwards

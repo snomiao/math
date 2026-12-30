@@ -539,11 +539,12 @@ least period $1/q$. Its gain is $L\rho/\sqrt{2}+O(\rho^2)$.
 At $\gamma=E$ both frequencies occur to first order. The
 manuscript gives the fourth-order gain, the limiting amplitude
 share and a polynomial recurrence to select the relative phase.
-At the exact transition it proves uniqueness up to translation
-for $q=4$ and for $q\ge6$ outside finitely many exponents per
-index and objective. At the remaining zeros of the phase
-polynomial for $q\ge6$ the proof reduces phase selection to
-one analytic function on $[-1,1]$.
+For **every even index through 200** and each fixed background
+and fixed $1<p<\infty$, the maximizing orbit is unique and
+even after centering for all sufficiently small $\rho>0$.
+At larger indices this conclusion still holds outside a finite
+set of exponents at the transition. There the exact remaining
+maximization is over one phase cosine in $[-1,1]$.
 
 **Symmetry can fail near the transition.** For the gap at $q=4$
 put $p_*=(58+5\sqrt{105})/86$. Fix $z/L=\sqrt{3/35}$ and a
@@ -560,6 +561,22 @@ phase curvature at eighth order. All these upper values are
 strict suprema for smooth sign-changing weights at the same mean
 and norm. The numerical checks test the predicted changes without
 giving an explicit validity radius.
+
+The [phase certificates](numerics/resonance.py) distinguish two
+ways in which the maximizer changes as $p$ varies at $\gamma=E$.
+For each root $p_0>1$ of the leading phase polynomial, the change
+occurs at $p_0-c\rho^2+O(\rho^4)$, with $c>0$ in the following
+verified range. The table counts roots over even $4\le q\le64$.
+
+| Objective | Interval of asymmetric orbits of width of order $\rho^q$ | Direct switch between even orbits |
+| --- | ---: | ---: |
+| Gap | 462 | 473 |
+| Ratio | 383 | 398 |
+
+Thus for fixed $p_0$ the maximizing profile is eventually even,
+while choosing $p$ as a function of $\rho$ can keep it asymmetric.
+The proof uses a recurrence at general $q$, modular arithmetic
+for uniqueness and real ball arithmetic to certify the two columns.
 
 ### Attainment and asymptotics
 
@@ -766,6 +783,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [single and mixed harmonics](numerics/modes.py),
 [exact phase curvature](numerics/reflection.py),
 [the width of the asymmetric region](numerics/phase_width.py),
+[the higher phase transitions](numerics/resonance.py),
 [high-mean maxima and the best constant interval](numerics/high_max.py),
 [nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
@@ -836,6 +854,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [ModeSelection](Spectral/ModeSelection.lean) | Selection of Fourier frequencies, threshold and equality test for a summable series |
 | [ModeMix](Spectral/ModeMix.lean) | Quadratic correction, share, cubic root, strict fourth-order comparison and jump at coexistence |
 | [ModeSix](Spectral/ModeSix.lean) and [ModeReflection](Spectral/ModeReflection.lean) | Sixth-order enclosure, invariant eighth-order curvature, sign and interior maximum given the Fourier coefficients and derivative tests |
+| [Isospectral](Spectral/Isospectral.lean) and [Resonance](Spectral/Resonance.lean) | Four integral identities for the isospectral variation, the frequency difference, recurrence denominators, reduced signs and endpoint comparison |
 | [HighMean](Spectral/HighMean.lean) | Selection by the squared primitive of an arbitrary probability measure, contact geometry, first integral and optimal correction to the length of a constant interval |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |

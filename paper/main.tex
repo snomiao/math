@@ -198,6 +198,11 @@ and ratio can select different frequencies. At $q=4$ an
 eighth-order calculation in Theorem~\ref{th:modebroken}
 exhibits two orbits of gap maximizers exchanged by reflection.
 Their existence rules out reduction to even weights in general.
+For fixed exponent and background the orbit is eventually
+unique up to translation for each even $q\le200$.
+Theorem~\ref{th:moderoot} gives this result and distinguishes
+a direct switch between even profiles from the opening of an
+interval of asymmetric profiles as the exponent varies.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -12384,6 +12389,10 @@ in the proof. In particular the expansion \eqref{eq:modequartic}
 and strict mixing hold there as well.
 \end{theorem}
 
+Theorem~\ref{th:moderoot} below gives a second test at the
+exceptional exponents and verifies its nonvanishing through
+index $200$.
+
 \begin{proof}
 For $U\in\mathcal U$ near zero first prescribe its projection
 directly and let $\lambda$ be near $D$. On \eqref{eq:modegraph}
@@ -13131,6 +13140,445 @@ set. No other shares can maximize since the leading maximizer
 at $\tau=-Q$ is zero. The remaining compact subintervals
 are covered by Theorem~\ref{th:modebroken}.
 \end{proof}
+
+\subsection{Higher indices at zeros of the phase coefficient}
+
+We return to all even $q\ge4$ at $z=z_*$. We resolve the
+phase at every exceptional exponent through index $200$.
+For the first $31$ pairs we also determine the change of
+maximizer when the exponent passes through such a value.
+The proof uses a single recurrence at any index. Its
+certified ranges are specified below.
+
+\begin{lemma}[A factor at the exponent one half]\label{lem:modehalf}
+For either observable and every even $q\ge4$, the polynomial
+$f_k$ in Theorem~\ref{th:modephase} vanishes at $p=1/2$.
+\end{lemma}
+\begin{proof}
+Only the Taylor series of the functional is used at this
+auxiliary exponent. The local analytic elimination defining
+$\mathcal J$ still applies. The norm functional has the same
+quadratic part, and on positive profiles of fixed mean its
+variation at $p=1/2$ is a multiple of the variation of
+$\int\sqrt V$.
+
+Use angular distance $t=2\pi x$ as independent variable
+and the operators
+\[
+ \mathcal S P=P'''-4z P',\qquad
+ \mathcal L P=2V P'+V'P .
+\]
+A product of two solutions at scaled level $b$ satisfies
+$\mathcal S P=-2b\mathcal L P$. If $X$ is the normalized
+ground square at level $A$, the direction $H=\mathcal L X$
+has zero mean. It satisfies
+\[
+       H/\sqrt V=2(\sqrt V X)',\qquad XH=(VX^2)'.
+\]
+For a product $Y$ at a higher level $B$,
+\begin{equation}\label{eq:modeiso}
+    (X''Y-X'Y'+XY''-4zXY+4B VXY)'=2(B-A)HY .
+\end{equation}
+Consequently $H$ preserves the two levels and the double-level
+constraint to first order, as well as the two integrals.
+These computations apply coefficient by coefficient on the
+stationary graph, where each Taylor coefficient in the leading
+variables is a trigonometric polynomial by equivariance.
+
+It follows that the derivative of $\mathcal J(U,D_*)$ in
+direction $\Pi_{\mathcal U}H$ is zero identically. Indeed
+$H$ is tangent to \eqref{eq:modegraph}, and stationarity
+annihilates the remaining free directions. The linear part
+of the projected vector field on harmonic $j$ is
+$i(j+4z/j)U_j$ by the formula for the ground square.
+The quadratic term of $\mathcal J$ is zero. In every
+lower degree than $q$ the nonconstant invariant monomials
+are products of at least two squared moduli. Differentiating
+such a monomial leaves at least one conjugate pair, so it
+cannot contribute to $U_1^kU_{-k}$. In degree $q$, the
+coefficient of this monomial is therefore multiplied by
+\[
+              i\{k(1+4z)-(k+4z/k)\}\ne0
+\]
+in the directional derivative. It must vanish. By
+Theorem~\ref{th:modephase} this proves the lemma.
+\end{proof}
+
+We describe the extra coefficients needed at an exceptional
+$p_0>1$. In this subsection use $P,Q,K,g$ from
+\eqref{eq:modevary} at $p=p_0$ and set $T_0=Q/K$.
+With $\lambda=D_*$, let $G$ be the gradient of the reduced
+functional $\mathcal J$ divided by $2D_*$ on the leading
+space. We use the Fourier convention that $G_j$ is obtained
+by differentiation in $U_{-j}$, including this division.
+Let $\mathcal P_*$ denote $\mathcal P$ on the same stationary
+graph. For the coefficients below take the complexified
+Taylor series. A bracket denotes a monomial coefficient,
+with all unlisted exponents zero:
+\begin{equation}\label{eq:modeGH}
+ \begin{aligned}
+ f_k&=[U_1^k]G_k,&
+ u&=[U_1^{k+1}U_{-1}]G_k,&
+ v_*&=[U_1^k U_{-k}^2]G_{-k},\\
+ C&=[U_1^{2k}U_{-k}]G_k,&
+ \alpha&=-[U_1^k U_{-k}]\mathcal P_*/2,&
+ b(T)&=\{u T+v_*(1-T)\}/2.
+ \end{aligned}
+\end{equation}
+The two sign tests are
+\begin{equation}\label{eq:modeSH}
+ \begin{aligned}
+ S&=P v_*+Q u+2\alpha(2K a_k+Q^2),\\
+ H&=2K(C+2\alpha v_*+4\alpha^2 a_k)
+                         +(u-v_*+2\alpha Q)^2 .
+ \end{aligned}
+\end{equation}
+In particular $S$ can be computed without the longer
+calculation for $C$. In discussing these polynomials we
+allow $p$ to vary in all their defining coefficients.
+
+
+\begin{theorem}[Resolved and switching phases]\label{th:moderoot}
+Let $p_0>1$ be a zero of $f_k$.
+If $S(p_0)\ne0$, the maximizing orbit at $p_0$ is unique
+for all sufficiently small $\rho>0$, with
+$v=\operatorname{sgn} S(p_0)$. It is even after translation
+and its centered profile is analytic in $\rho$.
+
+Suppose also that $\beta=f_k'(p_0)\ne0$ and $H(p_0)\ne0$.
+Set
+\[
+  \kappa=H(p_0)/(8K),\qquad
+  \nu_0=-S(p_0)/(2K\beta),\qquad
+  \epsilon=\rho^2,\qquad \omega=2^{2-q/2}\epsilon^{q/2-1}.
+\]
+The following describes all exponents near $p_0$, with $z=z_*$.
+\begin{itemize}
+\item If $\kappa<0$ there is an interval with two asymmetric
+orbits as in Theorem~\ref{th:modebroken}. The boundaries are
+analytic in $\epsilon$ and satisfy
+\[
+ p_\pm=p_0+\epsilon\nu_0+O(\epsilon^2),
+ \qquad
+ p_+-p_-=\frac{-4\kappa g(T_0)}{|\beta|}\epsilon\omega
+                           (1+O(\epsilon)).
+\]
+The phase cosine goes strictly from $-\operatorname{sgn}\beta$
+to $\operatorname{sgn}\beta$ across the interval. At both
+boundaries and outside the interval there is just the respective
+even orbit.
+\item If $\kappa>0$ the phase cosine jumps between the same
+two values at an analytic curve
+$p_{\rm j}=p_0+\epsilon\nu_0+O(\epsilon^2)$. Exactly the two
+even orbits tied there maximize. On each side the maximizing
+orbit is unique.
+\end{itemize}
+For either observable, $f_k$ has simple zeros and
+$S(p_0)\ne0$ at all its real zeros above one for
+$4\le q\le200$, $q$ even. Thus at each of these indices,
+for every fixed $p>1$ finite and every fixed background the
+maximizing orbit near full mean is unique and even after
+translation. For $4\le q\le64$, $q$ even, all exceptional
+$p_0>1$ have $\nu_0<0$ and $\kappa\ne0$. Their counts and
+curvature signs are given below.
+\end{theorem}
+
+\begin{proof}[Analytic part of Theorem~\ref{th:moderoot}]
+Use $p=p_0+\epsilon\nu$ with bounded $\nu$ and $\tau=0$ in
+\eqref{eq:modevaryJ}. Write $m=q/2$. The leading term at
+$\epsilon=0$ is $l(1-R)+R^2 H_0(T)$. The terms of positive
+degree in $W$ have the form
+\begin{equation}\label{eq:modegen}
+ \begin{aligned}
+ &\omega W \{R^m(\beta\nu+\alpha l+R b(T))+O(\epsilon)\}\\
+ &\qquad+\omega^2 W^2 \{R^{2m}C/4+O(\epsilon)\}
+                    +O(\omega^3|W|^3).
+ \end{aligned}
+\end{equation}
+The remainders in braces are independent of $W$. In fact
+a power $W^j$ requires degree at least $jq$ in the leading
+variables. After dividing the series by $\rho^4$, powers
+$j\ge3$ have an extra factor of at least $\epsilon^{j-2}$
+compared with $\omega^j$. For the linear term at degree $q$
+use $f_k(p_0)=0$, differentiate in $p$, and use
+$\partial_\lambda\mathcal J=-\mathcal P_*$ at $D_*$.
+At degree $q+2$ the monomials with a phase are the first
+resonant monomial times a squared modulus, and their conjugates.
+Their coefficients in $\mathcal J/D_*$ before adding the
+conjugates are $2u,2v_*$ by \eqref{eq:modeGH}. At degree $2q$
+the coefficient for the square of the first resonant monomial
+is $C$ since differentiation in $U_{-k}$ now supplies a
+factor two. Using $|U_1|^2=T/2$, $|U_k|^2=(1-T)/2$ on
+the unit sphere gives \eqref{eq:modegen}.
+
+Take stationary values in $R,l$ and finally maximize in $T$
+at fixed $v$, writing $M(v)$ for the result. The initial
+values are $R=1$, $T=T_0$ and
+$l=2H_0(T_0)=2a_k+QT_0$. Thus
+\begin{equation}\label{eq:modegen1}
+ M'(v)=\omega g(T_0)\{\beta\nu+S(p_0)/(2K)+O(\epsilon)\}.
+\end{equation}
+In particular the assertion at fixed $p_0$ only needs
+$S(p_0)\ne0$. The phase is then fixed and the remaining
+equations give the analytic profile.
+
+
+At $\nu=\nu_0$, the coefficient in the first braces of
+\eqref{eq:modegen} vanishes to leading order at the stationary
+point. Its gradient in $R,l$ there at $\epsilon=0$ is
+$(b(T_0),\alpha)$, independently of $m$. The leading
+Hessian in $R,l$ is the same as in the proof of
+Theorem~\ref{th:modebroken}. For the subsequent $T$ variation
+the derivative of $b(T)+2\alpha H_0(T)$ at $T_0$ is $b'$.
+Consequently
+\[
+ M''(v)=\omega^2\{2g(T_0)^2\kappa+
+                         O(\epsilon+|\nu-\nu_0|)\},
+ \qquad
+ \kappa=C/4+\alpha b(T_0)+\alpha^2 H_0(T_0)+(b')^2/(2K).
+\]
+The last expression equals $H(p_0)/(8K)$ by expansion.
+The order of the error follows also by treating $\omega W$
+as an independent variable in the convergent series
+\eqref{eq:modegen} before stationarity and then substituting
+$\omega g(T)v$. This gives analyticity after division of
+the two derivatives by $\omega$ and $\omega^2$ respectively.
+
+If $\kappa<0$ repeat the decreasing derivative argument of
+Theorem~\ref{th:modebroken}, reversing the parameter when
+$\beta<0$. For the width use that
+$\partial_\nu M'(v)/\omega=g(T_0)\beta+O(\epsilon)$.
+If $\kappa>0$ the strict convexity in $v$ leaves only the
+endpoints, and their value difference divided by $\omega$
+has nonzero $\nu$ derivative at the crossing. In either
+case these arguments cover bounded $\nu$. For completeness,
+if $p\to p_0$ with $|p-p_0|/\epsilon\to\infty$,
+\eqref{eq:modevaryW} selects the endpoint by the sign of
+$\beta(p-p_0)$, since the root is simple. The maximum in
+$T$ is unique near $T_0$ by its strictly negative second
+derivative. For $q=4$ take the $p$ neighborhood sufficiently
+small that all optimal shares are still near $T_0$ and the
+same derivative test applies. The estimates are uniform on
+a small closed neighborhood where the root is isolated.
+\end{proof}
+
+\subsection{A recurrence and sign certificates}
+
+We specify the calculations in Theorem~\ref{th:moderoot}.
+In particular neither the coefficients at zeros of $f_k$
+nor the number of such zeros need to be inferred from
+discretized spectra.
+
+\smallskip\noindent\emph{Stationary coefficients.}
+Use the local graph in the definition of $\mathcal J$ at
+$\lambda=D_*$. The gradient after subtracting the two
+multipliers of $d$ has the following form off the constant
+frequency:
+\begin{equation}\label{eq:resgrad}
+ G=\frac{C_0 X-C_1Y}{2D_*}-W,\qquad
+ (C_0,C_1)=
+ \begin{cases}
+  (A,B),&\text{gap},\\
+  (zB/A,zB/A),&\text{ratio},
+ \end{cases}
+ \qquad W=\frac{(1+h)^{p-1}-1}{p-1}.
+\end{equation}
+Here $A,B$ are the scaled levels. The letter $W$ denotes
+the power series in this calculation only. As in the proof
+of Theorem~\ref{th:modephase}, $X$ is the ground square
+normalized by $\int V X=1$. In $Y$ allow all three products
+of the two higher modes, with $\int VY=1$. Indeed in an
+orthonormal basis for the weighted pairing the derivative
+of the scalar part uses half the identity, and the two
+traceless matrices give precisely the two multipliers.
+The frame derivatives in the double eigenspace cancel
+because the restricted matrix is scalar. In particular
+\eqref{eq:resgrad} vanishes off $0,\pm1,\pm k$ by the
+choice of the multipliers and the stationary equation.
+At the five remaining frequencies we need only the four
+nonconstant ones, which give the indicated reduced gradient.
+
+Take two nonzero input variables $U_e,U_{-r}$, with
+$(e,r)=(1,1),(1,k),(k,k)$ in turn. For a multi-index
+$i=(i_1,i_2)$ write $d_i=i_1+i_2$, $n_i=e i_1-r i_2$.
+Every coefficient in the calculation is a single term of
+frequency $n_i$ by translation equivariance. Invariant
+scalars can have terms only at $n_i=0$. Subscripts now
+denote the coefficients in the two variables. Start with
+$X_0=Y_0=1$, $A_0=z,B_0=L$, $h_0=W_0=0$ (zero multi-index).
+The two degree-one coefficients of $h$ are one.
+At higher degrees $h_i=0$ when $n_i$ is $0,\pm1,\pm k$.
+The other coefficients are specified below.
+
+Use $\sum'$ for the sum over ordered decompositions
+$i=b+c$ with $b,c$ nonzero multi-indices, and use formal
+products for all series. In every positive degree,
+\begin{equation}\label{eq:resW}
+     W_i=h_i+\sum'\left(\frac{p d_b}{d_i}-1\right)h_b W_c .
+\end{equation}
+This follows by applying the Euler derivative in the input
+variables. For $(F,E)=(X,A)$ and $(Y,B)$ set
+\begin{equation}\label{eq:resprod}
+ \begin{aligned}
+ Z_i(F)&=2n_i F_i+n_i h_i+\sum'(2n_i-n_b)h_b F_c,\\
+ n_i(n_i^2-4(E_0-z))F_i
+    &=2E_0\{Z_i(F)-2n_i F_i\}+2\sum' E_b Z_c(F).
+ \end{aligned}
+\end{equation}
+Indeed the second line is the coefficient of the product
+equation in Lemma~\ref{lem:modehalf}. Put $Z_0(F)=0$.
+For nonzero $i$ with $n_i=0$ use instead
+\begin{equation}\label{eq:resEuler}
+ F_i=-\sum' h_b F_c,\quad
+ d_i E_i=-[E F\,\mathcal E h]_i,\quad
+ d_i(\mathcal P_*)_i=2[W\,\mathcal E h]_i,\qquad
+ (\mathcal E h)_i=d_i h_i.
+\end{equation}
+These are the normalizations and the Euler derivatives of
+the level and cost. The Euler direction is tangent to $d=0$,
+so in the higher derivative any quadratic combination with
+trace one gives the same answer.
+
+
+For $n=n_i=\pm q$ the higher equation in \eqref{eq:resprod}
+fixes $h_i$ with coefficient $2Ln$, then the ground equation
+fixes $X_i$, and $G_i=0$ fixes $Y_i$ with coefficient
+$-L/(2D_*)$. For $n\ne0,\pm q$ first set $h_i=0$ unless
+already prescribed. Solve \eqref{eq:resprod} and compute
+$G_i$ from \eqref{eq:resgrad}. A change of $h_i$ by $s$
+changes $X_i,Y_i,W_i$ by
+\[
+             2zs/n^2,\qquad 2Ls/(n^2-q^2),\qquad s
+\]
+respectively. If $n\notin\{\pm1,\pm k\}$ make $G_i=0$ by
+taking $s=G_i/(1-D_{|n|}/D_*)$. Here
+\begin{equation}\label{eq:resdelta}
+    1-\frac{D_{|n|}}{D_*}
+       =\frac{(n^2-1)(k^2-n^2)}{n^2(q^2-n^2)}
+\end{equation}
+by \eqref{eq:modetie}. This completes the recursion.
+In addition to \eqref{eq:modeGH}, the coefficient $G_{(2,1)}$
+with $e=r=j$ is $4a_j$ for $j=1,k$. This follows by
+differentiating $4a_j(U_j U_{-j})^2$. The mixed coefficient
+is given by \eqref{eq:modemixed}.
+
+\smallskip\noindent\emph{Checking the indices through 200.}
+For each even $q$ in the indicated range and each observable
+the recurrence uses a polynomial variable $p$ over the
+rationals or $\mathbb Q(\sqrt E)$ with $E$ as in
+Theorem~\ref{th:modes}. All its divisions are by scalars
+independent of $p$. The degree bounds of \eqref{eq:moderel}
+extend to $d_i-1$ in the two-variable calculation for the
+weight, products, power $W$ and reduced gradient. For the
+invariant energies and the cost the bound is $d_i-2$ in
+positive degree by \eqref{eq:resEuler}. Hence $S$ has degree
+at most $q+2$.
+
+The following tests in finite fields verify the two
+nondegeneracy statements about $f_k$ and $S$. Use a prime
+$\ell>4q$ congruent to $3$ modulo $4$. For the ratio put
+$t=z/L=E$ modulo $\ell$. For the gap take a square root $t$
+of $E$ modulo $\ell$, using the reduction of the positive
+rational root if $E$ is a rational square. In the irrational
+case this specifies a homomorphism on the coefficient ring
+by sending $\sqrt E$ to $t$. Every denominator used is a unit
+under this specialization. Indeed $t\ne0,1$,
+$L=q^2/(4(1-t))$, $D_*/L^2=q^2/((q^2-1)(2q-1))$, and the
+integer factors in the recurrences have absolute value at
+most $4q$ when nonzero, as seen by factoring
+\eqref{eq:resdelta}. The required multi-indices are bounded
+coordinatewise by $(k+1,1)$ for $(e,r)=(1,1)$, by $(k,2)$
+for $(1,k)$ and by $(2,1)$ for $(k,k)$.
+
+Compute the polynomials in this field and check
+\begin{equation}\label{eq:resgcd}
+ \deg f_k=q-2,\quad \gcd(f_k,f_k')=1,\qquad
+          \gcd\left(f_k/(p-1/2),S\right)=1 .
+\end{equation}
+The division is exact by Lemma~\ref{lem:modehalf}. These
+tests suffice in characteristic zero. Indeed, normalizing
+$f_k$ or the quotient to be monic is allowed since its leading
+coefficient survives. The determinant of multiplication by the
+other polynomial in the corresponding quotient ring reduces to
+a nonzero determinant over the finite field. It is therefore
+nonzero over the original coefficient field as well.
+
+
+For reproducibility, try the primes in increasing order
+starting at $100003$, skipping nonsquares in the gap test.
+In $\mathbb F_\ell$ one may take
+$t=E^{(\ell+1)/4}$ when a square root is needed, subject to
+the rational-root convention above. All $99$ ratio tests
+pass at $100003$. For the gap the numbers of successful
+first certificates were
+\[
+ \begin{array}{c|rrrrrrrr}
+ \ell&100003&100019&100043&100103&100151&100183&100207&100271\\ \hline
+ \#&51&23&11&4&6&2&1&1 .
+ \end{array}
+\]
+
+\smallskip\noindent\emph{Checking the changes of phase.}
+For even $q$ through $64$, the next table gives the number
+$N$ of roots above one and the number $N_-$ with $H<0$,
+for each of the gap and ratio. In each case $H<0$ at the
+first $N_-$ roots in increasing order and $H>0$ at all the
+others. At each root, $S$ has the sign of $f_k'$. Thus the
+shift $\nu_0$ in Theorem~\ref{th:moderoot} is negative.
+\[
+\begin{array}{r|rr|rr@{\qquad}r|rr|rr}
+ q&N_G&N_{G,-}&N_R&N_{R,-}&q&N_G&N_{G,-}&N_R&N_{R,-}\\ \hline
+ 4&1&1&0&0 & 36&32&16&27&14\\
+ 6&3&3&1&1 & 38&34&17&28&14\\
+ 8&5&5&3&3 & 40&36&18&30&15\\
+ 10&7&6&4&4 & 42&38&18&32&15\\
+ 12&9&8&6&5 & 44&40&19&34&16\\
+ 14&10&8&8&7 & 46&42&19&36&17\\
+ 16&12&9&9&7 & 48&44&20&37&16\\
+ 18&14&10&11&8 & 50&46&20&39&17\\
+ 20&16&11&13&9 & 52&48&21&41&18\\
+ 22&18&12&14&9 & 54&50&21&43&18\\
+ 24&20&12&16&10 & 56&52&22&45&19\\
+ 26&22&13&18&11 & 58&54&23&47&20\\
+ 28&24&14&20&12 & 60&56&23&48&19\\
+ 30&26&14&21&12 & 62&58&24&50&20\\
+ 32&28&15&23&13 & 64&60&24&52&21\\
+ 34&30&16&25&13 & &&&&\\
+\end{array}
+\]
+
+Here are the interval verification instructions. Use real
+ball arithmetic with $260+12q$ bits of working precision.
+Compute the coefficients of $f_k$ using \eqref{eq:moderel}
+and isolate its roots for $p>1$ starting with $f_k(1+x)$.
+A node has a polynomial $F(x)$ on $x>0$ and a map
+$p=(a+cx)/(b+dx)$. Initially $(a,b,c,d)=(1,1,1,0)$.
+Zero sign changes in the coefficients discards the node.
+One sign change in a bounded interval gives exactly one
+root by Descartes' rule. Otherwise split at $x=1$, checking
+that the value there is nonzero. Use
+\[
+     (1+x)^{\deg F} F\left(\frac{x}{1+x}\right),
+              \qquad F(1+x)
+\]
+and compose the two fractional linear maps accordingly.
+For each accepted interval check opposite endpoint signs and
+bisect $110+6q$ times in $p$. Evaluate $f_k'$ and the
+recurrence \eqref{eq:resgrad}--\eqref{eq:resdelta} on the
+resulting balls. For $C$ extend the $(1,k)$ computation also
+through $(2k,1)$. Check disjointness, $K>0$ and the three
+strict signs of $f_k',S,H$ on each ball, rejecting any
+indeterminate sign. The script \texttt{numerics/resonance.py}
+performs both certificates. This finishes the computational
+part of Theorem~\ref{th:moderoot}.
+
+For example, at $q=6$ the exceptional exponent for ratios is
+approximately $1.142355$ and the three for gaps are about
+$1.241844,2.309820,3.280842$. All four have asymmetric
+maximizers for an interval of exponents of width of order
+$\rho^6$. At $q=10$ the last gap root instead has a direct
+jump between two even profiles. The finite checks make no
+extrapolation of the sign pattern to arbitrary indices.
 
 \subsection{The upper member at finite exponent}
 
@@ -16264,6 +16712,11 @@ They compute the six inputs to \eqref{eq:modesix}, the
 derivative $\Delta$ and the eighth-order monomial
 \eqref{eq:modeC8}, checking the signs and interval endpoints
 in Theorem~\ref{th:modebroken}.
+The proof of Theorem~\ref{th:moderoot} gives full instructions
+for the modular computations and real interval checks in
+\texttt{numerics/resonance.py}. These give $462$ intervals
+of asymmetry among $935$ gap roots and $383$ among $781$
+ratio roots for even $4\le q\le64$, counting by index.
 
 The script \texttt{numerics/modes.py} uses $24$ positive
 Fourier frequencies for the states, $20$ for the weight and
@@ -16736,9 +17189,16 @@ stationary corrections, cancellation of the dependence
 on the share, opposite endpoint signs in \eqref{eq:modeell},
 the exact value and enclosure of \eqref{eq:modekappa},
 and interior uniqueness given the phase derivative test.
+The namespace \texttt{Isospectral} verifies the integrals
+of the tangent field against $1,X,1/\sqrt V,Y$ given the
+periodic product equations and the angular speed test for
+Lemma~\ref{lem:modehalf}. In \texttt{Resonance} Lean checks
+scalar steps in the recurrence, the two sign reductions,
+the direction of the shift and an endpoint comparison.
 The analytic spectral reduction and expansions, Fourier
-recurrences, and proof of the asymmetric band use the
-arguments on paper.
+coefficient extraction, and proof of the asymmetric intervals
+use the arguments on paper. The finite field and real ball
+calculations run separately in Python.
 
 For Theorems~\ref{th:capupper}--\ref{th:highseven},
 \texttt{HighMean} proves the two identities in
