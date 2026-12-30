@@ -363,6 +363,42 @@ them. At zero mean the sharp ratio threshold is open. The smallness
 conditions above are qualitative. A numerical branch at a larger
 parameter does not establish global minimality there.
 
+### Shape changes near the maximal mean
+
+Keep the same indices and the sup norm. Put $\delta=1-s_0/r$,
+$K=\pi^2/4$ and $z=(a/(2q))^2$. For both minima the paper gives
+three analytic transitions in $z$ for sufficiently small $\delta>0$.
+The classification is uniform on compact positive $z$ intervals.
+
+| Minimizing | Limit of the two shape thresholds | Limit of the sign threshold |
+| --- | ---: | ---: |
+| Ratio | $K$ | $2K$ |
+| Gap | $(1+\sqrt5)K/2$ | $(1+\sqrt3)K$ |
+
+Start at small $z$ with the step. At the first threshold a varying
+negative density appears at the node. At the second the interval
+with value $-r$ disappears. At the third the varying density passes
+through zero and becomes positive. The first two thresholds are
+separated by a positive multiple of $\delta^2$ to leading order.
+Inside that range the improvement over the step is of order
+$\delta^7$ at a fixed positive fraction of the width.
+
+The sharp value as a function of $z$ has a jump in its **second
+derivative** at the first transition and in its **fifth derivative**
+at the second. It is analytic through the sign change. These are
+statements about the sharp values for smooth signed weights as
+well. Only the relaxed class contains an optimizer.
+
+The stability theorem compares the optimum with arbitrary weights,
+allowing one common rotation on the circle. In the scale
+$|x-x_j|=O(\delta)$ about nodes $x_j=(j+1/2)/q$, redistributing
+fixed unequal shares of the deficit $1-w/r$ between the nodes
+costs order $\delta^2$. Changing the shapes at equal shares has
+a sharp cubic cost in terms of the quantiles of the rescaled
+deficits. Share differences of size $\sqrt\delta$ contribute at
+the same cubic order. The paper proves the lower bound and
+constructs smooth signed weights realizing each limiting cost.
+
 ### Attainment and asymptotics
 
 For every fixed $1<p<\infty$ write $z=(a/(2q))^2$ and normalize
@@ -560,6 +596,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the limiting ratio curve](numerics/cap_ratio.py),
 [the expansion on the two saturated pieces](numerics/cap_series.py),
 [independent shooting and threshold constants](numerics/cap_branch.py),
+[high-mean transitions and asymmetric competitors](numerics/full_mean.py),
 [nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
@@ -617,6 +654,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
 | [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |
+| [FullMean](Spectral/FullMean.lean) | Unique switch under monotonicity, transition integrals, quadratic and fifth-order factors, ratio Hessian and stability given the derivative estimates |
+| [Shape](Spectral/Shape.lean) | Pairwise distance in mass coordinates, sharp quantile bound, almost-everywhere uniqueness, common shift and centering of cumulative sums |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |

@@ -51,6 +51,7 @@ numerical: floor-check
 	$(PYTHON) numerics/cap_ratio.py
 	$(PYTHON) numerics/cap_series.py
 	$(PYTHON) numerics/cap_branch.py
+	$(PYTHON) numerics/full_mean.py
 	$(PYTHON) numerics/pole.py
 	$(PYTHON) numerics/small.py
 	$(PYTHON) numerics/cone.py

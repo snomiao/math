@@ -13,7 +13,7 @@ releases. All build targets run without a graphical session.
 | Libraries | Mathlib v4.24.0 and dependencies | `lakefile.toml` and `lake-manifest.json` |
 | Numerical checks | CPython 3.12.15, [uv](https://github.com/astral-sh/uv/releases) 0.13.1 | Python 3.12 |
 | Interval proof for the positive floor | Apple Clang 21.0.0 | C++17 with signed `__int128` |
-| Linear algebra and integration | NumPy 2.6.0, SciPy 1.18.1 | `numerics/requirements.txt` |
+| Linear algebra, integration and high precision | NumPy 2.6.0, SciPy 1.18.1, mpmath 1.3.0 | `numerics/requirements.txt` |
 | Manuscript | [Tectonic](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) 0.17.0 | Standard LaTeX with TikZ |
 | Build orchestration | Make | Optional |
 
@@ -81,6 +81,7 @@ build/floor
 .venv/bin/python numerics/cap_ratio.py
 .venv/bin/python numerics/cap_series.py
 .venv/bin/python numerics/cap_branch.py
+.venv/bin/python numerics/full_mean.py
 .venv/bin/python numerics/pole.py
 .venv/bin/python numerics/small.py
 .venv/bin/python numerics/cone.py
@@ -119,6 +120,7 @@ from the repository root with the same virtual environment.
 | `cap_ratio.py` | Exact interval signs and derivatives for the small-background ratio in two coordinate systems |
 | `cap_series.py` | Exact integration on the saturated intervals and reduction modulo the cubic in the ratio expansion |
 | `cap_branch.py` | Direct propagation on 60 profiles, two threshold formulas, the second correction and Neumann index scaling |
+| `full_mean.py` | Three transitions at high mean, the seventh-order gain and asymmetric mass and shape changes on the interval and circle |
 | `pole.py` | Finite-exponent half-line profiles at nine exponents, with two truncations and a check of the scaling identity |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
 | `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |

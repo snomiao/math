@@ -47,6 +47,9 @@ the gap-minimizing mean jumps to zero at $a/q\simeq0.712739$,
 where $q$ counts passages between peaks. For the ratio, a negative
 contact appears at small positive mean. The first two corrections
 have orders $3/7$ and $5/7$ and opposite signs.
+Near maximal mean, two shape changes in the minimizing weight
+produce jumps in the second and fifth derivatives of the sharp
+values with respect to the background parameter.
 
 We also determine the variation cost at prescribed mean for the
 least positive periodic Camassa--Holm eigenvalue and the gap
@@ -159,6 +162,11 @@ a small-background transition and a unique three-piece profile
 below it. At arbitrary fixed background the latter description
 holds near zero mean. Corollary~\ref{cor:capnext} gives the
 expansion to second nonzero order.
+Near maximal mean Theorem~\ref{th:capfull} locates three
+transitions for both objectives. Theorem~\ref{th:capregular}
+gives the orders of contact of the three branches.
+Theorems~\ref{th:fullstab} and \ref{th:fullcubic} quantify the
+cost of asymmetric mass transfers and changes of shape.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -8450,6 +8458,945 @@ each required moment of the probability by $O(\delta)$, which
 suffices for \eqref{eq:coupledsup}.
 \end{proof}
 
+\subsection{Three transitions near full mean at the sup norm}
+\label{sec:capfull}
+
+For the principal infima of Theorem~\ref{th:half} the sup norm
+problem admits an exact local classification at the other end of
+the mean interval. We describe both objectives in parallel. On the
+unit half interval let $z=(a/(2q))^2$, $s=s_0/r=1-\delta$,
+$|w|\le1$, $\int w=s$. Let $A$ be the first Neumann level,
+$B$ the first Dirichlet--Neumann level, both at background $z$.
+The objectives on this interval are
+\[
+ R=B/A,\qquad G=B-A,\qquad
+ \nu_R=1,\quad \nu_G=2,\qquad K=\pi^2/4.
+\]
+As before, multiply the gap by $4q^2/r$ for the original problem.
+For $X=R,G$ set
+\begin{equation}\label{eq:fcfree}
+ d_X(z)=\frac{2K(z+K)^{\nu_X-1}}{z^{\nu_X}},\qquad
+ d_X(Z_2)=2,\quad d_X(Z_1)=1 .
+\end{equation}
+Here and below $Z_2,Z_1$ depend on $X$. Explicitly,
+\[
+ \begin{array}{c|cc}
+  X& Z_2/K& Z_1/K\\ \hline
+  R&1&2\\
+  G&(1+\sqrt5)/2&1+\sqrt3
+ \end{array}
+\]
+
+\begin{theorem}[Two changes of shape and a change of sign]\label{th:capfull}
+For either objective and sufficiently small $\delta>0$ the relaxed
+minimizer is unique, allowing rotation on the circle. The following
+description holds uniformly for $z$ in any compact subinterval of
+$(0,\infty)$. There are three real analytic functions of $\delta$
+near zero,
+\[
+ Z_{\rm step}<Z_{\rm cut}<Z_{\rm sign}\qquad(\delta>0),
+\]
+with the following properties.
+\begin{enumerate}
+\item For $z\le Z_{\rm step}$ use the step at $\delta/2$.
+\item For $Z_{\rm step}<z<Z_{\rm cut}$ there is a strictly
+negative contact, then $-1$, then $1$, all of positive length.
+\item At and above $Z_{\rm cut}$ the contact is followed
+directly by $1$. Its length is $\delta/d_X(z)+O(\delta^2)$.
+Its density is negative for $z<Z_{\rm sign}$, zero for equality,
+and positive for $z>Z_{\rm sign}$.
+\end{enumerate}
+With $\nu=\nu_X$ their positions satisfy
+\begin{align}
+ Z_{\rm step}
+ &=Z_2+\frac{4Z_2/3-2\nu-1}{-d_X'(Z_2)}\delta+O(\delta^2),
+                                                        \label{eq:fcstep}\\
+ Z_{\rm cut}-Z_{\rm step}
+ &=\frac{5K}{-6d_X'(Z_2)}\,\delta^2+O(\delta^3),
+                                                        \label{eq:fcwidth}\\
+ Z_{\rm sign}
+ &=Z_1+\frac{2Z_1/3-\nu}{-d_X'(Z_1)}\delta+O(\delta^2).
+                                                        \label{eq:fcsign}
+\end{align}
+All three displayed coefficients are strictly positive.
+The same sharp values apply to smooth or continuous signed
+densities and are unattained in those classes.
+\end{theorem}
+
+\begin{proof}
+Here $x\in[0,1]$ denotes the ordinary space coordinate.
+Use the normalizations
+of \eqref{eq:crODE} and \eqref{eq:crcontact}, writing $u=U_0$,
+$\lambda=A/B$, $\eta=z/A$, $M=y/\lambda$ and $d=M'(0)^2/B$,
+where primes on the modes now mean $x$ derivatives. Thus
+\begin{equation}\label{eq:fcsys}
+ \begin{aligned}
+ u''&=(z-Aw)u,&u(0)&=1,&u'(0)&=u'(1)=0,\\
+ M''&=(z-Bw)M,&M(0)&=0,&M'(1)&=0,\\
+ \int w u^2&=\lambda^\nu\int w M^2,&
+ F&=M^2-(u^2-1)/\lambda,&D&=1-(1-\lambda)M^2 .
+ \end{aligned}
+\end{equation}
+The moment equation is \eqref{eq:halfcritical}. On a contact
+$F=0$ and $w=(\eta-d)/D^2$. Since $\norm{1-w}_1=\delta$,
+the two normalized modes converge in $C^1$ and both levels
+converge, with errors $O(\delta)$ uniformly on the indicated
+compact sets. This follows from the integral equations, simplicity
+and the moment normalization. The limits are
+\[
+  A=z,\quad B=z+K,\quad u=1,\qquad
+  M=\sqrt{2/\lambda^\nu}\sin(\sqrt K x),\qquad d=d_X(z).
+\]
+In particular $F$ tends to a function strictly increasing on
+$[0,1]$. Any initial contact has length $o(1)$, and its density
+is $1-d_X(z)+o(1)$ uniformly. The contact length $c$ and the
+following length $\ell$ at $-1$ are therefore both $O(\delta)$.
+Use $c=0$ at a step.
+
+\smallskip\noindent\emph{Analytic equations for the cuts.}
+Prescribe short lengths $c,\ell$ and determine $A,B,d$ by
+the two terminal conditions and the moment equation in
+\eqref{eq:fcsys}. Start with the contact formula, then propagate
+with $-1$ and $1$. We impose no switch test yet. The equations
+are analytic near $c=\ell=0$ by the initial value equations,
+including the three moment integrals obtained by adjoining their
+primitives. At zero lengths the first two equations determine
+$A,B$ simply and independently. Their $d$ derivatives vanish,
+and the last equation determines $d$ simply. This proves analytic
+solvability by the implicit function theorem. The actual optimizers
+are in these neighborhoods by the uniform limits above.
+At short lengths the deficit satisfies
+\[
+ \delta=\int_0^c(1-w)\dd x+2\ell
+                 = d_X(z)c+2\ell+O((c+\ell)^2).
+\]
+Thus $\ell$ is analytic in $c,\delta,z$ and decreases in $c$
+at fixed $\delta,z$. It ranges from $\delta/2$ to zero as $c$
+goes from zero to $c_+=\delta/d_X(z)+O(\delta^2)$.
+
+Evaluate the analytic test
+\[
+ P(c,\delta,z)=\frac{F(c+\ell)}{B\ell^2}.
+\]
+At $\ell=0$ use analytic continuation from the negative arc.
+Indeed $F(c)=F'(c)=0$ even at $c=0$. The continuation gives
+\begin{equation}\label{eq:fcnecessary}
+ \begin{array}{rcll}
+ P(0,\delta,z)&\ge&0 &\text{at an optimal step},\\
+ P(c,\delta,z)&=&0 &\text{if }0<c<c_+\text{ at the optimum},\\
+ P(c_+,\delta,z)&=&-D(c_+)(1+w(c_+-))\le0
+                     &\text{at an optimal direct join}.
+ \end{array}
+\end{equation}
+For the step the inequality compares the switching function at
+the node and at the switch. For the direct join evaluate
+$F''/(2B)$ at the start of the hypothetical negative arc, using
+the contact equation for the left derivative. These tests are
+necessary by Theorem~\ref{th:halfcap}.
+
+\smallskip\noindent\emph{Linear changes of the contact parameters.}
+On this entire family one has
+\begin{equation}\label{eq:fclinear}
+   \eta=1-\delta+O(\delta^2),\qquad
+   d=d_X(z)\{1+(2z/3-\nu-1)\delta\}+O(\delta^2).
+\end{equation}
+To verify this, the perturbation of the weight has $L^1$ norm
+$O(\delta)$ and is supported within $O(\delta)$ of the node,
+also for the analytic profiles before the cap test. Integration
+of the logarithmic derivative gives $A=z(1+\delta)+O(\delta^2)$.
+The upper level satisfies $B=z+K+O(\delta^3)$ by pairing the
+two Dirichlet--Neumann solutions at $w$ and at the constant,
+since both are $O(x)$ near zero. The equation for $u$ gives
+$u=1+z\delta(x-x^2/2)+O(\delta^2)$ uniformly, by integrating
+from the right for $u'$ and from the left for $u$.
+Hence
+\[
+ \int wu^2=1+(2z/3-1)\delta+O(\delta^2),\qquad
+ \int wM^2=Bd/(2K)+O(\delta^2).
+\]
+For the second identity use the integral equation comparing
+$M$ to $\sqrt{Bd/K}\sin(\sqrt K x)$ with the same initial slope.
+Now apply the moment equation.
+
+In particular $P=d_X(z)-2+O(\delta)$, so the first and last
+tests in \eqref{eq:fcnecessary} have simple analytic zero curves
+$Z_{\rm step},Z_{\rm cut}$ near $Z_2$. The contact sign is
+that of $\eta-d$, so on the direct family \eqref{eq:fclinear}
+already gives the third curve and \eqref{eq:fcsign}. Away from
+these neighborhoods the limiting strict signs suffice.
+
+\smallskip\noindent\emph{Resolving the two nearby curves.}
+Only $|z-Z_2|=O(\delta)$ can allow competing tests. In this
+range put $b=\delta/2$ and use subscripts $s$ for the step at $b$.
+We have, uniformly in $0\le c\le c_+$,
+\begin{equation}\label{eq:fcswitch}
+ P(c,\delta,z)=d_s-\eta_s-1+
+            4K(c^2/2+bc/3+b^2/6)+O(\delta^3).
+\end{equation}
+First, $w=-1+O(\delta)$ on the contact and
+$c+\ell=b+O(\delta^2)$. Relative to the step the weight
+changes by $O(\delta^2)$ in $L^1$, with integral zero and support
+in $[0,C\delta]$. Hence $A,B,d$ differ from the step values by
+$O(\delta^3)$. To justify the extra power, fix these three
+parameters when comparing the propagation with the two given
+weights. For the terminal data and integrals in \eqref{eq:fcsys}
+the difference is an integral of the weight difference against
+uniformly Lipschitz tests. This follows from variation of constants
+with test equal to the initial mode times a propagated row of the
+fundamental matrix. For the moments integrate that formula once
+more, and include the direct change of weight. The matrix entries
+and both modes are uniformly Lipschitz since the coefficients
+are bounded. The zero integral gives the extra factor $\delta$.
+The Jacobian in $A,B,d$ at fixed weight stays uniformly invertible
+near the constant, proving the assertion.
+
+On the negative arc the equations give
+\[
+ \frac{F''}{2B}=\frac{M'^2}{B}-\frac{u'^2}{A}
+                     -\eta(u^2-\lambda M^2)-(u^2-M^2)
+              =d-\eta-1+4Kx^2+O(\delta^3).
+\]
+Indeed up to $x=c+\ell$ use
+$M'^2/B=d(1+(z+B)x^2)+O(\delta^3)$,
+$M^2=Bdx^2+O(\delta^4)$, $u^2=1+2zx^2+O(\delta^3)$,
+$u'=2zx+O(\delta^2)$ and $d=2+O(\delta)$.
+Twice integrating from $c$ replaces $x^2$ in this formula by
+$c^2+2c\ell/3+\ell^2/6$. Replacing $\ell$ there by $b-c$
+gives \eqref{eq:fcswitch}.
+
+Analyticity gives an $O(\delta^2)$ remainder upon differentiating
+\eqref{eq:fcswitch} in $c$. For example substitute
+$c=\delta t$, $z=Z_2+\delta y$. The first three Taylor
+coefficients of the remainder vanish on the open limiting
+parameter range and hence up to its boundary. Thus
+$P_c=4K(c+b/3)+O(\delta^2)>0$. Also $P_z$ at $c=0$ and
+the total $z$ derivative along $c_+$ both tend to $d_X'(Z_2)<0$.
+The step equation and \eqref{eq:fclinear} give \eqref{eq:fcstep},
+and $P(c_+)-P(0)=5K\delta^2/6+O(\delta^3)$ gives
+\eqref{eq:fcwidth}. Positivity of all coefficients follows by
+substituting the values of $Z_1,Z_2$.
+
+Consequently at most one of the three possibilities in
+\eqref{eq:fcnecessary} can hold, with at most one interior
+solution. Existence of the optimizer makes these tests sufficient
+in their respective ranges. All cases have a jump, also at the
+two transition values. This and sharp recovery prove the last
+assertion.
+\end{proof}
+
+\begin{corollary}[Sharp values to third order]\label{cor:capcubic}
+In the same normalization put $h_X=\min(2,d_X(z))$,
+$T_0=(z+K)/z$ and
+\[
+                 Q_X=d_X(z)/h_X^2-2/h_X .
+\]
+Then uniformly on compact positive $z$ intervals,
+\begin{align}
+ \inf G&=K-z\delta-(z-z^2/3)\delta^2
+       +(-z+z^2-4z^3/45+z^2 Q_G/3)\delta^3+O(\delta^4),
+                                                        \label{eq:fcgap}\\
+ \inf R&=T_0\left[1-\delta+z\delta^2/3+
+       (z/3-4z^2/45+zQ_R/3)\delta^3\right]+O(\delta^4).
+                                                        \label{eq:fcratio}
+\end{align}
+The step values have the same formulas with $h_X=2$.
+Thus at fixed $z>Z_2$ the gain over the step is of order
+$\delta^3$, with coefficient
+\[
+ \frac{(2-d_X(z))^2}{12d_X(z)}
+       \begin{cases}z^2 & (X=G),\\ T_0 z & (X=R).\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Write $\mu=1-w$, $H(x)=\int_0^x\mu$ and let $h=h_X$.
+All optimizers have $\mu$ supported on $[0,C\delta]$,
+and $\mu$ differs in $L^1$ by $O(\delta^2)$ from
+$h\,\mathbf 1_{[0,\delta/h]}$. For the direct join this
+follows from the length and density estimates. Near the two
+shape transitions the contact density is $-1+O(\delta)$ and
+$c+\ell=\delta/2+O(\delta^2)$, which gives the same conclusion.
+Thus
+\[
+ \int x^2\mu=\delta^3/(3h^2)+O(\delta^4),\qquad
+ \int(\delta^2-H^2)=2\delta^3/(3h)+O(\delta^4).
+\]
+Pairing the upper mode with the sine at constant weight gives
+$B=z+K+2K(z+K)\int x^2\mu+O(\delta^4)$. Indeed after matching
+the initial slopes the modes differ uniformly by $O(\delta^2)$.
+
+For the ground logarithmic derivative $p$ use
+\[
+ p'=z-A+A\mu-p^2,\qquad A(1-\delta)=z-\int p^2 .
+\]
+On $[0,C\delta]$ we have $p=zH+O(\delta^2)$. To the right
+$p=\sqrt{A-z}\tan(\sqrt{A-z}(1-x))$. Squaring and integrating,
+subtracting the short interval from the extrapolated tangent,
+gives
+\[
+ \int p^2=\frac{(A-z)^2}{3}+\frac{2(A-z)^3}{15}
+                    -z^2\int(\delta^2-H^2)+O(\delta^4).
+\]
+Expansion of $A$ and substitution prove the formulas. The gain
+uses $d/4-1+1/d=(2-d)^2/(4d)$ for $0<d<2$.
+\end{proof}
+
+\subsection{A two-sided stability estimate at the three transitions}
+\label{sec:capstable}
+
+The next estimate is on the normalized half interval. It compares
+the optimizer with arbitrary admissible weights there. It controls
+the cumulative difference on a contact where the linear test vanishes.
+
+\begin{theorem}[Uniform deficit on the half interval]\label{th:capstable}
+Fix $X=G$ or $R$ in the notation of Theorem~\ref{th:capfull}.
+Let $w_*$ be the minimizing weight and use modes $u,y$ at $w_*$
+normalized by $\int w_*u^2=\int w_*y^2=1$. Put
+\[
+ \varphi_G=B_* y^2-A_*u^2,\qquad
+ \varphi_R=R_*(y^2-u^2).
+\]
+Let $\gamma$ be the switching value for $\varphi_X$, so
+$w_*\in\operatorname{Sign}(\varphi_X-\gamma)$.
+For every $|w|\le1$ of the same mean $1-\delta$,
+\begin{equation}\label{eq:fcstab}
+ X(w)-X(w_*)\asymp
+ \int_0^1|\varphi_X-\gamma|\,|w-w_*|\dd x+
+ \int_0^1\left(\int_0^x(w-w_*)\dd t\right)^2\dd x .
+\end{equation}
+The constants are uniform for $z$ in compact subintervals of
+$(0,\infty)$ and all sufficiently small $\delta>0$.
+The same estimate holds for the original observables on reflected
+competitors, with the appropriate scaling of the gap.
+If the competitors differ only on $[0,l]$, the second term in
+\eqref{eq:fcstab} has a sharp multiplier. With
+$C_G=z^2$, $C_R=T_0 z$ one has
+\begin{equation}\label{eq:fcsharp}
+ X(w)-X(w_*)=
+ \int|\varphi_X-\gamma||w-w_*|+
+ (C_X+O(\delta+l^2))\int_0^1\left(\int_0^x(w-w_*)\dd t\right)^2\dd x .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $h=w_*-w$, $H(x)=\int_0^x h$ and $N=\norm H_2$.
+On $w_t=w_*-t h$, $0\le t\le1$, keep the two modes normalized
+as above, now at $w_t$. Write $L,f$ for either first level
+and mode and
+\[
+ Q_L(v)=\int(v'^2+zv^2-Lw_t v^2),\qquad m_f=\int h f^2.
+\]
+The form is nonnegative on its respective space and uniformly
+coercive in $H^1$ on $\int w_t f v=0$. This follows by perturbing
+the constant weight since $\norm{1-w_t}_1=\delta$ and the
+constant problem has a simple first level with a spectral gap.
+In detail, a violating sequence of unit vectors would have a
+weak $H^1$ and uniform limit with zero limiting form in the
+limiting complement, hence zero limit. The derivative norms
+would then tend to zero as well. All levels and modes used here
+are differentiable twice in $t$ by simplicity and the integral
+equations, with uniform $C^1$ convergence in space to the
+corresponding constant-weight modes as $\delta\to0$.
+
+Put $v_f=\dot f-m_f f/2$, with dots denoting $t$ derivatives.
+Differentiation gives
+\begin{equation}\label{eq:fcsecond}
+ \begin{split}
+ &\int w_t f v_f=0,\qquad
+ Q_L(v_f,v)=-L\int(h-m_f w_t)f v,\\
+ &\dot L=Lm_f,\qquad \ddot L=2L m_f^2-2Q_L(v_f).
+ \end{split}
+\end{equation}
+Indeed the first two identities follow from normalization and
+the weak equation, and
+$\dot m_f=m_f^2-2Q_L(v_f)/L$.
+Since $H$ vanishes at both ends, integration by parts gives
+$|\int h f v|\le C N\norm v_{H^1}$. Consequently
+$|m_f|+\norm{v_f}_{H^1}\le C N$.
+
+For the ground mode $u=1+O(\delta)$ in $C^1$, so
+$|m_u|\le C\delta N$. Moreover
+\[
+                         Q_A(v_u)=z^2 N^2+O(\delta N^2).
+\]
+Indeed choose $v_0'=zH$ with $\int w_t u v_0=0$.
+Then $\norm{v_0}_{H^1}\le C N$ since $\int w_tu$ stays
+bounded below. For every test $v$ in the complement,
+\[
+ Q_A(v_u,v)=A\int H(uv)'=z\int H v'+O(\delta N\norm v_{H^1})
+             =Q_A(v_0,v)+O(\delta N\norm v_{H^1}),
+\]
+using $\norm{z-Aw_t}_1=O(\delta)$.
+Coercivity gives $\norm{v_u-v_0}_{H^1}\le C\delta N$.
+Evaluating the form at $v_0$ proves the assertion.
+
+For any fixed small $\sigma>0$ and $\delta$ sufficiently small
+the optimizing weight is $1$ on $[\sigma,1]$ by
+Theorem~\ref{th:capfull}. Hence $|H(x)|\le M_\sigma$ there,
+where $M_\sigma=\int_\sigma^1(1-w)\le\delta$.
+For the upper mode, $|y(x)|\le Cx$ and $v(0)=0$ on its test space.
+Split $\int H(yv)'$ at $\sigma$. On the left use
+$\norm v_{L^2(0,\sigma)}\le\sigma\norm{v'}_2$, and on the right
+the bound by $M_\sigma$. This gives
+\[
+ \left|\int h y v\right|\le C(\sigma N+M_\sigma)\norm v_{H^1},
+ \qquad
+ Q_B(v_y)\le C(\sigma^2 N^2+M_\sigma^2)
+\]
+with $C$ independent of small $\sigma$. For $G$ subtract the
+second derivatives in \eqref{eq:fcsecond}. For $R$ use
+\[
+ \ddot R=2R\left(m_y^2-m_um_y+
+                              Q_A(v_u)/A-Q_B(v_y)/B\right).
+\]
+First choose $\sigma$ small, then $\delta$ small, to conclude
+\[
+            c_1 N^2-C M_\sigma^2\le\ddot X\le C N^2,\qquad c_1>0 .
+\]
+At $t=0$ the linear term is
+$\int\varphi_X h=\int|\varphi_X-\gamma||h|$ by the graph
+and the common mean. It dominates $c_\sigma M_\sigma$
+for $c_\sigma>0$ since $\varphi_X$ tends to a strictly increasing
+function and the switch approaches zero. Integrate the last
+bounds with factor $1-t$ and absorb $C M_\sigma^2$ into half
+the linear term using $M_\sigma\le\delta$. This proves
+\eqref{eq:fcstab}.
+If $h$ vanishes outside $[0,l]$, the upper-mode estimate
+with $\sigma=l$ and $H$ zero to its right gives
+$m_y^2+Q_B(v_y)\le C l^2 N^2$. Substituting the two mode
+estimates gives $\ddot X=2C_X N^2+O((\delta+l^2)N^2)$
+and proves \eqref{eq:fcsharp}.
+\end{proof}
+
+\begin{corollary}[Profile between the two changes of shape]\label{cor:caplayer}
+In the setting of Theorem~\ref{th:capfull}, take
+\[
+ z=(1-\theta)Z_{\rm step}+\theta Z_{\rm cut},\qquad
+ p=\frac{\sqrt{1+15\theta}-1}{3},\quad
+ a_\theta=\frac{1+5\theta}{6},\quad b=\delta/2 .
+\]
+Uniformly for $0\le\theta\le1$ the optimal contact and the
+end of the negative arc satisfy
+\begin{equation}\label{eq:fclayer}
+ \frac cb=p+O(\delta^2),\qquad c+\ell=b+O(\delta^3),
+ \qquad
+ 1+w_*(x)=K\delta^2\{a_\theta-(x/b)^2\}+O(\delta^3)
+                       \quad(0<x<c).
+\end{equation}
+The gain over the step $w_s$ is
+\begin{equation}\label{eq:fcseven}
+ X(w_s)-X(w_*)=\frac{C_X K^2\delta^7}{8}
+   \int_0^1\left(a_\theta \min(t,p)
+               -\frac{\min(t,p)^3}{3}\right)^2\dd t+O(\delta^8).
+\end{equation}
+In particular the gain has exact order seven at every fixed
+fraction $\theta>0$.
+\end{corollary}
+
+\begin{proof}
+Throughout this range $d_s-\eta_s-1=O(\delta^2)$, so the
+contact formula and \eqref{eq:fcswitch} give $1+w=O(\delta^2)$
+on the entire analytic family $0\le c\le c_+$. The mean
+gives $c+\ell=b+O(\delta^3)$, and the comparison of the terminal
+conditions with those at the step now gives errors $O(\delta^4)$
+in $A,B,d$. On $[0,c+\ell]$ compare with propagation at
+constant $-1$ from the same initial data. The error in the
+two slopes is $O(\delta^3)$ for $u$ and $O(\delta^4)$ for
+$M$, since $M=O(\delta)$. In the formula for the negative-arc
+$F''/(2B)$ this incurs only $O(\delta^4)$ error, using
+$u'=O(\delta)$. Constant propagation gives an even analytic
+function of $x$. Thus the more precise form of \eqref{eq:fcswitch} is
+\[
+ P(c,\delta,z)=d_s-\eta_s-1+
+     J(\delta,z)(c^2/2+bc/3+b^2/6)+O(\delta^4),
+\]
+where $J$ is the quadratic coefficient for the negative arc
+of the step and $J(0,Z_2)=4K$. At both ends of the range the
+minimizing parameter satisfies $P=0$, with $c=0$ or
+$c=c_+=b+O(\delta^3)$ respectively. Interpolation in $z$ between
+these two values introduces only $O(\delta^4)$ errors in
+$d_s-\eta_s-1$, since the interval has length $O(\delta^2)$.
+The change of $J$ is $O(\delta^2)$. Hence the actual root
+has $3(c/b)^2+2(c/b)=5\theta+O(\delta^2)$, proving the first
+assertion. Also
+$d-\eta-1=-K\delta^2 a_\theta+O(\delta^3)$ and
+$D^2=1-4Kx^2+O(\delta^3)$ there. These give the density formula.
+
+For \eqref{eq:fcsharp} the linear term vanishes on the contact.
+It can only contribute between $b$ and $c+\ell$, since
+$c+\ell-b=\tfrac12\int_0^c(1+w_*)\ge0$. The switching function
+has derivative $O(\delta^3)$ on the negative arc by the estimate
+on $F''$, and reaches its switching value at the right end.
+Hence this term is $O(\delta^9)$. On $[0,b]$ the cumulative
+difference of $w_*$ and the step equals
+\[
+  \frac{K\delta^3}{2}\left(a_\theta \min(x/b,p)-
+                 \frac{\min(x/b,p)^3}{3}\right)+O(\delta^4).
+\]
+On the remaining interval of discrepancy of length $O(\delta^3)$
+it is $O(\delta^3)$. Applying \eqref{eq:fcsharp} proves
+\eqref{eq:fcseven}.
+\end{proof}
+
+\begin{theorem}[Regularity at the two shape transitions]\label{th:capregular}
+For each sufficiently small $\delta>0$ the sharp value as a
+function of $z$ is $C^1$ but not $C^2$ at $Z_{\rm step}$,
+and $C^4$ but not $C^5$ at $Z_{\rm cut}$. It is analytic through
+$Z_{\rm sign}$. More precisely use the coordinates
+$(\delta,\theta)$ of Corollary~\ref{cor:caplayer}. Write
+$X_s,X_m,X_d$ for the analytic continuations of the step,
+three-interval and direct values, respectively, in a neighborhood
+of $\{0\}\times[0,1]$. Put
+\[
+ I(p)=\int_0^1\left(a_\theta\min(t,p)-\min(t,p)^3/3\right)^2\dd t,
+ \qquad a_\theta=(1+2p+3p^2)/6 .
+\]
+Uniformly on $0\le\theta\le1$,
+\begin{align}
+ X_s-X_m&=\frac{C_X K^2\delta^7}{8}I(p)\,(1+O(\delta)),
+                                                 \label{eq:fcstepreg}\\
+ X_m-X_d&=\frac{C_X K^2\delta^7}{8}
+    \frac{(1-p)^5(18p^2+27p+11)}{3780}\,(1+O(\delta)).
+                                                 \label{eq:fccutreg}
+\end{align}
+Here $C_X$ is the half-interval coefficient in
+Theorem~\ref{th:capstable}. The direct continuation below
+$Z_{\rm cut}$ need not respect the density bound.
+\end{theorem}
+
+\begin{proof}
+Use the analytic family with prescribed mean from
+Theorem~\ref{th:capfull}. Write $Y(c,\delta,z)$ for its objective,
+$b_1=c+\ell$ for its last switch, and $P$ for the test in
+\eqref{eq:fcnecessary}. The values $X_s$ and $X_d$ correspond
+to $c=0$ and $c=c_+$, respectively. For the middle solution
+set $c=\delta v/2$. From \eqref{eq:fcswitch} and the two
+endpoint equations,
+\[
+ P(\delta v/2,\delta,z)=
+    \delta^2\{K(3v^2+2v-5\theta)/6+O(\delta)\}.
+\]
+The quotient by $\delta^2$ is analytic by vanishing of the
+first two Taylor coefficients. The limiting root $v=p$ is
+simple throughout $[0,1]$. Analytic implicit solution therefore
+defines $X_m$ including a neighborhood of both endpoints.
+
+For fixed $\delta,z$ differentiation along the family gives
+\begin{equation}\label{eq:fcmoving}
+ Y_c=2(b_1)_c\,\chi_X B\ell^2 P,\qquad
+ \chi_G=\frac{A\lambda}{\int w u^2},\qquad
+ \chi_R=\frac1{\int w u^2},
+\end{equation}
+where the modes have the normalization of \eqref{eq:fcsys}.
+Indeed in the first variation $-\int\varphi_X\,\partial_c w$
+subtract the switching function's value at zero since the
+mean is fixed. The resulting test is $\chi_X F$ by the
+moment condition. It vanishes on the contact and at its end,
+and the jump at $b_1$ contributes $-2(b_1)_c$ to the weight
+derivative. For rigor, pairing each old solution with the new
+one gives the eigenvalue difference by integrating against the
+weight difference. The difference quotients of the weights have
+bounded variation as measures and converge weakly to the
+piecewise derivative with the two interface masses, by
+differentiating against continuous functions. The modes converge
+uniformly. This proves the identity on the open family, hence
+up to its ends by analyticity.
+
+At $\theta=0$ the two parameters for $X_s$ and $X_m$ agree,
+and $Y_c=0$ there since $P=0$. Thus $X_s-X_m$ vanishes at
+least quadratically in $\theta$. At $\theta=1$ the parameters
+for $X_m$ and $X_d$ agree and $\ell=P=0$. We also have
+$(b_1)_c=0$ at this point. Indeed, first hold $b_1$ fixed.
+Moving the contact end has zero first-order effect on the
+terminal data, moment and mean at fixed $A,B,d$ because the
+contact density at its end equals $-1$, the density on the
+next arc. The derivatives of the two flows with respect to
+their common boundary therefore cancel. The invertible
+Jacobian for $A,B,d$ gives the same conclusion after solving
+the three matching equations. The mean has nonzero derivative
+in $b_1$ (tending to $-2$), proving the assertion when the mean
+is fixed. Along the segment of $c$ between the two parameters
+near $\theta=1$, all three factors $(b_1)_c,\ell,P$ are now
+$O(|1-\theta|)$ for fixed $\delta>0$ and the segment has length
+$O(|1-\theta|)$. Integration of \eqref{eq:fcmoving} proves
+vanishing of $X_m-X_d$ to at least order five.
+
+It remains to check the leading coefficients. For $X_s-X_m$
+use \eqref{eq:fcseven}. For $X_s-X_d$ first take $\theta$
+just above one, where the direct profile is optimal.
+Here $c_+=b+O(\delta^3)$, $b=\delta/2$, and
+$1+w=K\delta^2(a_\theta-(x/b)^2)+O(\delta^3)$ on the contact,
+by the same expansion of $d-\eta-1$ and $D^2$. The step
+differs only on the contact since $c_+\ge b$. The calculation
+in \eqref{eq:fcsharp} gives the coefficient with $I(p)$
+replaced by $\int_0^1(a_\theta t-t^3/3)^2\dd t$.
+These are Taylor coefficients in $\delta$ of analytic
+functions of $\theta$, so the latter calculation determines
+them on the entire transition. Subtraction gives
+\[
+ \int_0^1(a_\theta t-t^3/3)^2\dd t-I(p)
+       =\frac{(1-p)^5(18p^2+27p+11)}{3780}
+\]
+by integrating the polynomial on $[p,1]$.
+The quotient $I(p)/p^2$ extends positively to zero with
+value $1/36$. Since $p$ and $1-p$ have simple zeros at the
+corresponding ends, analytic division by $\delta^7\theta^2$
+and $\delta^7(1-\theta)^5$, respectively, gives the uniform
+relative errors and proves the claimed exact orders. The sign
+transition takes place within the direct analytic family.
+\end{proof}
+
+\subsection{Asymmetric perturbations and redistribution between nodes}
+\label{sec:fullstab}
+
+Return to the whole interval or circle, without assuming any
+symmetry of the competitors. Keep the indices of
+Theorem~\ref{th:half}. For $V=w/r$, $|V|\le1$ and
+$\int V=1-\delta$ use
+\[
+ A=\la_1(V),\qquad B=\la_n(V),\qquad
+ X=G=B-A\ \text{or}\ X=R=B/A.
+\]
+Thus $G=r\mathcal G$ and $R=\mathcal R$. Let $X_*$ be the minimum,
+$V_*$ the reflected optimizer of Theorem~\ref{th:capfull},
+with nodes of the higher mode at
+\[
+ x_j=(j+1/2)/q,\qquad 0\le j<q,\qquad
+ d_0(x)=\min_j|x-x_j|.
+\]
+Here $d_0$ uses circular distance on the circle. As in
+Theorem~\ref{th:capstable}, form the switching function
+$\varphi_X$ from the two normalized modes at $V_*$, now on
+the full domain. It has a common switching value $\gamma$ by
+reflection. For any competitor put
+\[
+ \begin{aligned}
+ h&=V_*-V,\qquad H(x)=\int_0^x h,\qquad
+ D=\begin{cases}H &\text{on the interval},\\
+ H-\int_0^1 H&\text{on the circle},\end{cases}\\
+ N(V)&=\norm D_2,\qquad
+ L(V)=\int|\varphi_X-\gamma||h|,\qquad
+ C_G=a^4,\qquad C_R=a^2+q^2\pi^2 .
+ \end{aligned}
+\]
+Write $V_\tau(x)=V(x+\tau)$ on the circle and allow only $\tau=0$
+on the interval.
+
+\begin{theorem}[Stability without reflection symmetry]\label{th:fullstab}
+Uniformly on compact positive $a$ intervals, for fixed $q$ and
+all sufficiently small $\delta>0$,
+\begin{equation}\label{eq:fullstab}
+ X(V)-X_*\asymp\min_\tau\{L(V_\tau)+N(V_\tau)^2\}.
+\end{equation}
+More precisely, on the circle restrict the higher eigenvalue
+problem to
+\[
+ \mathcal H=\{v\in H^1_{\rm per}:\ \int v(x)\sin(q\pi x)\dd x=0\}
+\]
+and call its $q$th positive level $\widehat B$. Use $\widehat B=B$
+on the interval. Replacing only $B$ by $\widehat B$ defines
+$\widehat X$. Then
+\begin{equation}\label{eq:orient}
+ X(V)=\min_\tau\widehat X(V_\tau),\qquad
+ \widehat X(V)-X_*\asymp L(V)+N(V)^2 .
+\end{equation}
+If $h$ is supported on $d_0\le l$ for small $l$, then
+\begin{equation}\label{eq:fullsharp}
+ \widehat X(V)-X_*=L(V)+\{C_X+O(\delta+l)\}N(V)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On the circle, restriction removes one copy of the double level
+$a^2+q^2\pi^2$ at $V=1$. A simple isolated level of index $q$
+therefore persists on $\mathcal H$ for every such $V$, since
+$\norm{1-V}_1=\delta$. Interlacing gives $B\le\widehat B$.
+Rotate a real eigenfunction at $B$ together with its weight to
+make its sine coefficient zero. It solves the restricted equation
+and the only nearby level there is $\widehat B$. This gives the
+first equality in \eqref{eq:orient}. At $V_*$ the higher mode
+is even about zero, so $\widehat B_*=B_*$ already.
+
+Use the segment $V_t=V_*-t h$ in the fixed spaces, with the
+ground problem always unrestricted. The levels and modes,
+normalized by $\int V_t f^2=1$, are twice differentiable in $t$
+by simple spectral projection. The modes are within $O(\delta)$
+in $H^1$ of $1$ and $\sqrt2\cos(q\pi x)$ respectively, after a
+choice of signs. The same estimate holds in $C^1$ by their
+equations. Indeed the extra term in the higher equation on
+the circle is a multiple of $\sin(q\pi x)$ with coefficient
+$O(\delta)$, by testing against that sine and using orthogonality.
+The second derivative errors are thus $O(\delta)$ in $L^1$.
+
+Use \eqref{eq:fcsecond} with $z$ replaced by $a^2$ and the
+appropriate test spaces. Although the higher form is indefinite,
+it has a uniformly bounded inverse on the complement
+$\int V_t f v=0$. Otherwise take $\delta\to0$ and unit vectors in
+that complement whose form pairings tend uniformly to zero against
+its unit ball. The same convergence holds against the full unit
+ball of the test space by subtracting multiples of the mode.
+A weak $H^1$ and uniform limit belongs both to the limiting kernel
+and its complement, hence vanishes. Testing the form against the
+vectors themselves would now force their derivative norms to zero.
+These arguments are uniform by subsequences in the compact
+background interval.
+
+Integration by parts gives $\int h f v=-\int D(fv)'$ in both
+settings. The proof of Theorem~\ref{th:capstable} with
+$v_0'=a^2D$ therefore gives
+\[
+ |m_u|\le C\delta N,\qquad Q_A(v_u)=a^4N^2+O(\delta N^2).
+\]
+The primitive defining $v_0$ is periodic in the circular case.
+For $\delta\le\sigma$ small let
+$M_\sigma=\int_{d_0>\sigma}|h|$.
+Take a cutoff $\chi$ equal to one on $d_0\le\sigma$, zero
+on $d_0\ge2\sigma$, with $|\chi'|\le C/\sigma$. The higher
+mode $y$ on the segment is $O(\sigma)$ on its support. Hence
+$\norm{(\chi y v)'}_2\le C\sqrt{\sigma}\norm v_{H^1}$ by the
+one-dimensional embedding. Integrate by parts on the cutoff
+and estimate directly on the remainder to obtain
+\[
+ \left|\int h y v\right|\le C(\sqrt\sigma N+M_\sigma)\norm v_{H^1},
+ \qquad |m_y|+\norm{v_y}_{H^1}\le C(\sqrt\sigma N+M_\sigma).
+\]
+Thus for either objective
+\begin{equation}\label{eq:fullhess}
+ |\ddot{\widehat X}-2C_XN^2|\le C(\sigma N^2+M_\sigma^2).
+\end{equation}
+The first derivative at zero equals $L$ by the sign graph.
+
+The optimizing deficit $1-V_*$ is supported in $d_0\le C\delta$
+and the switches are within that distance of the nodes. We have
+\begin{equation}\label{eq:fullsupport}
+ c\,d_0^2-C\delta^2\le\varphi_X-\gamma\le C(d_0^2+\delta^2),
+ \qquad c>0 .
+\end{equation}
+Indeed the values at all nodes agree. From each node integrate
+the derivative of the constant-weight profile with its uniform
+$O(\delta)$ error and use the quadratic growth of the cosine
+square. The error up to a switch is $O(\delta^2)$.
+For fixed small $\sigma$ and then sufficiently small $\delta$,
+$L\ge c_\sigma M_\sigma$ and $M_\sigma\le\delta$.
+Integrating \eqref{eq:fullhess} and absorbing the last error
+proves \eqref{eq:orient} and \eqref{eq:fullstab}.
+For \eqref{eq:fullsharp} choose $\sigma=\max(l,\delta)$.
+\end{proof}
+
+Let $I_j=[j/q,(j+1)/q]$, $m=1/q$ and
+$p_j=\delta^{-1}\int_{I_j}(1-V)$, so that $\sum p_j=1$.
+For any vector $e$ of zero sum write
+\[
+ P_j=\sum_{i<j}e_i,\quad \bar P=q^{-1}\sum_{j=0}^{q-1}P_j,\qquad
+ \mathcal P(e)=
+ \begin{cases}
+ q^{-1}\sum_{j=0}^{q-1} P_j^2 &\text{on the interval},\\
+ q^{-1}\sum_{j=0}^{q-1}(P_j-\bar P)^2 &\text{on the circle}.
+ \end{cases}
+\]
+The second expression is unchanged by cyclic relabeling.
+Both are positive definite on zero-sum vectors.
+
+\begin{corollary}[Cost of unequal shares]\label{cor:shares}
+If $1-V$ is supported in $d_0\le K_0\delta$ for fixed $K_0$, then
+\begin{equation}\label{eq:shares}
+ X(V)-X_*=C_X\delta^2\mathcal P((p_j-m)_j)+O(\delta^3).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Outside the short neighborhoods $H$ is $\delta P_j$ between
+successive nodes, with the two outer half intervals both at zero.
+Here $e_j=p_j-m$. On the neighborhoods $H=O(\delta)$.
+Thus $N^2=\delta^2\mathcal P(e)+O(\delta^3)$, while
+$L=O(\delta^3)$ by \eqref{eq:fullsupport}.
+This proves the formula for $\widehat X$.
+
+On the circle take a minimizing rotation in \eqref{eq:orient}.
+Its distance $t$ from the nearest multiple of $1/q$ tends to
+zero, since otherwise $L$ would be at least a fixed multiple
+of $\delta$ by \eqref{eq:fullsupport}, whereas the unrotated
+upper bound is $O(\delta^2)$. Thus the shares are unchanged
+up to cyclic order. The same primitive computation now has
+error $O((t+\delta)\delta^2)$, and
+$L(V_\tau)\ge c\delta t^2-C\delta^3$ by \eqref{eq:fullsupport},
+using $L=\int(\varphi_X-\gamma)h$. Comparing
+\eqref{eq:fullsharp} at this rotation and at zero gives
+$t^2\le C(t+\delta)\delta$, so $t=O(\delta)$. This proves
+\eqref{eq:shares}.
+\end{proof}
+
+We next resolve the scale at which changes of shape compete
+with changes of mass. The result also gives an independent
+explanation of the two critical values $d_X=2,1$ in
+\eqref{eq:fcfree}. Keep $a,q$ fixed, write
+$d=d_X((a/(2q))^2)$, $h_0=\min(d,2)$ and put
+\[
+ \rho_0(t)=h_0\mathbf 1_{\{|t|\le m/(2h_0)\}},\qquad
+ Q_0(v)=(v-m/2)/h_0,\quad 0<v<m .
+\]
+For a density $0\le\rho\le2$ on $\R$ of mass $m$ and finite
+second moment, let $Q$ be its increasing quantile in mass
+coordinates, the generalized inverse of $\int_{-\infty}^t\rho$.
+Define
+\begin{equation}\label{eq:shapeenergy}
+ \mathcal J(\rho)=
+ d\int_0^m(Q-Q_0)^2\dd v+
+ 2(d/h_0-1)\int_0^m(v-m/2)(Q-Q_0)\dd v .
+\end{equation}
+The second term vanishes for $d\le2$. For $d>2$, $Q-Q_0$ is
+nondecreasing by the density bound, so this term is nonnegative
+by integration against the centered increasing function.
+In particular the unique zero is $\rho_0$.
+
+\begin{theorem}[Sharp cost at cubic order]\label{th:fullcubic}
+Suppose $X(V)-X_*=O(\delta^3)$ as $\delta\downarrow0$.
+After rotation on the circle and passage to a subsequence,
+\begin{equation}\label{eq:shapeconv}
+ \frac{p_j-m}{\sqrt\delta}\longrightarrow e_j,\qquad
+ \rho_{j,\delta}(t)=(1-V)(x_j+\delta t)
+       \mathbf 1_{\{x_j+\delta t\in I_j\}}
+       \ \rightharpoonup\ \rho_j(t)
+\end{equation}
+as finite measures on $\R$. The $e_j$ sum to zero and each
+$\rho_j$ has the properties above. Set
+\[
+ \mathcal D((\rho_j)_j)=
+ \min_\beta\sum_j\mathcal J(\rho_j(\cdot+\beta)),
+\]
+allowing only $\beta=0$ on the interval and all real $\beta$
+on the circle. On the circle the minimizer is
+$\beta=\sum_j\int t\rho_j(t)\dd t$.
+Then
+\begin{equation}\label{eq:cubiccost}
+ \liminf_{\delta\downarrow0}
+ \frac{X(V)-X_*}{C_X\delta^3}\ \ge\
+ \mathcal P(e)+\mathcal D((\rho_j)_j)
+\end{equation}
+along the subsequence. Every such vector and collection of
+densities can be realized in \eqref{eq:shapeconv} with a limit
+and equality in \eqref{eq:cubiccost}. In particular at excess
+$o(\delta^3)$ all limiting shares agree to order $o(\sqrt\delta)$
+and all limiting profiles equal $\rho_0$ up to a common
+translation on the circle.
+\end{theorem}
+
+\begin{proof}
+Choose a minimizing rotation in \eqref{eq:orient}. Then
+$N^2+L=O(\delta^3)$ and
+\begin{equation}\label{eq:shapeweight}
+ \int d_0^2(1-V)=O(\delta^3)
+\end{equation}
+by \eqref{eq:fullsupport}. With $\sigma=\sqrt\delta$ we have
+$M_\sigma=O(\delta^2)$. Hence
+\begin{equation}\label{eq:shapeexp}
+ \widehat X-X_*=L+C_XN^2+o(\delta^3).
+\end{equation}
+This expansion holds in any orientation with the two stated
+bounds. Equation \eqref{eq:shapeweight} gives a uniform second
+moment bound on each rescaled density, so we may take weak
+limits of the measures with the same density bound. The
+optimizer profiles $\rho_{*,j,\delta}$ defined by the same
+rescaling converge in $L^1$ to $\rho_0$ with uniformly bounded
+supports by Theorem~\ref{th:capfull}.
+
+For the primitive term put $b_j=p_j-m$ and
+\[
+ U_{j,\delta}(t)=\int_{-\infty}^t
+       (\rho_{j,\delta}-\rho_{*,j,\delta})\dd v
+                       -b_j\mathbf 1_{\{t>0\}} .
+\]
+In $I_j$, $H$ is the step function with jumps $\delta b_j$
+at $x_j$, starting from zero at $x=0$, plus
+$\delta U_{j,\delta}((x-x_j)/\delta)$. The latter profiles
+are bounded by $C/(1+t^2)$ by the moment bound.
+The step alone has squared norm $\delta^2\mathcal P(b)$
+after the appropriate centering. The remainder has norm
+$O(\delta^{3/2})$, so $b=O(\sqrt\delta)$ and we may extract
+the first limits in \eqref{eq:shapeconv}. In particular the
+limiting profiles have mass $m$. The uncentered remainder has
+$L^1$ norm $O(\delta^2)$, so centering changes its squared
+norm by $O(\delta^4)$ and its cross term with the centered
+step is $O(\delta^{7/2})$. By dominated convergence,
+\begin{equation}\label{eq:shapeprimitive}
+ \frac{N^2}{\delta^3}\longrightarrow\mathcal P(e)
+ +\sum_j\int_\R\left(\int_{-\infty}^t(\rho_j-\rho_0)\dd v\right)^2\dd t .
+\end{equation}
+
+For the linear term one has locally uniformly in $t$
+\begin{equation}\label{eq:shapetest}
+ \frac{\varphi_X(x_j+\delta t)-\varphi_X(x_j)}{C_X\delta^2}
+ \longrightarrow
+ W(t)=d t^2-2\int_0^t(t-v)\rho_0(v)\dd v .
+\end{equation}
+Indeed $y(x_j)=u'(x_j)=0$, $y'(x_j)^2\to 2q^2\pi^2$,
+and $u''=a^2(1-V_*)+O(\delta)$. Integrate the mode equations
+on the rescaled interval and use the definitions of
+$\varphi_X,C_X$. Since all node values agree, we can subtract
+this common value in $\int\varphi_X h$. The resulting test is
+nonnegative outside a fixed bounded set of $t$ by
+\eqref{eq:fullsupport} and the estimate at the node.
+Thus
+\[
+ \liminf\frac{L}{C_X\delta^3}\ge
+                 \sum_j\int_\R W(t)(\rho_j-\rho_0)(t)\dd t ,
+\]
+with convergence if the second moments converge. This last
+claim uses the quadratic upper bound in \eqref{eq:fullsupport}.
+
+For a difference $g=\rho-\rho_0$ of equal masses,
+\[
+ \int_\R\left(\int_{-\infty}^t g\right)^2\dd t
+ =-\tfrac12\iint|s-t|g(s)g(t)\dd s\dd t .
+\]
+This follows by writing $|s-t|$ as an integral of the squared
+difference of two half-line indicators. Also $W(t)$ equals
+$d t^2-\int|t-v|\rho_0(v)\dd v$ up to a constant by symmetry.
+Adding the two contributions therefore gives the difference at
+$\rho$ and $\rho_0$ of
+\[
+ d\int t^2\rho(t)\dd t-\tfrac12\iint|s-t|\rho(s)\rho(t)\dd s\dd t
+ =d\int_0^m Q^2\dd v-\int_0^m(2v-m)Q(v)\dd v .
+\]
+The equality follows by ordering the two mass coordinates.
+Expanding at $Q_0$ gives \eqref{eq:shapeenergy}.
+Translation subtracts $\beta$ from each quantile, giving the
+stated minimizing shift and the lower bound.
+
+To see that any orientation satisfying \eqref{eq:shapeweight}
+and $N^2=O(\delta^3)$ gives the same lower bound on the circle,
+compare with a minimizing rotation. Its distance from a multiple
+of $1/q$ is $O(\delta)$, by applying the triangle inequality
+for distance modulo $1/q$ and integrating its square against
+$(1-V)/\delta$ in the two frames. The mass in boundary strips
+of the cells is $O(\delta^3)$ by \eqref{eq:shapeweight}.
+Consequently the two lists of limits differ only by a cyclic
+permutation and, along a further subsequence, a common translation
+of the limiting profiles. Neither operation changes the bound.
+
+For recovery first take compactly supported profiles, translated
+together on the circle so their minimizing shift is zero.
+In each cell prescribe
+\[
+ 1-V(x_j+\delta t)=
+       \rho_j\big(t/(1+\sqrt\delta\,e_j/m)\big) .
+\]
+This preserves the density bound and gives exactly the desired
+mean. Equations \eqref{eq:shapeprimitive} and \eqref{eq:shapetest}
+now yield the matching upper bound for $\widehat X$ and hence for
+$X$. Undo the translation if desired. General profiles follow by
+truncation, dilating the argument scale to restore mass, and a
+diagonal choice. Indeed the truncated profiles after dilation
+converge weakly with their second moments, giving convergence of
+both integrals in the last display for the energy. This proves
+the claim for the ball. The same recovery is possible with smooth
+sign-changing weights at exact norm by approximating each fixed
+competitor weakly as in Theorem~\ref{th:forward}. At each fixed
+$\delta$ the spectral values, the cell masses and the rescaled
+measures converge, since the limiting densities have no boundary
+atoms. A second diagonal choice makes the spectral errors
+$o(\delta^3)$ and preserves the stated limits.
+\end{proof}
+
 \section{Attractive additive potentials and positive weight floors}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
@@ -11361,6 +12308,39 @@ relative slope errors $0.00442$, $0.00111$ and $0.000276$ or less
 for $\delta=0.002,0.0005,0.000125$. These tests check the expansions
 and explicit trials, without certifying global numerical optimality.
 
+For Theorem~\ref{th:capfull}, \texttt{numerics/full\_mean.py}
+uses the value of $M$ as integration variable on the contact.
+The fraction of the deficit on that arc is prescribed and $z$
+varied to solve the switch equation. Direct integration in $x$
+on the resulting profiles gave residuals below $10^{-11}$ for
+the end slopes, mean and moment in $30$ tests at
+$\delta=0.01,0.001,0.0005$. Linear extrapolation of the
+normalized shifts and width from the last two deficits gave
+the coefficients of \eqref{eq:fcstep}--\eqref{eq:fcsign} to
+absolute error below $0.0001$.
+
+For \eqref{eq:fcstepreg} and \eqref{eq:fccutreg} the script
+uses $110$ decimal digits with $20$ Gauss points, rechecking
+the residuals with $28$ points. The moments on the saturated
+arcs use the exact constant-coefficient primitive. The step
+levels are recomputed by separate scalar boundary equations.
+Across $54$ comparisons the relative errors of the two formulas
+were below $4\delta$ at $\delta=0.01$, $0.002$ and $0.0004$. At the last
+deficit with contact fraction $0.99999$ of the missing mass,
+$X_m-X_d$ was approximately $9.10228\cdot10^{-51}$ for
+the ratio and $2.93981\cdot10^{-50}$ for the gap.
+
+For \eqref{eq:shares} and \eqref{eq:cubiccost}, transfers
+over shifted rectangular deficits compare the full-domain
+objectives with the balanced step. We used $q=3$ on the
+interval and $q=4$ on the circle, $a/(2q)=1,3$ and
+$\delta=10^{-4},10^{-6},10^{-8},10^{-10}$. The cubic comparison
+subtracts the energy of the step even when it is suboptimal.
+At the smallest deficit the relative errors were below
+$1.7\cdot10^{-8}$ and $8\cdot10^{-6}$, respectively.
+All high-mean computations are floating point checks of the
+formulas. They give no certified radius of validity.
+
 For Theorem~\ref{th:alladd}, \texttt{numerics/attractive.py}
 computes the ground wave number from the largest eigenvalue
 of the symmetrized Neumann Green matrix, and the upper one by
@@ -11641,6 +12621,27 @@ cancellation, polynomial elimination from the reduced coefficients,
 and sign in Corollary~\ref{cor:capnext}. The limit arguments,
 interval checks, polynomial integrations and the passage from
 the coefficients to the expansion are outside Lean.
+
+For Theorems~\ref{th:capfull} and \ref{th:capregular}, namespace
+\texttt{FullMean} verifies the unique switch under the continuity
+and monotonicity assumptions, the negative-arc integral, the
+width factor, contact fraction and its error estimate, and
+the integral and polynomial factorizations for the two gains.
+Theorem \texttt{fifth\_bound} uses the moving interface formula
+and bounds on its factors. For Theorems~\ref{th:capstable}
+and \ref{th:fullstab}, the same module checks the level and
+ratio Hessians from the moment derivatives and integrates the
+segment estimate. The matching equations, analytic expansions,
+mode inversion and localization estimates are on paper.
+
+For Theorem~\ref{th:fullcubic}, \texttt{Shape} deduces the
+spacing of a quantile from a monotone inverse relation with a
+Lipschitz distribution function. It proves the pair-distance
+identity by Fubini for integrable spaced quantiles, the
+quantitative minimum, almost-everywhere uniqueness and energy
+of the minimizing quantile, and the common translation and
+centering formulas. The passage to mass coordinates, compactness,
+lower limit and recovery from the spectral problem remain analytic.
 
 For Theorems~\ref{th:small} and \ref{th:signcurve}, the namespace
 \texttt{Small} checks the sign of the combined deficit in
