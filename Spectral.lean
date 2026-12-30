@@ -16,3 +16,5 @@ import Spectral.ForwardGrid
 import Spectral.FreeBalance
 import Spectral.SecondOrder
 import Spectral.Regularity
+import Spectral.Peaks
+import Spectral.Calibration

@@ -29,39 +29,31 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the full fixed-mean phase diagram for the least positive
-periodic Camassa--Holm eigenvalue, including the feasibility endpoint
-and exact smooth recovery. A squared-distance estimate with sharp deficit exponent controls
-concentration of both signs at the two-atom optimum. A two-point Green function formula handles Robin
-conditions, and a partition formula gives every separated higher level.
-We give sharp variation and sup norm formulas for both members of
-every periodic and antiperiodic pair.
-At the upper member a location variation forces a regular configuration
-of atoms, including the negative masses when necessary. For finite
-exponents above one we reduce the coupled problems to scalar shooting
-or three quadratures with a prescribed number of oscillations.
-For a signed Dirichlet weight, prescribing any finite list of consecutive
-positive eigenvalues up to common dilation or translation costs exactly
-the absolute mean in the infimum of the $L^1$ norm. The construction uses
-exponentially decoupled wells and enforces all the target levels exactly.
-For any prescribed ratio above one or positive gap, smooth Dirichlet
-weights realize every pair of strictly positive masses of the two signs.
-Without a mean constraint even the $L^\infty$ cost tends to zero.
-For nonnegative mean we give sharp ratio thresholds relative to
-the first positive level for finite Robin, periodic and antiperiodic
-conditions. At prescribed mean and norm we determine the forward
-gap and ratio bounds, with first-order mesh estimates for the compact
-extrema. At nonnegative mean with two finite Robin ends the positive
-minimum gap from the first level admits a smooth signed optimizer
-exactly for $p=1+1/(2j+1)$, $j=0,1,\ldots$.
-A second-order variation separates two entire spectral
-clusters when the first variations fail. The exceptional zero-mean
-Robin threshold is attained only with endpoint atoms.
-For additive attractive potentials, every relaxed maximizer of a gap,
-or a ratio with uniformly positive denominator, under a positive mass
-budget has finite support for separated conditions. We give a convergent
-discretization, a two-parameter shooting reduction at simple levels and
-an explicit upper-mean sup norm branch for separated ends.
+We study the positive spectrum of a Sturm--Liouville equation with
+a signed weight and a fixed positive background. At prescribed mean
+and $L^p$ norm we give sharp forward ranges for gaps and ratios,
+with grid error estimates for the compact extrema. For the first
+and any higher Neumann level, and for lower periodic levels relative
+to the first, we reduce the two-mass minima at nonnegative mean to a
+strictly convex graph and a scalar search. An integral comparison
+determines the positive atoms and the intervening negative density.
+When only the sign of the mean is fixed we evaluate a family of gap
+minima and prove stability. For two finite Robin ends and nonnegative
+mean the least gap from the first level admits a smooth signed
+optimizer exactly at $p=1+1/(2j+1)$, $j=0,1,\ldots$.
+A second-order perturbation compares whole eigenspaces at repeated
+levels.
+
+In the inverse direction we determine the fixed-mean cost for the
+least positive periodic Camassa--Holm eigenvalue, including the
+feasibility endpoint and smooth recovery. We evaluate the variation
+costs for separated ends and both members of each coupled pair.
+For Dirichlet ends every ratio above one and every positive gap occur
+at every pair of strictly positive sign masses. A construction with
+narrow wells prescribes finite lists up to dilation or translation.
+For attractive additive potentials under a mass budget we prove
+finite support of relaxed maximizers of gaps and of ratios with
+uniformly positive denominator for separated ends.
 \end{abstract}
 
 \section{Two inverse problems}
@@ -111,7 +103,8 @@ Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
 \ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
 \ref{th:range}, \ref{th:gaprange}, \ref{th:groundratio},
 \ref{th:forward}, \ref{th:open}, \ref{th:holder}, Corollary~\ref{cor:cone}
-and Theorems \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+and Theorems \ref{th:peaks}, \ref{th:peakstab}, \ref{th:cell}, \ref{th:near},
+\ref{th:nearcoupled}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
 Section~\ref{sec:dual} gives a common variational framework and
 Section~\ref{sec:pairp} treats the coupled shooting and quadrature
 problems. We use $+\infty$ for the infimum over an empty class.
@@ -463,6 +456,86 @@ positive, so the upper comparison is strict for every $N>0$.
 The common-hole approximation works including the endpoint atoms.
 \end{proof}
 
+\begin{corollary}[One equation for the Robin ground state]\label{cor:robinone}
+Order the two finite coefficients so that $b_0\le b_1$,
+reflecting the interval if necessary. Write
+\[
+ E_b(t)=a\frac{b+a\tanh(at)}{a+b\tanh(at)},\qquad
+ d(b)=a^{-1}\operatorname{arctanh}(a/b)\quad(b>a).
+\]
+For $N\ge0$ put $c=b_1+N$ and define
+\begin{equation}\label{eq:robinposition}
+ x(N)=
+ \begin{cases}
+ 0,& b_0\le a,\\
+ (1+d(c)-d(b_0))_+/2,&b_0>a,
+ \end{cases}
+\qquad
+ F(N)=E_{b_0}(x(N))+E_c(1-x(N)).
+\end{equation}
+Then $A=F(0)$. For $s<A$ the optimal $N_*$ is the unique root
+$N>\max(0,-s)$ of $N+s=F(N)$. The minimizing measure is
+\[
+     (N_*+s)\delta_{x(N_*)}-N_*\delta_1,
+\]
+also allowing its reflection when $b_0=b_1$.
+If $x(N_*)=0$ the equation is quadratic after clearing denominators.
+Otherwise it is equivalent, with $P=N+s>2a$, to
+\[
+ e^{2a}(b_0+a)(c+a)(P-2a)^2=(b_0-a)(c-a)(P+2a)^2 .
+\]
+\end{corollary}
+\begin{proof}
+For an interval of length $t$ with one end fixed at value one,
+the least energy with Robin cost $b$ at the other end is $E_b(t)$.
+The minimizing function is the free solution with this Robin condition,
+divided by its value at the fixed end. Integration by parts gives
+the formula. In particular $E_b(0)=b$ and $E_b'=a^2-E_b^2$.
+
+Fix $x$. The reciprocal of $B_N(x,y)$ is the minimum of the modified
+energy at $u(x)=1$. For $y\ge x$ splitting at $y$ gives
+\[
+  \frac1{B_N(x,y)}
+   =E_{b_0}(x)+E_{E_{b_1}(1-y)+N}(y-x).
+\]
+For $N>0$ the derivative of the last term in $y$ is
+\[
+ -\frac{N(2v+N)}
+ {(\cosh(a(y-x))+((v+N)/a)\sinh(a(y-x)))^2}<0,\qquad
+ v=E_{b_1}(1-y).
+\]
+On the other side use reflection. Thus only the endpoints need be
+considered for $y$.
+
+The minimum over $x$ of $E_l(x)+E_r(1-x)$ is symmetric and concave
+in $(l,r)$, being the infimum over $\norm u_\infty=1$ of affine
+energies. The pair $(b_0+N,b_1)$ lies on the segment joining
+$(b_0,b_1+N)$ to its reflection. Thus $y=1$ is optimal.
+For $l=b_0\le r=c$ the derivative with respect to $x$ is
+$E_r(1-x)^2-E_l(x)^2$. If $l\le a\le r$ this is nonnegative.
+If both coefficients are at most $a$ the cost is concave in $x$
+and the endpoint $0$ wins since $b-E_b(1)$ increases strictly.
+For $l>a$ write $E_b(t)=a\coth(a(t+d(b)))$ for both terms.
+The derivative changes sign at equal extended distances, or is
+nonnegative throughout, giving \eqref{eq:robinposition}. When $N>0$
+the minimizer is unique since $l<r$. Its reflected position differs
+from it since $x(N)<1/2$. For $b_0<b_1$ and $N>0$ the segment above
+is used at an interior point. Equality there would require a common
+minimizing unit-peak function for the two end pairs. Their distinct
+peak positions preclude this, as the free minimizing functions increase
+strictly towards the peak on either side.
+
+This proves the formula for $A$ and the root. For $x(N)>0$,
+$F(N)=2a\coth(a(1+d(b_0)+d(c))/2)$, giving the stated cubic.
+In equality every maximum and minimum of the squared ground state
+must form an optimal pair by the comparison preceding
+Theorem~\ref{th:periodic}. There is only one such pair in a given
+orientation, and when both orientations are optimal the two pairs
+have distinct first and distinct second coordinates. Consequently
+both extremal sets are singletons. Equality in the integral bound
+then forces the indicated two atoms.
+\end{proof}
+
 \section{Higher levels and coupled pairs}\label{sec:part}
 For a subinterval $J$ put Dirichlet conditions at its new cuts and
 inherit the conditions at the original ends. Define
@@ -485,7 +558,7 @@ is
 \begin{equation}\label{eq:part}
  \max\{|s|,2C_j-s\}.
 \end{equation}
-In the stated range of indices $C_j=L a\coth(a/L)$. Here $L=2j$ for
+For Dirichlet and Neumann ends $C_j=L a\coth(a/L)$. Here $L=2j$ for
 Dirichlet ends, $2j-1$ for mixed Neumann--Dirichlet ends and $2j-2$
 for Neumann ends.
 \end{theorem}
@@ -522,7 +595,84 @@ lengths in proportion to the coefficients $2$ and $1$.
 \end{proof}
 
 At $a=1/2$ the Dirichlet formula gives precisely \cite[Theorem 4.4]{cmz}.
-The proof uses nodal counting only for ordinary smooth potentials.
+This derivation of the infimum uses nodal counting only for ordinary
+smooth potentials. We next evaluate $C_j$ for all the separated
+conditions and identify equality in the positive mass inequality.
+
+\begin{corollary}[Robin endpoint transitions]\label{cor:partition}
+In Theorem~\ref{th:partition} write $b_i=+\infty$ at a Dirichlet end
+and put
+\[
+ d_i=
+ \begin{cases}
+  +\infty & 0\le b_i\le a,\\
+  a^{-1}\operatorname{arctanh}(a/b_i) & a<b_i<+\infty,\\
+  0 & b_i=+\infty .
+ \end{cases}
+\]
+Use $(d-\infty)_+=0$. Solve the piecewise linear equation
+\begin{equation}\label{eq:robinspacing}
+ 2(j-1)d+(d-d_0)_++(d-d_1)_+=1
+\end{equation}
+for $d>0$. With $k=a\coth(ad)$ one has
+\[
+ C_j=2(j-1)k+\min(b_0,k)+\min(b_1,k).
+\]
+For $\rho_j(W)=1$ equality $W^+([0,1])=C_j$ holds exactly for the
+following configurations. The positive part consists of $j$ atoms at
+\[
+         x_i=(d-d_0)_++2(i-1)d,\qquad 1\le i\le j.
+\]
+Each has mass $2k$, reduced by $(k-b_0)_+$ at the first site and
+$(k-b_1)_+$ at the last. The negative part is arbitrary on the
+$j-1$ intervening midpoints and any original Dirichlet ends.
+In particular a positive site meets endpoint $i$ exactly for $b_i\le k$.
+\end{corollary}
+\begin{proof}
+For a peak at distance $x$ from a finite Robin end, the minimum
+energy from that end to the peak, including the boundary term, is
+\[
+ E_b(x)=a\frac{b+a\tanh(ax)}{a+b\tanh(ax)}.
+\]
+This follows by integrating the free equation with peak value one.
+Use $E_\infty(x)=a\coth(ax)$ at a Dirichlet end. For a cell of
+length $\ell$ cut at the other end, minimize
+$E_b(x)+a\coth(a(\ell-x))$. Its derivative is
+$a^2\coth^2(a(\ell-x))-E_b(x)^2$. For $b\le a$ this is positive.
+For $b>a$ one has $E_b(x)=a\coth(a(x+d_i))$, so the unique
+minimum is at $x=(\ell-d_i)_+/2$. The end cell cost is therefore
+\[
+ c_b(\ell)=
+ \begin{cases}
+ b+a\coth(a\ell),&\ell\le d_i,\\
+ 2a\coth(a(\ell+d_i)/2),&\ell>d_i .
+ \end{cases}
+\]
+The derivatives agree at any finite positive switch. Both are
+$-a^2\csch^2(ad)$ with $d$ the distance from peak to cut,
+so $c_b$ is strictly convex. A cell with two cuts has the same
+derivative at length $2d$. For $j\ge2$ the unique optimal lengths
+thus give equal distances to each cut. Each end cell has length
+$d+(d-d_i)_+$, giving \eqref{eq:robinspacing}. For $j=1$
+one end is Dirichlet and the same conclusion follows from the
+single end cell. The left side of \eqref{eq:robinspacing} increases
+strictly from zero to infinity. Adding the cell costs proves
+the formula, including the single-cell case.
+
+For a measure at level one the eigenfunction has $j$ nodal cells.
+Indeed the zero-count continuation in Lemma~\ref{lem:finite} applies
+also to separated conditions. A finite Robin end cannot be a zero
+by uniqueness, and the derivative at a Dirichlet end is nonzero,
+so no additional zeros enter from either end. At equality all
+cell estimates in Theorem~\ref{th:partition} are equalities.
+Each restriction with unit peak modulus is the minimizing evaluation
+representer. It has a unique peak by the preceding calculation.
+All positive mass must be at these peaks and all negative mass at
+zeros. Conversely on the optimal partition multiply all prescribed
+positive masses by $t$, keeping the negative masses fixed. The two
+subspace tests in Theorem~\ref{th:partition} at $t<1$ and $t>1$
+again give $\rho_j=1$ at $t=1$.
+\end{proof}
 
 \subsection{The lower member of every coupled pair}
 For $q\ge1$ use the coupled sign $(-1)^q$, periodic for even $q$ and
@@ -2671,6 +2821,703 @@ selects $\int w\le0$. Allowing strictly negative means of $w$ gives
 the full ranges above $1$ and $0$ at every positive cost, by case 1
 of Theorem~\ref{th:forward}. The coincidence criterion is unchanged.
 
+\subsection{A closed formula for the Neumann and periodic gaps}
+For the variation budget one can evaluate a family of the constants
+in \eqref{eq:cone} explicitly. In particular this covers every
+Neumann index at the Camassa--Holm value $a=1/2$.
+
+\begin{theorem}[Equally spaced peaks]\label{th:peaks}
+Take $q\ge1$, $a/q\le4/3$ and $R>0$. Let $w$ be a real measure with
+nonnegative mean and $\norm w_{\TV}\le R$, with the levels in
+question present. Then
+\begin{equation}\label{eq:peaks}
+ \la_n(w)-\la_1(w)\ \ge\ \frac{4qa}{R\sinh(a/q)}
+\end{equation}
+in the following cases, with all equality cases as indicated.
+\begin{enumerate}
+\item For Neumann conditions $n=q+1$. The unique optimizer is
+\[
+ w=\frac Rq\left(\frac{\delta_0+\delta_1}{2}
+                  +\sum_{i=1}^{q-1}\delta_{i/q}\right).
+\]
+\item For periodic conditions take even $q\ge2$ and $n=q$.
+The optimizers are the rotations of
+$w=(R/q)\sum_{i=0}^{q-1}\delta_{i/q}$.
+\end{enumerate}
+In both cases the range for smooth sign-changing densities of exact
+$L^1$ norm $R$ and nonnegative mean is the open ray above this bound.
+Strictly positive mean gives the same ray. The periodic estimate is
+strict for $n=q+1$, even after relaxation.
+\end{theorem}
+
+\begin{proof}
+By scaling use the actual variation as unit, writing $P+N=1$ for
+the two masses and $s=P-N\ge0$. Let $\alpha=\la_1$, $\beta=\la_n$,
+$\Delta=\beta-\alpha$, and take eigenfunctions $u>0,v$, respectively.
+The zero count for $v$ is $q$. For measures use the argument in
+the proof of Theorem~\ref{th:upper} along the path of ordinary
+additive problems for $Q_\beta$. At a Neumann end a zero would force
+zero derivative even in the presence of a boundary atom. Thus the
+same argument there uses the ordinary Neumann count.
+With $p=u'/u$, testing the equation for $u$ on $1/u$ gives
+\begin{equation}\label{eq:logbudget}
+              \int p^2=a^2-\alpha s .
+\end{equation}
+
+\smallskip\noindent\emph{A sum over intervals between peaks.}
+In each nodal interval of $v$ choose a peak $z_i$ of $|v|$, using
+cyclic order on the circle. There are $q$ intervals $I=[b,c]$
+between consecutive peaks in either case. Put
+\[
+ R_{bt}=\int_b^t u^{-2},\qquad S_I=u(b)u(c)R_{bc},\qquad \ell_I=c-b .
+\]
+On a nodal interval $J$ the ground-state identity, applied to the
+restriction of $v$ extended by zero, gives
+\[
+ \int_J u^2((v/u)')^2=\Delta\int_J v^2\dd w
+            \le\Delta\,\max_J |v|^2\,w^+(J).
+\]
+Divide by the squared peak and sum. If $d$ is the zero between $b$
+and $c$, Cauchy--Schwarz on the two sides of $d$ bounds their
+combined contribution from below by
+\[
+ \frac{1}{u(b)^2 R_{bd}}+\frac{1}{u(c)^2 R_{dc}}
+ \ \ge\ \frac{(1/u(b)+1/u(c))^2}{R_{bc}}\ \ge\ \frac4{S_I}.
+\]
+Use disjoint nodal intervals for the positive masses, omitting atoms
+at zeros. On a Neumann interval discard any energy before the first
+peak and after the last. We obtain
+\begin{equation}\label{eq:bridge}
+                 \Delta P\ \ge\ 4\sum_I S_I^{-1}.
+\end{equation}
+
+\smallskip\noindent\emph{Transfer bound at small $\alpha$.}
+Set $S_a(t)=\sinh(at)/a$ and $K=2a\coth(a/2)\ge2a$.
+The function $U(t)=u(b)u(t)R_{bt}$ solves the equation at $\alpha$
+with initial data $0,1$ at $b$. Variation of constants gives
+\[
+ U(t)=S_a(t-b)-\alpha\int_{(b,t)} S_a(t-z)U(z)\dd w(z).
+\]
+For $b<z<t$ the quotient
+$S_a(t-z)S_a(z-b)/S_a(t-b)$ is maximal at the midpoint, with
+value $\tanh(a(t-b)/2)/(2a)\le1/K$. Divide by $S_a(t-b)$, discard
+the positive mass term and iterate. The quotient is bounded up to
+$b$ and the $j$-fold integrals over strictly ordered points have
+mass at most $w^-((b,c))^j/j!$, also for atoms. Therefore
+\[
+ S_I\le S_a(\ell_I)\exp(\alpha w^-((b,c))/K).
+\]
+The arithmetic--geometric mean inequality and strict concavity of
+$\log S_a$ give, since $\sum\ell_I\le1$,
+\begin{equation}\label{eq:transferbound}
+ \Delta\ge\frac{4qa}{\sinh(a/q)}
+           \frac{\exp(-\alpha N/(qK))}{P}.
+\end{equation}
+For $\alpha\le qK$ the last factor is at least
+$e^{-N}/(1-N)\ge1$, strictly above one for $N>0$.
+
+\smallskip\noindent\emph{A bound using the logarithmic derivative.}
+We now use $\alpha>qK$. On an interval of length $\ell=\ell_I$ put
+$E_I=\sqrt{\ell\int_I p^2}$. We claim
+\begin{equation}\label{eq:localbridge}
+          \sqrt{\ell/S_I}\ \ge\ 1-E_I/\sqrt{12}.
+\end{equation}
+Rescale $I$ linearly to $[0,1]$, writing $h(t)=\ell p(b+\ell t)$.
+Then $\norm h_2=E_I$ and
+\[
+ S_I/\ell=\int_0^1 e^{F(t)}\dd t,\qquad
+ F(t)=\int_t^1 h-\int_0^t h .
+\]
+Write $E=E_I$. We have $\abs F\le E$ and
+$\int F=\int_0^1(2t-1)h(t)\dd t\le E/\sqrt3$.
+Also $\int F^2\le E^2/2$. Indeed the corresponding kernel is
+$1-2|s-t|$, whose absolute row integrals equal $1/2$.
+Apply $2|h(s)h(t)|\le h(s)^2+h(t)^2$.
+Consequently, for $0\le E<\sqrt{12}$,
+\[
+ \int e^F\le1+\frac E{\sqrt3}+\frac12\sum_{j\ge2}\frac{E^j}{j!}
+       \le (1-E/\sqrt{12})^{-2}.
+\]
+The coefficient comparison is equality at $j=2$ and persists
+by $(j+2)/\sqrt{12}>1$ for $j\ge2$. This proves
+\eqref{eq:localbridge}, which is automatic for larger $E$.
+
+
+Let $x=a/q$, $t=\sqrt{a^2-\alpha s}/q\le x\le4/3$.
+By Cauchy--Schwarz and \eqref{eq:logbudget},
+$\sum_I E_I\le qt$ and
+$\sqrt{\sum_I S_I^{-1}}\ge\sum_I\sqrt{\ell_I/S_I}$.
+Also $t^2+2xs\le x^2$ since $\alpha>qK\ge2qa$.
+Hence \eqref{eq:bridge} gives
+\begin{equation}\label{eq:largebound}
+ \frac{\Delta}{4q^2}\ge
+   \frac{2(1-t/\sqrt{12})^2}{1+s}
+ \ge\frac{2}{1+x/2}-\frac x3>\frac{x}{\sinh x}.
+\end{equation}
+For the second inequality substitute $1+s\le A-t^2/(2x)$,
+$A=1+x/2$, and complete the square,
+\[
+ (1-t/\sqrt{12})^2-(1/A-x/6)(A-t^2/(2x))
+       =\frac{(t-2xA/\sqrt{12})^2}{2xA}.
+\]
+For the strict inequality use $\sinh x/x\ge1+x^2/6+x^4/120+x^6/5040$.
+The polynomial
+\[
+ (2-x/3-x^2/6)(1+x^2/6+x^4/120+x^6/5040)-1-x/2
+\]
+has derivative bounded above by $-5/6+x/3<0$ on $[0,4/3]$.
+Its minimum on this interval is $1711/6200145>0$.
+
+\smallskip\noindent\emph{Equality.}
+Only the first bound can be sharp, and it requires $N=0$,
+all lengths $1/q$ and equal values of $u$ at neighboring peaks.
+Equality in the transfer bound precludes mass inside the intervals
+since both factors in the integral are positive there. Thus the
+weight is supported on the peaks. Between peaks the ground state
+is a multiple of $\cosh(a(t-t_{\rm mid}))$ with the same multiplier
+on every cell. Its derivative jumps give mass
+$2a\tanh(a/(2q))/\alpha$ at each interior site and half this mass at
+each Neumann end. This forces precisely the stated measures.
+Conversely at these measures prescribe the values at the sites and
+interpolate by solutions of $u''=a^2u$. This minimizes the energy.
+A cell with endpoint values $v_0,v_1$ contributes
+\[
+ a\{(v_0^2+v_1^2)\cosh(a/q)-2v_0v_1\}/\sinh(a/q).
+\]
+The constant and alternating site vectors give the smallest and
+largest levels of the finite pencil, $2qa\tanh(a/(2q))$ and
+$2qa\coth(a/(2q))$. Its rank is $q+1$ or $q$ respectively on the
+interval or circle. In particular the upper periodic member cannot
+attain the bound, and compactness in \eqref{eq:cone} makes its
+infimum strictly larger. Rescale to $R$ and apply
+Corollary~\ref{cor:cone} to obtain the asserted open ranges.
+\end{proof}
+
+\begin{theorem}[Stability of the peak configurations]\label{th:peakstab}
+Use the indices and hypotheses for equality in Theorem~\ref{th:peaks},
+normalize to variation one and set
+\[
+ \epsilon=\frac{\Delta\sinh(a/q)}{4qa}-1 .
+\]
+For sufficiently small $\epsilon$ the negative mass is at most
+$5\epsilon$. Let $Z$ be the set of peaks selected in the proof.
+There is an optimizing grid $Z_*$, with its optimal weights $p_i^*$,
+such that after ordering the sites,
+\begin{align*}
+ \max_i |z_i-z_i^*|&=O(\sqrt\epsilon),&
+ \int\operatorname{dist}(t,Z)\dd w^+(t)&=O(\epsilon),\\
+ \max_i |w^+(D_i)-p_i^*|&=O(\sqrt\epsilon).
+\end{align*}
+Here $D_i$ are nearest-site cells of $Z$, assigning ties arbitrarily,
+and distances on the circle are circular. Constants can depend on
+$a,q$. In particular the distance to the set of optimizers in the
+dual norm of $\norm f_\infty+\operatorname{Lip}(f)$ is
+$O(\sqrt\epsilon)$. The exponents for this distance and the
+negative mass are sharp.
+\end{theorem}
+\begin{proof}
+The strict numerical margin in \eqref{eq:largebound} excludes that
+branch for sufficiently small $\epsilon$. Thus by
+\eqref{eq:transferbound}
+\[
+ \log(1+\epsilon)\ge-\log(1-N)-\alpha N/(qK)
+             \ge N^2/2.
+\]
+Once $N\le1/12$, \eqref{eq:logbudget} gives
+$\alpha/(qK)\le(a/q)/(2(1-2N))\le4/5$.
+This proves $N\le5\epsilon$.
+
+For each $I=[b,c]$ write
+\[
+ B_I=\frac{(u(b)+u(c))^2}{4u(b)u(c)}\ge1,\qquad
+ e_I=\log\frac{S_a(\ell_I)}{S_I}+\alpha w^-((b,c))/K\ge0 .
+\]
+Retaining the arithmetic--geometric mean factors in
+\eqref{eq:bridge} and using $(\log S_a)''\le-a^2/\sinh^2 a$ on
+$(0,1]$ gives
+\begin{align*}
+ q\log(1+\epsilon)\ \ge\ &
+ \sum_I(\log B_I+e_I)
+ +a\coth(a/q)(1-\textstyle\sum_I\ell_I)\\
+ &+\frac{a^2}{2\sinh^2 a}\sum_I(\ell_I-1/q)^2 .
+\end{align*}
+Indeed the omitted mass term is at least
+$-q\log(1-N)-\alpha N/K\ge0$.
+This proves the location estimate, choosing the first peak as origin
+on the circle. On the interval both exterior lengths are $O(\epsilon)$.
+Normalize $u$ at the first peak to one. From $\int p^2\le a^2$,
+$e^{-a}\le u\le e^a$, so the bounds on $B_I$ give
+$u(z_i)=1+O(\sqrt\epsilon)$ at every peak.
+
+The first level stays bounded above and away from zero by
+\eqref{eq:logbudget} and the evaluation bound. In the transfer
+integral on $I$, $U(t)$ is bounded above and below by positive
+constants times $t-b$ by the bounds on $u$. Therefore
+\[
+  \int_{(b,c)}\min(t-b,c-t)\dd w^+(t)
+  \le C\{1-S_I/S_a(\ell_I)+w^-((b,c))\}
+  \le C\{e_I+w^-((b,c))\}.
+\]
+Here $S_a(c-t)U(t)/S_a(\ell_I)$ is comparable to
+$(c-t)(t-b)/\ell_I$ and $1-z\le-\log z$.
+Summing, including the two exterior pieces when present, proves
+the concentration estimate.
+
+The derivative of $u$ has uniformly bounded variation by the
+equation and bounded $L^2$ norm by \eqref{eq:logbudget} and the
+bounds on $u$. Thus $u$ is uniformly Lipschitz. At the reference
+sites $u(z_i^*)=1+O(\sqrt\epsilon)$. Let $\phi_i$ take value one
+at $z_i^*$, zero at the other reference sites and satisfy
+$\phi_i''=a^2\phi_i$ between sites. Then
+\[
+ \alpha\,w^+(D_i)+O(\sqrt\epsilon)
+   =\alpha\int u\phi_i\dd w=\E(u,\phi_i)
+   =\alpha_* p_i^*+O(\sqrt\epsilon),
+\]
+where $\alpha_*=2qa\tanh(a/(2q))$. The first comparison uses the
+location and concentration estimates. For the last, integration by
+parts on the cells makes the energy depend only on the site values
+of $u$, which differ by $O(\sqrt\epsilon)$ from those of the
+reference ground state. Sum first to obtain
+$\alpha=\alpha_*+O(\sqrt\epsilon)$ and then recover each mass.
+Testing against Lipschitz functions proves the distance bound.
+
+For sharpness transfer mass $t$ from one optimal site to another.
+The extreme levels of the finite pencil are simple, and their
+difference is analytic with a minimum at $t=0$, so
+$\epsilon=O(t^2)$. The distance is at least a constant times $|t|$,
+as seen by a Lipschitz function constant near each site with
+different values at the two sites. On the circle this test covers
+all small rotations modulo the grid symmetry, and the other rotations
+are separated by compactness. To test the negative mass exponent,
+multiply the optimizer by $1-t$ and add $-t\delta_z$ off the sites.
+The two simple positive levels vary by $O(t)$, while $N=t$.
+Both tests persist for smooth signed weights by approximation
+within $o(t^2)$ in the levels and in the stated dual norm.
+For the first test add a negative mass $o(t^2)$ off the sites and
+renormalize before smoothing.
+\end{proof}
+
+\begin{remark}[Dependence on the background]\label{rem:largea}
+The condition $a/q\le4/3$ is sufficient. A restriction of some kind
+is essential. For example on the Neumann interval take
+$w=(\delta_0+\delta_1)/4-\dd x/2$, with mean zero and variation one.
+For large $a$ the two positive levels are
+$2(k_-^2-a^2)$ and $2(k_+^2-a^2)$, where
+\[
+ k_-^2-a^2=2k_-\tanh(k_-/2),\qquad
+ k_+^2-a^2=2k_+\coth(k_+/2).
+\]
+Indeed the even and odd solutions about the midpoint are a hyperbolic
+cosine and sine. The endpoint equations give the displayed roots,
+and the two positive atoms permit at most two positive levels.
+Put $k_0=1+\sqrt{1+a^2}$. The two defining functions are strictly
+increasing near $k_0$ for large $a$, with derivatives
+$2k_0-2+o(1)$ uniformly in a shrinking neighborhood of $k_0$.
+Their values at $k_0$ are $\pm4k_0e^{-k_0}(1+o(1))$.
+Bracketing at $k_0\pm3e^{-k_0}$ and applying the mean value theorem
+gives $k_\pm=k_0\pm2e^{-k_0}(1+o(1))$. The ratio of this gap
+to $4a/\sinh a$ tends to $2/\mathrm e<1$.
+The strict improvement persists under smooth signed approximation
+with exact norm and mean by the recovery in Theorem~\ref{th:forward}.
+\end{remark}
+
+\subsection{Two prescribed masses on the Neumann interval and circle}
+We now keep the two masses separately. The next result gives a scalar
+search for the lower bounds, for \emph{every} $a>0$. Take $q\ge1$,
+$n=q+1$ on the Neumann interval, or even $q\ge2$, $n=q$ on the
+circle. Fix positive masses $P\ge N>0$, so
+\[
+ r=P+N,\quad s_0=P-N,\quad \rho=N/P,\quad
+ L=1/(2q),\quad C=\coth(aL),\quad T_0=C^2.
+\]
+Here $C$ is local to this construction. Put
+\begin{equation}\label{eq:atomicratio}
+ A_0(T)=aC/T,\qquad B_0(T)=\frac{a(C^2-T)}{C(T-1)},\qquad
+ B_0(T_{\rm at})/A_0(T_{\rm at})=\rho.
+\end{equation}
+The quotient decreases strictly from infinity to zero on $(1,T_0)$.
+The parameter $T_{\rm at}$ is the ratio for the equally spaced positive
+masses of Theorem~\ref{th:peaks} with total $P$ and equal negative
+masses of total $N$ at the $q$ intervening midpoints.
+
+\begin{theorem}[A scalar search at two prescribed masses]\label{th:cell}
+For $1<T<T_0$ there is a strictly convex function
+$\mathcal B_T$ on $[A_0(T),\infty)$ given by the quadrature
+\eqref{eq:celltime} and the scalar matching equation
+\eqref{eq:cellmatch} below. Its value at $A_0$ is $B_0$.
+For $1<T\le T_{\rm at}$ let
+\[
+ A_\rho(T)=\min\{A\ge A_0(T):\mathcal B_T(A)=\rho A\},
+\]
+omitting $T$ if the set is empty. Then the sharp lower bounds at
+the two prescribed masses are
+\begin{equation}\label{eq:cellmin}
+ \inf\mathcal R=\inf_T T,\qquad
+ \inf\mathcal G=\frac{2q}{P}\min_T (T-1)A_\rho(T).
+\end{equation}
+The first infimum ranges over the same retained values of $T$ as
+the minimum. In fact $2q A_\rho(T)/P$ is the least first level
+among measures at that ratio for each retained $T$. For smaller
+ratios than $T_{\rm at}$, absence of a root means infeasibility.
+The construction works also with a variation ceiling $r$ at the same
+mean, and the bounds are sharp for smooth signed densities of exact
+variation.
+
+For $\rho<1$ the ratio infimum is the unique $T$ admitting a tangency
+\begin{equation}\label{eq:tangent}
+        \mathcal B_T(A)=\rho A,\qquad \mathcal B_T'(A)=\rho .
+\end{equation}
+For $\rho=1$ it equals $T_n$ and is unattained even among measures.
+The gap minimum in \eqref{eq:cellmin} occurs at a ratio strictly
+between the two ratio endpoints $\inf\mathcal R$ and $T_{\rm at}$.
+Every optimizing measure for a gap, or for an attained ratio
+minimum, has equally spaced positive atoms with the endpoint
+convention of Theorem~\ref{th:peaks}. Its negative part is absolutely
+continuous on $q$ identical intervals about the midpoints, with
+the explicit profile below. All the other points carry zero mass.
+\end{theorem}
+
+\smallskip\noindent\emph{The half cell.}
+Use $x=0$ at a midpoint and $x=L$ at a positive atom. For fixed $T$
+choose a cut parameter $0<z<1$. With $\eta>0$ to be determined, set
+\[
+   k(v)=\sqrt{1+\eta\,\frac{1-v^2/T}{1-v^2}},\qquad
+   u=(1-v^2/T)^{-1/2},\qquad y=vu/T
+\]
+on the central part $0\le v\le z$, where
+\begin{equation}\label{eq:celltime}
+ x(v)=\frac1{a\sqrt T}\int_0^v\frac{\dd b}{k(b)(1-b^2/T)},\qquad
+ W(x(v))=-a^2\eta\left(\frac{1-v^2/T}{1-v^2}\right)^2 .
+\end{equation}
+Put $\ell=x(z)$. Then $u(0)=1$, $u'(0)=y(0)=0$,
+$y'(0)=a\sqrt{(1+\eta)/T}$ and
+\[
+ \frac{u'}u=\frac{ak(v)v}{\sqrt T},\qquad
+ \frac{y'}y=\frac{ak(v)\sqrt T}v,\qquad
+ u''=(a^2-W)u,\quad y''=(a^2-TW)y.
+\]
+These identities follow by differentiation, with the second quotient
+used only for $v>0$. Continue both functions with matching first
+derivatives by setting $W=0$ between $\ell$ and $L$.
+
+Require $y'(L)/y(L)=T u'(L)/u(L)$. More explicitly, with $k=k(z)$
+let $b\in(0,1)$ solve
+\begin{equation}\label{eq:cellmatch}
+ \sqrt T(1-z^2)=(T-1)z(k+1/k)b+
+           (T^{3/2}-z^2/\sqrt T)b^2,\qquad
+ \ell+\frac{\operatorname{arctanh} b}{a}=L .
+\end{equation}
+Indeed a free stretch of length $d$ sends a logarithmic derivative
+divided by $a$ from $p$ to $(p+\tanh(ad))/(1+p\tanh(ad))$.
+The quadratic has exactly one positive root, below one.
+At $\eta=0$ the total length on the left of the second equation
+is $\operatorname{arctanh}(1/\sqrt T)/a>L$, since then
+$u=\cosh(ax)$ and $y=\sinh(ax)/\sqrt T$ throughout.
+As $\eta$ increases both lengths decrease strictly to zero.
+Thus $\eta$ is unique and varies continuously with $T,z$.
+Define
+\begin{equation}\label{eq:cellAB}
+  A=\frac{u'(L)}{u(L)},\qquad
+  B=\int_0^\ell |W|\dd x,\qquad
+  M=T y(L)^2-u(L)^2.
+\end{equation}
+
+Reflect the cell, continuing $u$ evenly across each midpoint and $y$
+oddly there. At the positive sites reflect both evenly. Use the
+density $W$ on all $2q$ half cells and insert mass $2A$ at each
+positive site, halved at either Neumann end. The resulting measure
+has masses $2qA,2qB$. Its first level is one by positivity of $u$
+and the ground-state identity. The alternating solution $y$ has
+level $T$ by the matching equation. The nodal count gives the
+asserted index on the interval. On the circle the count gives $q$
+or $q+1$, and there are at most $q$ positive directions because
+there are only $q$ positive atoms. This proves the index there too.
+In particular $A\ge A_0$ by the one-level bound $\la_n P\ge K_q$
+from Theorems~\ref{th:partition} and \ref{th:coupled}. The limiting
+purely atomic construction at $z=0$ has positive masses prescribed
+by $A_0$ and a negative atom $2B_0$ at each midpoint. Its half-cell
+solutions are proportional to $\cosh(ax)+(B_0/a)\sinh(ax)$ and
+$\sinh(ax)$ on the free interior. Their terminal logarithmic
+derivatives are $A_0$ and $aC=T A_0$.
+
+\smallskip\noindent\emph{A comparison against arbitrary measures.}
+For the constructed smooth pieces write $Y=y(L)$ and define the
+even function $g$ on $[-Y,Y]$ by $g(y(x))=u(x)$ on $[0,L]$.
+Here $y'>0$. We have
+\begin{equation}\label{eq:cellcurve}
+ |g'|<1,\qquad -1\le T h^2-g(h)^2\le M,\qquad
+ (1-g'(y)^2)y'^2=J+a^2(y^2-g(y)^2),\quad J=y'(0)^2+a^2 .
+\end{equation}
+On the central part $Ty^2-u^2=-1$ and $g'(y)=v$.
+At the cut the first derivative of $Ty^2-u^2$ is zero. Its second
+derivative on the free side is strictly positive. Indeed the change
+in second derivative on removing $W$ is
+$2W(T^2y^2-u^2)>0$. On the free stretch the derivative satisfies
+$f''=4a^2 f$ for $f=(Ty^2-u^2)'$, hence is strictly positive after
+the cut. At $L$ the matching condition implies $T y(L)>u(L)$.
+On this stretch $g'$ increases, since
+$u''y'-u'y''=a^2(uy'-u'y)>0$ by the initial logarithmic derivatives
+and constancy of the free Wronskian. At $L$,
+$g'=u(L)/(Ty(L))<1$. This proves the first two assertions.
+Finally the derivative of $y'^2-u'^2-a^2(y^2-u^2)$ equals
+$-W(Ty^2-u^2)'=0$ on each piece. The identity holds across the
+cut by continuity.
+
+
+Take any competing finite measure $w$ of masses $P,N$, first level
+$\alpha$ and ratio at most $T$. The masses may also be those of
+a nonminimal decomposition $w=\mu-\nu$. Write
+$A'=\alpha P/(2q)$, $B'=\alpha N/(2q)$.
+On each nodal interval of an eigenfunction for $\la_n(w)$ rescale
+it to peak modulus $Y$, preserving its sign. The resulting function
+$h$ is continuous and in the form domain. Testing on the separate
+nodal pieces gives $Q_{\alpha T}(h)\le0$, strictly for ratio less
+than $T$ since each piece has positive weighted square.
+Also $Q_\alpha(g(h))\ge0$. Therefore
+\begin{align}
+ 2q(A'M+B')&\ge\alpha\int(Th^2-g(h)^2)\dd w
+                     \ge \E(h)-\E(g(h)) \nonumber\\
+ &\ge 2\int D(h)|h'|\dd x-J
+                  \ge 4q\int_0^Y D(t)\dd t-J,\label{eq:calibrate}\\
+ D(t)&=\sqrt{(1-g'(t)^2)(J+a^2(t^2-g(t)^2))}>0 .\nonumber
+\end{align}
+The last line of inequalities uses a square completion and $q$
+passages between opposite peaks. The function $D$ is positive
+by \eqref{eq:cellcurve}. Every inequality is equality for the
+reflected cell itself, with $h$ its alternating solution. We conclude
+\begin{equation}\label{eq:supportline}
+                  A'M+B'\ \ge\ AM+B ,
+\end{equation}
+strictly if the competing ratio is smaller.
+
+Equality in \eqref{eq:supportline} determines the scaled measure
+$\alpha w$ up to rotation on the circle. Indeed equality in total
+variation of the primitive of $D$ forces monotonicity between
+successive peaks and no variation beyond the extreme peaks on the
+interval. The square completion forces
+$|h'|=D(h)/(1-g'(h)^2)$ almost everywhere. This is bounded away from
+zero, ruling out exterior pieces. Separation of variables now fixes
+every traversal, including its length, exactly as in the reflected
+cell. Equality in the lower quadratic form makes $g(h)>0$ a ground
+state. Its equation recovers the measure, including the endpoint
+atoms, by testing with a function divided by $g(h)$.
+
+\smallskip\noindent\emph{The convex graph.}
+For each $T$, as $z\downarrow0$ we have $\ell\to0$ and
+$b\to1/C$. Equation \eqref{eq:cellmatch} gives
+\[
+   p_c=\frac{ak(z)z}{\sqrt T}\ \longrightarrow\
+   \frac{a(C^2-T)}{C(T-1)}=B_0.
+\]
+The free propagation formula gives $A\to A_0$.
+Since the logarithmic derivative $p=u'/u$ increases up to $p_c$
+on the central part and $B=p_c-\int_0^\ell(a^2-p^2)$, also $B\to B_0$.
+Moreover $y'(\ell)\to\infty$ while $u(\ell),u'(\ell)$ stay bounded,
+so $M\to+\infty$.
+
+As $z\uparrow1$ we have $b\to0$. The parameter $\eta$ stays bounded
+above and away from zero. Otherwise the integral in
+\eqref{eq:celltime} would tend to zero or to
+$\operatorname{arctanh}(1/\sqrt T)/a>L$ along a subsequence, by
+dominated convergence. Thus $k(z)\to\infty$, $k(z)b\to0$ by
+\eqref{eq:cellmatch}, and the free propagation gives $A\to\infty$
+and $M\to-1$. All these endpoint arguments hold also for $T$ tending
+to an interior point of $(1,T_0)$.
+
+If two parameters have the same $A$, applying \eqref{eq:supportline}
+in both directions gives equal $B$ and then equal measures. The
+central density determines $\eta$ by its value at the midpoint.
+Its support length determines $z$ by \eqref{eq:celltime}. Consequently
+$A$ increases strictly from $A_0$ to infinity. Write
+$\mathcal B_T(A)=B$ and include the value $B_0$ at $A_0$.
+Now \eqref{eq:supportline} gives a supporting line with slope $-M$
+at every interior point, strict at every other point by rigidity
+(including the atomic endpoint). This proves strict convexity.
+The slopes are continuous by the parametrization. Squeezing secants
+between the two supporting slopes proves $\mathcal B_T'(A)=-M$.
+In particular this derivative increases from $-\infty$ to $1$.
+
+For an arbitrary competitor with ratio at most $T$, the one-level
+bound gives $A'\ge A_0(T)$. Choosing the supporting line at $A'$
+shows $B'\ge\mathcal B_T(A')$. At $A'=A_0$ use
+\eqref{eq:supportline} as $z\downarrow0$, since
+$(A-A_0)M\ge0$ there.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:cell}]
+At $T<T_{\rm at}$ one has $B_0>\rho A_0$. Hence a competitor
+at this ratio forces a first root $A_\rho(T)\le A'$ by the
+preceding comparison. Conversely divide the cell measure at the
+root by $2qA_\rho(T)/P$ to obtain exactly the prescribed masses,
+ratio $T$ and first level $2qA_\rho(T)/P$. The endpoint $T_{\rm at}$
+uses the atomic cell. Any larger ratio gives a gap strictly larger
+than that of the atomic cell by $\la_n P\ge K_q$ and
+$\mathcal G=\la_n(1-1/\mathcal R)$. A measure with the same mean
+and smaller variation can always be written with masses $P,N$ by
+adding a common measure. Thus the argument applies on the full
+relaxed ball. Theorem~\ref{th:forward} gives the claimed infima,
+attainment of the relaxed gap minimum and sharpness for smooth
+densities.
+
+The ratio infimum is strictly less than $T_{\rm at}$ because at
+$T_{\rm at}$ the right derivative at $A_0$ is $-\infty$.
+Hence $B-\rho A<0$ at some small fixed $z>0$, and this persists
+for slightly smaller $T$. At $\rho<1$ the ratio minimum is attained
+in the relaxed ball by Theorem~\ref{th:forward}. At this $T$ no
+point can have $B-\rho A<0$, again by continuity in $T$ at fixed
+$z$ and the first-root argument. Thus the root is a tangency.
+Conversely at any tangency $M=-\rho$, so a strictly smaller ratio
+would imply $0>0$ in \eqref{eq:supportline}. Strict convexity proves
+uniqueness. For $\rho=1$ Theorem~\ref{th:groundratio} gives the
+infimum and Theorem~\ref{th:open} excludes a measure attaining it,
+by approximation of measures at zero mean and the Neumann conditions.
+
+To see that the gap minimum cannot occur at the atomic endpoint,
+let $T\uparrow T_{\rm at}$. Its first root has $z\to0$, since any
+sufficiently small fixed positive cut has $B-\rho A<0$ at $T_{\rm at}$.
+Using the supporting line there at the first root against the atomic
+point for the same $T$ gives
+\[
+   (M+\rho)(A_\rho(T)-A_0(T))\le B_0(T)-\rho A_0(T).
+\]
+Since $M\to\infty$, $A_\rho(T)=A_0(T)+o(T_{\rm at}-T)$.
+But $(T-1)A_0(T)=aC(1-1/T)$ has positive derivative. Thus the
+gap decreases on moving a sufficiently small distance to the left
+from $T_{\rm at}$.
+
+If $\rho<1$, a measure minimizing both gap and ratio would be
+the cell at the tangency, by strict convexity and equality in
+\eqref{eq:supportline}. Both levels there are simple, including
+on the circle since there are at most $q$ positive levels and the
+$q$-zero pair has indices $q,q+1$. Test each extremum in both
+directions with smooth zero-integral additions supported inside
+a negative interval. The two first derivatives in \eqref{eq:mat}
+would have to vanish separately since $T>1$. This would make the
+squared ground state constant on that interval, impossible since
+$u''=(a^2-W)u>0$. Finally every gap optimizer uses a first root by
+\eqref{eq:cellmin}, so equality in the supporting comparison forces
+the claimed form.
+\end{proof}
+
+\begin{corollary}[Free nonnegative mean at all background strengths]\label{cor:cellcone}
+Keep the indices of Theorem~\ref{th:cell} and impose
+$\int\dd w\ge0$, $\norm w_{\TV}\le r$. For $T_n<T<T_0$ define
+\[
+ A_c(T)=\min\{A\ge A_0(T):\mathcal B_T(A)\le A\},\qquad
+ A_f(T)=\max\{A_c(T),(\mathcal B_T')^{-1}(-1)\}.
+\]
+Put $H(T)=2q(A_f+\mathcal B_T(A_f))/r$ and
+$H(T_0)=2qa/(Cr)$. Then the sharp gap infimum is
+\begin{equation}\label{eq:cellcone}
+        \min_{T_n<T\le T_0}(T-1)H(T).
+\end{equation}
+For $T<T_0$ each minimizing ratio gives precisely the reflected cell
+at $A_f(T)$, divided by $H(T)$, up to rotation on the circle.
+At $T_0$ use the positive grid of Theorem~\ref{th:peaks}.
+The same infimum holds for smooth signed weights with strictly
+positive mean and exact norm.
+\end{corollary}
+\begin{proof}
+At each interior $T$ there is a smooth competitor of zero mean by
+Theorem~\ref{th:forward}, so the allowable set for $A_c$ is nonempty.
+It is a closed ray since $\mathcal B_T'<1$. For any competitor
+of ratio at most $T$ use its actual masses in the comparison.
+Then $A'\ge B'\ge\mathcal B_T(A')$, and
+$\alpha r\ge 2q(A'+B')$. The minimum of $A+\mathcal B_T(A)$
+on the ray occurs uniquely at $A_f$. The cell realizes this bound
+at ratio $T$, and equality requires equality in \eqref{eq:supportline}
+at $A_f>A_0$. At $T_0$ the corresponding first-level inequality
+follows from $\la_n P\ge K_q$ and $P\le r$. Every larger ratio
+has a strictly greater gap than the grid by the same bound.
+At equality one needs $P=r$ and the nonnegative one-level optimizer,
+which is precisely that grid. The threshold $T_n$ is excluded at
+zero mean by Theorem~\ref{th:open}, and at positive mean by
+Theorem~\ref{th:forward}. Compact attainment and smooth recovery
+follow from Corollary~\ref{cor:cone}.
+\end{proof}
+
+\begin{corollary}[A relative error bound]\label{cor:cellmesh}
+In \eqref{eq:cellmin} write $H(T)=2qA_\rho(T)/P$, and in
+\eqref{eq:cellcone} use the function defined there. Set
+$t_0=\inf\mathcal R$ and $t_k=T_{\rm at}$ or $T_0$, respectively.
+For any subdivision $t_0<t_1<\cdots<t_k$ set
+\[
+ \gamma=\max_{1\le j\le k}\frac{t_j-1}{t_{j-1}-1},\qquad
+ U=\min_{1\le j\le k}(t_j-1)H(t_j).
+\]
+Then $U/\gamma\le\inf\mathcal G\le U$.
+\end{corollary}
+\begin{proof}
+At every upper endpoint $t_j$ the minimum first level among
+competitors of ratio \emph{at most} $t_j$ is $H(t_j)$, reached at
+ratio $t_j$. For the two-mass case this follows from the first-root
+argument, since there is a competitor of strictly smaller ratio.
+For the cone it was just proved. On $[t_{j-1},t_j]$ the gap is thus
+at least $(t_{j-1}-1)H(t_j)$. The right endpoint gives the upper
+trial value. The estimates above $t_k$ were proved separately.
+\end{proof}
+
+The relative error tends to zero on a geometric mesh in $T-1$.
+One can also work directly with any supporting lines
+\eqref{eq:supportline}, avoiding root enclosures near a tangency.
+
+\begin{corollary}[A numerical enclosure]\label{cor:certified}
+For the first two Neumann levels with $a=1/2$, $r=1$, $s_0=1/10$,
+the sharp lower bounds obey
+\[
+ 5.35350366<\inf\mathcal R<5.35350367,\qquad
+ 6.0708<\inf\mathcal G<6.07083 .
+\]
+\end{corollary}
+\begin{proof}[Proof by rational interval arithmetic]
+Here $P=11/20$ and $\rho=9/11$. The constant ground-state test
+gives $\alpha s_0\le1/4$, hence $A'\le11/16$. The script
+\texttt{numerics/certificate.py} verifies all the strict numerical
+comparisons below. For $T=5.35350366$, $z=0.577475551757662$,
+\[
+  AM+B>(11/16)\max\{0,M+\rho\}.
+\]
+This excludes every ratio at most $T$ by \eqref{eq:supportline}.
+The minimum is attained in the measure problem. We have
+$C>4.08298$ by testing $\operatorname{arctanh}(1/4.08298)>1/4$,
+so \eqref{eq:atomicratio} gives $T_{\rm at}>5.49$.
+At $(T,z)=(5.35350367,0.57747555110570)$ and
+$(5.47026556,0.207628552)$ one has $B-\rho A<0$. This yields
+first roots at smaller cuts, persisting for nearby $T$ by the strict
+inequality. At the latter trial $(40/11)(T-1)A<6.07083$.
+
+For ratios at least $5.49$ the gap exceeds $6.0708$ by the one-level
+bound $(20/11)C(1-1/5.49)$. Starting at $u=5.49$, choose a cut for
+$T=u$ with $M+\rho>0$, and a rational lower bound
+$d>0$ for $(AM+B)/(M+\rho)$. Then $A'\ge d$ for \emph{every}
+ratio at most $u$. Round $1+6.0708\cdot11/(40d)$ strictly upwards
+to the next multiple $l$ of $10^{-12}$ and check $l<u$.
+The gap exceeds $6.0708$ on $[l,u]$. Replacing $u$ by $l$
+covers the remaining range in 409 intervals.
+
+For reproducibility, floating point is used only to propose cuts
+and brackets for $\eta$. Their validity is checked with outward
+rounding on an integer grid of spacing $10^{-31}$, using integer
+square roots and the opposite signs of the length residual at
+the two ends of each bracket. In \eqref{eq:celltime} put
+$t=v^2$, $d_0=(1+\eta/T)/(1+\eta)$ and
+$U(t)=((1-t)(1-d_0t))^{-1/2}$. Apart from the prefactors
+$1/(a\sqrt{T(1+\eta)})$ and $a\eta/\sqrt{T(1+\eta)}$ respectively,
+the integrands for length and negative mass are $U(t)$ times
+$(1-t)/(1-t/T)$ and its reciprocal. The coefficients $U_j$ lie in
+$[0,1]$ by comparison with $d_0=1$ and satisfy
+\[
+ (j+1)U_{j+1}=(j+1/2)(1+d_0)U_j-jd_0U_{j-1},
+ \qquad U_{-1}=0,\quad U_0=1 .
+\]
+The product coefficients have modulus at most $j+1$. After 48
+terms the integrated tails before the prefactors are bounded by
+$z^{97}/(1-z^2)$. The analogous bound for $\operatorname{arctanh} b$
+after 24 terms is $b^{49}/(1-b^2)$. These estimates suffice for
+all interval evaluations. The program checks each covering step
+individually and stops only after passing the lower ratio bound.
+\end{proof}
+
 \subsection{Inverting the forward bounds at fixed mean}
 
 \begin{corollary}[Exact cost above the relaxed minimum]\label{cor:budget}
@@ -3989,6 +4836,15 @@ all $216$ numerical brackets. The half-widths were
 $\max(0.5,5\cdot10^{-12}t_i)$, except for the close pair where
 they were $2$.
 
+For Corollaries~\ref{cor:robinone} and \ref{cor:partition} the
+script \texttt{numerics/partition.py} evaluates the Robin Green
+matrix on the predicted sites. In $120$ ground-state cases the
+absolute error in $(N+s)B_N=1$ was below $10^{-13}$. For higher
+levels we include coefficients on both sides of a transition and
+negative masses at the intervening zeros. Across $486$ spectra with
+$j=1,2,3,6,12$ (including first levels with a Dirichlet end),
+the error in $\rho_j=1$ was below $10^{-12}$.
+
 For Theorem~\ref{th:groundratio} the script \texttt{numerics/angles.py}
 uses the top spectral projector in \eqref{eq:ang}, splitting at every
 axis. In six Robin or Neumann tests we recomputed the terminal angle
@@ -4078,6 +4934,28 @@ The eliminated sums agreed with the integral formula within relative
 error $10^{-9}$, also at $24$ positive frequencies. At both resolutions
 the two gap changes had the predicted sign for each of
 $\epsilon=0.004,0.002,0.001$.
+
+For Theorems~\ref{th:peaks} and \ref{th:peakstab},
+\texttt{numerics/peaks.py} uses Green matrices at $1\le q\le10$
+and $a=1/2,q,4q/3$. The two extreme levels in $45$ equality
+configurations agreed to relative error below $6\cdot10^{-14}$.
+The script also checks \eqref{eq:peaks} and \eqref{eq:transferbound}
+on $3600$ signed measures. For $q=1,3$ on the Neumann interval
+and $q=4$ on the circle at $a=1/2$, halving the perturbation
+from $2^{-10}$ to $2^{-11}$ in the last paragraph of the stability
+proof gave orders within $0.006$ of two and one, respectively.
+At $a=5$ the ratio in Remark~\ref{rem:largea} was about $0.97225$.
+
+For Theorem~\ref{th:cell}, \texttt{numerics/cells.py} solves the
+matching equation and uses an independent initial value solver on
+the negative interval for both eigenfunctions. Seven examples with
+$q=1,2$, $a=1/2,1,2$, $r=1$ and $s_0=0,0.1,0.5$ gave shooting
+residuals below $6\cdot10^{-14}$. The trial gap values from $112$
+and $164$ quadrature nodes agreed to within $10^{-8}$. At $a=1/2$,
+$q=1$ and zero mean the gap trial was $6.13645600$ at ratio
+$3.97169611$, while the ratio threshold was $3.44337742$.
+These are numerical comparisons. For the global bounds at $s_0=0.1$
+see Corollary~\ref{cor:certified} and its separate interval calculation.
 
 For Theorems~\ref{th:near} and \ref{th:nearcoupled},
 \texttt{numerics/near.py} tests the first two Neumann levels at
@@ -4210,6 +5088,27 @@ endpoint tests. Given also $W\ge K>0$, $H_*\le0$ and the boundary
 alternatives for $W$, \texttt{width\_ceiling} proves $W=K$ on
 the interval. The selection of the interval and the deduction
 of these tests from the optimizing weight are proved above.
+
+For Theorems~\ref{th:peaks} and \ref{th:peakstab}, namespace
+\texttt{Peaks} checks the two-peak inequality, the small-level
+factor, the aggregation of \eqref{eq:localbridge}, the cutoff using
+the hyperbolic sine series and the negative mass comparison.
+Theorems \texttt{gap\_small} and \texttt{gap\_large} give the
+final comparisons assuming the transfer bound or the local estimates
+and peak sum, respectively. The energy bounds for a single cell are
+in \texttt{cell\_energy}. The nodal reduction, transfer estimates and
+stability of the sites and their individual masses remain analytic.
+
+For Theorem~\ref{th:cell}, \texttt{Calibration.passage} integrates
+the square bound along a continuous path with right derivatives
+on the interior, assuming the integrability and pointwise hypotheses
+in \eqref{eq:calibrate}. Theorems \texttt{chain} and \texttt{support}
+sum the passage estimates and deduce \eqref{eq:supportline} from the
+energy tests, mass bound and calibrated value. The same namespace
+checks strict convexity from strict support, the slope comparison,
+first-root and tangency tests and the two exclusion rules used in
+Corollary~\ref{cor:certified}. The half-cell construction, recovery
+of the measure and the rational interval program are outside Lean.
 
 The construction and relaxation of the controls,
 the higher coupled and nodal arguments, atomic

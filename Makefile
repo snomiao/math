@@ -28,9 +28,13 @@ numerical:
 	$(PYTHON) numerics/barriers.py
 	$(PYTHON) numerics/means.py
 	$(PYTHON) numerics/angles.py
+	$(PYTHON) numerics/partition.py
 	$(PYTHON) numerics/forward.py
 	$(PYTHON) numerics/contrast.py
 	$(PYTHON) numerics/near.py
+	$(PYTHON) numerics/peaks.py
+	$(PYTHON) numerics/cells.py
+	$(PYTHON) numerics/certificate.py
 
 paper:
 	mkdir -p build

@@ -58,9 +58,13 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/barriers.py
 .venv/bin/python numerics/means.py
 .venv/bin/python numerics/angles.py
+.venv/bin/python numerics/partition.py
 .venv/bin/python numerics/forward.py
 .venv/bin/python numerics/contrast.py
 .venv/bin/python numerics/near.py
+.venv/bin/python numerics/peaks.py
+.venv/bin/python numerics/cells.py
+.venv/bin/python numerics/certificate.py
 mkdir -p build
 tectonic --keep-logs --outdir build paper/main.tex
 ```
@@ -70,13 +74,21 @@ numerical assertions and typesetting. For an incremental proof check,
 `make audit-all` checks all project declarations in a single dependency
 traversal. Use `make audit` for individual reports on the named results.
 The logs are `build/modules.txt` and `build/axioms.txt`. The PDF is `build/main.pdf`.
-For a focused check of the forward bounds, run the last three Python scripts
+The Robin atom locations and their spectral indices can be checked
+separately with `.venv/bin/python numerics/partition.py`.
+For a focused check of the forward bounds, run the last six Python scripts
 from the repository root. The first uses signed Green matrices, Robin
 shooting with boundary atoms and exact cell elimination. The second
 compares reduced matrices with the full perturbed Fourier spectra.
 The third tests the near-constant expansions using the normalized
 sensitivity, exact segment transfers and periodic Fourier matrices.
-All three use the existing NumPy and SciPy pins.
+The fourth tests the sharp variation bounds, stability exponents and
+large-background competitor. The fifth solves the two-mass problem and
+shoots the two modes independently. The sixth verifies rational bounds
+on both sharp infima in the Neumann example with mean 0.1. It uses
+floating point for guesses, then checks every inequality with integer
+arithmetic, including the full interval cover. Run without `-O`.
+All six use the existing NumPy and SciPy pins.
 For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
 paper/main.tex`. The source includes its own bibliography and figures.
 The arXiv source archive is produced with `make source`.

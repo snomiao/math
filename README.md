@@ -131,7 +131,60 @@ measure problem by a weight with positive endpoint atoms. Every
 density lies strictly above it. The [proof guide](paper/contrast.md)
 summarizes this exception and the second-order comparison.
 
-If only $\int w\ge0$ is imposed, the principal ratio range for
+### A closed formula at nonnegative mean
+
+Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. For $a/q\le4/3$,
+the sharp gap infimum from the first level is
+
+$$
+\inf_w(\lambda_n-\lambda_1)=\frac{4qa}{R\sinh(a/q)} .
+$$
+
+* On the Neumann interval take $n=q+1$ for any integer $q\ge1$.
+  The minimizing measure has sites $i/q$ for $0\le i\le q$.
+  Each interior site has mass $R/q$ and each endpoint has mass $R/(2q)$.
+* On the circle take even $q\ge2$ and $n=q$. The minimizing measures
+  have $q$ equally spaced atoms of mass $R/q$. For the upper member
+  $n=q+1$ the infimum is strictly larger.
+
+Every larger gap occurs for a smooth sign-changing weight. No density
+attains the bound. For instance at $a=1/2$, $R=1$, the first Neumann
+gap has infimum $2/\sinh(1/2)$. The theorem covers every Neumann index
+at this value of $a$. The manuscript also proves stability with sharp
+exponents and gives a large-$a$ counterexample to an unrestricted
+extrapolation.
+
+### Two prescribed masses for any $a>0$
+
+For the same Neumann indices and the lower periodic indices $n=q$,
+fix $P=\int w_+$ and $N=\int w_-$ with $P\ge N>0$. Theorem
+“A scalar search at two prescribed masses” reduces **both lower bounds**
+to a family of half intervals of length $1/(2q)$. The positive part
+of an optimizing measure uses the sites above. The negative part
+has a density on $q$ identical intervals centered between the sites.
+Each sharp gap is attained in the measure problem. The sharp ratio
+is attained there precisely when $P>N$.
+
+At a trial ratio $T$ one solves a monotone length equation and
+intersects a strictly convex graph with a line of slope $N/P$.
+The first intersection gives the least first eigenvalue at ratio $T$
+up to the explicitly specified atomic endpoint. At positive mean,
+tangency gives the sharp ratio. The gap minimizes at an interior
+ratio strictly above the ratio infimum. A geometric grid in $T-1$
+gives two-sided relative error bounds. The same graph handles
+the case where only the nonnegative sign of the mean is imposed.
+
+For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
+[a rational interval certificate](numerics/certificate.py) gives
+
+| Observable | Strict lower bound on its infimum | Strict upper bound on its infimum |
+| --- | ---: | ---: |
+| $\lambda_2/\lambda_1$ | 5.35350366 | 5.35350367 |
+| $\lambda_2-\lambda_1$ | 6.0708 | 6.07083 |
+
+### Other exponents
+
+For general $p$ with $\int w\ge0$, the principal ratio range for
 $T_n>1$ is $(T_n,\infty)$ and the gap infimum is $C^+_{n,p}/r$.
 For two finite Robin ends, including Neumann, a continuous signed
 weight attains this positive minimum exactly when $1<p<\infty$.
@@ -158,8 +211,12 @@ frequencies when one divides the other.
   mean of $w$ in $-u''+a^2u=\lambda w u$, every cost above the absolute
   mean is possible. The paper lists the zero and positive mean cases
   separately, including the dependence on the lower index.
-* For fixed-mean single levels in $L^1$, the paper gives a Robin two-point
-  formula, separated nodal partition formulas and both members of every
+* For the lowest Robin level in $L^1$ the minimizing pair, when both
+  signs are needed, has its negative mass at the end with larger Robin
+  coefficient. A quadratic or cubic gives its size. For higher separated
+  levels a piecewise linear equation gives the spacing of the optimal
+  positive atoms and the transitions from boundary to interior sites.
+  The paper also treats both members of every
   periodic and antiperiodic pair. For the upper member the optimal signed
   atoms form two equally spaced sets offset by half a cell.
 * For $1<p<\infty$ single levels reduce to shooting or three quadratures.
@@ -193,9 +250,13 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [Dirichlet ratios at prescribed masses](numerics/ratio.py),
 [exact rational enclosures for signed cells](numerics/barriers.py),
 [fixed-mean level lists](numerics/means.py),
+[Robin endpoint transitions](numerics/partition.py),
 [the cross-zero bounds and boundary atoms](numerics/forward.py),
-[the second-order comparison](numerics/contrast.py)
-and [near-full-mean expansions](numerics/near.py).
+[the second-order comparison](numerics/contrast.py),
+[near-full-mean expansions](numerics/near.py),
+[the peak configurations and their stability](numerics/peaks.py),
+[the two-mass construction](numerics/cells.py)
+and [global enclosures for one example](numerics/certificate.py).
 
 ## What Lean checks
 
@@ -233,6 +294,8 @@ and [near-full-mean expansions](numerics/near.py).
 | [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
 | [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
 | [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |
+| [Peaks](Spectral/Peaks.lean) | Two-peak cost, scalar cutoff, both branches given the transfer and energy bounds, negative mass estimate and cell energy comparison |
+| [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
