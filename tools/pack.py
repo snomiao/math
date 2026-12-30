@@ -113,7 +113,7 @@ def robin_article(master):
     section = section.replace(r"\subsubsection*{", r"\subsection*{")
     scope = text[text.index(start):].split("\n\n")[0]
     template = read("paper/robin.tex.in").decode("utf-8")
-    refs = bibliography(text, ("cmratio", "cmz23", "cmz", "kato", "la", "llnp", "qz"))
+    refs = bibliography(text, ("cmratio", "cmz23", "cmz", "lquant", "kato", "la", "llnp", "qz"))
     article = template.replace("% INCLUDED BODY", section)
     article = article.replace("% INCLUDED FORMAL SCOPE", scope)
     article = article.replace("% INCLUDED REFERENCES", refs)

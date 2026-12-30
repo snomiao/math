@@ -93,6 +93,8 @@ build/floor
 .venv/bin/python numerics/robin_chain.py
 .venv/bin/python numerics/robin_chain_cert.py
 .venv/bin/python numerics/robin_corner.py
+.venv/bin/python numerics/robin_layer_cert.py
+.venv/bin/python numerics/robin_layer.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -165,6 +167,8 @@ from the repository root with the same virtual environment.
 | `robin_chain.py` | Four matching equations, six support paths, 72 ratio and 24 ceiling checks by independent transfer |
 | `robin_chain_cert.py` | Four changes of support for six sites, with contraction proofs and enclosures of the one-sided second derivatives |
 | `robin_corner.py` | Two isolated global minimizers, one-sided gap derivatives and dependence of the crossing mass on the Robin coefficients |
+| `robin_layer_cert.py` | Interval proofs of the next coefficients on the two branches and at their switch as p decreases to one |
+| `robin_layer.py` | Finite-exponent collocation on both branches, moment and first-integral residuals, peak profiles and correction estimates |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -279,6 +283,17 @@ Look for a contraction bound below 4e-12, two boundary derivatives,
 the unit-budget result and three interval counts (15, 461 and 335).
 The last two lines should give quadratic bounds above 4,000 and 0.5.
 Keep assertions enabled throughout.
+
+To reproduce the exponent expansion run `robin_layer_cert.py`.
+It uses the preceding box and checks the four intervals in the
+theorem with python-flint. For the finite-exponent diagnostic
+`robin_layer.py`, allow time for two sequences of 25 adaptive
+boundary value solves and four pairs of finer checks. It prints
+the figure coordinates, errors at nine mass fractions per peak,
+the two scaled costs and one Newton correction at each sample.
+If a finer mesh reaches its limit, the script reports this and
+applies the same checks to the converged continuation solution.
+The separate interval proof is independent of these solves.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

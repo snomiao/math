@@ -48,6 +48,10 @@ one-sided derivatives of the sharp gap. Two different
 ratios also minimize under a unit $L^p$ budget.
 This occurs for every $1\le p\le1.0001$, with smooth
 sign-changing minimizers when $1/(p-1)$ is an odd integer.
+At all indices we determine the shapes of the positive
+peaks as $p$ decreases to one and the first two corrections
+to the sharp bounds. We obtain the displacement of the
+transition from these corrections.
 \end{abstract}
 
 \section{The problem}
@@ -77,8 +81,8 @@ $P>0$. The two masses fix both the variation $P+N$
 and the mean $P-N$. The statements
 about fixed masses give sharp infima for smooth
 sign-changing densities when $N>0$. We study attainment
-in the measure relaxation. At $n=2$ we also consider
-the gap at fixed mean and $L^p$ budget for $p$ near one.
+in the measure relaxation. At every index we also consider
+both objectives at fixed mean and $L^p$ budget near $p=1$.
 
 The main results are Theorems~\ref{th:robinchain}
 and~\ref{th:chainshoot}. They give the support,
@@ -92,6 +96,9 @@ Theorems~\ref{th:robinfront} and~\ref{th:chainchanges}
 describe differentiability in the mass balance.
 Theorem~\ref{th:robincorner} proves a corner in the sharp
 gap and gives its dependence on both end coefficients.
+For concentration near $p=1$ and the motion of the
+corner see Theorems~\ref{th:robinlayer}
+and~\ref{th:robinmotion}.
 For the local support bound and the cost of restricting
 negative mass to points see Theorems~\ref{th:robinfinite}
 and~\ref{th:robink}.

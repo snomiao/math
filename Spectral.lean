@@ -23,6 +23,8 @@ import Spectral.RobinPair
 import Spectral.RobinChain
 import Spectral.RobinFront
 import Spectral.RobinCorner
+import Spectral.RobinLayer
+import Spectral.RobinMotion
 import Spectral.RobinNodes
 import Spectral.RobinSwitch
 import Spectral.Quantile

@@ -563,6 +563,56 @@ negative mass. The proof isolates both stationary values together,
 bounds the gap quadratically near each, and excludes the remaining
 ratios by trial inequalities and the one-level bound.
 
+### How the sharp bounds approach the measure problem
+
+For arbitrary finite nonnegative Robin coefficients and $n\ge2$,
+write $p=1+\epsilon$, impose $\int w=1-\rho$ and
+$\lVert w\rVert_p\le1+\rho$, and put
+
+$$
+d_0=\frac{\epsilon}{2}\log(1/\epsilon),
+\qquad \rho_0=\frac{\rho-d_0}{1-d_0}.
+$$
+
+Every minimizing density near $p=1$ loses $d_0+O(\epsilon)$
+from **each** sign mass. In this normalization the sharp bounds
+through the next term are
+
+$$
+\begin{aligned}
+\mathcal T_p(\rho)&=T_{\min}(\rho_0)+\epsilon C_R(\rho)+o(\epsilon),\\
+\mathcal A_p(T,\rho)&=\frac{A_{\rho_0}(T)}{1-d_0}
+                    +\epsilon C_A(T,\rho)+o(\epsilon).
+\end{aligned}
+$$
+
+The first line concerns the least ratio for $0<\rho<1$.
+The second gives the least first level at an interior ratio ceiling
+for $0<\rho\le1$. Minimizing $(T-1)\mathcal A_p$ on a compact set
+of interior ceilings containing all the minimizing measure ratios
+in its interior gives the gap expansion, including at zero mean.
+The negative densities stay bounded. Each positive atom spreads
+on scale $\epsilon$. Interior sites give centered logistic profiles.
+At a boundary the derivative of the quantile has an additional
+term determined by the Robin coefficient. The proof identifies
+both coefficients from these profiles and the negative density.
+
+For the two-minimizer example, the switch is unique in a neighborhood
+of $\rho_c$ for all sufficiently small positive $\epsilon$.
+The sharp gap has different one-sided derivatives there, and
+
+$$
+ \rho_c(p)=\rho_c+(1-\rho_c)d_0+c\epsilon+o(\epsilon),
+ \qquad 0.61665314<c<0.61665315.
+$$
+
+The [interval proof](numerics/robin_layer_cert.py) checks the
+limiting coefficients. The [collocation calculation](numerics/robin_layer.py)
+solves the finite-exponent equations on the two stationary branches
+and compares the peaks, mass displacement and gap corrections.
+It supplies numerical diagnostics. Uniqueness of each density
+at the switch is left open for $p>1$.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1300,6 +1350,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the higher-index Robin equations](numerics/robin_chain.py),
 [four support changes and curvature jumps](numerics/robin_chain_cert.py),
 [the switch between two global gap minimizers](numerics/robin_corner.py),
+[two peak profiles and the finite-exponent gap](numerics/robin_layer.py),
+[enclosed coefficients as the exponent decreases to one](numerics/robin_layer_cert.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1339,6 +1391,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [RobinChain](Spectral/RobinChain.lean) | Slope and last minimum tests, sign inequalities and consecutive ordering of occupied gaps from the matching rules |
 | [RobinFront](Spectral/RobinFront.lean) | First derivative formulas from comparisons and limits, strict chord test and growth of the contact value |
 | [RobinCorner](Spectral/RobinCorner.lean) | Cell and Taylor comparisons, change of minimizing branch, unequal one-sided derivatives and boundary response identities |
+| [RobinLayer](Spectral/RobinLayer.lean) | Derivative of the density in mass coordinates, limiting quantiles, entropy integral, local minimum and integrated spreading cost |
+| [RobinMotion](Spectral/RobinMotion.lean) | Logarithmic remainder and displacement and value limits from the two transverse branch expansions |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

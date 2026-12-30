@@ -171,6 +171,11 @@ global gap minimizers at the same fixed mean and norm.
 For measures Theorem~\ref{th:robincorner} isolates the
 two solutions and determines the one-sided slopes of
 the sharp gap at the transition.
+Theorem~\ref{th:robinlayer} and Corollary~\ref{cor:layergap}
+give the profiles and cost corrections as $p$ decreases
+to one at every Robin index. Theorem~\ref{th:robinmotion}
+uses these corrections to locate the transition at
+positive exponents $p-1$.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -11201,6 +11206,998 @@ The derivative on either branch at the crossing becomes
 The order of the sides is reversed. Direct interval
 substitution gives all the stated enclosures.
 \end{proof}
+
+\subsection{The first two corrections as the exponent decreases to one}
+\label{sec:robinlayer}
+What replaces each atom when the weight must have
+a finite $L^p$ budget with $p>1$? We derive the
+profiles for arbitrary Robin ends and any index.
+The positive peaks have width of order $p-1$.
+Their shapes depend on the two mode values and on
+whether an atom is constrained by the boundary.
+The negative part stays bounded. Besides giving
+the first two terms in the cost of spreading the
+atoms, this determines the motion of the corner
+in Theorem~\ref{th:robincorner}.
+
+Keep $n\ge2$, $a>0$ and $b_0,b_1\ge0$ fixed.
+For $0<\rho\le1$ use the constraint
+\begin{equation}\label{eq:layerconstraint}
+         \int w=1-\rho,\qquad
+         \norm w_p\le R=1+\rho .
+\end{equation}
+Write $\mathcal T_p(\rho)$ for the least ratio at $\rho<1$,
+$\mathcal A_p(T,\rho)$ for the least first level
+with ratio at most $T$, and $G_p(\rho)$ for the
+least gap. In this section the subscript $1$ means
+the measure problem, so $\mathcal T_1=T_*$ and
+$\mathcal A_1=\mathcal A$ in the notation of
+Theorem~\ref{th:robinfront}. For the ceiling problem
+we always assume
+\begin{equation}\label{eq:layeropen}
+                  T_*(\rho)<T<T_{\rm at}(\rho).
+\end{equation}
+At $\rho=1$ the ratio alone is independent of the
+budget by scaling. Its infimum over densities for
+any $p$ equals $T_*(1)$ by smooth recovery and
+rescaling. It is never attained by densities by
+Theorem~\ref{th:robinchain}.
+
+\subsubsection*{Coefficients from the measure solution}
+For either $T_*$ at positive mean or the ceiling
+problem in \eqref{eq:layeropen}, take the unique
+measure of Theorem~\ref{th:robinchain}, written
+in physical units as
+\[
+         w_*=\sum_{i=1}^n m_i\delta_{z_i}-f\dd x,
+          \qquad \sum_i m_i=1,\quad \int f=\rho .
+\]
+Keep the modes for $W=A w_*$ with
+$A=\lambda_1(w_*)$, $T=\lambda_n(w_*)/A$,
+$v=\sqrt T y$, $F=v^2-u^2$ and $\min F=-1$.
+Recall $M=\max F$, $H=T v^2-u^2$ and
+$m_y=\int y^2\dd W$. Define
+\[
+ \beta=(1+M)/2,\qquad c_i=A H(z_i) .
+\]
+Put
+\begin{equation}\label{eq:layerphi}
+ L_i=\begin{cases}
+       m_i c_i-2 b_j M & z_i=j\in\{0,1\},\\
+       0 & 0<z_i<1 ,
+      \end{cases}
+ \quad\phi_i(s)=\frac{(m_i-s)(L_i+c_i s)}{\beta},
+                 \quad 0<s<m_i .
+\end{equation}
+Then $L_i\ge0$ and $L_i+c_i m_i>0$. Indeed
+at a physical end \eqref{eq:chainend} reads
+$A m_i L_i\ge0$ by the jump formulas. Moreover
+$L_i+c_i m_i=2B$ with $B$ as in \eqref{eq:chainhalf}
+at an adjacent gap. This holds at an interior site
+between two gaps by $2B=A m_i H$. At an extreme
+site with a free exterior it follows by equality in
+\eqref{eq:chainend}, which gives $m_i c_i=2eM$.
+In particular $c_i>0$ whenever $L_i=0$.
+
+Define the entropy contribution and the coefficient
+\begin{align}
+ S&=\int f\log f\dd x-R\log R+
+                \sum_i\int_0^{m_i}\log\phi_i(s)\dd s,
+                              \label{eq:layerentropy}\\
+ C&=\kappa\beta(1+S),\qquad
+ \kappa=\begin{cases}
+  A/m_y &\text{least ratio},\\
+  A/(M+\rho)&\text{least first level at ceiling }T .
+ \end{cases}                 \label{eq:layercost}
+\end{align}
+Here $0\log0=0$. Use $C_R(\rho)$ and $C_A(T,\rho)$
+to distinguish the two coefficients. Put
+\begin{equation}\label{eq:layerdelta}
+ \epsilon=p-1,\qquad d_0=\tfrac12\epsilon\log(1/\epsilon),
+ \qquad \rho_0=\frac{\rho-d_0}{1-d_0}.
+\end{equation}
+
+\begin{theorem}[Expansion and peak profiles]\label{th:robinlayer}
+For $\epsilon\downarrow0$ the following estimates
+hold locally uniformly in the indicated parameters.
+\begin{align}
+ \mathcal T_p(\rho)&=T_*(\rho_0)+\epsilon C_R(\rho)
+                 +o(\epsilon),\qquad 0<\rho<1,        \label{eq:layerrat}\\
+ \mathcal A_p(T,\rho)&=\frac{\mathcal A(T,\rho_0)}{1-d_0}
+                 +\epsilon C_A(T,\rho)+o(\epsilon),
+                 \qquad 0<\rho\le1                    \label{eq:layerlevel}
+\end{align}
+with \eqref{eq:layeropen} in the second line.
+For all sufficiently small $\epsilon>0$ the least
+$n$th level at the same ceiling is $T\mathcal A_p$.
+Both constrained problems have the same minimizers
+and the ceiling is attained.
+
+For these $p>1$ every optimizer has a continuous
+sign-changing representative of norm $R$. It is
+smooth if $1/\epsilon$ is an odd integer. For each of the two problems its positive
+and negative masses are $1-d,\rho-d$, where
+\begin{equation}\label{eq:layermass}
+            d=d_0+\tfrac12\epsilon S+o(\epsilon).
+\end{equation}
+Its negative part tends to $f$ in every finite
+$L^q$, $q\ge1$. Near $z_i$ use distance from the
+end if $L_i>0$. Otherwise use a signed coordinate
+from a median of the positive mass in a fixed small
+neighborhood of the site. Divide that coordinate
+by $\epsilon$ and multiply the positive density by
+$\epsilon$. The resulting densities, restricted to
+the neighborhood and extended by zero, converge in
+$L^1$ with first moments to the density of mass $m_i$
+whose increasing quantile $Q_i$ satisfies
+\begin{equation}\label{eq:layerquantile}
+ Q_i'(s)=1/\phi_i(s),\qquad
+ \begin{cases}
+ Q_i(0)=0 & L_i>0,\\
+ Q_i(m_i/2)=0 & L_i=0 .
+ \end{cases}
+\end{equation}
+For $L_i=0$ this is the logistic profile with quantile
+$\beta\log(s/(m_i-s))/(m_i c_i)$. The convergence
+statements hold also along convergent parameter
+sequences with the quantities for the limiting solution.
+\end{theorem}
+
+\begin{corollary}[Least gap]\label{cor:layergap}
+Fix any $0<\rho\le1$. Take a compact set $I$ of
+interior ceilings whose interior contains every ratio
+minimizing the measure gap. Locally in $\rho$,
+uniformly as $\epsilon\downarrow0$,
+\begin{equation}\label{eq:layergap}
+ G_p(\rho)=\min_{T\in I}(T-1)
+     \left(\frac{\mathcal A(T,\rho_0)}{1-d_0}
+                 +\epsilon C_A(T,\rho)\right)+o(\epsilon).
+\end{equation}
+The density and mass conclusions of
+Theorem~\ref{th:robinlayer} hold at the selected
+ceiling, taking subsequences for the profile limits
+if necessary. In particular at zero mean the
+correction to $G_1(1)/(1-d_0)$ is $\epsilon$ times
+the least $(T-1)C_A(T,1)$ over the optimal measure
+ratios, up to $o(\epsilon)$.
+\end{corollary}
+
+For example the coefficient of
+$\epsilon\log(1/\epsilon)$ in the ratio at fixed
+$\rho$ is $(1-\rho)A/(2m_y)$, by
+\eqref{eq:chainder}. The shifted argument $\rho_0$
+in \eqref{eq:layerrat}--\eqref{eq:layergap}
+retains the next term without a second derivative
+assumption. In particular the formula allows
+changes in the number of negative intervals.
+
+\subsubsection*{Compactness and multipliers}
+\begin{proof}[Proof of Theorem~\ref{th:robinlayer}]
+We work along arbitrary sequences of allowed parameters
+with an allowed limit. The measure solutions converge,
+including each sign part and the normalized modes, by
+the proof of Theorem~\ref{th:robinfront}. That argument
+also works at zero mean for an interior ceiling,
+using the ratio separation in Theorem~\ref{th:forward}
+to bound the levels. The sites and masses converge
+because there are exactly $n$ sites before and after
+passage to the limit.
+
+We record continuity of the layer data.
+The modes have uniformly bounded derivatives by their
+equations and bounded variation of the weights.
+On every point of $\{F=-1\}$ one has $H<0$. This was
+proved on negative support. At an isolated minimum in
+an empty gap it follows from $F'=0$ and
+$|u'/y'|<1$ along the curve, since
+the slope there is $\sqrt T v/u$. There are no such
+points in the exteriors. Thus $H$ is bounded away
+from zero on nearby negative supports. By
+\eqref{eq:chaineta} and the derivative bound the
+negative densities are uniformly bounded. They
+converge in all finite $L^q$. Indeed after taking
+subsequences the finitely many contact interval
+endpoints converge, as does $J$ by averaging the
+first integral on an interior subinterval of a gap
+and using convergence in energy. Formula
+\eqref{eq:chaineta} gives convergence off the
+limiting endpoints, with limit fixed by weak
+convergence. Also $L_i$ is continuous even at a
+vanishing exterior by \eqref{eq:chainend}. Since
+$L_i\ge0$ and $L_i+c_i m_i>0$, the logarithms in
+\eqref{eq:layerentropy} are dominated after rescaling
+$s$ to the unit interval by a constant plus
+$|\log(s/m_i)|+|\log(1-s/m_i)|$. This proves
+continuity of $S$ and $C$.
+
+For $p>1$ near one, minimizers exist by weak
+compactness and the spectral bounds of
+Theorem~\ref{th:forward}. For the least first level
+the ceiling bounds the upper level as well. To see
+feasibility and convergence, approximate the limiting
+measure by bounded densities at the prescribed mean
+with strictly smaller variation than the budget.
+In the ceiling case first obtain strict slack by a
+small perturbation on a negative interval as in
+Theorem~\ref{th:robinfront}. To reduce variation one
+can mix with the constant of the same mean, then use
+smooth recovery. Adjusting the mean by a small constant
+preserves both strict inequalities for all nearby
+parameters and $p$ near one. Thus the upper limits are
+bounded by the corresponding measure values. Conversely
+the variation is at most $R$. The limit of each
+minimizing sequence must therefore be the unique
+measure optimizer, including for minimization of
+$\lambda_n$ at the ceiling. Its full variation fixes
+the weak limits of the two sign parts separately.
+
+For $X=\lambda_n/\lambda_1$ the derivative at
+$w_*$ on $\zeta$ is $-\kappa\int F\dd\zeta$ by
+\eqref{eq:mat} since $T m_y=m_u$. For the ceiling set
+\[
+ \Delta_T=\lambda_n-T\lambda_1,\qquad
+ X=\lambda_1+\xi \Delta_T,\qquad
+       \xi=\frac{m_y}{A(M+\rho)} .
+\]
+This $X$ has the same derivative formula with the
+second $\kappa$ in \eqref{eq:layercost}, since
+$T m_y-m_u=A(M+\rho)$. The derivative of $\Delta_T$
+does not vanish on all smooth zero-integral
+perturbations of a negative interval.
+
+At a density minimizer $w_p$, first variations
+against the mean section of the norm ball give
+a linear maximization problem. In the ceiling case
+separate the derivative pairs of the objective and
+$\Delta_T$ from the strictly negative quadrant, using
+directions from $w_p$ to the section. With slack
+take zero multiplier on $\Delta_T$. In either case use
+nonnegative multipliers of sum one before taking
+limits. The resulting negative derivative, a continuous
+function acting by integration, is maximized on that
+section by $w_p$. Passing to any subsequential limit,
+the limiting function is maximized at $w_*$ over
+the full mean section of the variation ball, by the
+same strict approximation argument with no ceiling.
+
+In particular the limiting function is constant
+on the negative interval, by zero-integral tests.
+For the first-level objective the multiplier on
+$\lambda_1$ is nonzero since $\Delta_T$ fails this
+constancy test. Dividing by it forces the other
+multiplier to be exactly $\xi$. For the upper-level
+objective the combination is $T X$ after giving
+$\lambda_n$ coefficient one, since $T\xi-1=
+m_u/(A(M+\rho))>0$ is the required multiplier on
+$\Delta_T$. This also proves that every sufficiently
+nearby ceiling is active for both problems, and
+therefore the minimizing sets coincide. In each case
+we may scale the maximizing functions by positive
+constants to obtain
+\[
+ F_p=v_p^2-u_p^2\ \longrightarrow\ F
+                \quad\text{uniformly},
+\]
+where the two modes converge in energy with the
+indicated normalizations. Indeed their squared
+coefficients converge to strictly positive numbers
+in this signed difference. The same conclusion
+for the ratio follows directly by differentiation.
+
+As in the proof of Theorem~\ref{th:robinswitch},
+the fixed mean is interior and the function being
+maximized is nonconstant. Thus $\norm{w_p}_p=R$ and
+\begin{equation}\label{eq:layermult}
+ F_p=\gamma_p+k_p\operatorname{sgn}(w_p)|w_p|^\epsilon,
+ \qquad k_p>0,\qquad
+ k_p\longrightarrow\beta,\quad
+ \gamma_p\longrightarrow (M-1)/2 .
+\end{equation}
+To check the limits, both signs occur for large
+indices, so $\gamma_p$ is bounded between the two
+extrema. By H\"older equality
+$k_p R^\epsilon=\norm{F_p-\gamma_p}_{p/(p-1)}$.
+Any limits $k,\gamma$ thus satisfy
+$k=\norm{F-\gamma}_\infty$ and
+\[
+            M+\rho=\gamma(1-\rho)+k(1+\rho)
+\]
+by integration against $w_p$. Since both limiting
+masses are positive, this forces equality in both
+$M-\gamma\le k$ and $1+\gamma\le k$. This proves
+\eqref{eq:layermult}, including continuity of the
+density by its formula. For an odd integer power
+the formula is polynomial in the modes, so repeated
+differentiation gives smoothness. Away from the two extreme
+sets the density is exponentially small in
+$1/\epsilon$. For each sign this holds off any fixed
+neighborhood of its own extreme set.
+
+\smallskip\noindent\emph{The negative part.}
+Put $A_p=\lambda_1(w_p)$, $t_p=\lambda_n(w_p)/A_p$,
+$H_p=t_p v_p^2-u_p^2$ and
+$U_p=v_p'^2-u_p'^2+a^2 F_p$. Then
+\begin{equation}\label{eq:layerode}
+            F_p''/2=U_p-A_p H_p w_p .
+\end{equation}
+The functions $U_p$ are uniformly bounded. At a
+global minimum of $F_p$ the negative density is
+largest, the point is interior, and $H_p$ is
+uniformly negative. Thus \eqref{eq:layerode} bounds
+the negative density uniformly. Inside a limiting
+negative interval, $U_p$ converges locally uniformly
+to $U=v'^2-u'^2+a^2F$ by the mode equations and
+the density bound there. Here $U=A|H| f$.
+On compact subintervals the negative densities
+converge uniformly to $f$. Indeed, if the density
+at an interior point exceeds $f$ there by $\delta>0$,
+take a small interval of fixed radius about it
+on which $U_p/(A_p |H_p|)$ varies from that central
+$f$ by less than $\delta/2$. In a direction of
+nonincrease of $F_p$, the density stays at least
+as large, since $F_p''$ is bounded above by a
+strictly negative constant while this holds. The
+resulting decrease over the fixed radius contradicts
+uniform convergence to $-1$. For a deficit use a
+direction of nondecrease and the opposite curvature
+bound. The finitely many endpoints and isolated
+contacts have measure zero. This proves the claimed
+convergence and convergence of negative entropy.
+
+\subsubsection*{The positive part in mass coordinates}
+Fix a site, dropping its index. Use the inward
+coordinate for a physical endpoint and an increasing
+spatial coordinate otherwise. In a sufficiently
+small neighborhood $F_p-\gamma_p$ is uniformly
+positive, hence the density is positive there.
+Restrict it to a shrinking interval about the site
+with mass $m_p\to m$, choosing the radius slowly
+enough that the discarded positive density is
+$o(\epsilon^3)$ in supremum norm. This is possible
+by a diagonal choice from the exponential estimate
+on each fixed complement, since the maxima of $F$ are exactly the $n$ sites.
+Use the full interval up to the boundary at an
+endpoint. The outer cut values can be taken to have
+the same small bound. Let $x_p(s)$ be the increasing
+quantile of this restricted density in the chosen
+coordinate, $0\le s\le m_p$, and put
+\[
+                h_p(s)=\epsilon w_p(x_p(s)).
+\]
+On the shrinking interval, in that orientation,
+integration of \eqref{eq:layerode} gives
+\[
+   F_p'(x_p(s))=mc-L-2cs+o(1)
+                       \qquad(0\le s\le m_p).
+\]
+Indeed at an endpoint the initial derivative tends
+to $2b_j M=mc-L$ by the Robin conditions. At an
+interior site the incoming derivative of $F$ is
+$mc$, by the equal traces of $B$ or by
+$m c=2eM$ at a free exterior. To obtain the initial
+trace limit first work at a fixed point just before
+the site, using the mode equations there. Then use
+boundedness of $U_p$ and negligible mass up to
+the moving cut, and let the fixed point approach
+the site. The remaining integral uses uniform
+convergence of $A_p H_p$ to $c$ on the shrinking
+interval.
+
+The inverse derivative of $x_p$ and
+\eqref{eq:layermult} give the particularly simple
+equation
+\begin{equation}\label{eq:layerhp}
+ h_p'(s)=\frac{F_p'(x_p(s))}{F_p(x_p(s))-\gamma_p}
+        =\frac{mc-L-2cs}{\beta}+o(1).
+\end{equation}
+Since $h_p(m_p)\to0$, integration gives
+$h_p\to\phi$ with first derivatives, after linear
+identification of the mass intervals. At the right
+end $\phi'(m)<0$ and at the left either $\phi(0)>0$
+or $\phi'(0)>0$. In particular for some fixed $b>0$
+\[
+         b s(m_p-s)\le h_p(s)\le b^{-1},
+\]
+with the left factor $s$ dispensable when $L>0$.
+Integration of $1/h_p$ is integration of the
+derivative of $x_p/\epsilon$. With the origin
+specified in \eqref{eq:layerquantile} it gives
+convergence of the rescaled quantiles, locally
+uniformly in $0<s<m$ and in every finite $L^q$
+by the resulting logarithmic bound. In the case
+$L=0$ at a limiting endpoint this uses the median
+even if nearby measure solutions have $L_i>0$.
+The remote end of the rescaled interval then goes
+to infinity on each side. A median for a fixed
+neighborhood gives the same limit since the discarded
+mass is negligible and $h_p$ stays positive near
+the median.
+
+Inverting the quantiles gives locally uniform density
+convergence in the interior of the limiting support,
+since the density in scaled coordinates is $h_p$
+at the corresponding mass. Total mass convergence
+gives $L^1$ convergence, and the quantile bound
+gives uniform integrability of first moments.
+The discarded mass also has negligible scaled first
+moment. Finally, the scaled density logarithms are
+uniformly integrable in mass coordinates, even
+after squaring, by the same bounds. At one site
+\[
+ \int w_p^{1+\epsilon}\dd x
+   =\int_0^{m_p}\exp\big(\epsilon\log(h_p(s)/\epsilon)\big)\dd s
+   =m_p+\epsilon m_p\log(1/\epsilon)
+                +\epsilon\int_0^m\log\phi(s)\dd s+o(\epsilon).
+\]
+For the Taylor remainder use the uniform upper
+bound on $h_p$ and
+$\epsilon^2\log^2(1/\epsilon)=o(\epsilon)$.
+The negative part gives its mass plus $\epsilon$
+times its limiting entropy, up to $o(\epsilon)$,
+by uniform boundedness. The sum is $R^{1+\epsilon}$,
+and the actual two masses are $1-d,\rho-d$ for
+some $d=o(1)$. First $d=O(\epsilon\log(1/\epsilon))$,
+so $d\epsilon\log(1/\epsilon)=o(\epsilon)$.
+Substitution yields \eqref{eq:layermass}.
+
+\subsubsection*{The spectral cost of spreading a site}
+We make explicit a first-order comparison for a
+cluster of positive mass $m_p\to m$ on a shrinking
+interval of diameter $\ell$. Write $\mu$ for this
+cluster and $\bar z$ for its barycenter. Suppose
+\[
+       W_\mu=\tfrac12\iint |x-y|\dd\mu(x)\dd\mu(y)=O(\epsilon).
+\]
+In general replace the cluster by an atom at $\bar z$.
+When $L>0$ and the first moment about the physical
+end is $O(\epsilon)$, replace it instead at that end.
+Write $\bar w$ for the result of these replacements.
+For $X$ as in the multiplier argument the comparison
+is
+\begin{equation}\label{eq:layerspread}
+ X(w)-X(\bar w)=\kappa\sum_i
+       \left(c_i W_{\mu_i}+L_i\int r_i\dd\mu_i\right)
+                          +o(\epsilon).
+\end{equation}
+Here $r_i$ is distance from the corresponding
+physical end for $L_i>0$, and the term is omitted
+otherwise. In the ceiling problem one uses the
+current ceiling in $D_T$ and can take $\xi$ from
+the limiting solution. The comparison holds when
+the two problems approach the limiting data, the
+other signed masses converge weakly as above, and
+there is no other weight inside the clusters. A
+remainder of total variation $o(\epsilon)$ may be
+removed first.
+
+To verify \eqref{eq:layerspread}, use free transfer
+$U$ as in \eqref{eq:robinord} and set
+$E=E_{21}$, $K(z)=U(-z)EU(z)$.
+At trial level $\lambda$ the ordered expansion through
+the cluster in free coordinates is
+\[
+    I-\lambda\int K(x)\dd\mu(x)
+      +\lambda^2\int_{x<y}K(y)K(x)\dd\mu(x)\dd\mu(y)+\cdots .
+\]
+The first integral is $m_p K(\bar z)+O(\ell W_\mu)$
+by Taylor expansion and
+$m_p\int|x-\bar z|\dd\mu(x)\le2W_\mu$.
+Since $E U(t) E=E\sinh(at)/a$, the second integral
+is $W_\mu K(\bar z)+O(\ell W_\mu)$.
+The remaining terms sum to $O(\ell W_\mu)$ on
+bounded level sets. Indeed each further ordered
+factor gives another internal distance at most $\ell$
+times a bounded factor, and the mass is bounded.
+This also holds after one level derivative. Thus the
+cluster acts to first order as the atom at $\bar z$
+of mass $m_p-\lambda W_\mu$.
+
+For clarity, the characteristic function from the
+two Robin conditions has simple zeros at our levels.
+Differentiation of the solution with fixed initial
+data and integration of the Wronskian gives its
+level derivative, up to a nonzero boundary factor,
+as the weighted square integral. These derivatives
+converge at the simple roots by the transfer integral
+equation, also by local uniform convergence in complex
+$\lambda$ and Cauchy's formula. Indeed the ordered
+kernels for full transfer are continuous after
+ordering since their internal factors vanish at
+ties, and the series is locally uniformly bounded
+by the exponential series. We may therefore use
+the first variation of each simple level with the
+mass increment evaluated at that level. In particular
+for a mode $v_0$ at $\lambda$ the first-order cost
+relative to the barycenter atom is
+\[
+             \lambda^2\frac{v_0(z)^2}{\int v_0^2\dd w_*}\,W_\mu
+\]
+using the limiting data. A correction for movement
+of the barycenter away from a boundary is needed
+when the replacement was made at the boundary.
+The derivative of the level per unit inward motion
+is
+\[
+       -\lambda m(2b_j-\lambda m)
+                     \frac{v_0(j)^2}{\int v_0^2\dd w_*}.
+\]
+Indeed the effective outward Robin coefficient on
+a fixed inner section first flows from $b_j$ by
+$e'=a^2-e^2$ over the new distance, then jumps by
+$-\lambda m$, and loses the same distance of free
+flow. At zero distance the change before the remaining
+free propagation is $(b_j-\lambda m)^2-b_j^2$.
+This is a boundary form variation, equivalent to a
+mass variation after division by $-\lambda$.
+For the clusters here, moving the atom to the end
+uses only a free segment. The error is $o(\epsilon)$
+by the uniformly bounded derivatives of the transfers
+and simplicity. Combining the level formulas with
+the derivative $-\kappa F$ now gives \eqref{eq:layerspread}.
+In that combination each square in the mass derivative
+acquires its own level in the spread term. This
+accounts for $A(Tv^2-u^2)$ in place of $F$.
+
+For the actual optimizer \eqref{eq:layerquantile}
+and first moment convergence give at each site
+\begin{equation}\label{eq:layerlinear}
+ \lim\frac{c W_\mu+L\int r\dd\mu}{\epsilon}
+       =\int_0^m (m-s)(L+cs)Q'(s)\dd s
+       =\beta m .
+\end{equation}
+Indeed the half double distance is the integral of
+$s(m-s)$ against the quantile differential, by
+integration over ordered pairs. The distance to a
+fixed end gives weight $m-s$ and the lower endpoint
+term vanishes when $L>0$. In particular all required
+moment bounds hold. Thus the spectral contribution
+in \eqref{eq:layerspread} is $\epsilon\kappa\beta+
+o(\epsilon)$.
+
+\smallskip\noindent\emph{Lower estimate.}
+After collapsing, increase each sign mass by
+$d-d_0$ using proportional adjustments of its part,
+including any discarded mass in the negligible
+errors. The new measure $\widetilde w$ has masses
+$1-d_0,\rho-d_0$. The first variation and
+\eqref{eq:layermass} give
+\[
+ X(\widetilde w)-X(\bar w)
+          =-\kappa(M+1)(d-d_0)+o(\epsilon)
+          =-\epsilon\kappa\beta S+o(\epsilon).
+\]
+This uses the values $M,-1$ on the limiting sign
+parts, and also applies for negative $d-d_0$.
+In the ratio problem $X(\widetilde w)\ge T_*(\rho_0)$.
+
+For the ceiling problem let $\tilde t$ be the
+ratio of $\widetilde w$. Then $\tilde t-T=O(\epsilon)$
+by the separate level estimates and the mass
+adjustment. By Theorem~\ref{th:robinchain},
+\begin{align*}
+ X(\widetilde w)
+ &=\big(1+\xi(\tilde t-T)\big)\lambda_1(\widetilde w)\\
+ &\ge\frac{1+\xi(\tilde t-T)}{1-d_0}\,
+                         \mathcal A(\tilde t,\rho_0)
+  =\frac{\mathcal A(T,\rho_0)}{1-d_0}+o(\epsilon).
+\end{align*}
+The last step uses $\partial_T\mathcal A=-\xi A$
+at the limit, with continuous derivative by
+Theorem~\ref{th:robinfront}, including in the ceiling
+variable at $\rho=1$. The linear changes cancel.
+Since the ceiling was active, these comparisons give
+both lower estimates with \eqref{eq:layercost}.
+
+\smallskip\noindent\emph{Matching competitors.}
+Take the measure optimizer at $\rho_0$, multiplied
+by $1-d_0$. For the moment use a bounded truncation
+of each limiting positive profile, cutting off at
+distance $K$ from its origin and restoring its
+mass by multiplication. Write $S_K$ for
+\eqref{eq:layerentropy} with the positive logarithmic
+integrals replaced by the entropies of these truncated
+densities. The logarithmic quantile bounds show
+$S_K\to S$ and convergence of first moments.
+For fixed $K$ and $\sigma>0$, use the two actual
+masses $1-d',\rho-d'$ where
+\[
+             d'=d_0+\epsilon(S_K/2+\sigma),
+\]
+by proportional changes of each sign. This increases
+$X$ by $\epsilon\kappa\beta(S_K+2\sigma)+o(\epsilon)$.
+Replace the atoms by the corresponding truncated
+profiles at scale $\epsilon$, multiplying each
+density by the ratio of the required site mass to
+its limiting mass. They fit inside free neighborhoods
+disjoint from the negative density, since
+$M>-1$ separates the two extreme sets uniformly.
+
+For $L>0$ the nearby atom must be at the physical
+end by strictness of \eqref{eq:chainend}. Start its
+profile there. For $L=0$ center the symmetric profile
+at the atom, moving the center inward by at most
+$K\epsilon$ if necessary to fit. Any such displacement
+contributes $o(\epsilon)$ for fixed $K$ because the
+limiting position derivative is zero. This follows
+from the boundary derivative above at a limiting
+end with $L=0$, using the same formula with
+$e_j(t)$ at a small positive exterior length.
+For interior sites no displacement is needed.
+Now \eqref{eq:layerspread} applies. The coefficient
+of $\epsilon$ in the resulting comparison tends to
+$\kappa\beta$ as $K\to\infty$ by \eqref{eq:layerlinear}
+and convergence of first moments. Each level changes
+by $O_K(\epsilon)$ from its value before both
+modifications, for fixed $\sigma$.
+
+In the ceiling problem restore $\Delta_T=0$ by adding
+a multiple of a fixed smooth function of zero integral
+supported strictly inside a limiting negative interval.
+Choose it with nonzero derivative of $\Delta_T$, as above.
+One can choose its support where all nearby measure
+densities are bounded away from zero in modulus.
+Indeed inside a limiting occupied interval the
+single negative intervals in that gap converge to
+it by weak convergence, the strict separation from
+the sites and the uniform positive lower bound on
+their densities from \eqref{eq:chaineta}. Hence the
+coefficient is $O_K(\epsilon)$ by the mean value
+theorem and continuity of the first variations.
+The effect on $X$ is $o(\epsilon)$ by constancy
+of $F$ there. The adjustment preserves both sign
+masses and has $o(\epsilon)$ effect on the integral
+of the $p$th power, since the derivative of the
+integrand tends uniformly to $-1$ on this support.
+
+Direct expansion at fixed truncation gives
+\[
+               \int |w|^p=R^p-2\sigma\epsilon+o(\epsilon)
+\]
+by the definition of $S_K$. Here the positive
+entropies converge in scaled coordinates, the total
+positive mass is $1-d'$, and the negative entropy
+converges by the continuity proved above. Thus
+the trials are admissible. Letting $K\to\infty$
+and $\sigma\downarrow0$ proves the matching upper
+bounds. Since the convergent parameter sequences
+were arbitrary, the estimates are locally uniform.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:layergap}]
+The same compactness and approximation used for
+the ratio and first level apply to the gap. All
+nearby minimizing ratios are in the interior of
+$I$ for $p$ close to one, since every limiting
+measure minimizes the limiting gap. At its own
+ratio a minimizing density must give the least
+first level under that ceiling. Conversely any
+first-level minimizer for a ceiling in $I$ gives
+gap $(T-1)\mathcal A_p(T,\rho)$, by activity.
+Minimize \eqref{eq:layerlevel} on $I$. At $\rho=1$
+we have $\rho_0=1$, so compactness of the minimizing
+set and continuity of the coefficient give the
+last assertion directly.
+\end{proof}
+
+The limiting profile also solves a scalar entropy
+problem. In the pinned case $L>0$ its quantile is
+\[
+             Q(s)=\frac{\beta}{L+cm}
+                \log\frac{m(L+cs)}{L(m-s)} .
+\]
+Among increasing locally absolutely continuous
+quantiles with the indicated origin and finite
+integrals, both profiles uniquely minimize
+\[
+      \int_0^m \big[(m-s)(L+cs)Q'(s)
+                                   -\beta\log Q'(s)\big]\dd s .
+\]
+Indeed, after subtraction of the value for
+\eqref{eq:layerquantile}, the integrand is
+$\beta(t-1-\log t)$ with $t=\phi Q'$. Equality
+forces $Q'=1/\phi$ almost everywhere. The first
+term is the spectral cost in \eqref{eq:layerlinear}
+and the second is $\beta$ times the entropy of
+the density in scaled coordinates. Polynomial
+reciprocals of quantile derivatives also occur in
+maximum entropy problems with prescribed expected
+order statistics \cite{lquant}. Here the coefficients come from the
+spectral traces and the boundary variation.
+
+\subsection{Motion of the corner under a change of exponent}
+\label{sec:robinmotion}
+Return to $a=1/2$ and $(b_0,b_1)=(0,25)$, with
+$n=2$. At each of the two solutions in
+Theorem~\ref{th:robincorner} use the data of
+\eqref{eq:layerphi}--\eqref{eq:layercost} and write
+\[
+    g_c=G_1(\rho_c),\qquad
+    \kappa_\pm=\frac{g_c}{M_\pm+\rho_c},\qquad
+    C_\pm=(T_\pm-1)C_A(T_\pm,\rho_c).
+\]
+Thus $\kappa_->\kappa_+>0$. For the gap the leading
+logarithmic coefficient at each of these two local
+minima is $\kappa_\pm\beta_\pm$.
+
+\begin{theorem}[Persistence and displacement of a corner]
+\label{th:robinmotion}
+There are disjoint closed intervals $I_-<I_+$ about
+$T_-<T_+$ and an open interval $V$ about $\rho_c$
+such that the following hold for all sufficiently
+small $\epsilon=p-1>0$. In $V$ there is a unique
+$\rho_c(p)$ at which minimizers of $G_p$ occur
+in both ratio intervals. Below this mass in $V$
+all minimizing ratios are in $I_+$, above it all
+are in $I_-$. At the switch the one-sided derivatives
+exist and differ. The left derivative tends to
+$-\kappa_+$ and the right one to $-\kappa_-$.
+With $d_0$ as in \eqref{eq:layerdelta},
+\begin{align}
+ \rho_c(p)&=\rho_c+(1-\rho_c)d_0+
+      \epsilon\,\frac{C_--C_+}{\kappa_--\kappa_+}
+                            +o(\epsilon),\label{eq:layershift}\\
+ G_p(\rho_c(p))&=g_c(1+d_0)+
+      \epsilon\,\frac{\kappa_- C_+-\kappa_+ C_-}{\kappa_--\kappa_+}
+                            +o(\epsilon).\label{eq:layervalue}
+\end{align}
+The four numbers $C_-,C_+$ and the two displayed
+fractions, in order, have strict lower endpoints
+\[
+  19.02438338,\qquad 5.26947978,\qquad
+  0.61665314,\qquad 0.81646127
+\]
+and strict upper endpoints obtained by adding
+$10^{-8}$. In particular the transition moves to
+larger negative mass and to smaller mean at unit
+budget.
+\end{theorem}
+
+\begin{proof}
+Take small closed intervals inside the neighborhoods
+of strict quadratic growth, on which $g$ is analytic
+and strictly convex in $T$ near the crossing.
+Write $G_{p,\pm}$ for the gap minima with ratios
+restricted to these intervals. For $\rho$ near
+$\rho_c$ and $p$ close to one every minimizer
+in each interval has ratio strictly in its interior.
+Also no other ratios can give a global minimum.
+These facts follow by compactness and the upper
+trials at the two stationary branches, since as
+$(p,\rho)\to(1,\rho_c)$ each family of restricted
+minimizers converges to its own measure. This
+argument gives uniform separation from the
+endpoints of the intervals after shrinking $V$
+and restricting $p$.
+
+We give a slope argument that does not require
+uniqueness of the densities for $p>1$. Let $w=w_+-w_-$
+minimize on either interval, with masses $P',N'$
+and $p$th power integrals $U,W$ of the two parts.
+It has full norm by Theorem~\ref{th:robinlayer}.
+For small changes of $\rho$ to $s$ use the trial
+$x w_+-y w_-$ with
+\[
+   xP'-yN'=1-s,\qquad
+   x^p U+y^p W=(1+s)^p,\qquad x(\rho)=y(\rho)=1 .
+\]
+Here $(P',N',U,W)\to(1,\rho_c,1,\rho_c)$ by
+the mass and entropy estimates. Thus the derivative
+matrix is uniformly invertible. The trials stay
+in the same ratio interval and have uniformly
+bounded second derivatives of the gap in $s$, by
+simplicity and the uniform spectral separation.
+The first derivatives at $s=\rho$ converge to
+$-\kappa_\pm$, because $x'\to0$, $y'\to1/\rho_c$
+and the limiting gap derivative on weights is
+$-\kappa_\pm F_\pm$ acting by integration.
+
+Each stationary comparison gives a quadratic upper
+support on $V$ with common curvature bound, after
+shrinking $V$ once. Subtracting a common multiple
+of $s^2$ therefore makes both value functions
+concave, since each then has an affine upper
+support at every point. In particular they have
+one-sided derivatives. Comparing at the two ends
+of any secant bounds the secant slope by trial
+slopes with an error bounded by a constant times
+its length. Hence on a small enough $V$ all slopes
+of $G_{p,-}$ are strictly below those of $G_{p,+}$.
+The order of the values at the two ends of $V$
+is opposite for $p$ near one by convergence to
+the measure branches. This proves existence and
+uniqueness of the switch, convergence to $\rho_c$,
+and both one-sided derivative assertions.
+
+By \eqref{eq:layerlevel}, as $(p,\rho)\to(1,\rho_c)$,
+\[
+           G_{p,\pm}(\rho)
+            =\frac{G_\pm(\rho_0)}{1-d_0}
+                     +\epsilon C_\pm+o(\epsilon).
+\]
+Indeed evaluate on the restricted measure minimum
+at $\rho_0$ for one bound, and use convergence of
+the selected ratios for the other. At equality
+of these values $G_-(\rho_0)-G_+(\rho_0)=O(\epsilon)$,
+hence $\rho_0-\rho_c=O(\epsilon)$ by transversality.
+Expansion of the two analytic values now proves
+\eqref{eq:layershift} and \eqref{eq:layervalue}.
+
+The interval calculation in \texttt{robin\_layer\_cert.py}
+uses the same crossing box. With $s=\sinh\theta$,
+$D=1-(T-1)s^2$ and $f=a^2\eta/(A D^2)$, use complex
+ball integration on the signed contact range for
+\[
+                f\log f\,
+          \frac{D\dd s}{a\sqrt{D(D+\eta)(1+s^2)}} .
+\]
+For the positive contribution combine the constant
+$1$ in \eqref{eq:layercost} with the logarithms.
+In this example $c>0$ at all four sites. At a site
+of mass $m$, putting $B(x)=x(\log x-1)$ and
+$B(0)=0$, the resulting term is
+\[
+      m+\int_0^m\log\phi(s)\dd s
+         =m\log(m/\beta)+\frac{B(L+cm)-B(L)}c .
+\]
+The script tests $L>0$ at each physical endpoint
+atom. Only the right atom at $T_+$ has $L=0$.
+Substitution gives the stated intervals.
+\end{proof}
+
+\subsubsection*{Direct numerical comparison at positive exponents}
+As an independent diagnostic, \texttt{robin\_layer.py}
+solves the differential equations on the two
+stationary branches for $p>1$. We prescribe only
+the leading shift $\rho=\rho_c+(1-\rho_c)d_0$.
+Thus $\rho_0=\rho_c$ and the limits of
+$(G_{p,\pm}-g_c/(1-d_0))/\epsilon$ should be
+$C_\pm$. We use the two measure solutions and
+their limiting profiles as initial guesses. The
+finite exponent problem uses \eqref{eq:layermult},
+the Robin conditions, \eqref{eq:layerconstraint}
+with exact norm, and stationarity
+$\int w(v_p^2/t_p-u_p^2)=0$. One amplitude is
+fixed. Collocation uses the independent variable
+\[
+         \frac{x+\int_0^x |w|^p\dd z}{1+R^p}
+\]
+to place mesh points inside the peaks. The checks
+include the two nodal counts, the two integral
+constraints and stationarity by a separate quadrature,
+and the variation along the interval of
+\[
+ \frac{v_p'^2}{t_p}-u_p'^2-a^2(v_p^2/t_p-u_p^2)
+             +\frac{A_p k_p\epsilon}p |w|^p .
+\]
+This quantity is constant by the mode equations.
+
+The last two columns below use one Newton step
+for equality of the two gaps. The slopes are computed
+by differentiating the constraints along weight
+variations, giving
+\[
+    G_{p,\pm}\frac{\gamma_p-k_pR^{p-1}}
+                   {\gamma_p(1-\rho)+k_pR^p}
+\]
+on a differentiable stationary branch. Indeed the
+gap derivative on weights is a negative multiple
+of $F_p$ acting by integration, and testing on the
+weight itself gives the factor by homogeneity.
+The mass column gives the step divided by $\epsilon$.
+The gap column uses the linearized value at the
+new mass with $g_c/(1-d_0)$ subtracted, also divided
+by $\epsilon$. Numerical entries are rounded samples.
+The bottom line is from Theorem~\ref{th:robinmotion}.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$\epsilon$ & Lower ratio & Higher ratio & Mass & Gap\\
+\midrule
+$0.001$ & 18.899 & 5.122 & 0.61195 & 0.67845\\
+$0.001(0.9)^8$ & 18.955 & 5.177 & 0.61499 & 0.72338\\
+$0.001(0.9)^{16}$ & 18.984 & 5.211 & 0.61623 & 0.75464\\
+$0.001(0.9)^{24}$ & 19.000 & 5.232 & 0.61668 & 0.77571\\
+\midrule
+Limit & 19.024 & 5.269 & 0.61665 & 0.81646\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite exponent calculations illustrate the
+limits and do not certify optimality of the numerical
+solutions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,x=5.5cm,y=1.20cm]
+\foreach \v in {1,2,3}{
+  \draw[black!13] (0,\v)--(1,\v);
+  \node[left] at (0,\v){$\v$};
+}
+\draw[->] (0,0)--(1.06,0);
+\draw[->] (0,0)--(0,3.16);
+\foreach \v in {0,0.25,0.5,0.75,1}
+  \node[below] at (\v,0){$\v$};
+\node at (.5,3.4){Lower ratio};
+\node at (.5,-.65){$(1-x)/\epsilon$};
+\draw[blue!65!black,line width=1.05pt,line join=round] plot coordinates {
+(0.00000,1.09874) (0.01250,1.20575) (0.02500,1.31857) (0.03750,1.43644)
+(0.05000,1.55833) (0.06250,1.68294) (0.07500,1.80867) (0.08750,1.93361)
+(0.10000,2.05561) (0.11250,2.17233) (0.12500,2.28125) (0.13750,2.37983)
+(0.15000,2.46560) (0.16250,2.53626) (0.17500,2.58983) (0.18750,2.62475)
+(0.20000,2.63996) (0.21250,2.63502) (0.22500,2.61007) (0.23750,2.56587)
+(0.25000,2.50371) (0.26250,2.42539) (0.27500,2.33305) (0.28750,2.22909)
+(0.30000,2.11604) (0.31250,1.99643) (0.32500,1.87270) (0.33750,1.74713)
+(0.35000,1.62173) (0.36250,1.49826) (0.37500,1.37820) (0.38750,1.26269)
+(0.40000,1.15263) (0.41250,1.04865) (0.42500,0.95115) (0.43750,0.86033)
+(0.45000,0.77625) (0.46250,0.69881) (0.47500,0.62782) (0.48750,0.56301)
+(0.50000,0.50407) (0.51250,0.45063) (0.52500,0.40234) (0.53750,0.35880)
+(0.55000,0.31964) (0.56250,0.28449) (0.57500,0.25300) (0.58750,0.22482)
+(0.60000,0.19966) (0.61250,0.17721) (0.62500,0.15720) (0.63750,0.13938)
+(0.65000,0.12354) (0.66250,0.10946) (0.67500,0.09695) (0.68750,0.08585)
+(0.70000,0.07600) (0.71250,0.06726) (0.72500,0.05952) (0.73750,0.05266)
+(0.75000,0.04658) (0.76250,0.04120) (0.77500,0.03644) (0.78750,0.03222)
+(0.80000,0.02849) (0.81250,0.02519) (0.82500,0.02227) (0.83750,0.01969)
+(0.85000,0.01740) (0.86250,0.01538) (0.87500,0.01359) (0.88750,0.01202)
+(0.90000,0.01062) (0.91250,0.00938) (0.92500,0.00829) (0.93750,0.00733)
+(0.95000,0.00648) (0.96250,0.00572) (0.97500,0.00506) (0.98750,0.00447)
+(1.00000,0.00395)
+};
+\draw[orange!72!black,fill=orange!85] plot[only marks,mark=*,mark size=1.55pt] coordinates {
+(0.00000,1.05781) (0.10000,1.99028) (0.20000,2.60298) (0.30000,2.13615)
+(0.40000,1.18588) (0.50000,0.52484) (0.60000,0.20939) (0.70000,0.08007)
+(0.80000,0.03011) (0.90000,0.01125)
+};
+\begin{scope}[shift={(1.85,0)},x=4.58cm]
+\foreach \v in {1,2,3}{
+  \draw[black!13] (-.6,\v)--(.6,\v);
+  \node[left] at (-.6,\v){$\v$};
+}
+\draw[->] (-.6,0)--(.67,0);
+\draw[->] (-.6,0)--(-.6,3.16);
+\foreach \v in {-0.6,-0.3,0,0.3,0.6}
+   \node[below] at (\v,0){$\v$};
+\node at (0,3.4){Higher ratio};
+\node at (0,-.65){$(x-x_{\rm med})/\epsilon$};
+\draw[blue!65!black,line width=1.05pt,line join=round] plot coordinates {
+(-0.60000,0.02625) (-0.58500,0.03023) (-0.57000,0.03482) (-0.55500,0.04009)
+(-0.54000,0.04614) (-0.52500,0.05310) (-0.51000,0.06110) (-0.49500,0.07027)
+(-0.48000,0.08079) (-0.46500,0.09285) (-0.45000,0.10666) (-0.43500,0.12246)
+(-0.42000,0.14050) (-0.40500,0.16109) (-0.39000,0.18453) (-0.37500,0.21119)
+(-0.36000,0.24144) (-0.34500,0.27567) (-0.33000,0.31431) (-0.31500,0.35778)
+(-0.30000,0.40651) (-0.28500,0.46091) (-0.27000,0.52134) (-0.25500,0.58811)
+(-0.24000,0.66142) (-0.22500,0.74132) (-0.21000,0.82769) (-0.19500,0.92018)
+(-0.18000,1.01815) (-0.16500,1.12064) (-0.15000,1.22631) (-0.13500,1.33348)
+(-0.12000,1.44005) (-0.10500,1.54361) (-0.09000,1.64147) (-0.07500,1.73080)
+(-0.06000,1.80875) (-0.04500,1.87264) (-0.03000,1.92012) (-0.01500,1.94938)
+(0.00000,1.95927) (0.01500,1.94938) (0.03000,1.92012) (0.04500,1.87264)
+(0.06000,1.80875) (0.07500,1.73080) (0.09000,1.64147) (0.10500,1.54361)
+(0.12000,1.44005) (0.13500,1.33348) (0.15000,1.22631) (0.16500,1.12064)
+(0.18000,1.01815) (0.19500,0.92018) (0.21000,0.82769) (0.22500,0.74132)
+(0.24000,0.66142) (0.25500,0.58811) (0.27000,0.52134) (0.28500,0.46091)
+(0.30000,0.40651) (0.31500,0.35778) (0.33000,0.31431) (0.34500,0.27567)
+(0.36000,0.24144) (0.37500,0.21119) (0.39000,0.18453) (0.40500,0.16109)
+(0.42000,0.14050) (0.43500,0.12246) (0.45000,0.10666) (0.46500,0.09285)
+(0.48000,0.08079) (0.49500,0.07027) (0.51000,0.06110) (0.52500,0.05310)
+(0.54000,0.04614) (0.55500,0.04009) (0.57000,0.03482) (0.58500,0.03023)
+(0.60000,0.02625)
+};
+\draw[orange!72!black,fill=orange!85] plot[only marks,mark=*,mark size=1.55pt] coordinates {
+(-0.50000,0.06727) (-0.40000,0.16887) (-0.30000,0.40649) (-0.20000,0.88645)
+(-0.10000,1.56904) (0.00000,1.94694) (0.10000,1.56864) (0.20000,0.88630)
+(0.30000,0.40663) (0.40000,0.16908) (0.50000,0.06743)
+};
+\end{scope}
+\end{tikzpicture}
+\caption{The right positive peak at the two minimizing
+measures. Curves show the limiting densities and dots
+show $\epsilon w_+$ from collocation at $p=1.001$ and
+the leading mass shift. For the lower ratio the limiting
+site is the endpoint, yet the density initially increases
+inward. For the higher ratio the site is interior and
+we center at the median $x_{\rm med}$ of the right peak.
+The vertical scales agree.}
+\label{fig:robinlayer}
+\end{figure}
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -28662,6 +29659,18 @@ of minimizing branch and one-sided derivatives from
 the differentiable local values, and the algebra of
 the boundary shift. The local matching, numerical
 enclosures and spectral sensitivity are separate.
+For Theorems~\ref{th:robinlayer} and \ref{th:robinmotion},
+\texttt{RobinLayer} proves the endpoint identity,
+positivity, the density derivative in mass coordinates,
+derivatives of the two quantiles, the
+integrated linear cost, the entropy formula for
+$c\ne0$, the pointwise minimization and the scalar
+dual limit. \texttt{RobinMotion} proves the shift
+and value limits from the two branch expansions,
+transversality and convergence to the crossing,
+including the logarithmic remainder estimate.
+The derivation of the profiles from the mode equations
+and the spectral expansions are analytic.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the
@@ -28965,6 +29974,12 @@ Extremal norms of potentials from fixed eigenvalues or eigenvalues ratio
 for Camassa--Holm equations,
 \emph{Adv. Math.} \textbf{487} (2026),
 \href{https://doi.org/10.1016/j.aim.2025.110766}{110766}.
+\bibitem{lquant}
+Distributions with maximum entropy subject to constraints
+on their L-moments or expected order statistics,
+\emph{J. Statist. Plann. Inference} \textbf{137} (2007),
+\href{https://doi.org/10.1016/j.jspi.2006.10.010}{2870--2891}.
+
 \bibitem{kato}
 T. Kato, \emph{Perturbation Theory for Linear Operators}, second edition,
 Springer, 1976, Chapter VII.
