@@ -29,54 +29,32 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study the positive spectrum of a Sturm--Liouville equation with
-a signed weight and a fixed positive background. At prescribed mean
-and $L^p$ norm we give sharp forward ranges for gaps and ratios,
-with grid error estimates for the compact extrema. For Neumann
-and lower periodic levels relative to the first, the sharp minima
-at nonnegative mean reduce by reflection to one short interval.
-At two prescribed sign masses we obtain a strictly convex graph.
-The gap has a unique minimizing ratio and
-quadratic growth there. An integral comparison determines the positive
-atoms and the intervening negative density, with sharp stability.
-We compute the leading growth of the least norm near the open
-ratio threshold. For finite Robin ends its power is $7/3-1/p$,
-changing to $2-1/p$ at the second level when both coefficients
-are strictly positive.
-When the mean ranges over a nonnegative interval, the least gap
-in these variation problems occurs at an endpoint. Under the sign
-restriction alone a single transition at $a/q\simeq2.504921$
-separates a positive grid from a zero-mean optimizer, where $q$
-counts passages between peaks. For $p>1$ a first-level constraint
-gives a unique short-interval profile. Under a sup norm cap
-the fixed-mean gap minimizer is a step for $a/q\le1$. The optimal
-nonnegative mean drops to zero at $a/q\simeq0.712739$ and the
-two stationary steps coalesce at $a/q\simeq0.964888$.
-For finite $p>1$ and small $a/q$ two distinct mean thresholds
-govern the change of sign of the gap and ratio optimizers.
-For two finite Robin ends and nonnegative
-mean the least gap from the first level admits a smooth signed
-optimizer exactly at $p=1+1/(2j+1)$, $j=0,1,\ldots$.
-A second-order perturbation compares whole eigenspaces at repeated
-levels.
+For a Sturm--Liouville equation with signed weight and positive
+constant background $a^2$, we determine the ranges of gaps and
+ratios of two positive eigenvalues at prescribed mean and $L^p$
+norm. With Dirichlet ends every ratio above one and every positive
+gap occur at any two positive sign masses. With Neumann ends or
+periodic conditions, ratios to the first level have a strict lower
+threshold at nonnegative mean. The least norm at positive mean
+diverges there with exponent $7/3-1/p$ for the Neumann and lower
+periodic levels. We give the leading constants and the change
+of exponent at the second level with two positive Robin coefficients.
 
-In the inverse direction we determine the fixed-mean cost for the
-least positive periodic Camassa--Holm eigenvalue, including the
-feasibility endpoint and smooth recovery. For the gap across zero
-we determine every attainable cost at prescribed mean and separate
-the losses due to dispersion and displacement. We evaluate the variation
-costs for separated ends and both members of each coupled pair.
-For Dirichlet ends every ratio above one and every positive gap occur
-at every pair of strictly positive sign masses. A construction with
-narrow wells prescribes finite lists up to dilation or translation.
-For attractive additive potentials under a mass budget we prove
-finite support of relaxed maximizers of gaps and of ratios with
-uniformly positive denominator for separated ends. For Neumann
-comparisons with the first level every maximizing measure is
-a single atom at every upper index and every budget. We obtain
-the same reduction for excess weights above a positive floor
-by a rational interval comparison. In both problems a finite
-search determines the location.
+At nonnegative mean, reflection reduces the principal minima for
+these indices to a short interval. At fixed sign masses a strictly convex curve gives
+the minimum gap and a stability estimate. Under a sup norm cap,
+the gap-minimizing mean jumps to zero at $a/q\simeq0.712739$,
+where $q$ counts passages between peaks. For the ratio, a negative
+contact appears at small positive mean. The first two corrections
+have orders $3/7$ and $5/7$ and opposite signs.
+
+We also determine the variation cost at prescribed mean for the
+least positive periodic Camassa--Holm eigenvalue and the gap
+across zero. For attractive Neumann potentials with a mass budget,
+the largest gap from the first level is realized by a single atom
+in the measure relaxation. The same conclusion holds for ratios
+with uniformly positive denominator and for excess weights above
+a positive floor.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -164,6 +142,9 @@ varies and locate the change from the grid to a signed cell.
 Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
+Theorem~\ref{th:pole} evaluates the profile constants by a
+single equation for each finite exponent above one. At the sup
+norm the profile joins two linear segments to an inverse cube.
 
 At unit sup norm with the same background $a=1/2$ and nonnegative
 mean, the least first Neumann gap is about $9.83876263$,
@@ -173,6 +154,11 @@ and \ref{th:capfree} give the switching equations and the
 small-background classification. Theorem~\ref{th:capphase}
 determines the minimizing mean at all backgrounds, including a
 tie at which the optimal mean jumps by over $72\%$ of the cap.
+For the ratio, Theorem~\ref{th:capratio} gives a step above
+a small-background transition and a unique three-piece profile
+below it. At arbitrary fixed background the latter description
+holds near zero mean. Corollary~\ref{cor:capnext} gives the
+expansion to second nonzero order.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -6122,6 +6108,757 @@ $+,-$ at $.289534262046254550$ and $.289534262046254650$.
 These checks, $\xi=2\sqrt z$ and the gap at $v=1/2$ give the
 stated enclosures.
 
+\subsection{A transition for the ratio under a sup norm cap}
+\label{sec:capratio}
+
+Use the same rescaled interval, $s=s_0/r\in(0,1)$ and
+$\epsilon=\sqrt z=a/(2q)$. The ratio has a different behavior
+at small background. Its minimizing step gives way to a negative
+contact followed by the two saturated intervals. The transition
+occurs at a mean of order $\epsilon$, and the contact occupies
+nearly the whole interval as $s$ tends to zero.
+
+\begin{theorem}[The ratio at small mean or small background]\label{th:capratio}
+For the Neumann and lower periodic indices of
+Theorem~\ref{th:half}, at $p=\infty$, the following assertions hold.
+\begin{enumerate}
+\item For all sufficiently small $\epsilon>0$, simultaneously
+for $0<s<1$, the relaxed ratio minimizer is unique up to rotation
+on the circle. There is an analytic threshold $s_c(\epsilon)$.
+At and above it the minimizer is the step. Below it all three
+intervals of Theorem~\ref{th:halfcap} have positive length,
+with strictly negative density on the contact. The threshold
+is given near zero by
+\begin{equation}\label{eq:ratiojunction}
+ U=Y\tanh^2(hv),\qquad v=(1-s_c)/2,\qquad
+ s_c=\epsilon\frac{Y_*/4-1/6}{\sqrt{Y_*/4-1/12}}+O(\epsilon^2),
+\end{equation}
+where $Y_*=Y(1/2,0)$ is the upper step moment
+in \eqref{eq:stepmom}. The leading coefficient is about $0.169355$.
+\item For every fixed $\epsilon>0$ the same uniqueness and
+three-interval description hold for all sufficiently small $s>0$.
+The sharp ratio is analytic in $s^{1/7}$ at zero, with
+\begin{equation}\label{eq:ratioanalytic}
+       \inf\mathcal R=T_n+C(\epsilon)s^{3/7}+O(s^{4/7}),
+                       \qquad C(\epsilon)>0 .
+\end{equation}
+The two saturated intervals have lengths asymptotic to positive
+multiples of $s^{3/7}$. The first and upper levels are asymptotic
+to positive multiples of $s^{-4/7}$.
+\end{enumerate}
+The bounds are sharp and unattained among continuous or smooth
+sign-changing densities. The constant $C(\epsilon)$ is specified
+below. In part 1 with $s<s_c$, one can use a single analytic
+parameter $x\in(0,1)$, with $s/\epsilon$ strictly increasing in
+$x$ and the minimum ratio given by the matching equations below.
+\end{theorem}
+
+\paragraph{Equations for a contact.}
+We prove Theorem~\ref{th:capratio} in several steps. A regular expansion at a fixed positive
+mean misses the entire three-interval branch. Write $A,B$ for
+the actual lower and upper levels and set
+\[
+ \lambda=A/B,\quad \eta=z/A,\quad H=\sqrt B,\quad
+                  \epsilon=H\sqrt{\lambda\eta}.
+\]
+Thus $0<\lambda,\eta<1$. Use $t$ equal to $H$ times the space
+variable on the unit interval, and set $U_0=u$, $M=y/\lambda$,
+$P=U_0'/(\lambda U_0)$. In this subsection derivatives of
+profiles are in $t$, and $\langle\cdot\rangle$ means the
+average on $[0,H]$. Suppose there is an initial contact. Normalize
+$U_0(0)=1$, put $d=M'(0)^2$ and define
+\[
+  D=1-(1-\lambda)M^2,\qquad
+  F=M^2-(U_0^2-1)/\lambda .
+\]
+Here $F$ is the original switching function shifted by one
+and divided by $\lambda$. The equations and the contact equations
+are respectively
+\begin{align}
+ U_0''&=\lambda(\eta-w)U_0,\qquad M''=(\lambda\eta-w)M,
+                                                    \label{eq:crODE}\\
+ U_0^2&=1+\lambda M^2,\quad
+ M'^2=U_0^2\frac{d-\eta(1-\lambda)M^2}{D},\qquad
+ w=\frac{\eta-d}{D^2} .                             \label{eq:crcontact}
+\end{align}
+Stationarity of the ratio gives the identities
+\begin{equation}\label{eq:crbalances}
+ s=\eta-\lambda\langle P^2\rangle=\lambda\langle wF\rangle,
+ \qquad
+ d+\langle P^2\rangle
+   =2(\eta/\lambda)\langle U_0^2-\lambda^2 M^2\rangle .
+\end{equation}
+The first follows from the logarithmic derivative and
+\eqref{eq:halfcritical}. For the second use the first-integral
+calculation in \eqref{eq:capvirial}, now with equal energies
+of $u,y$. For profiles satisfying the two level equations
+and the end conditions the first pair of equalities in
+\eqref{eq:crbalances} already implies ratio stationarity.
+
+At the end of the contact denote $M/U_0$ and $M'/U_0$ by
+$m,k$, respectively. These are new variables with $0<m<1$ and
+$k>0$. Write
+\[
+ x=\frac{k}{m+k},\quad b=1-x,\quad Q=(m+k)^{-2},\qquad
+ m=b/\sqrt Q,\quad k=x/\sqrt Q .
+\]
+A subscript $c$ indicates the contact end. Thus
+\begin{equation}\label{eq:crcut}
+ U_{0,c}^2=\frac1{1-\lambda m^2},\quad
+ D_c=\frac{Q-b^2}{Q-\lambda b^2},\quad
+ d=\eta+(k^2-\eta)D_c,\quad P_c=mk,\qquad
+                         |k^2-\eta|\le D_c .
+\end{equation}
+Let $\ell,h$ be the lengths in $t$ of the intervals of values
+$-1,+1$. Define
+\[
+ p^2=\lambda(1+\eta),\quad q_0^2=1+\lambda\eta,\quad
+ \alpha^2=\lambda(1-\eta),\quad \omega^2=1-\lambda\eta,\quad
+ C_j=\cosh(j\ell),\quad S_j=\frac{\sinh(j\ell)}{j\ell}.
+\]
+The Neumann conditions at $H$ give
+\begin{align}
+ (1-\eta)\frac{\tan(\alpha h)}{\alpha}
+  &=\frac{(1+\eta)\ell S_p+mk C_p}{C_p+\lambda mk\ell S_p},
+                                                 \label{eq:crlow}\\
+ \omega\tan(\omega h)(b C_{q_0}+x\ell S_{q_0})
+  &= q_0^2 b\ell S_{q_0}+x C_{q_0},\qquad
+                 0<\omega h<\pi/2 .              \label{eq:crhigh}
+\end{align}
+If $\ell>0$, $F=0$ at the next switch gives
+\begin{equation}\label{eq:crswitch}
+ \left((1+\eta)Q+\frac{\lambda b^2 x^2}Q\right)S_p^2
+ =(q_0^2 b^2+x^2) S_{q_0}^2+
+       2bx\frac{C_{q_0} S_{q_0}-C_p S_p}{\ell}.
+\end{equation}
+These formulas follow by continuing $U_0,M$ by hyperbolic
+functions up to the switch and cosines afterwards.
+
+\paragraph{Limits of actual optimizers.}
+We consider the two regimes
+\[
+  \text{(i)}\quad \epsilon\to0,\quad 0<s<1,\qquad
+  \text{(ii)}\quad \epsilon>0\ \text{fixed},\quad s\to0 .
+\]
+In (i), $\lambda=O(\epsilon)$ by the small-$z$ angle estimate
+in Lemma~\ref{lem:capcontact}, which uses no gap stationarity.
+In (ii) the ratio tends to $T_n$ by the forward bounds.
+Indeed approximation of a fixed zero-mean trial by positive
+means and the strict lower threshold give this limit.
+The two levels must tend to infinity, since bounded levels
+would give a zero-mean optimizer by weak star compactness
+and spectral continuity. Thus a step is impossible in (ii),
+$H\to\infty$ and $\lambda\to1/T_n\in(0,1)$.
+
+For contact optimizers we claim, in either regime,
+\begin{equation}\label{eq:crbounds}
+ d>\eta,\qquad \eta\lesssim\lambda k^2 D_c,\qquad
+ Q\gtrsim1,\qquad h+\ell=O(1).
+\end{equation}
+In (i), $1\le u\le e^\epsilon$ and
+$\int_0^1 u'^2\le z e^{2\epsilon}$ in unit coordinates.
+Equal energies give $\norm y_\infty=O(\epsilon)$. In (ii),
+the final cosine gives bounded $h$, and $\ell$ stays bounded
+by $U_0\le e^\epsilon$ and the hyperbolic growth on that interval.
+The cut bounds \eqref{eq:crcut} give bounded $M,M'$ there and
+hence bounded $M$ on the last two intervals. On the contact
+$U_0^2-\lambda^2M^2\ge1$. Thus in either case the average in
+\eqref{eq:crbalances} is at least $1-o(1)$. Since
+$\langle P^2\rangle\le\eta/\lambda$ and $\lambda$ stays bounded
+away from one, $d\ge(1-o(1))\eta/\lambda$ gives the first two
+bounds by \eqref{eq:crcut}. Also $k$ is bounded. In (i) the
+contact is now strictly negative, giving $\ell\le h$, and
+$\omega$ is bounded below. This proves \eqref{eq:crbounds}.
+In particular $\eta\to0$.
+
+In (ii) the contact has unbounded length, so $d\to0$ by
+\eqref{eq:crcontact}, using $d-\eta\gtrsim d$ and bounded
+$M_c$. Hence $k^2-\eta\le\sqrt{d-\eta}$ by \eqref{eq:crcut}
+and $k\to0$.
+
+We next exclude $\ell=0$ in both regimes. In that case
+\[
+     k/m=\omega\tan(\omega h),\qquad
+     mk=(1-\eta)\tan(\alpha h)/\alpha.
+\]
+In (ii) we necessarily have $h\to0$. In (i) any positive
+limiting $h$ would give $m^2+k^2\to 2h/\sin(2h)>1$,
+contrary to the cap in \eqref{eq:crcut} (a limit of $\pi/2$
+is excluded by bounded $m,k$ and $mk$ bounded below).
+Thus $h\to0$. We get $k=O(h)$, $m\to1$, and
+$\eta=O(k^2 D_c)=o(h^2)$. Taylor expansion now gives
+$m^2=1-(1-\lambda)h^2/3+o(h^2)$ and $k^2\sim h^2$.
+This contradicts $k^2-\eta\le D_c\sim h^2/3$.
+
+With $\ell>0$ we have $Q=O(1)$ by \eqref{eq:crswitch}.
+In (ii) this implies $x\to0$. Whenever $x\to0$ in either
+regime we have $h,\ell\to0$. Otherwise, passing to limits
+in \eqref{eq:crlow}--\eqref{eq:crhigh}, one would have
+\[
+ h=\arctan(\tanh\ell)=
+      \arctan(\tanh(\sqrt\lambda\,\ell))/\sqrt\lambda
+\]
+with $\ell>0$, interpreting the last expression by continuity.
+This contradicts strict concavity of $\arctan(\tanh t)$ for $t>0$.
+Setting $r_0=x+\ell$, \eqref{eq:crswitch} first gives
+$Q-b^2=O(r_0^2+\eta)$, hence $\eta=O(\lambda x^2 r_0^2)$.
+It then gives, uniformly,
+\[
+ Q-b^2=(1-\lambda)(x^2+4x\ell/3+\ell^2/3)+O(r_0^3).
+\]
+For clarity, with $\mathcal N(\ell,v)=\ell^3/3+\ell v(\ell+v)+
+(\ell+v)^3/3$, the lower equation gives
+$h=\ell+xb/Q-\lambda \mathcal N(\ell,x)+O(r_0^4)$ and the upper gives
+$h=\ell+x/b-\mathcal N(\ell,x)+O(r_0^4)$. Subtraction yields
+\[
+ (1-\lambda)(2x^3-2x^2\ell-5x\ell^2-2\ell^3)=O(r_0^4).
+\]
+Consequently $\ell/x\to L_0$, where $L_0$ is the unique
+positive root of $2L^3+5L^2+2L-2=0$.
+In particular $Q-b^2$ is comparable to $x^2$ near this end.
+
+\paragraph{Regular equations up to the endpoints.}
+Introduce the unknowns $L,V,N,g$ by
+\begin{equation}\label{eq:crscaled}
+ \ell=xL,\quad Q=b^2+x^2 V,\quad
+ h=x(L+b/Q+x^2 N),\quad \eta=\lambda x^4 g .
+\end{equation}
+Use \eqref{eq:crswitch} divided by $x^2$ after subtraction,
+and the two end equations divided by $x^3$ after subtraction,
+multiplying the upper one by $\cos(\omega h)$ first.
+These are analytic wherever the arguments are in the indicated
+ranges, also at $x=0$ by expansion. In particular
+$x+b(\ell-h)=x^3(V/Q-bN)$. The notation in
+\eqref{eq:crscaled} separates the zero orders of the
+unknowns and involves no division by $\lambda$.
+
+The preceding compactness argument gives bounded scaled unknowns
+on all limiting sequences. Indeed for $x\to0$ the expansions
+give $V\to(1-\lambda)R_0$ in the limit, with
+$R_0=1+4L_0/3+L_0^2/3$, and $N=O(1)$.
+For $x$ away from zero in (i), $\ell$ is bounded, and the limiting
+switch equation gives $Q\ge b^2+x^2$. Hence
+$k^2 D_c\asymp x^4$ in both cases.
+Use \eqref{eq:crbalances} and \eqref{eq:crbounds} to obtain
+$d\asymp\eta/\lambda\asymp x^4$, so $g$ stays in a compact
+positive interval. These comparisons use the boundedness of $U_0$
+and $d-\eta\gtrsim d$.
+
+Define three scaled integrals
+\[
+  W=x^2 H,\qquad I=x^{-2}\int_0^H P^2\dd t,\qquad
+  K=x^{-5}\int_0^H wF\dd t.
+\]
+In computing them, take the length of the contact from
+\eqref{eq:crcontact}, and append the two arcs. The remaining two
+equations and the recovered mean are
+\begin{equation}\label{eq:crlast}
+   gW=I+x^3 K,\qquad \epsilon=\lambda\sqrt g\,W,\qquad
+               s/\epsilon=x^7 K/(\sqrt g\, W^2).
+\end{equation}
+These follow from \eqref{eq:crbalances}. They also enforce
+ratio stationarity on a matched profile, since integration of
+the ground equation gives the actual mean.
+
+For the contact contributions to $W,I$ use
+\[
+ \begin{split}
+ \Delta&=d/x^4=\lambda g+
+           (1/Q-\lambda x^2g)V/(Q-\lambda b^2),\\
+ D&=1-(1-\lambda)M^2,\qquad U_0^2=1+\lambda M^2,\qquad
+ E=\Delta-\lambda g(1-\lambda)M^2,\\
+ W_c&=\int_0^{M_c}\frac{\sqrt D}{U_0\sqrt E}\dd M,\qquad
+ I_c=\int_0^{M_c}\frac{M^2\sqrt E}{U_0^3\sqrt D}\dd M .
+ \end{split}
+\]
+Here $E$ stays positive even at the upper endpoint in the limits.
+Set $\sqrt{1-\lambda}\,M=\sin\theta$. Both integrals are analytic
+in the parameters through $x=0$ since at the cut
+$\cos\theta=x\sqrt{V/(Q-\lambda b^2)}$. Near $x=1$ use
+$\sin\theta=\sqrt{1-\lambda}\,b/\sqrt{Q-\lambda b^2}$
+at the cut instead. The contact contributes zero to $K$.
+
+For the arcs use time divided by $x$, measured from the cut.
+The functions $P$ and $F$ extend through $\lambda=0$ using
+\[
+ P'=\eta-w-\lambda P^2,\qquad
+ F'=2MM'-2U_0^2P,\qquad F=F'=0\ \text{at the cut}.
+\]
+On the arcs $P,M'=O(x)$, $U_0^2-M^2=O(x^2)$, and
+$F''=O(x^2)$ by \eqref{eq:crODE} and $\eta=O(x^4)$, on
+each side of the switch. Hence $F=O(x^4)$.
+These orders hold identically in nearby parameters on the
+scaled arcs and so remove the apparent singularities of $I,K$
+by analyticity. For actual solutions $wF=|F|$.
+For the limit $x=0$ the coefficient $K$ is strictly positive.
+Indeed $F/x^4$ has a nonzero limit on the first arc, since
+at its start on the right
+\[
+       \frac{F''}{2x^2}=
+       \frac{k^2-\eta-D_c}{x^2}
+           \longrightarrow 1-R_0<0 .
+\]
+More explicitly set $q_1=1+L_0$ and
+$j_0=4L_0^2/3+2L_0^3/3$. In local time $r$ divided by $x$
+from the beginning of each arc the limits of $F/x^4$ are
+\begin{equation}\label{eq:crtails}
+ \begin{aligned}
+ f_-(r)&=(1-R_0)r^2+\tfrac43r^3+\tfrac13r^4,
+                                  &&0\le r\le L_0,\\
+ f_+(r)&=j_0r+(R_0+1)r^2-\tfrac43 q_1r^3+\tfrac13r^4,
+                                  &&0\le r\le q_1 .
+ \end{aligned}
+\end{equation}
+Indeed $P/x$ has limiting values $1+r$ and $q_1-r$.
+In scaled time $(U_0^2-M^2)/x^2$ starts at $R_0$ and
+its limiting derivative is $-2\lim(P/x)$.
+Thus $F''/(2x^2)$ has limit given by the square of the
+limiting $P/x$ plus $w$ times the limiting
+$(U_0^2-M^2)/x^2$. Two integrations give the formulas.
+The first polynomial is negative inside and the second positive
+there, using $f_+'(q_1)=0$ and the single change of sign of
+$f_+''$. In particular $K(0)=\int_0^{q_1}f_+-\int_0^{L_0} f_->0$
+is independent of $\lambda$.
+
+\paragraph{The small-mean end at arbitrary fixed background.}
+At $x=0$ the divided equations first give
+\[
+ \begin{split}
+  V&=(1-\lambda)(1+4L/3+L^2/3),\qquad
+  N=-\lambda N_0(L),\\
+  0&=V-N-N_0(L),\qquad
+               N_0(L)=L^3/3+L(L+1)+(L+1)^3/3.
+ \end{split}
+\]
+Thus $N_0(L)=\mathcal N(L,1)$. Elimination of $V,N$ gives
+the simple root $L=L_0$ for every $\lambda<1$.
+There is no dependence on $g$ in these three limiting equations.
+
+To solve the last two equations at $x=0$ put $j=\lambda g/R_0$,
+$t=\sqrt{1-\lambda}\,M$, $D=1-t^2$ and $U=1-\lambda D$.
+The identities $gW=I$ and $\epsilon=\lambda\sqrt g\,W$ become
+\begin{equation}\label{eq:crend}
+ \begin{split}
+  0&=\int_0^\infty
+       \frac{j-\lambda y^2}
+            {(1+y^2)^{3/2}\sqrt{1+j+(1-\lambda)y^2}}\dd y,\\
+ \epsilon&=\sqrt{\lambda j}\int_0^1
+                 \frac{\sqrt D}{\sqrt{U(1+jD)}}\dd t .
+ \end{split}
+\end{equation}
+For the first equation combine the two integrals with numerator
+$j(1-\lambda)D-\lambda t^2$ and denominator
+$\sqrt D\, U^{3/2}\sqrt{1+jD}$, then put
+$t/\sqrt D=\sqrt{1-\lambda}\,y$.
+The first integral increases with strictly positive derivative
+in $j$ and has strictly negative derivative in $\lambda$. These
+statements hold by differentiation under the integral with
+locally uniform integrable majorants. At $j=0$ it is negative
+for $0<\lambda<1$ and as
+$j\to\infty$ it tends to infinity by monotone convergence after
+subtracting the integrand at zero. Thus the root $j(\lambda)$ is
+unique, has positive derivative and tends to zero at $\lambda=0$.
+The right side of the second equation increases with strictly
+positive derivative along the root. It ranges from zero to infinity,
+the latter by the divergence at $t=0$ as $\lambda\to1$, even with
+$j$ held fixed positive. Thus both the solution and its
+nonsingularity follow for every fixed positive $\epsilon$.
+In particular \eqref{eq:crend} gives a second formula for
+$\lambda=1/T_n$.
+
+By the analytic implicit function theorem the matched data are
+unique near this end for each $x$ and analytic in $x$. Every
+small-mean optimizer enters this neighborhood by the preceding
+compactness proof. Since $K(0)>0$, the last equation of
+\eqref{eq:crlast} determines $x$ uniquely and analytically in
+$s^{1/7}$ there. This proves uniqueness and shows that the branch
+does consist of optimizers for every sufficiently small $x>0$.
+In unit coordinates the two arc lengths are $x^3 L/W$ and
+$x^3(L+b/Q+x^2 N)/W$, and $B=W^2/x^4$, $A=\lambda B$.
+
+For a formula for the first correction set $R(s)=1/\lambda$ and
+\[
+ D_0=\left.\frac{\lambda K}{W}\right|_{x=0},\qquad
+ D_1=\lim_{x\downarrow0}x^{-4}\langle w\lambda^2 M^2\rangle .
+\]
+Both constants are positive. Indeed the upper equation gives
+\[
+ \langle w\lambda^2 M^2\rangle
+       =\lambda^2\langle M'^2+\lambda\eta M^2\rangle .
+\]
+The term in $M'^2$ after division by $x^4$ has a finite positive
+limit by the same contact integral as for $I$, replacing
+$M^2/U_0^3$ by $U_0$, and the arcs contribute $O(x)$.
+The other term has a finite limit by the formula for $W$.
+The first variation gives
+\[
+   R'(s)=\frac1{\langle w\lambda^2 M^2\rangle},\qquad
+              C(\epsilon)=\frac{7D_0^{4/7}}{3D_1}.
+\]
+In detail, differentiate on the unit interval at $x>0$.
+The variation of the weight on the contact and both moving jumps
+are supported on the level $Ty^2-u^2=-1$. The signed derivative
+measure has mass one by the mean constraint. The derivative formula for the two
+eigenvalues therefore gives the displayed derivative of the ratio.
+This use of a moving jump follows also by pairing each old
+eigenfunction with the new one in the two equations, subtracting,
+and using uniform convergence of the modes. The difference
+quotients of the weights have bounded measure norm locally at
+each $x>0$. Since $s=D_0 x^7+O(x^8)$, integration in $x$ gives
+\eqref{eq:ratioanalytic}.
+
+\paragraph{The limiting curve as the background tends to zero.}
+In regime (i), $\lambda=0$ in the limit. At $x>0$ the first
+three equations reduce to
+\begin{align}
+ Q&=(x^2+b^2)S^2+2bx(CS-1)/\ell,\qquad h=\ell+xb/Q,
+                                                        \label{eq:crlimit}\\
+ 0&=(xC+b\ell S)\cos h-(bC+x\ell S)\sin h,               \label{eq:crzero}
+\end{align}
+where $S=\sinh(\ell)/\ell$ and $C=\cosh\ell$.
+Here $\ell=0$ cannot occur. Indeed it would give
+$h=xb/(x^2+b^2)$, while the angle in \eqref{eq:crzero}
+is $\arctan(x/b)>xb/(x^2+b^2)$ for $x>0$, including $b=0$
+by limits. Also $\ell<1$, since $h\ge\ell$ and
+$\tan h\le\coth\ell$ at a positive match with $h\le\pi/2$.
+
+The finite comparisons below prove the following facts for every
+$0\le x\le1$. The equation \eqref{eq:crzero} divided by $x^3$
+after \eqref{eq:crlimit} has exactly one admissible solution
+$L=\ell/x$. This solution lies in $(0,1)$, is simple, and
+is analytic including $x=0$. Along it, with $\delta=\sqrt d$
+at $\lambda=0$, one has for $x>0$
+\begin{equation}\label{eq:crincreasing}
+                     \delta'>0,\qquad (\delta H)'>0 .
+\end{equation}
+Here and in the rest of this paragraph primes on scalar
+parameters are derivatives in $x$.
+At $\lambda=0$ the quantity $g$ does not occur in the limiting
+profiles. The last two equations therefore determine $g$ and
+$\lambda$ nonsingularly at $\epsilon=0$, provided $g>0$.
+We now establish this positivity and strict increase of the mean
+coordinate $s/\epsilon$ in the limit.
+
+Write $r_0=\sqrt{1-m^2}$, $p_1=mk=h-\ell$, and
+$I_0=\int_0^H P^2\dd t$. At $\lambda=0$ we have
+$\delta=k r_0$ and
+\begin{equation}\label{eq:crmoments}
+ \begin{split}
+ H&=\frac{\arcsin m+m r_0}{2\delta}+\ell+h,\\
+ I_0&=\delta\frac{\arcsin m-m r_0}{2}
+                           +\frac{2h^3-p_1^3}{3},\\
+ I_0'&=-\delta^2 H'.
+ \end{split}
+\end{equation}
+Indeed $P=MM'$ on the contact and $P'=-w$ everywhere at this
+limit. This gives the two integrals. To check the derivative,
+set $E_b=m^2+k^2+2(h^2-p_1^2)$. The terminal angle equation
+gives $E_b h'=m k'-k m'+(m^2-k^2)\ell'$ by differentiating
+the direction of $(M,M')$ at the switch.
+In this identity $E_b$ is the squared length of that vector,
+since $M^2$ increases by $h^2-p_1^2$ on the negative arc by
+the switch equation and $M'^2-M^2$ is constant there.
+Differentiation of the first two lines gives
+\[
+ I_0'+\delta^2 H'=2k m'+(1-m^2+k^2)\ell'+(E_b-1)h'
+                 =p_1'+\ell'-h'=0 .
+\]
+
+One also has
+\begin{equation}\label{eq:crgain}
+    0<2\int_0^H wF\dd t=\delta^2 H-I_0 .
+\end{equation}
+At the limit $F=M^2-2\int_0^t P$. On the negative arc
+$F''=2(M'^2+M^2-1)$ increases strictly from a negative value,
+since $m^2+k^2<1$ by \eqref{eq:crlimit}. With initial data
+$F=F'=0$ and final value zero this gives $F<0$ in the
+interior and positive derivative at the right end. On the
+positive arc $MM'/P$ increases, by the strict decrease of
+$\sin t/t$ for $0<t<\pi$ applied at twice the remaining length.
+Thus $F>0$ there. Integrate the identity
+$M'^2-P^2+wF=\delta^2$, constant by the equations on each
+piece and continuous at the joins. Use
+$\int wF=\int M'^2-2I_0$ to obtain \eqref{eq:crgain}.
+
+By \eqref{eq:crlast} and \eqref{eq:crgain},
+$g=(\delta^2+I_0/H)/(2x^4)>0$. This stays positive at zero
+since $\delta/x^2=\sqrt V/Q$ there by continuation. Define the
+limiting normalized ratio and normalized mean by
+\[
+  R=\sqrt g\,W=\sqrt{H(\delta^2 H+I_0)/2},\qquad
+  \sigma=\frac{x^7K}{\sqrt g\,W^2}=\frac{R}{H^2}-\frac{I_0}{RH}.
+\]
+Then $(R^2)'>0$. In fact
+\[
+             2(R^2)'=2\delta\delta' H^2+(\delta^2H+I_0)H'.
+\]
+If $H'\ge0$ the result follows immediately. If $H'<0$ the
+right side is at least $2\delta H(\delta H)'>0$ by
+\eqref{eq:crincreasing} and \eqref{eq:crgain}.
+Using $I_0'=-\delta^2 H'$ again gives
+$\sigma'=(H^{-2}+I_0/(R^2 H))R'>0$.
+Also $K$ is positive at zero by the cut expansion and the arc
+signs just proved. Therefore $\sigma'/x^6$ extends positively
+to $[0,1]$.
+
+The analytic implicit function theorem and compactness now give
+one analytic family for all $0\le x\le1$ and small $\epsilon$.
+For clarity, the equations for $V,N,L$ at $\lambda=0$ first
+determine $V,N$ by \eqref{eq:crlimit} and $N=0$, and then $L$
+by the simple root. The first equation in \eqref{eq:crlast}
+has derivative $W>0$ in $g$, and the second has derivative
+$\sqrt g\,W>0$ in $\lambda$ and zero derivatives in the other
+unknowns. The same statements hold at $x=0$ with the divided
+equations. All limiting data have been accounted for, so every
+optimizer with a contact belongs to this family for small
+$\epsilon$. The derivative of $s/\epsilon$ divided by $x^6$
+stays positive by \eqref{eq:crlast} and compactness.
+In particular at most one contact profile is possible at any
+positive mean, and its mean is strictly below that at $x=1$.
+
+\paragraph{Joining to the step.}
+At $x=1$ the contact length is zero. The matched solution
+by continuation is a step with the first Neumann and
+Dirichlet--Neumann modes. Indeed the contact end has $M=0$,
+$P=0$, the hyperbolic solutions increase to the switch
+and the terminal cosine arguments are in $(0,\pi/2)$.
+Equation~\eqref{eq:crlast} gives stationarity, and
+$F=0$ at both zero and the switch. At a step that minimizes,
+the original switching function at zero is at most its value
+at the switch. Normalizing both step modes to one at the
+switch, \eqref{eq:halfcritical} shows that this is precisely
+\[
+                          U\ge Y\tanh^2(hv)
+\]
+in the step notation. The equality holds at the join.
+
+To determine the side, put $s=\epsilon\sigma$ with $\sigma$
+bounded and nonnegative. At the step $A=\epsilon a_0+O(\epsilon^2)$,
+where $1=a_0\sigma+a_0^2/12$. Indeed the difference in the
+first match \eqref{eq:steps} after setting $A=\epsilon a_0$
+and dividing by $\epsilon^2$ is analytic with a simple limiting
+root in $a_0>0$. Its level derivative gives
+$U=\epsilon(\sigma+a_0/6)+O(\epsilon^2)$, and
+$\tanh^2(hv)=\epsilon a_0/4+O(\epsilon^2)$. These expansions
+are analytic and uniform on each compact $\sigma$ interval.
+Thus the difference in the last inequality divided by
+$\epsilon a_0$ tends in $C^1$ to
+$\sigma/a_0+1/6-Y_*/4$, strictly increasing with positive
+derivative. Here $Y_*=\coth^2(\ell_*)/2>2/3$,
+where $\tan\ell_*\tanh\ell_*=1$, $0<\ell_*<1$.
+Solving for its zero gives \eqref{eq:ratiojunction}.
+A step is excluded at all smaller positive means. At and above
+the joining mean a contact is excluded. Existence of a minimizer
+for every $s>0$ therefore proves the classification, including
+sufficiency of the unique matched branch below the join.
+Sharpness and nonattainment follow as in Theorem~\ref{th:capphase}.
+
+\paragraph{Finite tests for the limiting curve.}
+Here are the sign verifications used in
+\eqref{eq:crlimit}--\eqref{eq:crincreasing}.
+Use two unit squares. For $\ell\le x$ take coordinates $(x,L)$,
+$L=\ell/x$. For $\ell\ge x$ take $(u,\ell)$, $u=x/\ell$.
+Write $\ell=\rho w$, $x=\rho u$, so $(\rho,w,u)$ equals
+$(x,L,1)$ or $(\ell,1,u)$ in the respective squares.
+At $t=\ell^2$ use the analytic functions
+\[
+ C=\cosh\sqrt t,\quad S=\frac{\sinh\sqrt t}{\sqrt t},\quad
+ A=\frac{C-S}{t},\qquad J=\frac{S^2-1}{t},\qquad
+ K_1=\frac{CS-1}{t}.
+\]
+Put
+\[
+ V=b^2w^2 J+u^2 S^2+2bwu K_1,\quad
+ Q=b^2+\rho^2 V,\quad H_1=w+ub/Q,\quad h=\rho H_1.
+\]
+Here $V$ agrees with the previous variable on the first square.
+Let $c,s_1,B_1$ be $C,S,A$ evaluated at $-h^2$. The residual in
+\eqref{eq:crzero} divided by $\rho^3$ is
+\[
+ E=u(V/Q)Cc-bw^3 A c-b H_1^3 B_1 C-u H_1 w S s_1 .
+\]
+It is strictly negative on the second square. On the first square
+$E(x,0)>0$ by the angle comparison at $\ell=0$, with value
+$2/3$ at $x=0$. On every box there either $E$ has strict sign
+or $E_L<0$ and the two inequalities below hold. With a dot for
+$\partial_x-(E_x/E_L)\partial_L$ and
+$\psi=\dot V/(2V)-\dot Q/Q$ they are
+\[
+  2+x\psi>0,\qquad
+  (3+x\psi)(L+H_1)+x(\dot L+\dot H_1)-
+                         \frac{V+bx\dot V/2}{Q}>0 .
+\]
+This proves uniqueness and simplicity. The left sides equal
+$x\delta'/\delta$ and $(\delta H)'/\delta$ on the solution for
+$x>0$, using $\delta=x^2\sqrt V/Q$ and \eqref{eq:crmoments}.
+These are the required signs.
+
+For reproducibility, coefficient number $i$ of the five Taylor
+series in order above is
+\[
+ \frac1{(2i)!},\quad \frac1{(2i+1)!},\quad
+ \frac{2i+2}{(2i+3)!},\quad \frac{2^{2i+3}}{(2i+4)!},\quad
+ \frac{2^{2i+2}}{(2i+3)!}.
+\]
+Use Horner evaluation through $i=11$ for values and first
+derivatives. With $d=3$ for the first three functions and
+$d=1$ for the other two, bound the absolute value of the tail
+by twice term $12$ at $d$, and that of the derivative tail
+by $12$ times this bound. These estimates follow by geometric
+comparison. Use $Q\ge b^2+x^2\ge1/2$ and $h\le3/2$.
+Round outwards as in the step checks. When undecided, halve
+the longer side (the second in a tie), rounding the cut down on
+the same $10^{-31}$ grid and including it in both boxes.
+The regular square has $1726$ terminal boxes at depth at most
+$16$, the reciprocal square $446$ at depth at most $14$.
+The script \texttt{numerics/cap\_ratio.py} implements these
+comparisons with both partial derivatives.
+
+\begin{corollary}[The next term has strict sign]\label{cor:capnext}
+For every fixed $\epsilon>0$ under the hypotheses of
+Theorem~\ref{th:capratio}, let $\lambda,g,W,K$ have their values
+at $x=0$ and write $L=L_0$. Put
+\[
+ \mathcal A=\frac{(1+\lambda)(254 L^2+852 L+612)
+                 +\lambda g(4998-882 L-651 L^2)}{3024}>0 .
+\]
+Then as the normalized mean $s$ decreases to zero,
+\begin{equation}\label{eq:capnext}
+ \inf\mathcal R=T_n+C(\epsilon)s^{3/7}
+   \left[1-\frac{12\mathcal A}{35 K}
+                      (s/D_0)^{2/7}+O(s^{3/7})\right].
+\end{equation}
+In particular the term in $s^{4/7}$ vanishes. The first two
+nonconstant terms have opposite signs.
+\end{corollary}
+
+\begin{proof}
+Use $\rho=x/(1-x)$ as local parameter in \eqref{eq:crscaled}.
+Since the cut data are homogeneous in $(b,x,\sqrt Q)$, this
+amounts to setting $b=1$, $x=\rho$ there and replacing the
+definitions of $W,I,K,g,L$ by their versions scaled by $\rho$.
+Their limits are unchanged. In this proof a subscript $*$ on a
+variable denotes its value at zero. Put
+\[
+ \delta=\rho^2,\quad \ell=\rho L,\quad
+ Q=1+\delta(1-\lambda)v,\quad \eta=\lambda\delta^2g,\qquad
+ R=\frac{d-\eta}{\delta^2}
+       =\frac{(1/Q-\lambda\delta g)v}{1+\delta v}.
+\]
+Thus $v_*=R_*=R_0$. All quantities here extend analytically,
+and $\lambda=\lambda_*+O(\rho^3)$ by \eqref{eq:ratioanalytic}.
+
+With $j=\lambda g/R$, the formula for $\epsilon$ in
+\eqref{eq:crend} still holds up to an $O(\rho^3)$ error.
+Indeed $E=R(1+jD)$, and in $W$ the missing contact and the
+added arcs both have order $\rho^3$, since the contact
+integrand in $\theta$ has a factor $\cos^2\theta$. The positive
+derivative in $j$ gives $j=j_*+O(\rho^3)$. Consequently
+\[
+ W=W_*\sqrt{R_*/R}+O(\rho^3),\qquad
+ \rho^{-4}\langle w\lambda^2 M^2\rangle
+                          = D_1 R/R_*+O(\rho^3).
+\]
+For the latter equality use the same energy integral as for
+$D_1$. In $\rho^{-2}\int M'^2$ the full contact integral is
+\[
+ \frac{\sqrt R}{1-\lambda}\int_0^{\pi/2}
+           \sqrt{(1-\lambda D)(1+jD)}\dd\theta .
+\]
+The missing part is $\rho v\sqrt{1/Q-\lambda\delta g}/
+((1-\lambda)(1+\delta v))+O(\rho^3)$, as follows by using
+$\cos\theta_c=\rho\sqrt{v/(1+\delta v)}$. The added arcs
+contribute $\rho(2(1+L)^3-1)/(3(1-\lambda))+O(\rho^3)$
+since $M'/\rho$ is given to leading order by the two linear
+functions in the proof of \eqref{eq:crtails}, divided by
+$\sqrt{1-\lambda}$. Below we verify
+$L=L_0+O(\delta)$, $v=R_0+O(\delta)$. The two terms cancel
+to the required order by $2(1+L_0)^3-1=3R_0$. In
+$\rho^2\int M^2$ the omitted and added parts are both
+$O(\rho^3)$, which completes the verification.
+
+Here are the polynomial computations for the arcs. In time $r$
+from the cut divided by $\rho$, let $w=-1$ up to $L$ and
+$w=1$ afterwards. For a function $a$ write
+$\mathcal P a=-\int_0^r(r-y)w(y)a(y)\dd y$.
+Set
+\[
+ f=r+\mathcal P1,\quad p=\mathcal P f,\quad i=\mathcal P r,
+ \quad u=\mathcal P p,\quad e=2L+1.
+\]
+The two modes divided by their values at the cut have expansions
+\[
+ \begin{aligned}
+ M/M_c={}&1+\delta f+\delta^2p+
+                 \delta^3(u+\lambda^2 g r^2/2)+O(\delta^4),\\
+ U_0/U_{0,c}={}&1+\lambda\delta f+
+           \lambda\delta^2(\lambda p-Vr)\\
+  &+\lambda\delta^3(\lambda^2u-\lambda Vi+V^2r+
+                            \lambda g r^2/2)+O(\delta^4),
+                     \qquad V=(1-\lambda)v .
+ \end{aligned}
+\]
+These follow by two integrations of \eqref{eq:crODE}, also
+giving the differentiated expansions. Thus
+$F/\delta^2=A+\delta B+O(\delta^2)$ with
+\[
+ \begin{split}
+ A&=f^2+2p-2v(f-r),\\
+ B&=2(1+\lambda)(u+fp)+\lambda v(2i+2fr-2p-f^2)
+                                    -\lambda g r^2-vA .
+ \end{split}
+\]
+The upper end condition gives final time
+$e+\delta p'(e)+O(\delta^2)$. Using the difference of the
+two normalized end conditions, and the switch, gives
+\begin{align*}
+ 0&=a(L)-v+\delta B(L)/L^2+O(\delta^2),
+                      & a(L)&=1+4L/3+L^2/3,\\
+ 0&=b(L)+v+\delta E+O(\delta^2),
+                      & b(L)&=-(2(1+L)^3-1)/3,
+\end{align*}
+where $p'(e)=b(L)$ and
+\[
+ E=(1+\lambda)u'(e)+\lambda v i'(e)-(1-\lambda)v^2
+                          -\lambda g e-f(e)b(L).
+\]
+Simplicity of the limiting equations proves the orders claimed
+above. Write subscripts $2$ for the coefficients of $\rho^2$.
+Suppressing stars on the right sides, one obtains
+\[
+ \begin{split}
+ L_2&=-\frac{E+B(L)/L^2}{a'(L)+b'(L)},\qquad
+ v_2=a'(L)L_2+B(L)/L^2,\quad
+ R_2=v_2-(2-\lambda)v^2-\lambda g v,\\
+ K_2&=K_{a,L}L_2+K_{a,v}v_2+
+               \int_0^e wB\dd r+A(e)b(L),\qquad
+ K_a(L,v)=\int_0^e w A\dd r .
+ \end{split}
+\]
+Substitution gives
+\[
+            K_2-\frac{5K_*}{4R_*}R_2=-\mathcal A .
+\]
+One way to check the last polynomial identity is to integrate
+on the two pieces, using $f=r+r^2/2$ on the first and
+$f(L+t)=f(L)+(1+L)t-t^2/2$ on the second. This gives
+\[
+ 15 K_a=10L^5+50L^4+(80-20v)L^3+
+                        (50-30v)L^2+10L+5v+1 .
+\]
+Replace $v$ by $a(L)$ after differentiation, clear denominators
+and reduce using $2L^3=2-2L-5L^2$.
+
+Finally $s=\lambda\rho^7K/W$, so
+\[
+ R_{\rm ratio}'(s)=\frac{(s/D_0)^{-4/7}}{D_1}
+      \left[1-\frac{4\mathcal A}{7K_*}(s/D_0)^{2/7}
+                            +O(s^{3/7})\right]
+\]
+by the variation formula for the minimizing ratio. Integration
+gives \eqref{eq:capnext}. The sign uses only $0<L_0<1$.
+\end{proof}
+
 \subsection{Finite exponents at small background}\label{sec:small}
 
 For finite $p>1$ one can also resolve the outer minimization at
@@ -7248,6 +7985,252 @@ integrand before division holds also where $P=0$, with a zero
 right side. Since $(M_++M_-)(u+v)\ge4$ and two reflected
 half-line profiles give equality, this proves \eqref{eq:blTV}.
 \end{proof}
+
+\subsection{Evaluation of the pole constants}\label{sec:pole}
+
+The full line in \eqref{eq:Kbl} has a free central trace. Its
+cost can nevertheless be recovered from the zero-trace problem on
+a half-line. For $1<e\le\infty$ put
+\[
+ m=3-2/e,\qquad \gamma=1/m,\qquad
+ D(v)=\norm{v'}_{L^e(0,\infty)},\qquad
+ S(v)=\int_0^\infty (v^{-\gamma}-t)^2\dd t .
+\]
+We use nonnegative locally absolutely continuous functions with
+$v(0)=0$ and both quantities finite, interpreting the integrand
+as infinity at a zero. We call these functions admissible below.
+
+\begin{theorem}[One profile for each exponent]\label{th:pole}
+In the polar case of Theorem~\ref{th:constant} and for every
+$1\le e\le\infty$,
+\begin{equation}\label{eq:fullhalf}
+ R_{\rm full}=2^{4/3} R_{\rm half},\qquad
+                  K_e=j^{4/3}R_{\rm half},
+\end{equation}
+where $j$ counts half-lines, counting full lines twice.
+For $1<e\le\infty$ the value is
+\begin{equation}\label{eq:halfuniv}
+ R_{\rm half}=\frac{c^\xi}{m(Bk)^{1/3}}D(v) S(v)^\xi .
+\end{equation}
+For $1<e<\infty$, take the unique admissible solution, positive
+on $(0,\infty)$, of
+\begin{equation}\label{eq:polediff}
+  \big(e|v'|^{e-2}v'\big)'=-2\gamma v^{-2\gamma-1}(1-tv^\gamma).
+\end{equation}
+The flux on the left before differentiation is continuously
+differentiable in the interior. This solution has a single maximum,
+crosses $t^{-m}$ exactly once, and satisfies
+$S(v)=e\xi D(v)^e$.
+
+For $e=\infty$ put $q_1=1+L_0$, with $L_0$ as in
+Section~\ref{sec:capratio}, and set
+\begin{equation}\label{eq:poleramp}
+ b=(2q_1^3-1)^{1/4},\qquad h=(b+b^{-3})/2,\qquad
+ v(t)=\begin{cases}
+ t &0\le t\le h,\\
+ 2h-t &h\le t\le b,\\
+ t^{-3} &b\le t .
+ \end{cases}
+\end{equation}
+Then $D(v)=1$ and $S(v)=2.13452569545\ldots$.
+In both cases every minimizing half-line profile has the form
+obtained from $v$ by the inverse change of variables below and
+dilation. The infimum on the full line is attained by reflection.
+\end{theorem}
+
+\begin{proof}
+\emph{Comparison of the two domains.}
+For fixed $e$ and domain type, $R_J$ is a universal number times
+$c^\xi(Bk)^{-1/3}$. In fact use $P=(Bk)^{-1/3}f$ in
+\eqref{eq:bl}. To relate the two universal numbers use the
+Neumann interval, first with $n=2$ and background $a$, then
+with $n=3$ and background $2a$. The cost functions at fixed
+$s_0>0$ agree for $T$ just above the common threshold. Indeed
+Corollary~\ref{cor:halfscale} gives equal lower ratio bounds at
+each norm. For large norms, an upper comparison separated from
+the threshold is available in both problems simply by retaining
+a fixed smooth trial in each ball. Every strictly intermediate
+value occurs at exact norm by Theorem~\ref{th:forward}.
+By Theorem~\ref{th:rates} only large norms matter here.
+More explicitly, every norm above the infimal cost in one problem
+has lower bound strictly below $T$ by the strict comparisons in
+Corollary~\ref{cor:budget}. Thus it suffices in the other problem
+as well.
+
+Under this change of index and background, $d$ goes to $d/4$,
+$A$ to $4A$, $B$ stays fixed, $c$ stays fixed and $k$ goes to $k/4$.
+Indeed with $z=\cot\theta$ the angular integral for one period is
+\[
+ \int_\R\frac{\dd z}
+  {\displaystyle\sup_p\frac{z^2+A+Bp^2+2Tpz}{1+dp^2}} .
+\]
+Taking $z,p$ to $2z,2p$ halves this integral at every $T$.
+There are twice as many periods, and $1+dC$ is unchanged,
+so the new $d$ maximizes and $\Lambda$ is unchanged.
+Writing $R_h,R_f$ for the two old costs, we conclude from
+\eqref{eq:leading} that
+\[
+ (2R_h^{3/4})^{4/3}
+   =\tfrac14\,4^{1/3}(2R_h^{3/4}+R_f^{3/4})^{4/3}.
+\]
+This gives \eqref{eq:fullhalf}, also for general $B,k,c$ by
+universality. It avoids imposing any symmetry on full-line trials.
+For $e=1$ the remaining claims follow from \eqref{eq:blTV}.
+
+\smallskip\noindent\emph{Half-line substitution.}
+Write $t=k Z(X)$, $v(t)=|P(X)|^m$. The variable $t$ ranges
+over the entire half-line, since bounded $Z$ would give
+$P\in L^2$ and infinite slack. The definition is unambiguous
+on intervals of constancy, where $P=0$. Then
+\begin{equation}\label{eq:polesub}
+ D(v)=m(Bk)^{1/e-1}D_J(P),\qquad
+ S_J(P)\ge \frac{c}{Bk}S(v).
+\end{equation}
+Indeed on each open component of $\{P\ne0\}$ use
+$\dd t=Bk P^2\dd X$ and the ordinary chain rule. In the
+derivative integral the exponent $e(m-3)+2$ is zero for
+finite $e$, and at infinity $m=3$. The derivative of $P$
+vanishes almost everywhere on the zero set, whose image is
+null by absolute continuity. The transformed function is
+continuous and locally absolutely continuous across that image.
+To see the latter, integrate its derivative, extended by zero,
+over any bounded interval. The derivative is integrable there
+by the norm bound, and every whole component in the interval
+contributes zero since $v$ vanishes at its endpoints.
+For the slack replace $P$ by $-|P|$ and omit the zero set.
+These two operations can only lower the result.
+
+Conversely for any admissible $v$ use
+\[
+ X(t)=(Bk)^{-1}\int_0^t v^{-2\gamma},\qquad
+                       P(X(t))=-v(t)^\gamma .
+\]
+The integral is finite on bounded intervals and unbounded at
+infinity by $S(v)<\infty$. The same component argument recovers
+local absolute continuity and equality in \eqref{eq:polesub},
+since $X$ maps the zero set to a null set. Equality requires
+the negative sign wherever $t>0$ and $P\ne0$, and no zero set of
+positive measure. This proves the reduction to minimizing
+$D(v)S(v)^\xi$ in \eqref{eq:halfuniv}.
+
+\smallskip\noindent\emph{Finite exponents.}
+Under $v_l(t)=l^{-m}v(t/l)$ the quantities $S,D^e$ are multiplied
+by $l^3,l^{3-4e}$. Both are positive. Minimization of the product
+thus reduces to minimizing $D^e+S$, since each orbit has a unique
+minimum of this sum, at $S=e\xi D^e$. At this scale the sum
+is a strictly increasing function of the product. There is a
+finite trial, for example $v=t^{m/3}$ up to $1$ and $v=t^{-m}$
+thereafter. A bounded minimizing sequence has a locally uniformly
+convergent subsequence by the derivative bound and zero trace.
+Weak lower semicontinuity for the derivatives and Fatou's lemma
+give a minimizer. It is positive at every interior point. Otherwise
+choose nearby positive values on both sides of a zero, and raise
+the function between them to at least a small constant below both
+values and below the target $t^{-m}$. This strictly reduces $S$
+without increasing $D$. Compactly supported variations now give
+\eqref{eq:polediff} and the asserted regularity of the flux.
+In particular $v$ is $C^1$ in the interior.
+
+We prove uniqueness among all positive admissible solutions.
+Each tends to zero at infinity by its uniform H\"older bound
+and finite slack. Near zero $v<t^{-m}$. On that open set the
+flux decreases strictly, hence $v$ is strictly concave. A bounded
+component with positive left endpoint is impossible by convexity
+of the target. An unbounded component is impossible since $v$
+would be positive concave and tend to zero. Thus there is a
+first intersection and afterwards $v\ge t^{-m}$. There $v$ is
+convex and decreasing, and in fact the inequality is strict after
+the intersection. At an additional equality the derivative would
+be $-mt^{-m-1}\ne0$ and \eqref{eq:polediff} would give $v''=0$,
+impossible at a local minimum of $v-t^{-m}$. This proves the
+asserted shape, with a unique maximum strictly before the crossing.
+
+At infinity $v(t)\sim t^{-m}$. Indeed any fixed relative excess
+would persist with at least half that excess over $[(1-\delta)t,t]$
+for a suitable fixed $\delta>0$, contradicting finite slack.
+At zero put
+\[
+  E=(e-1)|v'|^e-(v^{-\gamma}-t)^2 .
+\]
+One has $E'=2(v^{-\gamma}-t)$ where $v'>0$ near zero.
+The right hand side is locally integrable up to zero, so $E$
+has a finite limit there. It follows on integrating the positive
+root for $v'$ that
+\begin{equation}\label{eq:poleorigin}
+ v(t)\sim\left((1+2\gamma/e)(e-1)^{-1/e}t\right)^{m/3}
+                                    \quad(t\downarrow0).
+\end{equation}
+
+Let $u,v$ be two solutions and use a different dilation,
+$u_r(t)=r u(t/r)$ for $r>1$. At $s=t/r$, writing $U=u(s)$
+and $G(z)=e|z|^{e-2}z$, direct substitution gives
+\begin{equation}\label{eq:polesuper}
+ -G(u_r')'-2\gamma u_r^{-2\gamma-1}(1-tu_r^\gamma)
+ =\frac{2\gamma}{r U^{2\gamma+1}}
+       \left(1-r^{-2\gamma}+s U^\gamma(r^{1-\gamma}-1)\right)>0 .
+\end{equation}
+The two endpoint asymptotics bound each solution above and below
+by positive multiples of $\min(t^{m/3},t^{-m})$. Consequently
+$u_r>v$ everywhere in the interior for all sufficiently large
+$r$. The set of $r>1$ for which $u_r\ge v$ is relatively closed.
+Equality at an interior point would give equality of the slopes
+and a strictly negative derivative of $G(u_r')-G(v')$ there.
+Strict increase of $G$ then gives $u_r'<v'$ just to the right,
+a contradiction. The set is also open since $u_r/v$ tends to
+$r^{1-m/3}$ and $r^{1+m}$ at the respective ends, locally
+uniformly for $r>1$. Let $r\downarrow1$ and interchange the two
+solutions. This proves uniqueness without dividing by a derivative
+at the maximum.
+
+\smallskip\noindent\emph{The sup norm.}
+Use the original dilation $v_l$ to set $D=1$, and minimize $S$.
+The function $v$ is now $1$-Lipschitz. Put $\rho=3^{1/4}$.
+If $v$ meets $t^{-3}$ by $\rho$, denote the first such point
+by $a_1\in[1,\rho]$. Choose $b\ge\rho$ with
+$2h=a_1+a_1^{-3}=b+b^{-3}$. If there is no meeting by $\rho$,
+take $a_1=b=\rho$. In both cases the profile in
+\eqref{eq:poleramp} with these $b,h$ has no larger pointwise
+squared error. In fact before $a_1$ we have
+\[
+ v(t)\le\min(t,2h-t)\le t^{-3},
+\]
+using $v(0)=0$, $v(a_1)\le a_1^{-3}$ and the decrease of
+$t+t^{-3}$ up to $\rho$. For $a_1<t<b$ the crossing gives
+$v(t)\ge 2h-t\ge t^{-3}$. Here $h\le a_1$ and $h\le b$.
+Beyond $b$ the target itself has slope of modulus at most one.
+These inequalities also show that equality of the integrals
+forces this profile.
+
+It remains to minimize
+\[
+ J(h)=\int_0^h(t^{-1/3}-t)^2\dd t+
+                   \int_h^b((2h-t)^{-1/3}-t)^2\dd t .
+\]
+For $b>\rho$ the endpoint terms cancel or vanish. With
+$q=b h^{1/3}$,
+\[
+ \begin{split}
+ J'(h)&=-\tfrac43\int_{b^{-3}}^h
+                    (u^{-1/3}-2h+u)u^{-4/3}\dd u\\
+ &=\frac{2(q-1)^2(2q^3-q^2-2q-1)}{b^2q^2}.
+ \end{split}
+\]
+For the last equality use the primitive
+$-3u^{-2/3}/2+6hu^{-1/3}+3u^{2/3}/2$ and $2q^3=b^4+1$.
+The variable $q$ increases from $\sqrt[3]2$. The cubic is
+negative at this endpoint and strictly increasing for $q\ge1$.
+Writing $q=1+L$ gives exactly $2L^3+5L^2+2L-2$.
+Thus the unique minimum has the stated form. This completes
+\eqref{eq:halfuniv}. Finally two reflected half-lines double
+the slack and multiply the derivative norm by $2^{1/e}$,
+attaining \eqref{eq:fullhalf}.
+\end{proof}
+
+In particular at the sup norm in Theorem~\ref{th:capratio} one
+can evaluate $C(\epsilon)$ without the contact coordinates.
+Its $7/3$ power equals the right side of \eqref{eq:leading}
+by inversion of \eqref{eq:ratioanalytic}, using the same strict
+comparisons as in the proof of \eqref{eq:fullhalf}.
 
 \subsection{Sharp expansions as the mean approaches the norm}
 The compact formulas give four finite extrema for $s_0>0$ and $p>1$.
@@ -10247,6 +11230,35 @@ domain. Relative differences from the rescaled shooting values
 were below $10^{-10}$. These tests concern stationary profiles,
 without certifying the minimum over the first level.
 
+For Theorems~\ref{th:capratio} and \ref{th:pole},
+\texttt{numerics/cap\_branch.py} checks the endpoint calculation
+\eqref{eq:crend} against \eqref{eq:leading} and
+\eqref{eq:poleramp}. At eight backgrounds
+$\epsilon=0.025,0.125,0.25,0.5,1,1.5,2,3$ and three Neumann
+indices $q=1,2,3$ with $a=2q\epsilon$, both thresholds and inverse
+cost coefficients agreed to relative error below $2\cdot10^{-8}$.
+For fixed $a=1/2$ the first Neumann pair gives
+\[
+  \inf\mathcal R=T_2+C s^{3/7}-D s^{5/7}+O(s^{6/7}),
+  \qquad (T_2,C,D)\simeq(3.44337742,4.53869664,1.73701853).
+\]
+The corresponding lower periodic pair gives approximately
+$(6.55860777,13.61832608,3.91474581)$.
+
+At $\epsilon=0.001,0.03,0.125,0.25,0.5,1$ and ten values of $x$
+from $0.03$ to $1$, the script integrates the two mode equations
+directly on the computed weights. The largest residual in the end
+slopes, mean, ratio stationarity, switching signs and relative
+length was below $10^{-9}$. In particular the continued branch
+at $\epsilon=1/4$ meets a step at $s\simeq0.04311889$.
+These floating point tests concern matched profiles. They do
+not quantify the neighborhoods in Theorem~\ref{th:capratio}.
+The check of \eqref{eq:capnext} uses the integral combination
+at $x=0.001$ and extrapolates the ratio correction from
+$x=0.01,0.02$. Separately, \texttt{numerics/cap\_series.py}
+integrates the two arc polynomials exactly and verifies the
+six cubic remainders used in the formal elimination.
+
 For Theorem~\ref{th:small}, \texttt{numerics/small.py} uses
 two intervals meeting at the unknown zero of the free-mean
 weight. The distance from that point on each side is proportional
@@ -10297,6 +11309,25 @@ equivalents in \eqref{eq:rise} gave relative errors below $0.0004$.
 For $a=1/2$, $(b_0,b_1)=(0.4,0.7)$ the angular expressions for the
 leading variation constant were $5.0255503$ at index two and
 $4.9624738$ at index three, with different powers of the excess.
+
+For $1<e<\infty$ in Theorem~\ref{th:pole},
+\texttt{numerics/pole.py} solves \eqref{eq:polediff} after
+$t=X^3$, $v=X^m\psi$, in the variable $\log X$. It uses the
+two endpoint equivalents as boundary data. To accommodate the
+inverse flux near zero slope, the distances on either side of
+the unknown peak in this variable are proportional to the fourth
+power of the computational coordinate. For the two integrals use
+\[
+ D^e=3\int_0^\infty |X^{2/e}v'(X^3)|^e\dd X,\qquad
+ S=3\int_0^\infty (\psi^{-\gamma}-X^4)^2\dd X .
+\]
+Here $v'$ denotes the derivative in $t$.
+At $e=6/5,4/3,3/2,2,3,4,5,6,8$ two truncations gave relative
+changes in $D S^\xi/m$ below $2\cdot10^{-7}$. The finer
+computation had $|S/(e\xi D^e)-1|<10^{-7}$. The values at
+$e=4/3,2,4,8$ were approximately $1.081912,0.982137,0.939909,
+0.926787$. These are consistency checks without rigorous error
+bounds on the truncated solutions.
 
 For Theorem~\ref{th:rates}, \texttt{numerics/rates.py} performs
 the short-interval repairs in angle coordinates and propagates
@@ -10600,6 +11631,17 @@ downward crossing test from the moment derivatives.
 The angle substitution and finite enumerations remain analytic
 and external to Lean.
 
+For Theorem~\ref{th:capratio}, \texttt{CapRatio} checks the
+contact sign from the two moment tests, the regular mean equation,
+the cubic, the signs in \eqref{eq:crtails}, derivative identities
+and signs for the limiting curve, and the algebra for the
+transition in \eqref{eq:ratiojunction}. Theorems \texttt{cancel},
+\texttt{correction} and \texttt{correction\_negative} check the
+cancellation, polynomial elimination from the reduced coefficients,
+and sign in Corollary~\ref{cor:capnext}. The limit arguments,
+interval checks, polynomial integrations and the passage from
+the coefficients to the expansion are outside Lean.
+
 For Theorems~\ref{th:small} and \ref{th:signcurve}, the namespace
 \texttt{Small} checks the sign of the combined deficit in
 \eqref{eq:smalldef} from the cost, square and ground tests. It
@@ -10632,6 +11674,19 @@ full-line bound from the variation and slack estimates and the
 optimal allocation in this case. The limiting arguments, profile
 recovery and nonintegral powers in the other allocations are
 outside these formal statements.
+
+For Theorem~\ref{th:pole}, \texttt{Pole.profile\_unique} proves
+uniqueness on the positive half-line given positivity, the two
+differentiated equations for the profile and its flux, and the two
+endpoint equivalents with a common positive coefficient at zero.
+This includes \eqref{eq:polesuper}, the exclusion of tangency
+and the passage over the full scale interval.
+Theorem \texttt{Pole.full\_line} gives the last algebraic step of
+the domain comparison. For the sup norm, \texttt{CapRatio}
+checks the pointwise comparisons given the Lipschitz bounds,
+the factorization of the derivative from its primitive
+and the sign change. The spectral scaling, existence,
+endpoint equivalents and integral substitutions are analytic.
 
 In namespace \texttt{Attractive}, \texttt{cut} proves the shifted
 energy comparison of Lemma~\ref{lem:addcut} from the flux and

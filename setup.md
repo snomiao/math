@@ -78,6 +78,10 @@ build/floor
 .venv/bin/python numerics/half.py
 .venv/bin/python numerics/caps.py
 .venv/bin/python numerics/cap_phase.py
+.venv/bin/python numerics/cap_ratio.py
+.venv/bin/python numerics/cap_series.py
+.venv/bin/python numerics/cap_branch.py
+.venv/bin/python numerics/pole.py
 .venv/bin/python numerics/small.py
 .venv/bin/python numerics/cone.py
 .venv/bin/python numerics/threshold_cost.py
@@ -112,6 +116,10 @@ from the repository root with the same virtual environment.
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
 | `caps.py` | Rational bounds for the sup-norm switch, optimizing mean and least gap |
 | `cap_phase.py` | Contact exclusion at every fixed nonnegative mean for $a/q\le1$, the global transition and coalescence of stationary steps |
+| `cap_ratio.py` | Exact interval signs and derivatives for the small-background ratio in two coordinate systems |
+| `cap_series.py` | Exact integration on the saturated intervals and reduction modulo the cubic in the ratio expansion |
+| `cap_branch.py` | Direct propagation on 60 profiles, two threshold formulas, the second correction and Neumann index scaling |
+| `pole.py` | Finite-exponent half-line profiles at nine exponents, with two truncations and a check of the scaling identity |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
 | `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |
 | `threshold_cost.py` | Two formulas for the leading variation cost and a large-background comparison |
@@ -121,6 +129,13 @@ from the repository root with the same virtual environment.
 Run Python without `-O`. Several Python scripts use floating point to
 propose cuts. The interval certificates use integer acceptance tests.
 The precise inputs to the narrower enclosures are also in the paper.
+
+The ratio interval check should finish with 446 boxes at maximum depth
+14 and 1,726 boxes at maximum depth 16. The expansion check uses
+Python fractions and the polynomial routines in `curvature.py`.
+For optional symbolic derivations we used SymPy 1.14.0 in a separate
+environment, available with `uv run --no-project --with sympy==1.14.0 python`.
+All released checks run with the pinned requirements above.
 
 `make floor-check` runs the positive-floor proof separately. The C++
 program uses integer arithmetic throughout, rounding endpoints outwards

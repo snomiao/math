@@ -146,11 +146,16 @@ $$
 | All other finite Robin cases, including Neumann | $7/3-1/p$ |
 | Periodic, even $n\ge2$ | $7/3-1/p$ |
 
-The leading constant $L_p$ is explicit at $p=1$ and in the first row.
-In the other cases the paper characterizes it through profiles on
-a line or half-line. For $a=1/2$ at the first Neumann pair,
-$L_1\simeq18.0639022$. The result gives the rate of approach to
-the sharp forward ratio at small positive mean as well.
+The leading constant $L_p$ is explicit in the first row and at
+$p=1,\infty$ in all three rows. Each interior pole in the last two
+rows contributes the equivalent of two Neumann ends. The proof uses
+index scaling and allows a free central trace on the full line.
+For $1<p<\infty$ the only remaining profile is a unique solution
+of a scalar equation on the half-line, independent of the background,
+index and boundary coefficients. For $p=\infty$ it consists of two
+linear pieces followed by the inverse cube. For the first Neumann
+pair with $a=1/2$ we find $L_1\simeq18.0639022$ and
+$L_\infty\simeq34.1066735$.
 
 ## Forward bounds at an exact norm and mean
 
@@ -323,6 +328,40 @@ mean, the [rational enclosures](numerics/caps.py) give
 | --- | ---: | ---: |
 | Mean of the optimal step | 0.82779798535078447385 | 0.82779798535078447386 |
 | Gap infimum | 9.83876263423615266318 | 9.83876263423615266319 |
+
+### Sharp ratio at the sup norm
+
+Use the same Neumann and lower periodic indices. Write
+$s=s_0/r\in(0,1)$ and $\epsilon=a/(2q)$. For all sufficiently
+small $\epsilon>0$ the relaxed minimizer is unique, up to rotation
+on the circle. An analytic threshold
+$s_c(\epsilon)=0.169355\ldots\,\epsilon+O(\epsilon^2)$ separates
+two cases.
+
+* For $s\ge s_c$ the sharp lower ratio is $B(v)/A(v)$ for the step.
+* For $0<s<s_c$ the short interval starts with a strictly negative,
+  varying density, then has values $-r$ and $r$. All three pieces
+  have positive length. The matching equations give a single
+  increasing parametrization of the mean.
+
+For **every fixed background** the second description and uniqueness
+hold for sufficiently small $s>0$. The two constant pieces have
+lengths of order $s^{3/7}$, while both levels grow as $s^{-4/7}$ at
+fixed norm. The sharp ratio is analytic in $s^{1/7}$ and has no
+$s^{4/7}$ term. The two leading changes have opposite signs. For
+the first Neumann pair at $a=1/2$ the expansion with rounded
+coefficients is
+
+$$
+\inf\mathcal R \simeq 3.44337742 + 4.53869664\,s^{3/7}
+                                    - 1.73701853\,s^{5/7}.
+$$
+
+The remainder with exact coefficients is $O(s^{6/7})$.
+Smooth sign-changing weights approach these infima without attaining
+them. At zero mean the sharp ratio threshold is open. The smallness
+conditions above are qualitative. A numerical branch at a larger
+parameter does not establish global minimality there.
 
 ### Attainment and asymptotics
 
@@ -518,6 +557,10 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [the sup-norm optimum](numerics/caps.py),
 [the two changes of optimal step](numerics/cap_phase.py),
+[the limiting ratio curve](numerics/cap_ratio.py),
+[the expansion on the two saturated pieces](numerics/cap_series.py),
+[independent shooting and threshold constants](numerics/cap_branch.py),
+[nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
@@ -573,6 +616,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
+| [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |
+| [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |

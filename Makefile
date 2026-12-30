@@ -48,6 +48,10 @@ numerical: floor-check
 	$(PYTHON) numerics/half.py
 	$(PYTHON) numerics/caps.py
 	$(PYTHON) numerics/cap_phase.py
+	$(PYTHON) numerics/cap_ratio.py
+	$(PYTHON) numerics/cap_series.py
+	$(PYTHON) numerics/cap_branch.py
+	$(PYTHON) numerics/pole.py
 	$(PYTHON) numerics/small.py
 	$(PYTHON) numerics/cone.py
 	$(PYTHON) numerics/threshold_cost.py
