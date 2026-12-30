@@ -46,6 +46,8 @@ numerical: floor-check
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
 	$(PYTHON) numerics/half.py
+	$(PYTHON) numerics/twisted.py
+	$(PYTHON) numerics/angular.py
 	$(PYTHON) numerics/caps.py
 	$(PYTHON) numerics/cap_phase.py
 	$(PYTHON) numerics/cap_ratio.py

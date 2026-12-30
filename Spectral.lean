@@ -19,6 +19,11 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.TwistedGap
+import Spectral.Virial
+import Spectral.TwistedGeometry
+import Spectral.AngleFree
+import Spectral.AngularSlope
 import Spectral.Flux
 import Spectral.Paired
 import Spectral.FullProfile

@@ -296,7 +296,58 @@ For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
 | Ratio at the gap minimum | 5.47026557610635550 | 5.47026557610635551 |
 | Infimum of $\lambda_2-\lambda_1$ | 6.07082419037077851 | 6.07082419037077855 |
 
-### Other exponents
+### Antiperiodic lower levels
+
+Let $q\ge3$ be odd. For the **first and $q$th positive levels**
+with antiperiodic conditions, a half interval $I=[0,1/(2q)]$
+also gives both sharp lower bounds at every $1\le p\le\infty$.
+The first level is double at an optimizer and its real and
+imaginary parts together turn through $\phi=\pi/(2q)$ on $I$.
+The constraint $\lambda_1\ge\alpha$ on a reflected cell becomes
+
+$$
+\alpha\int_I v^2\,dw\le
+\int_I(v'^2+a^2v^2)\,dx+\frac{\phi^2}{\int_I v^{-2}\,dx}.
+$$
+
+Use a zero angular term if $v$ has a zero. At each interior
+threshold maximize $\int_I y^2\,dw$ for nondecreasing
+$y$ of unit energy with $y(0)=0$, imposing the mean, norm
+and displayed constraint. Its reciprocal gives the least
+possible $\lambda_q$ on the whole domain. Minimize the
+resulting gap or ratio over $\alpha$. The proof compares
+an arbitrary weight with the reflected cell by prescribing
+the phase along each passage between peaks.
+
+At **total variation one** with $0\le s_0<1$, the minimizing
+measure for the gap is unique up to rotation. The same holds
+for the ratio when $s_0>0$. Each optimizer has equal positive
+atoms on the $q$ sites and a negative density on equal intervals
+between them. The paper gives four equations with a unique root
+for each objective. The gap has strictly positive second
+derivative in the first level at the minimum. For both objectives
+an excess $\epsilon$ gives a sharp $O(\sqrt\epsilon)$ bound in
+bounded Lipschitz distance for each of the two sign measures.
+
+These [numerical examples](numerics/twisted.py) take $a=1/2$.
+The gap and ratio generally use different weights.
+
+| $q$ | Mean | Gap infimum | Ratio infimum |
+| ---: | ---: | ---: | ---: |
+| 3 | $1/3$ | 33.964151 | 2.674184 |
+| 3 | $1/7$ | 35.192688 | 2.217499 |
+| 3 | 0 | 35.108879 | 1.783712 |
+| 5 | $1/3$ | 124.977650 | 5.958085 |
+| 5 | $1/7$ | 134.565245 | 3.380547 |
+
+At zero mean the ratio tends to the strict threshold, with no
+finite measure attaining it. Multiplying the variation and mean
+by the same positive constant divides the sharp gap by that
+constant and leaves the ratio unchanged. The [density checks](numerics/angular.py)
+compare the half-interval equations at $p=2,4/3$ with both
+ground entries and entry $q$ in the full Fourier problem.
+
+### Other exponents for Neumann and periodic conditions
 
 For $1<p\le\infty$ the same Neumann and lower periodic indices
 admit a reduction to a single interval of length $1/(2q)$.
@@ -793,6 +844,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
+[antiperiodic measures](numerics/twisted.py) and [density profiles](numerics/angular.py),
 [the sup-norm optimum](numerics/caps.py),
 [the two changes of optimal step](numerics/cap_phase.py),
 [the limiting ratio curve](numerics/cap_ratio.py),
@@ -863,6 +915,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
+| [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
+| [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
 | [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |

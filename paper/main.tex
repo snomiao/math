@@ -40,8 +40,11 @@ exponent $7/3-1/p$, except at the second level with two positive
 Robin coefficients. We compute the leading constants, including
 both members of each periodic and higher antiperiodic pair.
 
-For Neumann and lower periodic indices a short interval determines
-the principal minima. Under a sup norm cap, the gap-minimizing
+For Neumann and lower periodic and antiperiodic indices
+a short interval determines the principal minima. At fixed
+positive and negative masses with nonnegative mean the gap
+minimizer is unique up to symmetry, with sharp stability.
+For Neumann and lower periodic indices under a sup norm cap, the gap-minimizing
 nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
 $q$ counts passages between peaks. Near maximal mean the sharp
 values have jumps in their second and fifth derivatives in the
@@ -127,6 +130,11 @@ In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
 \ref{th:halfsys} give a boundary value test for $p>1$.
+For lower antiperiodic indices Theorem~\ref{th:twistedhalf}
+accounts for the rotation of the double ground space. At
+prescribed sign masses Corollary~\ref{cor:twistedmeasure}
+and Theorems~\ref{th:apunique} and \ref{th:apstab} give
+four equations, uniqueness and quantitative stability.
 The perturbations and endpoint tests in Theorems~\ref{th:open},
 \ref{th:holder} and \ref{th:upperholder} distinguish exact smooth
 attainment from approximation of a relaxed extremum.
@@ -5614,6 +5622,1315 @@ a nonsimple lower member. This contradicts the equality description
 and simplicity at a minimizing parameter. At $p=1$ use the
 positive atom count instead. The compactness required for attainment
 is supplied by Theorem~\ref{th:forward} and Corollary~\ref{cor:cone}.
+\end{proof}
+
+\subsection{The lower antiperiodic member}\label{sec:twistedhalf}
+
+Let $q=n\ge3$ be odd, with antiperiodic conditions. The
+one-dimensional reduction for the lower member extends to
+this setting if we include a prescribed change of argument
+for the ground state. We use
+\[
+  L=1/(2q),\quad I=[0,L],\qquad \phi=\pi/(2q),\qquad
+  \alpha_{\max}=(a^2+\pi^2)/s_0
+\]
+with the last value infinite at $s_0=0$. Keep $0\le s_0<r$,
+$1\le p\le\infty$, and use $b(\alpha)$, $K_I$ and $\E_I$
+as in Theorem~\ref{th:half}, now for the antiperiodic levels.
+At $p=1$ take measures on the closed interval of mass $Ls_0$
+and variation at most $Lr$. In reflection, a boundary atom
+is included once for each copy of the interval abutting it.
+
+\begin{theorem}[A fixed ground angle]\label{th:twistedhalf}
+For every $0<\alpha<\alpha_{\max}$ formula \eqref{eq:halfmin}
+holds with $Q_{\alpha,I}\ge0$ replaced by
+\begin{equation}\label{eq:twistedhalf}
+  \alpha\int_I h^2\dd w\le \E_I(h)+
+            \frac{\phi^2}{\int_I h^{-2}\dd x}
+                         \qquad(h\in H^1(I)).
+\end{equation}
+Use zero for the fraction if $h$ has a zero. The optimal
+weight on $I$ is unique, and reflection gives an
+optimizer for $b(\alpha)$ with double first level and
+simple $q$th level. It is unique up to rotation except
+for the following freedom at $p=1$. On the initial
+constant part of $b$ the positive mass is split equally
+at $q$ equally spaced peaks. The negative mass may have
+any allocation at the $q$ intervening midpoints consistent
+with $\la_1\ge\alpha$. At the last parameter of this
+part only the equal allocation is possible. At finite
+$\alpha_{\max}$ the constant weight is the only optimizer
+at that endpoint, with $b(\alpha_{\max})=(a^2+q^2\pi^2)/s_0$.
+The continuity, strict increase after the initial constant
+part, outer optimization \eqref{eq:halfouter} and zero-mean
+limit of Theorem~\ref{th:half} hold with these conventions.
+
+For $1<p\le\infty$ the characterization of
+Theorem~\ref{th:halfsys} applies, replacing the ground
+equation for $u>0$ by
+\begin{equation}\label{eq:twistedradius}
+ u''=(a^2+k^2-\alpha w)u,\qquad u'(0)=u'(L)=0,\qquad
+ k=\eta/u^2,\quad \eta=\phi\big/\int_I u^{-2}\dd x .
+\end{equation}
+Allow $u=0$ as before, omitting all terms with $k,\eta$.
+The conditions on $y$, the linear maximization with
+$F=Ty^2-u^2$, $T=b(\alpha)/\alpha$, and the strict derivative
+inequality \eqref{eq:halfslope} are unchanged. For constant $F$
+the positive density is given by \eqref{eq:twistedconstant}
+below. Corollary~\ref{cor:halfcritical} holds with the same
+integral condition. The description at $p=1$ is given below.
+\end{theorem}
+
+\begin{proof}
+\emph{The ground test.}
+For a weight reflected from $I$, condition \eqref{eq:twistedhalf}
+is equivalent to $\la_1\ge\alpha$ on the full circle. Indeed
+for necessity reflect $|h|$ and give the complex test function
+a total phase change $\pi$, with speed proportional to the
+inverse squared modulus. Its angular energy is
+$\pi^2/\int_0^1 |h|^{-2}$, with the reflected $h$ in
+the denominator. If the modulus has a zero, make a sign
+change at that zero, with no angular cost. Division by $2q$
+gives \eqref{eq:twistedhalf}. In this case $h^{-2}$ has
+divergent integral by the $H^1$ modulus of continuity.
+
+For sufficiency, if the first level exists it is double.
+Otherwise its real mode would be taken to a multiple of
+itself by translation by $1/q$, impossible with only one
+zero per turn. Use a real basis orthonormal for the energy.
+Reflection and translation act orthogonally, so the squared
+radius is even about both ends of $I$ and has period $1/q$.
+It is strictly positive by the Wronskian. Orient the basis
+so that the angle increases. Its increase in one turn is
+$\pi$ by the zero count, with speed the Wronskian divided
+by the squared radius. Thus the increment on $I$ is $\phi$.
+The radius realizes equality in \eqref{eq:twistedhalf}
+at the first level, with positive pairing. This proves
+sufficiency. Moreover any invariant symmetric matrix on the
+ground space is scalar, since a nonscalar matrix commuting
+with translation would give an invariant real line.
+At the finite right endpoint the tests $\cos\pi x,\sin\pi x$
+must both give equality on the full circle by summation.
+Polarization forces the weight to be constant. These tests
+also give the bound $\alpha_{\max}$ for arbitrary competitors.
+
+As before maximize on the half interval with \eqref{eq:twistedhalf}
+and $y(0)=0$, $y'\ge0$, $\E_I(y)\le1$. Existence and positivity
+follow as in Theorem~\ref{th:half}. Normalizing by $\E_I(y)=1$
+gives the candidate reciprocal level $1/\beta$ with
+$\beta>\alpha$. Indeed equality would make the reflected
+test with a phase jump a ground state, impossible by its
+zeros at the $q$ copies of zero. The supporting-slope argument
+there applies to the full reflected first reciprocal level
+times $\alpha$, minus one. It is strictly negative at the
+constant mean. A segment of reflected weights has scalar
+first-order matrix at the ground level by the preceding
+invariance, and the derivative of the reciprocal level is
+the pairing with half the squared radius in the energy
+normalization. Scaling the radius to absorb the multiplier
+and the number of copies gives exactly the linear test
+in the statement, with $T=\beta/\alpha$. The radial
+equation is \eqref{eq:twistedradius} by the Wronskian
+identity. For measures its interpretation includes endpoint
+jumps as specified below.
+
+\smallskip\noindent\emph{Positive exponents above one.}
+For $1<p\le\infty$ the graph \eqref{eq:halfgraph} and
+projection \eqref{eq:halfproject} follow verbatim. The
+case $u=0$ has already been treated. Assume $u>0$.
+We show $p_0=u'/u\ge0$. On a negative component $F$ would
+increase strictly, so $w$ would be nondecreasing there,
+with constant $F$ already impossible. Use the angle
+$\theta$ with $\theta'=k$. From
+\[
+    p_0'=a^2+k^2-\alpha w-p_0^2,\qquad k'=-2p_0k
+\]
+we obtain, in angle coordinates, the measure identity
+\begin{equation}\label{eq:twistedp}
+        \dd (\partial_\theta p_0)+4p_0\dd\theta
+                                 =-\frac{\alpha}{k}\dd w .
+\end{equation}
+The derivatives of $p_0$ with respect to angle have bounded
+variation on this component since the monotone $w$ is bounded.
+The endpoints have $p_0=0$. Testing against $p_0$ and
+integrating by parts gives
+$\int|\partial_\theta p_0|^2\le4\int p_0^2$, impossible
+by the Dirichlet inequality on an angular interval of
+length at most $\phi<\pi/2$.
+
+With $m=\pi(x)/y$ using the function in \eqref{eq:halfproject},
+the derivative of $m-Tp_0$ now has the extra term $-Tk^2$.
+At every zero this derivative is strictly negative, including
+at $L$. Thus $m>Tp_0$ in the interior, $y'>0$, and $y/u$
+increases strictly. To compare the unnormalized derivatives,
+put
+\[
+         A=u u',\qquad B=y y',\qquad
+         K=A B'-A'B .
+\]
+On every component of $F'<0$ we have
+$0<TB<A$, $u>Ty$ and $w$ nonincreasing. The middle
+inequality follows from $m>Tp_0$. The product equations,
+valid also for the squared radius, give
+\begin{equation}\label{eq:twistedK}
+  \dd K=-4(T-1)\alpha w AB\dd x+
+             \alpha (u^2 B-Ty^2 A)\dd w .
+\end{equation}
+The coefficient of $\dd w$ is strictly positive since it
+is $\alpha u^2 y^2(m-Tp_0)$.
+At an interior left endpoint of this component $A>0$
+and $B/A=1/T$, so the right trace of $K$ is nonpositive
+by $(B/A)'=K/A^2$. At zero the trace is zero by $A=B=0$
+and bounded derivatives. Thus on the initial part where
+$w>0$, $K$ decreases strictly and $B/A$ is nonincreasing.
+On this part $y'/u'=(B/A)/(y/u)$ decreases strictly.
+On the remaining part $w\le0$ gives
+\[
+          (y'-u')'=a^2(y-u)+\alpha w(u-Ty)-k^2u<0 .
+\]
+
+If $y'\le u'$ at an interior point, $m>Tp_0$ gives
+$u>Ty$ there and $F'<0$. The preceding comparisons force
+$y'<u'$ from that point up to the right endpoint of its
+component. At an interior right endpoint even $y'\le u'$
+would force $F'<0$, impossible. At $L$ a terminal interval
+with $w\le0$ is impossible since both derivatives must
+vanish. If $w>0$ throughout the component, strict decrease
+of $K$ contradicts $K(L-)=0$. These cases use essential
+values of the monotone weight and include a jump between
+the two parts. This proves \eqref{eq:halfslope}.
+
+On an interval of constant $F=-K_0$ with $K_0>0$ set
+$D=u^2-T^2 y^2$ and
+$J=y'^2-u'^2-a^2(y^2-u^2)-\eta^2/u^2$. Here $J$ is
+constant by the equations. In the interior $D>0$ by
+$m>Tp_0$ and $F'=0$. Substitution gives
+\begin{equation}\label{eq:twistedconstant}
+ \begin{aligned}
+   D\,y'^2/u^2&=J+a^2(y^2-u^2)+\eta^2/u^2,\\
+   \alpha w D^2
+       &=(T+1)a^2 K_0^2-T J K_0-(T-1)\eta^2 .
+ \end{aligned}
+\end{equation}
+For the second equation differentiate $F$ twice and use
+$u'=Tyy'/u$ and the first equation. If $F$ is constant
+on all of $I$, then $K_0=u(0)^2$ and $D(L)>0$.
+Indeed using the terminal derivatives, the right side in
+the first equation becomes
+\[
+ (y(L)^2-y^2)\left((T-1)a^2+
+                \frac{T\eta^2}{u^2u(L)^2}\right).
+\]
+At $D(L)=0$ cancellation of $y(L)^2-y^2$ would preclude
+$y'(L)=0$. The second right side in
+\eqref{eq:twistedconstant} is then
+$(a^2 K_0+\eta^2/u(L)^2)D(L)>0$.
+
+
+\smallskip\noindent\emph{The angular correction for densities.}
+Suppose $1<p\le\infty$ and $u>0$. We prove
+\begin{equation}\label{eq:apangstrong}
+    y'^2>u'^2+u^2(k-k(L))^2\qquad (0\le x<L).
+\end{equation}
+For constant $F$ this follows from \eqref{eq:twistedconstant}.
+Indeed the difference is $((T-1)a^2+Tk(L)^2)(y(L)^2-y^2)$.
+Suppose $F$ is nonconstant. Set $h=\alpha w$, $s=T-1$.
+By \eqref{eq:halfgraph} there is a finite convex function
+$\mathcal P$ of one real variable with
+$h(x)\in\partial\mathcal P(F(x))$ almost everywhere.
+For $p<\infty$ take the primitive of the continuous monotone
+graph, and for $p=\infty$ take $\alpha r|F-\gamma|$.
+In particular $h$ is bounded. The first integral
+\[
+   J=y'^2-u'^2-a^2(y^2-u^2)-\eta^2/u^2+\mathcal P(F)
+\]
+is constant by the differential equations and the chain rule,
+including the set where $F=\gamma$ since $F'=0$ almost
+everywhere there.
+
+Suppose \eqref{eq:apangstrong} fails. Maximize
+$k-\sqrt{y'^2-u'^2}/u$ on $[0,L]$. By \eqref{eq:halfslope}
+and the endpoint derivatives there is a maximizer $x_0<L$,
+with maximum $\lambda\ge k(L)>0$ and $k(x_0)>\lambda$.
+Let $\xi>x_0$ be the first point where $k=\lambda$.
+On $[x_0,\xi)$ define
+\[
+ z=k-\lambda,\quad
+ P=\frac{p_0}{p_0^2+z^2},\qquad
+ D=\frac{z}{p_0^2+z^2},\qquad
+ \tau=y/y',\qquad S=P-T\tau .
+\]
+In particular $D>0$ and $P\ge0$. Write
+\[
+ E_1=u'^2+u^2 z^2,\quad
+ C=a^2+\lambda^2-h,\quad C_2=a^2-Th,\quad
+ \Lambda=sa^2+T\lambda^2 .
+\]
+Then $A=u u'=P E_1$ and $B=y y'=\tau y'^2$.
+The function $\mathcal D_\lambda=y'^2-E_1$ is nonnegative
+where $k\ge\lambda$, with equality at $x_0$.
+
+We first show that $h$ has a continuous representative
+near $x_0$ and
+\begin{equation}\label{eq:apcontact}
+       C_2\tau=C P,\qquad
+       (\lambda+CD)^2\le -s h
+                         \qquad\text{at }x_0 .
+\end{equation}
+For each $h_0\in\partial\mathcal P(F(x_0))$ the constant
+$J$ and the supporting line give
+\begin{equation}\label{eq:aptouch}
+ 0\le\mathcal D_\lambda(x)
+   \le -\Lambda\{y(x)^2-y(x_0)^2\}
+       +(a^2+\lambda^2-h_0)\{F(x)-F(x_0)\}
+\end{equation}
+near $x_0$. At an interior contact $F'(x_0)=0$ would leave
+a strictly negative derivative on the right. Thus $F'(x_0)\ne0$
+and the right derivative condition for every supporting line
+forces the subgradient to be a singleton. If $x_0=0$ and
+$p=\infty$ with $F(0)=\gamma$, taking $h_0=0$ forces
+$F(x)>F(0)$ immediately to the right, hence $h=\alpha r$
+there. In every case use the continuous representative on
+the indicated neighborhood, one-sided at zero, and take
+$h_0=h(x_0)$.
+
+The right side of \eqref{eq:aptouch} has zero first derivative
+at $x_0$, automatically so at zero. This yields
+$C_2 B=C A$, hence the first identity of \eqref{eq:apcontact}
+since $y'^2=E_1$ there. Its second derivative is nonnegative.
+Dividing that derivative by $2E_1$ gives, at $x_0$,
+\[
+ \begin{aligned}
+ 0&\le C_2(1+C_2\tau^2)
+       - C\{1+2\lambda D+C(P^2+D^2)\}\\
+  &=-s h-(\lambda+CD)^2 .
+ \end{aligned}
+\]
+Here $A'=E_1+(C+2\lambda z)u^2$ by the radial equation.
+This proves \eqref{eq:apcontact}. It implies $h(x_0)<0$,
+since for $h=0$ we would have $C>0$ and $D>0$.
+Consequently $C(x_0)>0$, and the two estimates give
+\[
+   S(x_0)=-\Lambda\tau(x_0)/C(x_0)\le0,\qquad
+   (2\lambda D+CD^2)(x_0)<s .
+\]
+Indeed $C(2\lambda D+CD^2)\le -s h-\lambda^2<sC$
+at the contact.
+
+On $[x_0,\xi)$ put $E=2\lambda D+CD^2$. The Riccati
+equations give almost everywhere
+\begin{equation}\label{eq:apriccati}
+ \begin{aligned}
+ P'&=1+E-CP^2,\qquad D'=-2P(\lambda+CD),\\
+ S'+(C_2/T)(P+T\tau)S&=E-s-(\Lambda/T)P^2 .
+ \end{aligned}
+\end{equation}
+For example $P-iD=1/(p_0+i z)$ and $\tau'=1-C_2\tau^2$.
+Thus $S<0$ immediately after $x_0$, including when
+$S(x_0)=0$. As long as $S<0$,
+\[
+   F'/2=T\tau y'^2-P E_1>0
+\]
+by $\mathcal D_\lambda\ge0$. Hence $h$ is nondecreasing
+up to choice of representative. In particular
+\[
+          \dd E=-4P(\lambda+CD)^2\dd x-D^2\dd h\le0 .
+\]
+Applying an integrating factor to \eqref{eq:apriccati}
+shows that $S$ cannot return to zero before $\xi$.
+All integrations here are on compact subintervals before
+$\xi$, and allow the possible jump of $h$ at $p=\infty$.
+
+This is impossible at the first contact $k=\lambda$.
+In fact $m=y'/y>Tp_0$ and $m-Tp_0$ has derivative tending
+to $-\Lambda$ at $L$, by its equation and the vanishing
+terminal derivatives. Since $p_0=O(L-x)$ there, we have
+$m\ge (T+c)p_0$ for some $c>0$ near $\xi$ if $\xi=L$,
+and the same estimate is immediate for $\xi<L$ by
+continuity and strict inequality. If $p_0(\xi)=0$,
+choose $x_j\uparrow\xi$ where $p_0(x_j)>0$ is maximal
+on $[x_j,\xi]$. Such points exist by taking maxima on
+shrinking left neighborhoods, since $k(x)>\lambda$ there
+and $k'=-2p_0 k$. If $p_0(\xi)>0$ take any sequence
+from the left. In both cases
+\[
+           \frac{z(x_j)}{p_0(x_j)}\longrightarrow0
+\]
+by integrating $-k'$ or by continuity. Thus
+$P(x_j)p_0(x_j)\to1$ whereas
+$T\tau(x_j)p_0(x_j)\le T/(T+c)$. This contradicts
+$S<0$ and proves \eqref{eq:apangstrong}.
+
+\smallskip\noindent\emph{Passage to measures.}
+For $p=1$ we first produce one optimizing half interval with
+the required equations and order properties. Let $p_j\downarrow1$
+through finite exponents above one and take the preceding optima.
+The maximal weighted squares converge to the measure maximum.
+For the upper comparison use weak star compactness and the
+$H^1$ bound on $y$. For the lower one mix a measure trial
+with a small proportion of the constant mean, obtaining
+strict slack in both constraints, and approximate by bounded
+densities of the same mass, spreading endpoint atoms inwards.
+The form constraint persists by the equivalence with the full
+ground test and operator norm convergence. Each fixed bounded
+approximation with variation slack is admissible for all large
+$j$ by continuity of its norms at one.
+
+The ground multipliers are bounded. Indeed in the supporting
+inequality for the penalized objective, comparison with the
+constant weight gives an upper bound since its form slack is
+fixed, and the linear terms are uniformly bounded.
+The reflected levels and forms converge along a subsequence.
+Consequently $y$ and, if present, the energy-normalized ground
+frame converge strongly in $H^1$ by their equations. For the
+former use the Dirichlet--Neumann equation on $I$ and uniform
+convergence of its representative. Thus $u_j$ converges to
+zero or to a positive radius satisfying \eqref{eq:twistedradius}
+in the measure sense. The equation for $y$ also holds with
+measures and $0\le u'\le y'$ almost everywhere.
+The limiting weight maximizes the linear test on the measure
+ball by the same approximation, now without the ground constraint.
+
+At an interior atom, derivatives jump by $-\alpha u$ and
+$-\beta y$ times its mass. At the two ends read the ground
+derivatives as zero at $0-$ and $L+$, and the target derivative
+as zero at $L+$, using the same jump rule. These are the weak
+boundary conditions on $I$. The strictly positive $y$ on
+$(0,L]$ and $y'(0+)>0$ follow from monotonicity, uniqueness
+and nontriviality. If $u=0$, the linear test
+requires all positive mass at the top of $y$, all negative
+mass at zero. On every $[\delta,L]$ with $\delta>0$,
+$F_j$ is eventually strictly increasing since $u_j$ tends
+uniformly to zero, $y_j$ is bounded below there and
+$0\le u_j'<y_j'$ in the interior. Thus $w_j$ is nondecreasing
+there and uniformly bounded on compact interior subintervals
+by its $L^1$ bound. There can be no positive atom in the
+interior. Before the first maximum, $y$ is a positive
+multiple of $\sinh(ax)$ since $w=0$ away from zero there.
+It cannot enter a terminal plateau without an atom.
+Consequently all positive mass is at $L$.
+
+When $u>0$, $p_0$ has nonnegative interior traces, as does
+$y'$. The difference $R=y'/y-Tp_0$ is continuous up to
+$L$ with $R(L)=0$ by cancellation of jumps, and locally
+absolutely continuous away from zero. Its derivative satisfies
+\[
+ R'=-(T-1)a^2-Tk^2-(R+Tp_0)^2+Tp_0^2
+       \le -(T-1)a^2+R^2/(T-1).
+\]
+Thus $R>0$ in the interior by strict decrease near each zero.
+In particular $y'$ is strictly positive there on both sides
+and $y/u$ increases strictly.
+
+\smallskip\noindent\emph{Support in the measure case with $u>0$.}
+Use $D=u^2-T^2 y^2$ as above. If $F$ is nonconstant, the
+weight has its prescribed full positive and negative masses,
+supported on the maximum and minimum sets, respectively.
+There is no interior atom. Indeed
+\[
+               [F']=2\alpha D\,w\{x\}
+\]
+would require $D\le0$ for either signed atom. But then both
+traces of $F'$ are strictly positive by $R>0$. At zero,
+$D>0$ and $F'(0-)=0$, so the jump has the wrong sign.
+At $L$ an atom can only be positive since $u'(L-)\ge0$.
+For constant $F$ the same jump argument excludes atoms
+except at $L$ with $D(L)=0$.
+
+Consequently $u,y$ are $C^1$ in the interior, with derivatives
+of bounded variation. At any interior contact $F'=0$ implies
+$D>0$. The constant
+\[
+          J=y'^2-u'^2-a^2(y^2-u^2)-\eta^2/u^2
+\]
+is common to the entire open interval since its derivative
+measure is $-\alpha F'\dd w=0$. On each contact set the
+measure $\dd F'$ vanishes by the zero-set argument at
+\eqref{eq:defdensity}. The product identity
+\[
+ \dd F'=2(T y'^2-u'^2+a^2 F-\eta^2/u^2)\dd x+
+                                           2\alpha D\dd w
+\]
+therefore forces an absolutely continuous weight there with
+\eqref{eq:twistedconstant}, using $K_0=-F>0$ at the contacts.
+It gives the same conclusion throughout for constant $F$.
+In that case the numerator in \eqref{eq:twistedconstant}
+has fixed sign. If $D(L)=0$ it must be zero by integrability
+and the Lipschitz bound on $D$, leaving at most a positive
+terminal atom. If $D(L)>0$ there is no atom and the weight
+must be nonnegative by its mass. The zero measure is
+impossible at a finite target.
+
+Suppose $F$ is nonconstant. The quadratic
+\[
+             (T+1)a^2 z^2-TJz-(T-1)\eta^2
+\]
+has exactly one positive root, being negative at zero.
+At $z=-\min F$ it is strictly negative since there is
+negative mass. Thus it is negative also for
+$0<z\le-\min F$. No positive mass is possible in the
+interior and all of it is at $L$. The minimum set is
+an initial interval $[0,l]$, $0<l<L$. Indeed in the
+complement of the minimum set, short of the terminal atom,
+$F'''=4a^2 F'$. A complementary interval with two endpoints
+in the minimum set, or starting at zero and ending in that
+set, would have zero derivatives at both ends and hence
+constant $F$. The minimum set stays away from $L$ and has
+positive length by the negative density. On $(l,L)$ the
+same equation gives $F'>0$ up to $L-$, so $D(L)<0$ by
+the terminal jump. We have $u'<y'$ throughout the interior.
+On the initial interval this follows from $D>0$.
+On the remaining interval equality of the derivatives would
+imply $u>Ty$ and $y''-u''<0$, contradicting $y'\ge u'$.
+
+\smallskip\noindent\emph{The angular correction for measures.}
+Write $\lambda=\eta/u(L)^2$ when $u>0$. The estimate
+needed for the comparison is stronger than the strict
+derivative inequality. We claim
+\begin{equation}\label{eq:apangstrict}
+       \mathcal D=y'^2-u'^2-u^2(k-\lambda)^2>0
+                                       \qquad (0<x<L).
+\end{equation}
+The density case follows from \eqref{eq:apangstrong}.
+At $p=1$ with nonconstant $F$ the estimate holds up to
+both ends, using interior traces. For constant $F$ it
+follows immediately from \eqref{eq:twistedconstant},
+including in the density case. In fact
+\[
+  \mathcal D=((T-1)a^2+T\lambda^2)(y(L)^2-y^2)
+                           +y'(L-)^2-u'(L-)^2 ,
+\]
+and the terminal difference vanishes, also for the single
+atom since $D(L)=0$ in that case.
+
+For the nonconstant measure case use units of length $1/a$
+as in the proof of Theorem~\ref{th:apunique} below. Normalize
+$u(0)=1$ and use \eqref{eq:apcrossvars}. On the initial interval
+$\mathcal D'=-2(T-1+T\lambda^2)yy'<0$, so it suffices to
+check the cut and the free interval. Use the variables
+$D,K,b,\chi,\vartheta,k,g,\zeta,n$ of \eqref{eq:apgmatch}
+locally in the cut calculation. Here $k=K b$ is the scaled
+cut parameter, distinct from the angular speed. Set
+\[
+       P=k\chi,\quad j=\vartheta^2 n^2,\quad
+       d_j=(1+P)^2+j,\quad z=\zeta .
+\]
+Then $0<P<g$, $0<z<1$ and, by the formula for $k^2$,
+\[
+          0\le j<j_*=(1-P/g)(Pg-z).
+\]
+The free transfer gives $u(l)^2/u(L)^2=(1-z)/d_j$ and
+$T(1+g)(1-(1-z)(1+P)/d_j)=g+z$. Since
+$\chi^2=P/g$, $u(l)^2=1/\vartheta$, $u'=Tyy'/u$
+on the initial interval and $y'(l)^2=K^2/(T\vartheta)$,
+positivity at the cut is equivalent to
+\begin{equation}\label{eq:apcut}
+          Pg(1-TP/g)>Tj(1-(1-z)/d_j)^2 .
+\end{equation}
+Multiply the difference by
+$(1+g)(d_j-(1-z)(1+P))>0$ and substitute the matching
+relation. This gives
+\[
+  \mathcal C(j)=P\{[g(1+g)-P(g+z)]d_j
+     -g(1+g)(1+P)(1-z)\}-(g+z)j\frac{(d_j-1+z)^2}{d_j}.
+\]
+The fraction is nondecreasing in $j$, so $\mathcal C$
+lies above its endpoint chord. At the two endpoints
+\begin{align*}
+  \mathcal C(0)&=P(g-P)(1+P)(Pg+Pz+gz+z),\\
+  g^3d_{j_*}\mathcal C(j_*)&=P^2(g-P)(g+z)^3(g^2+2g+z).
+\end{align*}
+Both are positive. This proves \eqref{eq:apcut}.
+
+Return to the angular notation in \eqref{eq:apangstrict}.
+On the free interval write $s=L-x$, $b_s=\tanh s$.
+The complex solution $Z$ preceding the terminal atom has
+$Z'(L-)=(A+i\lambda)Z(L)$. Thus
+\[
+ \frac{|Z'-i\lambda Z|}{\cosh s}
+   =u(L)\left|A-(1+\lambda^2)b_s+i\lambda A b_s\right|,
+ \qquad
+ \frac{y'}{\cosh s}=y(L)(TA-b_s).
+\]
+The left numerator squared is exactly $u'^2+u^2(k-\lambda)^2$.
+At $L-$ the desired strict comparison holds because
+$D(L)<0$. At $l$ we proved it above. The left hand side
+is convex in $b_s$ and the right hand side affine, which
+gives \eqref{eq:apangstrict} throughout.
+
+\smallskip\noindent\emph{Comparison on the whole circle.}
+Reflect an optimizing half interval. Its ground constraint
+holds globally by \eqref{eq:twistedhalf}. Reflect $y$ oddly
+at zero and evenly at $L$, with the derivative jumps just
+described for measures. After $q$ copies of length $2L$
+this gives an antiperiodic solution with $q$ zeros.
+Hence the $q$th level is at most $\beta$.
+
+Set $Y=y(L)$ and $g(y(x))=u(x)$ and extend $g$ evenly as
+in the proof of \eqref{eq:halfcal}. We again have
+$0\le g'<1$ for nonnegative arguments below $Y$.
+Write $F_0(t)=Tt^2-g(t)^2$ and use $\mathcal L,P$
+as in that proof. At $p=1$ take $P=0$ and
+\[
+    \mathcal L(v)=\frac\alpha2
+       \{(\max F+\min F)v+(\max F-\min F)|v|\}
+\]
+on signed masses, integrating with the variation measure
+to interpret the absolute value term. The inequality in
+the linear test is then equality on the reflected weight.
+For $u=0$ set $\eta=0$ and omit terms involving $g^{-2}$.
+In every case
+\[
+ \begin{aligned}
+ J&=y'^2-u'^2-a^2(y^2-u^2)-\eta^2/u^2+P(y),\\
+ V(t)&=J+a^2(t^2-g(t)^2)+\eta^2/g(t)^2-P(t),\\
+ D_0(t)&=\sqrt{(1-g'(t)^2)V(t)}
+ \end{aligned}
+\]
+give a constant $J$, $V(y)=(1-g'(y)^2)y'^2$ and a
+strictly positive $D_0$ on $(-Y,Y)$. In the measure case
+use the limits from the interior at the peak. They exist
+by the formulas above, including if the weight is just a
+positive terminal atom. In the density case $D_0$ tends
+to zero there. With $u>0$ we necessarily have
+$\eta\int_0^1 g(y)^{-2}\dd x=\pi$ on the reflected curve.
+
+Take any competitor $\widetilde w$ with $\la_1\ge\alpha$
+and $\la_q\le\beta$. Normalize the nodal pieces of a
+$q$th real mode to peak modulus $Y$, obtaining $h$ with
+$\E(h)\le\beta\int h^2\dd\widetilde w$. For $u>0$ the exact angular term for a ground test of radius
+$g(h)$ involves $I_h=\int g(h)^{-2}$ and
+\[
+       -\pi^2/I_h=\eta^2 I_h-2\pi\eta-(\eta I_h-\pi)^2/I_h .
+\]
+We must account for the negative square. We use a test
+with a prescribed, possibly nonuniform, change of phase.
+
+Select a peak on each nodal piece and put $\sigma=\pm1$
+on each interval between consecutive peaks, with the sign
+of its total increment. For $|h|<Y$ write
+$D_1(h)=y'(y^{-1}(|h|))$, $K(h)=\eta/g(h)^2$,
+$r=\sigma h'/D_1(h)$. At $|h|=Y$ take $r=0$, $K=\lambda$,
+using interior limits for the other coefficients. Define
+\[
+             \theta'=\lambda+(K(h)-\lambda)r .
+\]
+This is in $L^2$ by \eqref{eq:apangstrict} since
+$g(h)|K(h)-\lambda|\le D_1(h)$. Its integral is $\pi$.
+Indeed $(K-\lambda)/D_1$ is bounded and even, so its
+primitive evaluated at the two ends of each passage
+gives the same signed integral, regardless of reversals.
+Summing gives exactly the phase on the reference solution.
+The complex test $g(h)e^{i\theta}$ is therefore antiperiodic.
+For $u=0$ keep the same $r$ but put $K=\lambda=\theta'=0$.
+In either case use
+\[
+  V_0=V-g^2(K-\lambda)^2.
+\]
+This is positive inside $(-Y,Y)$ and nonnegative at its ends.
+Completing the square gives
+\begin{align}
+ \int\mathcal L(w)&\ge \int\mathcal L(\widetilde w)
+   \ge \alpha\int F_0(h)\dd\widetilde w-\int P(h)\dd x
+    \nonumber\\
+ &\ge\int \{V_0(h)(r-1)^2+2\sigma D_0(h)h'\}\dd x
+                                              -J-2\pi\eta
+    \nonumber\\
+ &\ge 4q\int_0^Y D_0(t)\dd t-J-2\pi\eta .
+                              \label{eq:apcomparison}
+\end{align}
+Indeed after subtracting the ground energy the pointwise
+identity, with arguments $h$ suppressed, is
+\[
+ V r^2+V-g^2 K^2-g^2(\theta')^2
+       =V_0(r-1)^2+2Vr-2\eta\theta',\qquad
+       Vr=\sigma D_0(h)h'.
+\]
+Use $h'=0$ almost everywhere on the peak set, also if $V$
+has a positive limit there. When $u=0$ omit the ground test.
+Equality holds for the reflected weight and its reflected
+mode, including the angular bound. Strict inequality would
+hold for a competitor with $\la_q<\beta$, proving
+$\beta=b(\alpha)$. This also proves sufficiency whenever
+the stated equations, order and supporting condition hold.
+
+Equality forces precisely the reflected mode up to sign
+and translation by the length argument in
+\eqref{eq:halfcal}. For $u>0$ the complex test is now a
+ground state, and determines the weight uniquely. For
+$u=0$ the linear test determines it when $p>1$. For
+$u=0$, $p=1$ the positive masses can only occur at the
+peaks and the negative masses at the zeros. The jumps
+of the upper mode fix the positive masses. We check
+separately below when arbitrary negative allocations are
+possible. A double target level would allow the mode to be
+chosen with a zero at any point. For $u>0$ or $p>1$ this
+would make the weight constant, impossible since that weight
+has strict slack in both constraints for interior $\alpha$
+so would require $u=0$ and a nonconstant linear
+test $Ty^2$ maximized at a weight with norm slack.
+For $p=1$, $u=0$ there are at most $q$ positive directions,
+also excluding a double target.
+
+\smallskip\noindent\emph{The initial constant part.}
+For $p>1$ use the unconstrained solution as in
+Theorem~\ref{th:half}. At $p=1$ let $P_+= (r+s_0)/2$,
+$P_-=(r-s_0)/2$. Without the ground constraint the
+half-interval optimum has $LP_+$ at $L$ and $-LP_-$ at
+zero and gives
+\[
+                  \beta_0=a\coth(aL)/(LP_+).
+\]
+Indeed $y(L)^2$ under fixed energy and $y(0)=0$ is maximized
+by a multiple of $\sinh(ax)$. Its strict increase gives
+uniqueness on the half interval. The full reflected solution
+has the indicated freedom in the negative masses. With any
+such allocation the target remains at $\beta_0$ by the
+same nodal mode and the bound on the positive index.
+The largest first level among these allocations occurs
+uniquely at equal masses. Averaging the rotations by $1/q$
+cannot increase the first reciprocal level by convexity.
+In equality every maximizing test for the average maximizes
+for each summand. Subtract their equations. Since the average
+has a double ground level with a strictly positive radius,
+the weights agree.
+
+In both cases write $\alpha_c$ for the first level of the
+reflected unconstrained optimum. We have $b$ constant up to
+$\alpha_c$. Above $\alpha_c$ the construction must have
+$u>0$, since $u=0$ would give a global comparison without
+the ground step. Thus the first level then equals $\alpha$
+and the optimum is unique up to rotation. This proves strict
+increase there and completes the equality analysis. Continuity
+follows from compactness and mixing with the constant measure
+as before. The outer formulas follow by testing at the
+actual first level and conversely using the reflected weight.
+For zero mean and $\alpha_2>\alpha_1$, scaling the weight
+by $\alpha_1/\alpha_2$ gives the same weak decrease of
+$b(\alpha)/\alpha$ as on the Neumann interval. Equality
+would give an optimizer with norm slack, impossible by the
+support conditions since constant $F$ would give a nonzero
+nonnegative weight. The limit follows from
+Theorem~\ref{th:groundratio}.
+
+\smallskip\noindent\emph{Optimal outer parameters.}
+Both outer objectives decrease strictly up to $\alpha_c$.
+At the finite right endpoint the constant weight has norm
+slack and is excluded by Theorem~\ref{th:open}. Every
+attained minimum therefore has a reflected optimizer, and
+all its full-domain optimizers are rotations. For $p>1$
+the justification of \eqref{eq:halfcritical} applies using
+scalar first variations of the double ground level on
+reflected segments. The same argument applies at $p=1$.
+More explicitly, normalize $u>0$ and $y$ for the reflected
+weight by
+\[
+          \int_I u^2\dd w=c\int_I y^2\dd w,\qquad
+ c=1\quad\text{or}\quad c=T
+\]
+for gap or ratio, respectively. The ground radius has
+positive pairing and the same derivative formula as for
+one normalized real mode, by averaging the two ground
+squares. Then $w$ maximizes $\int_I F\dd w$ over $K_I$.
+Constant $F$ is impossible since it would require
+$-u(0)^2 Ls_0=(T-c)\int_I y^2\dd w$ for the gap at
+$s_0\ge0$ or the ratio at $s_0>0$.
+
+At $p=1$ the equal allocation cannot minimize either
+observable. Indeed its negative atom at zero would require
+$F$ minimal there, whereas $u'(0+)>0$ at that atom gives
+$F'(0+)<0$. Thus $\alpha>\alpha_c$ and the preceding
+description with a positive radius applies. In this case
+the new relative normalization agrees with the one in
+the construction. In fact on the negative interval $F$
+must be constant for both normalizations. Since $y$ is
+strictly increasing and $u^2=K_0+Ty^2$ there for the
+original normalization, the two rescalings must agree.
+Finally, to check uniqueness on the half interval for
+every $\alpha$, reflect any competing half-interval
+maximizing test and weight, normalizing the test to the same
+peak $Y$. The reflected test already has the necessary
+energy inequality and $q$ traversals between opposite
+peaks. Thus \eqref{eq:apcomparison} forces the reflected
+profile with endpoint values fixed on $I$. This recovers
+the weight there, with only one possible negative site
+on $I$ even in the inactive variation case.
+\end{proof}
+
+\begin{corollary}[A negative interval and a single positive atom]
+\label{cor:twistedmeasure}
+In the antiperiodic setting of Theorem~\ref{th:twistedhalf},
+take $p=1$, $P_\pm=(r\pm s_0)/2$ and $\rho=P_-/P_+$.
+For the gap at $0\le s_0<r$, or the ratio at $0<s_0<r$,
+all relaxed minimizers are reflections and translations
+of the following measures on $I$:
+\begin{equation}\label{eq:apdensity}
+         \alpha\dd w=A\delta_L-
+           \frac{C\,\mathbf1_{[0,l]}}{(1-T(T-1)y^2)^2}\dd x .
+\end{equation}
+The parameters may be found using just four real unknowns
+$T>1$, $\eta,C>0$, $0<z<1/\sqrt{T(T-1)}$.
+
+Put $D(v)=1-T(T-1)v^2$ and
+\begin{align}
+ G(v)^2&=\frac{(1+Tv^2)(a^2+C/D(v))+\eta^2}{T},
+                         \qquad G(v)>0,\nonumber\\
+ l&=\int_0^z\frac{\dd v}{G(v)},\qquad
+ \theta=\int_0^z\frac{\eta\dd v}{(1+Tv^2)G(v)},\qquad
+ B_j=\int_0^z\frac{C v^j\dd v}{D(v)^2G(v)}
+                  \quad(j=0,2).\label{eq:apquad}
+\end{align}
+Require $l<L$ and put $A=B_0/\rho$, $\alpha=A/(LP_+)$.
+Use $y'=G(y)$, $y(0)=0$ up to $l$. With
+$U=\sqrt{1+Tz^2}$ propagate the two columns
+\[
+        \binom{z}{G(z)},\qquad
+        e^{i\theta}\binom{U}{(TzG(z)+i\eta)/U}
+\]
+by the free transfer $H(L-l)$ from Lemma~\ref{lem:chain},
+obtaining $(Y,Y')$ and $(Z,Z')$. The four equations are
+\begin{equation}\label{eq:apfour}
+ \begin{aligned}
+     Y'/Y&=T A,& \operatorname{Re}(Z'/Z)&=A,\\
+     \arg Z&=\phi,&
+     A(|Z|^2-c Y^2)&=B_0+(T-c)B_2 .
+ \end{aligned}
+\end{equation}
+Use the continuous argument from zero, and $c=1$ for the
+gap, $c=T$ for the ratio. The two infima are $\alpha(T-1)$
+and $T$ at the respective minimizing roots. The ratio
+equations have exactly one root. We prove the corresponding
+uniqueness for the gap separately below. Both values are
+sharp for the original smooth sign-changing problem.
+\end{corollary}
+\begin{proof}
+In the support description from Theorem~\ref{th:twistedhalf}
+set $K_0=1$ by simultaneous scaling. At zero $u'=0$,
+$u=1$ and $Ty'(0)^2=a^2+\eta^2+C$ by the ground
+equation and $u^2=1+Ty^2$. Integration of
+$y''=(a^2+TC/D(y)^2)y$ gives $G$. The quantities in
+\eqref{eq:apquad} are the length, ground angle increment
+and two moments of the negative part. On the final free
+interval propagate the target and the complex ground
+solution. The terminal atom gives the two logarithmic
+derivatives, and the fourth equation is
+\eqref{eq:halfcritical}. This proves necessity and existence.
+
+Conversely $u=\sqrt{1+Ty^2}$ with phase speed $\eta/u^2$
+solves the ground equation on the initial interval by
+substitution. The terminal conditions permit even reflection
+of the radius and continuation of the increasing argument.
+It advances by $\pi$ on the full circle. Two independent
+real solutions with a single zero each give the first
+level by the zero count. The target is positive on the
+open half interval and at its right end, with $q$ zeros
+after extension. There are only $q$ positive atoms, so
+the level is exactly at index $q$. Every root thus gives
+a feasible relaxed competitor.
+
+For every root the function $F=Ty^2-u^2$ is $-1$ on
+$[0,l]$ and strictly increasing on the free interval.
+In fact $F''(l+)=2C/D(z)>0$ and $F'''=4a^2 F'$ there.
+The radius is increasing on the free interval since
+$u''=(a^2+k^2)u$. The argument with $R=y'/y-Tu'/u$
+still gives $R>0$ up to the terminal atom. Thus
+$y'\le u'$ would force $F'<0$, proving the strict slope
+inequality. The comparison \eqref{eq:apcomparison} applies.
+
+For the ratio the last equation is $\max F=-\rho$.
+Consequently the linear cost in \eqref{eq:apcomparison}
+is zero at the reference and nonpositive at every positive
+multiple of any weight in the original mass ball. Indeed
+the negative mass divided by the positive mass is at most
+$\rho$. Given a competitor with ratio at most $T$, multiply
+it by its first level divided by $\alpha$. It now satisfies
+both spectral comparisons, and the entire chain
+\eqref{eq:apcomparison} applies by the preceding sign.
+Equality is necessary. Hence the scaled measure coincides
+with the reference up to rotation. The nonzero prescribed
+mean fixes the scale. Finally $T,A$ and the support length
+are determined by this measure, $C$ by the initial density,
+$\eta$ by the ground frame with $u(0)=1$, and $z$ by
+\eqref{eq:apquad}. This proves uniqueness. Theorem~\ref{th:forward}
+transfers both infima to the smooth class.
+\end{proof}
+
+\subsection{Uniqueness for the antiperiodic gap}
+
+\begin{theorem}\label{th:apunique}
+The gap equations \eqref{eq:apfour} have exactly one root.
+It gives the unique relaxed minimizer up to rotation.
+The minimum of $b(\alpha)-\alpha$ is nondegenerate, including
+at zero mean.
+\end{theorem}
+
+We give the details since the change of the angular speed
+contributes to both logarithmic derivatives in the matching
+problem. Use units of length $1/a$ in this subsection. Thus
+$L,l,A,B=B_0$ in the calculation stand for $aL,al,A/a,B_0/a$
+from Corollary~\ref{cor:twistedmeasure}. Write $\gamma=C/a^2$,
+$\nu=\eta/a$, $s=T-1$. Consider any sign-changing cell of
+that corollary with just the first three equations of
+\eqref{eq:apfour} imposed and $B=\rho A$. The same sufficiency
+proof shows that it attains $b(\alpha)$. With $t=\sqrt{sT}\,y$,
+$X=t(l)$, use
+\begin{equation}\label{eq:apcrossvars}
+ \begin{aligned}
+ D(t)&=\sqrt{s+t^2},\quad K(t)=
+       \sqrt{1+\gamma/(1-t^2)+s\nu^2/D(t)^2},\\
+ t'&=U(t)=D(t)K(t),\quad u^2=1+t^2/s,\quad
+ V=\frac{\gamma}{(1-t^2)^2}\qquad(0<x<l).
+ \end{aligned}
+\end{equation}
+Set $V=0$ on $(l,L)$ and $\omega=A\delta_L-V\dd x$,
+$m_u=\int u^2\dd\omega$, $m_y=\int y^2\dd\omega$. We have
+$0<X<1$, $m_u,m_y>0$.
+
+\begin{lemma}[Variation of the ground angle]\label{lem:apangle}
+At each such cell the four conditions with $A$ prescribed
+give a nonsingular analytic system for $(s,\gamma,\nu,X)$.
+Along the resulting curve
+\[
+                       b'(\alpha)=m_u/m_y .
+\]
+\end{lemma}
+\begin{proof}
+Analyticity of the equations follows by the quadratures on
+a compact interval with $X<1$ and the free transfer. Use
+$\delta$ for any tangent satisfying the linearized conditions,
+including the fixed angle and $\delta B=\rho\,\delta A$.
+The two Wronskian identities are
+\begin{align}
+ \int u^2\,\delta(V\dd x)&=u(L)^2\delta A,\nonumber\\
+ m_y\,\delta T&=T\left(\int y^2\,\delta(V\dd x)
+                                  -y(L)^2\delta A\right).
+                                  \label{eq:apwronsk}
+\end{align}
+For the first one take the real part of the Wronskian with
+the conjugate ground solution. At zero the initial derivative
+varies by $i\delta\nu$ and at $L$ the argument is fixed.
+The second follows from the real target equation. In both,
+the moving end of the density contributes
+$V(l-)\delta l\,\delta_l$ in $\delta(V\dd x)$, as can also
+be seen by differentiating the integral equation. Both
+identities only use the linearized boundary data.
+Using $u^2=1+Ty^2$ on $[0,l]$ gives
+\begin{equation}\label{eq:aptdiff}
+     m_y\,\delta T=(u(L)^2-Ty(L)^2-\rho)\delta A,\qquad
+     m_y\,\delta(TA)=m_u\,\delta A .
+\end{equation}
+
+To control the angular speed define $R''=(1+V)R$,
+$R(0)=1$, $R(L)=0$, and $\mu=-R'(0)$. Then
+\begin{equation}\label{eq:apdirichlet}
+ \mu=\nu\cot\phi=\int_0^L(R'^2+(1+V)R^2)\dd x,\qquad
+ \delta\mu=\int R^2\,\delta(V\dd x).
+\end{equation}
+Indeed $R$ is the real part of the complex ground solution
+minus $\cot\phi$ times its imaginary part. The last identity
+follows by integration by parts. This solution is positive,
+decreasing and convex before $L$. Put $W=R^2-R(l)^2$ on
+$[0,l]$. Integration by parts using the equation tested with
+$2xR'$ yields
+\begin{equation}\label{eq:apvirial}
+ \int_0^l (2V+xV')W\dd x=\mu-E,\qquad
+ E=2\int_0^L R^2\dd x+L R'(L)^2+B R(l)^2>0 .
+\end{equation}
+Here $V'$ denotes just the interior derivative. Equivalently,
+the integral on the left is
+$\int_0^l V(R^2-R(l)^2-2xRR')\dd x$.
+
+If $\delta A=0$ then $\delta T=0$. Write
+$H=\delta\gamma/\gamma$, $N=2\delta\nu/\nu$ and
+$M=\max(0,H,N)$. At fixed $t$, $\delta(U^2)\le M U^2$
+by \eqref{eq:apcrossvars}. Differentiating
+$x=\int_0^{t(x)}\dd j/U(j)$ at fixed $x$ gives
+$2\delta t(x)\le M x t'(x)$. Consequently
+$\delta V\le H V+M xV'/2$ in the interior. All these
+bounds reverse for a common lower bound on $0,H,N$.
+Since $\delta B=0$, \eqref{eq:apdirichlet} gives
+\[
+              N\mu=2\int_0^l W\delta V\dd x\le M(\mu-E).
+\]
+If $H\ne0$, change the tangent's sign to make $H>0$.
+Then $N<0$ is impossible by the reversed inequality with
+lower bound $N$. Thus $\delta V\ge H V>0$, contradicting
+$\int_0^l(X^2-t^2)\delta V\dd x=0$ from \eqref{eq:apwronsk}
+and $\delta B=0$. If $H=0$ the displayed inequality and
+its negative-tangent version give $N=0$. Hence only $X$
+could vary, which is impossible by the positive derivative
+of the mass integral in $X$. The implicit function theorem
+and sufficiency along the resulting curve now give the claim
+by \eqref{eq:aptdiff}, since $A$ is proportional to $\alpha$.
+\end{proof}
+
+\begin{lemma}[Direction of a stationary crossing]\label{lem:apcross}
+If $m_u=m_y$, then along this curve
+\[
+          \frac{\dd}{\dd\alpha}(m_u-m_y)>0 .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:aptdiff}, at the point in question
+$\dd s/\dd A=-s/A$. Use a dot for differentiation with
+respect to $\log s$ and hence $\dot A=-A$, $\dot B=-B$.
+For the following local calculation let
+\[
+ D=D(X),\quad K=K(X),\quad d=L-l,\quad h=\sinh d,\quad
+ f=\cosh d,\quad b=h/f,\quad v=X^2,\quad \zeta=b^2,
+\]
+\[
+  \chi=X/D,\qquad \vartheta=1-\chi^2,\qquad k=Kb,\qquad
+  g=k/\chi,\qquad e=\gamma b^2,\qquad n=\nu b .
+\]
+Here $b$ is a transfer coefficient. The function $b(\alpha)$
+is always written with its argument. Denote the average of
+$t^2$ under $V\dd x/B$ by $\overline{t^2}$. At $L$ the
+values of $\sqrt{s}\,u$ and $\sqrt{sT}\,y$ are
+\[
+       f\left|D+KX b+i s n/D\right|,\qquad
+       f(X+KD b),
+\]
+respectively. Thus the matching and mass formulas are
+\begin{align}
+ A b&=\frac{g+\zeta}{T(1+g)}
+   =1-\frac{(1-\zeta)(1+k\chi)}
+              {(1+k\chi)^2+\vartheta^2 n^2},\label{eq:apgmatch}\\
+ \frac{T(m_u-m_y)}{A}
+  &=(1-\rho)(T+v)+\rho(v-\overline{t^2})\nonumber\\
+  &\hspace{12mm}+2XDKhf+(s+2v-\gamma+s\nu^2)h^2 .
+                                         \label{eq:apgmass}
+\end{align}
+
+\smallskip\noindent\emph{Bounds at the crossing.}
+We claim
+\begin{equation}\label{eq:apgeom}
+             g>k>1,\qquad v<1/(1+\sqrt2).
+\end{equation}
+Indeed \eqref{eq:apgmass} gives
+$e>2gv+(s+2v)\zeta+s n^2$. Use
+$k^2=\zeta+e/(1-v)+\vartheta n^2$,
+$s=v\vartheta/\chi^2$ and \eqref{eq:apgmatch} to obtain
+\begin{align*}
+ (1-v) k^2 &>\zeta+v(2g+\zeta/\chi^2)+T\vartheta n^2,\\
+ \frac{g(1-\zeta)}{1+g}
+   &=v(g+\zeta/\chi^2)+
+       T\vartheta n^2\frac{1-\zeta}{(1+k\chi)^2+\vartheta^2n^2}.
+\end{align*}
+The fraction is at most one, giving
+$k^2>g/(1+g)$. Since $g>k$, this implies $g^2+g>1$, so
+\[
+       2k^2+k^4/g>\frac{2g}{1+g}+\frac{g}{(1+g)^2}>1 .
+\]
+Thus $(1+k\chi)^2>1+1/g$. Multiply the equality above by
+$1+1/g$. The angular term becomes at most $T\vartheta n^2$.
+The first inequality now implies
+$(1-v)k^2>1-v+v(g-\zeta/(k\chi))>1-v$.
+Finally $2gv<e<(1-v)k^2$ and $v(1+g)<1$ show that
+$v/(1-v)<\min(k/2,1/k)\le1/\sqrt2$.
+
+\smallskip\noindent\emph{A lower bound from the mass.}
+Set
+\[
+ H=\dot\gamma/\gamma,\qquad N=1+2\dot\nu/\nu,\qquad
+ M=\max(1,1+H,N).
+\]
+At fixed $t$ the logarithmic derivative of $U^2$ is bounded
+above by $M$, as seen by expanding
+$(s+t^2)(1+\gamma/(1-t^2))+s\nu^2$. Thus as in
+Lemma~\ref{lem:apangle},
+\begin{equation}\label{eq:apdensitybound}
+               \dot V\le H V+ M xV'/2\qquad(0<x<l).
+\end{equation}
+We have
+\begin{align*}
+ s m_u
+   &=\int_0^l (v-t^2)(V+\dot V)\dd x
+     \ \ge\ B s(u(L)^2-u(l)^2)
+      > Bv\frac{2g+k^2}{1-\zeta}.
+\end{align*}
+The equality uses \eqref{eq:apwronsk} and the fact that
+$V\dd x+(\dot{V\dd x})$ has mass zero, subtracting the
+cut value before integrating. The inequalities use $A\ge B$,
+monotonicity and the formula for $u(L)$. Also
+\[
+ \int_0^l (v-t^2)xV'\dd x
+ \le l\gamma\int_0^v \frac{2(v-r)}{(1-r)^3}\dd r
+ =l\gamma\frac{v^2}{1-v}\le B\frac{v^2}{1-v}.
+\]
+Combining these estimates yields
+\begin{equation}\label{eq:apM}
+ M>\frac{2g+k^2}{1-\zeta}\frac{1-v}{1-v/2}
+    >\frac{2(2g+1)}{3(1-\zeta)}>\frac2{1-\zeta}.
+\end{equation}
+
+\smallskip\noindent\emph{Controlling the angular contribution.}
+We prove $0<N<1+H=M$. First suppose $N=M$. The mass
+derivative $\dot B=-B$ and \eqref{eq:apdirichlet} give
+\[
+ (N-1)\mu=2\int_0^l W\dot V\dd x-2B R(l)^2
+             \le M(\mu-E)-2\int_0^l V R^2\dd x
+\]
+by \eqref{eq:apdensitybound}, $H\le M-1$ and
+\eqref{eq:apvirial}. Consequently
+\begin{align}
+ (M-1)E
+ &\le\int_0^l V(-2xRR'-R^2-R(l)^2)\dd x\le B/3 .
+                                            \label{eq:apMup}
+\end{align}
+Indeed $-xR'\le1-R$ by convexity, and $2R-3R^2\le1/3$.
+We also have
+\begin{equation}\label{eq:apE}
+        E\ge\mu-B,\qquad E\ge2/(3\mu).
+\end{equation}
+For the first bound use the integral in \eqref{eq:apvirial}
+and $2R-R^2\le1$. For the second integrate the square of
+$(1-\mu x)_+$.
+
+We check that \eqref{eq:apMup} is incompatible with
+\eqref{eq:apM}. Write $m=\mu b$. The three cases below
+keep the estimates uniform as either $d$ or $s$ goes to zero.
+\begin{enumerate}
+\item If $m\ge1$, then $B/\mu\le(g+\zeta)/(1+g)$ by
+\eqref{eq:apgmatch}. Thus $M\le1+(g+\zeta)/(3(1-\zeta))$,
+too small by \eqref{eq:apM}.
+\item If $m<1$ and $\zeta\ge1/5$, then
+\[
+ M\le 1+B\mu/2
+ \le 1+\frac{g+\zeta}{2\zeta(1+g)}
+ \le \frac{2(2g+1)}{3(1-\zeta)} .
+\]
+The last comparison holds at $g=1,\zeta=1/5$ with equality.
+The left expression decreases in $\zeta$ and has derivative
+in $g$ at most $1/2$ there and throughout this range.
+\item Let $m<1$ and $\zeta<1/5$. We show $B/\mu<3/4$,
+which gives $M<2$ by \eqref{eq:apMup}--\eqref{eq:apE}.
+On the free interval $-R'(l)/R(l)=1/b$. On going back to
+zero the logarithmic derivative $-R'/R$ stays at least
+$\min(1/b,\sqrt{1+\gamma})$ by its scalar equation and
+$V\ge\gamma$. Thus $m^2\ge\zeta+e$. Also
+$n^2=m^2\tan^2\phi\le m^2/3$. By \eqref{eq:apgeom},
+$1/(1-v)<7/4$, so
+\[
+ k^2=\zeta+\frac e{1-v}+\vartheta n^2
+       \le (7/4+\vartheta/3)m^2-3\zeta/4 .
+\]
+In the second formula of \eqref{eq:apgmatch} use
+\[
+ k\chi+\frac{\vartheta^2 n^2}{1+k\chi}
+ \le k(\chi+\vartheta^2/3)\le k(1-\vartheta/3).
+\]
+The last step is equivalent to $(1+\chi)(2-\chi^2)\le3$.
+Writing $r=1-\vartheta/3$ gives
+\begin{equation}\label{eq:apinter}
+ \frac{B}{\mu}\le
+   \frac{\zeta+kr}{1+kr}
+       \sqrt{\frac{7/4+\vartheta/3}{k^2+3\zeta/4}}<\frac34 .
+\end{equation}
+For clarity, the expression decreases in $k\ge1$ since the
+logarithmic derivative of the first factor is at most
+$1/(k(1+kr))\le3/(5k)$ and $k/(k^2+3\zeta/4)>3/(5k)$.
+At $k=1$ it increases in $\zeta$ since
+$1/(\zeta+r)>3/(8+6\zeta)$. At $\zeta=1/5$, $k=1$ its
+logarithmic derivative in $\vartheta$ is at most
+$-1/9+2/21<0$. At $\vartheta=0$ its square is
+$(9/25)(35/23)<9/16$.
+\end{enumerate}
+Thus $1+H=M>2$. If $N\le0$, the reversed bound
+$\dot V\ge N xV'/2$ follows as before since the logarithmic
+derivative of $U^2$ at fixed $t$ is at least $N$.
+Hence
+\[
+ N\left(\mu-\int_0^l xV'W\dd x\right)
+                      \ge\mu-2B R(l)^2>0 .
+\]
+Indeed the energy of $R$ on the free interval is $R(l)^2/b$,
+$1/b>B$ and $\int_0^l V R^2\dd x\ge B R(l)^2$.
+The left parenthesis is positive by \eqref{eq:apvirial},
+a contradiction.
+
+\smallskip\noindent\emph{Completing the crossing.}
+The mass density in the $t$ coordinate is
+$F_1(t)=\gamma/((1-t^2)^2U(t))$. At fixed $t$ its
+logarithmic derivative is at least $(H-1)/2$, so
+\[
+ Q=-\dot X/X\ge\frac{1+H}{2}\frac{B}{X F_1(X)}
+    \ge\frac{1+H}{2}(1-v)(1-v/2)>\frac12 .
+\]
+Indeed $U$ increases in $t$, so the ratio of masses is at
+least
+\[
+ (1-v)^2\int_0^1\frac{\dd j}{(1-v j^2)^2}
+ \ \ge\ \tfrac12(1-v)^2\big((1-v)^{-1}+1\big).
+\]
+The last strict bound on $Q$ follows from \eqref{eq:apM},
+\eqref{eq:apgeom} and $\tfrac32(2-\sqrt2)^2>1/2$.
+At fixed $t$ the derivative of $U$ is positive since
+$H,N>0$, so $\dot l<0$, $\dot h,\dot b>0$.
+
+Divide the right side of \eqref{eq:apgmass} by $\gamma h^2$.
+The terms $(1-\rho)(T+v)/(\gamma h^2)$ and
+$(s+2v)/\gamma$ have nonpositive and strictly negative
+derivatives respectively. Write the remaining terms as
+$I+J+G-1$ with
+\[
+ I=\frac{\rho(v-\overline{t^2})}{\gamma h^2},\qquad
+ J=\frac{2XDK}{\gamma b},\qquad G=\frac{s\nu^2}{\gamma}.
+\]
+Since
+$I=\rho(Bh^2)^{-1}\int_0^X(v-t^2)\dd t/((1-t^2)^2U(t))$,
+differentiation gives $\dot I/I\le1-2Q<0$. The derivative
+at the moving cut satisfies $\dot U(X)/U(X)\le(1+H)/2$
+where the dot includes the motion of $X$. Thus
+\[
+ \dot J/J<-Q-(H-1)/2<-g/2,\qquad
+ \dot G/G=N-H<1,\qquad
+ \frac GJ=\frac{\vartheta n^2}{2g\chi^2}<g/2 .
+\]
+Here $H>g$ follows from \eqref{eq:apM} and
+$\vartheta n^2<k^2$ from the definition of $k$.
+It follows that $\dot m_u-\dot m_y<0$. Since $s$ decreases
+with $\alpha$ at this point, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:apunique}]
+Each root gives an optimizer for the inner problem by
+\eqref{eq:apcomparison}, hence is above $\alpha_c$ by
+the equality statement. By the two lemmas it gives a
+strict local minimum with strictly positive second
+derivative. Conversely at every point of $(\alpha_c,
+\alpha_{\max})$ with nonconstant $F$ the support
+description and Lemma~\ref{lem:apangle} apply, so there
+can be no local maximum there.
+
+If $F$ is constant, then $g(h)^2=K_0+Th^2$ in the
+notation of \eqref{eq:apcomparison}, with $K_0>0$.
+Take any $\alpha'>\alpha$ in the domain, the associated
+optimizer $w'$ and the normalized target mode $h$.
+In the same comparison retain the two changes of level.
+It gives
+\[
+ (b(\alpha')-b(\alpha))\int h^2\dd w'
+   \ge(\alpha'-\alpha)\int (K_0+Th^2)\dd w'.
+\]
+Indeed the cost is fixed by the mass, the target term
+can lose at most the left side and the ground test gains
+at least the right side. Since $\int h^2\dd w'>0$,
+$T>1$ and the prescribed mass is nonnegative, again a
+local maximum of $b(\alpha)-\alpha$ is impossible.
+Two distinct strict minima would give an intervening
+maximum by continuity. Existence and uniqueness up to
+rotation at the minimizing parameter now follow from
+Corollary~\ref{cor:twistedmeasure} and
+Theorem~\ref{th:twistedhalf}. The parameters are determined
+by the measure as in the proof for the ratio.
+\end{proof}
+
+\subsection{Quantitative recovery in the antiperiodic problem}
+
+\begin{theorem}\label{th:apstab}
+Take the masses of Corollary~\ref{cor:twistedmeasure} with the
+same restrictions on the mean. At either minimum, excess
+$\epsilon$ in the corresponding gap or ratio implies
+\[
+ |\la_1-\la_{1,*}|+|\la_q-\la_{q,*}|
+   + d_{\rm BL}(w^+,w_*^+)+d_{\rm BL}(w^-,w_*^-)
+   \lesssim\sqrt\epsilon
+\]
+after one common rotation. The estimate holds for any
+decomposition of the two prescribed masses. The power
+is optimal, even for just the sum of the two distances.
+\end{theorem}
+
+\begin{proof}
+We first give the version of Lemma~\ref{lem:celldeficit}
+for any of the sign-changing cells in
+Corollary~\ref{cor:twistedmeasure}, without imposing its last
+equation. Use the original length, scale both measures to first
+level one and retain the notation of that lemma, with $M=\max F$,
+$\min F=-1$. The same conclusions hold, locally uniformly in
+the parameters. Indeed, put
+\[
+ V=J+a^2(t^2-g(t)^2)+\eta^2/g(t)^2,\qquad
+ V_0=V-g^2(\eta/g^2-\lambda)^2 .
+\]
+Both $V_0$ and $1-g'^2$ are bounded away from zero up to
+the peak by \eqref{eq:apangstrict} and $y'(L-)>0$.
+Use the new height of Lemma~\ref{lem:celldeficit} with
+this $V$, and write $j=g(h)$. The comparison identity
+\eqref{eq:cellidentity} holds with the ground term replaced
+by
+\[
+       Q_1(j e^{i\theta}),\qquad
+       \theta'=\lambda+(\eta/j^2-\lambda)\sigma_i f'
+                                       \quad\text{on }I_i,
+\]
+and $V$ in the square term replaced by $V_0$. This follows
+from precisely the completed square in \eqref{eq:apcomparison}.
+The ground form on complex functions here is the sum of
+the two real quadratic forms.
+
+Consequently the height and radius estimates in that lemma
+hold unchanged. We have, in addition,
+\[
+         \norm{\theta'-(\eta/j_*^2)\circ\psi}_{2}
+                     \lesssim\sqrt e .
+\]
+For this bound use $\norm{\sigma_i f'-1}_2\lesssim\sqrt e$
+on each passage and uniform positivity of $j$. Use the
+real part of the polarized ground form with second argument
+$e^{i\theta}(\varphi\circ\psi)/j$ to obtain, with
+$\phi=\varphi\circ\psi$,
+\[
+  \int\phi\dd\widetilde w
+   =\int\{p_j\phi'+(a^2+(\theta')^2-p_j^2)\phi\}\dd x
+                     +O(\sqrt e\norm\varphi_{H^1}).
+\]
+Both arguments are antiperiodic and the second has $H^1$
+norm controlled by $\norm\varphi_{H^1}$. We may therefore
+change variables and separate the two signs as in the
+lemma. The spread estimate uses $F''(l+)>0$ and
+$F'(L-)>0$ proved above. This gives both \eqref{eq:align}
+and \eqref{eq:spread}.
+
+For the ratio apply this result at the minimizing parameters.
+Since $M=-\rho$, $e$ is simply the excess times the pairing
+of the squared rescaled target with the scaled weight.
+The first level is bounded above by $\alpha_{\max}$ and
+below by a positive constant by the uniform form bound.
+Thus $e\lesssim\epsilon$, and testing the aligned estimate
+on the constant function controls the difference of first
+levels since the mean is positive. Dividing restores the
+prescribed masses.
+
+For the gap take the actual first level $\alpha$ of the
+competitor. Then
+\[
+ \epsilon=(\la_q-b(\alpha))+
+          (b(\alpha)-\alpha-\min_\tau(b(\tau)-\tau)).
+\]
+Both terms are nonnegative. For small $\epsilon$ the first
+level is in a compact neighborhood of the unique minimizer
+$\alpha_g$. Indeed it is bounded below as before and bounded
+above by the gap bound and the strict threshold $T_q>1$.
+Now use continuity and uniqueness, then
+Theorem~\ref{th:apunique} to obtain
+$|\alpha-\alpha_g|\lesssim\sqrt\epsilon$.
+Use the cell giving $b(\alpha)$ as reference, which varies
+analytically in parameters by Lemma~\ref{lem:apangle}.
+The masses agree after scaling, so $e\lesssim\epsilon$ again.
+The reference weights with fixed positive sites vary locally
+Lipschitz continuously in variation by the smooth dependence
+of the density up to the moving cut. This gives the claimed
+estimates by division and the triangle inequality.
+
+For sharpness perturb the density smoothly with zero mass
+in the interior of the negative interval, repeating by
+reflection. Both levels are analytic along this perturbation,
+since the first remains double by symmetry and the target
+is simple. Hence the excess is at most quadratic. The bounded
+Lipschitz lower bound using the fixed positive sites in the
+proof of Theorem~\ref{th:cellstab} applies without change.
 \end{proof}
 
 \subsection{Switches at the sup norm}\label{sec:halfcap}
@@ -17269,6 +18586,51 @@ domain. Relative differences from the rescaled shooting values
 were below $10^{-10}$. These tests concern stationary profiles,
 without certifying the minimum over the first level.
 
+For Theorems~\ref{th:twistedhalf} and \ref{th:apunique},
+\texttt{numerics/twisted.py} solves \eqref{eq:apfour} at
+unit variation for $138$ cases with $q=3,5,7,9$ and
+$1/2\le a\le 15$. A separate integration in physical
+coordinates gives the mass, the two signed pairings, the
+logarithmic derivatives just before the endpoint atom and
+the monodromy on a full turn. The largest error of these
+normalized checks was below $2\cdot10^{-8}$. In $48$ gap
+tests with $\rho\ge1/2$ it changes $\log\alpha$ by
+$\pm2\cdot10^{-5}$ and solves the first three matching
+equations on each side at fixed masses. The gap increased
+on both sides. Its second difference and the corresponding
+centered derivative of the weighted moment formula agreed
+to relative error below $2\cdot10^{-4}$.
+At $a=1/2$ we obtain
+\[
+ \begin{array}{ccrr}
+ q&s_0&\inf\mathcal G&\inf\mathcal R\\ \midrule
+ 3&1/3&33.964151&2.674184\\
+ 3&1/7&35.192688&2.217499\\
+ 3&0&35.108879&1.783712\\
+ 5&1/3&124.977650&5.958085\\
+ 5&1/7&134.565245&3.380547
+ \end{array}
+\]
+The zero-mean ratio is the limiting value from
+Theorem~\ref{th:groundratio}. At four choices of $(a,q)$
+the ratios and the first levels of the ratio cells
+also check \eqref{eq:pairedforward} and \eqref{eq:pairedmass}
+at $e=1$. The relative errors in the two leading coefficients
+are below $0.00025$ and $0.0004$ respectively at $s_0=10^{-7}$.
+These are numerical comparisons.
+
+For $p=2,4/3$, \texttt{numerics/angular.py} continues the
+stationary equations from zero angle to $\phi=\pi/(2q)$.
+It checks \eqref{eq:apangstrong} on $5000$ interior samples
+and the angle, mean, norm and relative normalization on
+$40$ cells at $q=3,5$. On the full domain it uses $4096$
+samples with a basis of sines and cosines of odd multiples
+of $\pi$, taking $36q$ positive frequencies or $60q$ at
+$a=15$. The two ground entries and the $q$th entry agreed
+with the half-interval predictions to relative error below
+$5\cdot10^{-8}$. As with the Neumann profiles this checks
+the equations, leaving the outer minimization separate.
+
 For Theorems~\ref{th:capratio} and \ref{th:pole},
 \texttt{numerics/cap\_branch.py} checks the endpoint calculation
 \eqref{eq:crend} against \eqref{eq:leading} and
@@ -17968,6 +19330,32 @@ values. One may select such a representative directly from
 equalities in \eqref{eq:halfcal} from the individual tests.
 Existence, the multiplier argument, construction of $g$ and
 identification of the reflected spectrum are analytic.
+
+For Theorem~\ref{th:twistedhalf}, \texttt{AngularSlope}
+checks \eqref{eq:apcontact} from the two derivative tests,
+the reciprocal Riccati identities, and the exclusion of a return
+in \eqref{eq:apriccati} for continuous data. The formal
+argument uses lower tests at a maximum to handle a continuous
+monotone graph without assuming its differentiability.
+The graph implication, contact construction and limiting
+endpoint sequence are analytic. At the sup norm the argument
+across a jump is also on paper. The namespace
+\texttt{AngleFree} proves the angular square identities, the
+cut inequality \eqref{eq:apcut} from the matching relation and
+bounds, and the comparison on an affine segment.
+
+For Theorem~\ref{th:apunique}, \texttt{Virial} verifies
+the two integrations by parts in \eqref{eq:apvirial} with
+separate equations on the two arcs and the integrated bounds
+from convexity. The namespace \texttt{TwistedGeometry}
+checks the cut estimates leading to \eqref{eq:apgeom} and the small-angle inequality \eqref{eq:apinter}
+by two factorizations and a cubic bound. The namespace
+\texttt{TwistedGap} checks the three cases excluding $M=N$,
+the lower bound on $Q$ and the final strict derivative
+comparison given the indicated estimates. Construction of
+the half interval, identification on the full domain,
+differentiation of the moving boundary and stability are
+analytic.
 
 For Theorems~\ref{th:halfcap} and \ref{th:capfree}, namespace
 \texttt{Step} checks the flux identity, the comparison given

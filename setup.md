@@ -79,6 +79,8 @@ build/floor
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
+.venv/bin/python numerics/twisted.py
+.venv/bin/python numerics/angular.py
 .venv/bin/python numerics/caps.py
 .venv/bin/python numerics/cap_phase.py
 .venv/bin/python numerics/cap_ratio.py
@@ -128,6 +130,8 @@ from the repository root with the same virtual environment.
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
+| `twisted.py` | 138 antiperiodic measures, direct transfer, curvature at 48 gap minima and approach to four ratio thresholds |
+| `angular.py` | 40 antiperiodic density profiles, corrected derivative inequality and independent Fourier spectra for $p=2,4/3$ |
 | `caps.py` | Rational bounds for the sup-norm switch, optimizing mean and least gap |
 | `cap_phase.py` | Contact exclusion at every fixed nonnegative mean for $a/q\le1$, the global transition and coalescence of stationary steps |
 | `cap_ratio.py` | Exact interval signs and derivatives for the small-background ratio in two coordinate systems |
