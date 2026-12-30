@@ -103,6 +103,8 @@ build/floor
 .venv/bin/python numerics/grid_motion_cert.py
 .venv/bin/python numerics/grid_motion.py
 .venv/bin/python numerics/long_mean.py
+.venv/bin/python numerics/long_profile_cert.py
+.venv/bin/python numerics/long_profile.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -185,6 +187,8 @@ from the repository root with the same virtual environment.
 | `grid_motion_cert.py` | Certify three transition points and coefficients through order 3/2 as the exponent decreases to one |
 | `grid_motion.py` | Test the exponentially small negative mass, solve for ties and check their asymptotic coefficients |
 | `long_mean.py` | Exponentially scaled splitting of two-step trials, three near-one coefficients and three large-exponent schedules |
+| `long_profile_cert.py` | Ball enclosures for the limiting problem, including its maximum and zero at fixed limiting decay rate |
+| `long_profile.py` | Four peak profiles, angular matching and the common prefactor in large finite trials |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -360,6 +364,16 @@ three increasing exponents, the square root, first power and
 square of the logarithm of the half length. They test the
 trial estimates used in the uniform rate proof. They do not
 certify global optima numerically.
+
+For `long_profile_cert.py` the quantities enclosed to width
+1e-14 are limiting lengths and costs, the maximizing parameter,
+the maximum and the zero. The program checks the signs at
+each bracket end and uses strict concavity for the maximum.
+The companion `long_profile.py` integrates the profile from
+the free zero and solves for the first trial level in angle
+coordinates. Its two solver tolerances test the scaled
+logarithm of the leading exponential term for trials through
+L = 16384. The finite calculations are floating point checks.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

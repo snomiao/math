@@ -871,6 +871,38 @@ resolve the exponentially small splitting directly, with independent
 high-precision roots for comparison.
 
 
+### The peak and the prefactor
+
+Keep the notation above and let both $m$ and $p$ tend to infinity.
+If $L=m^{1/3}$ and $\eta=L^2/p$ stays bounded, including zero at
+the cap, set $V=L^{-1/p}$ and $K=\sqrt{1-d/V}$. For either sharp
+bound the **relative** error tends to zero in
+
+$$
+X\sim\frac{4K}{e m}
+   \exp\left(-2KH+L\mathcal C(K,\eta)\right).
+$$
+
+Here $\mathcal C(K,\eta)$ minimizes
+$K b+K^{-1}\int_0^b(f'^2-\eta f^2\log f^2)$
+over lengths $b>0$ and nonnegative modes of squared norm one
+vanishing at $b$. The unique minimizing mode has slope $-K$ at $b$.
+At the cap this gives a cosine and
+$\mathcal C(K,0)=\frac32 K(\pi^2/(2K^2))^{1/3}$.
+On the original half interval in the $t$ variable, the scaled
+mode changes from a line to an exponential where its height
+crosses $1/L$ after normalizing $\int U^2=L$.
+
+If $p=o(m^{2/3})$, use $L=\sqrt p$ in $V$ and $K$ instead.
+The limiting peak is a half Gaussian and
+$\log X=-2KH+(m/p)(1-\log(2/\sqrt\pi))/K+o(m/p)$.
+At $K=1/\sqrt2$ the
+[interval proof](numerics/long_profile_cert.py) locates the
+unique maximum of the finite-interval correction at
+$1.50370416511507<\eta<1.50370416511508$.
+A separate [trial computation](numerics/long_profile.py)
+checks the prefactor using angular matching.
+
 ### Antiperiodic lower levels
 
 Let $q\ge3$ be odd. For the **first and $q$th positive levels**
@@ -1543,6 +1575,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the two-mass construction](numerics/cells.py),
 [changes of optimal mean near exponent one](numerics/grid_motion.py) and [three certified expansions](numerics/grid_motion_cert.py),
 [large-background trials and scaled splittings](numerics/long_mean.py),
+[peak profiles](numerics/long_profile.py) and their [enclosures](numerics/long_profile_cert.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [antiperiodic measures](numerics/twisted.py) and [density profiles](numerics/angular.py),
 [the sup-norm optimum](numerics/caps.py),
@@ -1642,6 +1675,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
 | [GridMotion](Spectral/GridMotion.lean) | Critical cell margin, reduced curvature, sign and derivative of the transition expansion, Gaussian mass limit under quadratic bounds |
 | [LongMean](Spectral/LongMean.lean) | First integral including zeros, equation for the difference of squared modes, Neumann integral bound, and scalar estimates in the uniform error bound |
+| [LongProfile](Spectral/LongProfile.lean) | First integral, cap minimum, integrated square, entropy cost and loss estimate for a moving cut |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
 | [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |

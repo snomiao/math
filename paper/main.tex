@@ -234,6 +234,13 @@ over all exponents. Corollary~\ref{cor:longlog} gives
 the common logarithmic rate for the gap and the excess
 of the ratio over one. Theorem~\ref{th:longerror} quantifies
 the error when the exponent varies with the background.
+Theorems~\ref{th:longprofile} and~\ref{th:longgauss}
+give the next term for both sharp bounds when the rescaled
+mean and exponent grow. The limiting ground mode on the peak
+is either a Gaussian or a solution of a free boundary
+problem on a finite interval. In the finite case
+Theorem~\ref{th:longpref} gives an equivalent with relative
+error tending to zero, including at the cap.
 Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
@@ -17990,6 +17997,863 @@ This proves the estimate, and Taylor expansion at
 $p=\log H$ gives the last formula.
 \end{proof}
 
+\subsection{A growing peak and its free endpoint}\label{sec:longprofile}
+
+We sharpen Theorem~\ref{th:longerror} when both the exponent
+and the rescaled mean grow. Two lengths compete, $\sqrt p$
+and $m^{1/3}$. There is a nontrivial limiting problem when
+their ratio stays away from zero and infinity. Its boundary
+condition at the far end of the peak is determined by the
+exponential loss in transmitting the upper mode.
+
+Keep $H,\Theta,W,m,A,T=1+s$ of \eqref{eq:longscale} and
+$X$ of Theorem~\ref{th:longerror}, and assume
+\begin{equation}\label{eq:longseq}
+ H\to\infty,\quad p\to\infty,\quad m=\mu\Theta\to\infty,
+ \quad 0\le\mu\le\mu_0<1,\qquad
+ d=m/H\to d_0,\qquad k=\sqrt{1-d_0}.
+\end{equation}
+Allow $p=\infty$. Define
+\[
+ L=m^{1/3},\qquad V=L^{-1/p},\qquad K=\sqrt{1-d/V}.
+\]
+We will use $K$ only when $L^2/p$ is bounded. The letter
+$K$ here is a scalar, unrelated to the integral operator
+in \eqref{eq:longidentity}.
+
+\begin{theorem}[The critical length and the cap]\label{th:longprofile}
+Suppose $L^2/p\to\ell\in[0,\infty)$. For both objectives,
+\begin{equation}\label{eq:longprofile}
+ \log X=-2KH+L\,\mathcal C(k,\ell)+o(L),
+ \qquad
+ \mathcal C(k,\ell)=\min_{R,f}
+       \left(kR+\frac{\lambda_\ell(f)}{k}\right),
+\end{equation}
+where $R>0$, $f\in H^1(0,R)$, $f\ge0$, $f(R)=0$,
+$\int_0^R f^2=1$ and
+\[
+       \lambda_\ell(f)=\int_0^R(f'^2-\ell f^2\log f^2).
+\]
+Take zero for $0\log0$. There is exactly one minimizing
+pair $R_*,f_*$. With $\lambda_*=\lambda_\ell(f_*)$ it satisfies
+\begin{equation}\label{eq:longfree}
+  -f_*''-\ell f_*\log f_*^2=\lambda_* f_*,
+ \qquad f_*'(0)=0,\quad f_*(R_*)=0,\quad f_*'(R_*)=-k .
+\end{equation}
+For any relaxed optimizer take its ground mode $U$ in
+the long interval variables, and put
+$f_H(x)=U(Lx)/\norm{U(L\,\cdot)}_{L^2(0,H/L)}$.
+Then
+\begin{align}
+  L^2(A V-1)&\to\lambda_*,
+   & f_H&\to f_*\quad\text{in }H^1(0,H/L),\nonumber\\
+  \int_0^{H/L}\left|\omega(Lx)-K\mathbf1_{(R_*,\,H/L)}(x)\right|^2
+       \dd x &\longrightarrow0 .
+                                              \label{eq:longshape}
+\end{align}
+Extend $f_*$ by zero. If $\ell>0$, also
+\[
+       L|W(L\,\cdot)|^p\longrightarrow f_*^2
+                           \quad\text{in }L^1(0,\infty)
+\]
+with the density extended by zero. At $\ell=0$ the limiting
+mode is the normalized cosine on $[0,R_*]$ with
+\[
+        R_*=\left(\frac{\pi^2}{2k^2}\right)^{1/3},
+        \qquad\mathcal C(k,0)=\tfrac32 kR_* .
+\]
+In particular the correction of order $H^{1/3}$ in the
+logarithm at the cap, at fixed $0<\mu<1$, is strictly positive.
+\end{theorem}
+
+\begin{lemma}[The limiting minimization]\label{lem:longlimit}
+For $k>0,\ \ell\ge0$, set
+\[
+  Q(t)=c(1-t^2)-\ell t^2\log t^2,\qquad
+  I_j(c)=\int_0^1\frac{t^j\dd t}{\sqrt{Q(t)}} .
+\]
+There is one positive root of $c=k^2 I_2(c)$. For this root
+\[
+ R_*=I_0(c),\qquad
+ a_*:=f_*(0)=k/\sqrt c,\qquad
+ \lambda_*=\ell+c-\ell\log a_*^2 .
+\]
+\end{lemma}
+\begin{proof}
+For any competitor $\norm f_\infty^2\le2\norm{f'}_2$
+by integration from the zero. Hence
+$\lambda_\ell(f)\ge\norm{f'}_2^2-\ell\log(2\norm{f'}_2)$.
+A minimizing sequence has bounded lengths and derivative norms,
+and lengths bounded away from zero. Extension by zero on a
+common bounded interval gives existence by weak compactness
+and uniform convergence. The entropy is continuous under this
+convergence.
+
+A nonnegative minimizer also minimizes among real functions
+by taking absolute values. Variation with respect to $f$
+gives the equation and the Neumann condition in
+\eqref{eq:longfree}, since $t^2\log t^2$ is $C^1$ and the
+constant in the equation is determined by testing with $f$.
+The solution is $C^2$. Variation by dilating the interval
+and preserving the squared norm gives
+$2\int f'^2-\ell=k^2 R$. On the other hand
+\[
+      f'^2+(\lambda_\ell(f)-\ell)f^2
+                    +\ell f^2\log f^2=f'(R)^2
+\]
+by differentiation. Integration now yields $f'(R)^2=k^2$.
+Consequently a nonnegative minimizer has no earlier zero
+and $f'(R)=-k$. Substitution of $f=a_* t$ into this identity
+at the Neumann end and then along the solution gives
+$(f'/a_*)^2=Q(t)$ with $c=k^2/a_*^2$. The initial second
+derivative is $-(c+\ell)a_*<0$. Since $Q>0$ on $[0,1)$,
+the mode decreases strictly up to its zero. Integration and
+normalization give the claimed formulas. The integral $I_2$
+is strictly decreasing and continuous on the positive axis
+and tends to zero at infinity. Thus the positive root is
+unique, and the inverse integral determines the entire mode.
+At $\ell=0$ the formula follows also by minimizing
+$kR+\pi^2/(4kR^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:longprofile}]
+\emph{Trials and the upper limit.}
+For any fixed nonnegative nonincreasing admissible $f$ on
+$[0,R]$ put $q_p=p/(p-1)$, with $q_\infty=1$. Take the trial
+on the initial length $LR$ given, at finite $p$, by
+\begin{equation}\label{eq:longdual}
+ W(Lx)=V (1-\mu_1^p)^{1/p}
+           \frac{f(x)^{2(q_p-1)}}{(\int f^{2q_p})^{1/p}}
+              \qquad(0\le x\le R).
+\end{equation}
+Take $W=1$ on the initial length at the cap.
+On the rest use the constant $b$ required by $\int W=m$.
+Here $\mu_0<\mu_1<1$ is fixed. Since $L/\Theta\to0$,
+$bH^{1/p}\le\mu_1$ eventually, and $b>0$ by $m=L^3$.
+This gives norm at most one. Using $f$ extended by zero
+as ground test gives
+\begin{equation}\label{eq:longray}
+ A_b V\le\frac{1+L^{-2}\int f'^2}
+      {(1-\mu_1^p)^{1/p}\norm{f^2}_{q_p}}
+      =1+L^{-2}(\lambda_\ell(f)+o(1)).
+\end{equation}
+The norm factor preceding $\norm{f^2}_{q_p}$ is interpreted
+as one at infinity. For the expansion use
+$\log\norm{f^2}_{q_p}=(q_p-1)\int f^2\log f^2+O((q_p-1)^2)$.
+
+The initial mass is $LR+o(L)$ for $f=f_*$ by dominated
+convergence. This trial will suffice. The corresponding first
+level tends to one by \eqref{eq:longground} and \eqref{eq:longray}.
+Its first mode is nonincreasing. Indeed $1-A_b W$ on the initial
+length changes sign at most once, from negative to positive,
+and it is positive on the rest, so convexity and concavity
+together with the end conditions give the claim. Thus the same
+cutoff estimate as in \eqref{eq:longtrial} gives
+$\log X\le-2\sqrt{1-A_b b}\,(H-LR)+O(1)$. To expand it note
+\[
+ b=d-(1-d)LR/H+o(L/H),\qquad
+ H(A_b-1/V)d=L\,\frac{L^2(A_b V-1)}{V}.
+\]
+Taking the upper bound in \eqref{eq:longray} when evaluating
+the decay exponent gives
+\begin{equation}\label{eq:longup}
+ \limsup\frac{\log X+2KH}{L}\le k R_*+\lambda_*/k .
+\end{equation}
+Indeed the gain from decreasing the constant on the long
+part cancels half of the loss $2kR_*$ from shortening it.
+
+\smallskip\noindent\emph{How much exponential loss can occur?}
+Use an actual optimizer of the chosen objective. The ratio
+at positive mean has an optimizer by Theorem~\ref{th:forward}.
+In both cases $A$ is bounded. Indeed \eqref{eq:longangle}
+and the trials give $Am\le C(1+m)$ since $A\ge\tanh H$
+and $m\to\infty$. Put
+\[
+      D=\int_0^H(\omega-K)^2,\qquad
+      \lambda_H=L^2(A V-1).
+\]
+The budget identity gives exactly
+\begin{equation}\label{eq:longloss}
+        2\int_0^H\omega=2KH-\frac{D+L\lambda_H/V}{K}.
+\end{equation}
+Normalize both modes to one at zero and denote them by
+$U,Y$. For every subinterval of length $t$,
+\begin{equation}\label{eq:longsegment}
+        \int_{\rm subinterval}\omega\ge Kt-\sqrt{tD}.
+\end{equation}
+This is at least $Kt/2$ for $t\ge4D/K^2$.
+Since $0\le Y\le U\le1$ by \eqref{eq:longcontrol},
+\[
+   \int W Y^2\le C(1+D),\qquad
+   \int U^{-2}\le C(1+D)\exp\left(2\int\omega\right).
+\]
+Use the initial subinterval and H\"older for the first
+bound, the terminal subinterval for the second. The ground
+form on $Y$ is $As\int W Y^2$, which is at least
+$1/\int U^{-2}$ by Cauchy--Schwarz. In particular
+\begin{equation}\label{eq:longlow}
+     \log X\ge-2KH+\frac{D+L\lambda_H/V}{K}
+                           -C-2\log(1+D).
+\end{equation}
+It matters that this error uses $D$, since $m$ can grow
+arbitrarily slowly with $H$.
+
+The lower bound on $A$ in \eqref{eq:longground} implies
+$\lambda_H\ge-C$. In fact for $p\le H^2$ we have
+\[
+  \log(A V)\ge p^{-1}\log(\sqrt p/(2L))\ge-C/L^2,
+\]
+and for $p>H^2$ the analogous lower bound is nonnegative
+for large $H$. It follows from \eqref{eq:longup}
+and \eqref{eq:longlow} that $D\le CL$ and
+$|\lambda_H|\le C$.
+
+\smallskip\noindent\emph{Compactness on the peak scale.}
+Set $B_H=H/L$ and normalize $f_H$ as in the statement.
+The ground equation and H\"older give
+\begin{equation}\label{eq:longnorm}
+ 1+L^{-2}E_H\le A V\norm{f_H^2}_{q_p},\qquad
+ E_H=\int_0^{B_H} f_H'^2 .
+\end{equation}
+Here $\norm{f_H^2}_{q_p}\le(B_H^{-1}+2\sqrt{E_H})^{1/p}$
+by the same evaluation bound as in \eqref{eq:longground}.
+Consequently $E_H\le C$. For example, multiply by
+$(1+C/L^2)$ the estimate
+\[
+ (1+2\sqrt{E_H})^{1/p}\le1+2\sqrt{E_H}/p
+\]
+and use $L^2/p=O(1)$. By \eqref{eq:longsegment}, $f_H(x)$
+is bounded by $C e^{-cLx}$ for all $x$ beyond a fixed
+constant up to $B_H$. Hence on a subsequence the functions
+converge locally uniformly, weakly in $H^1$ on bounded
+intervals, and strongly in $L^2$ after extension by zero,
+to a nonnegative nonincreasing function $f$ of norm one.
+The limit vanishes outside a bounded interval. Let $R>0$
+be the end of its support.
+
+For any $z<R$ we have
+$\int_0^{Lz}\omega=\log(f_H(0)/f_H(z))=O_z(1)$.
+Thus $\liminf D/L\ge k^2 z$ by the square expansion.
+Let $z$ increase to $R$. Also, Taylor expansion in $q_p$
+is uniform through the linear term,
+\[
+ \log\norm{f_H^2}_{q_p}
+      =(q_p-1)\left(\int f^2\log f^2+o(1)\right).
+\]
+Indeed for $1\le q\le2$ the integrands $f_H^{2q}$
+times either the first or second power of $\log f_H^2$
+are bounded in absolute value by $C f_H$, integrable
+uniformly by the tail estimate. This proves by
+\eqref{eq:longnorm} that
+\[
+ \liminf\lambda_H\ge\liminf E_H-\ell\int f^2\log f^2
+                         \ge\lambda_\ell(f).
+\]
+Substitution in \eqref{eq:longlow} and comparison with
+\eqref{eq:longup} force equality in every limit and
+$R=R_*, f=f_*$ by Lemma~\ref{lem:longlimit}.
+In particular $\lambda_H\to\lambda_*$, $D/L\to k^2R_*$
+and $E_H\to\int f_*'^2$, proving the strong $H^1$
+statement. On the whole $x$ axis the zero extensions of
+$\omega(Lx)-K$ from $[0,B_H]$ are bounded in $L^2$.
+Any weak limit is $-k$ on $[0,R_*)$ by the logarithmic
+integral above, exhausting the limiting squared norm.
+This proves the last line of \eqref{eq:longshape}.
+
+\smallskip\noindent\emph{The norm density.}
+Suppose $\ell>0$. On the scaled interval put
+$g=L|W(Lx)|^p$, $\rho=f_H^{2q_p}/\int f_H^{2q_p}$.
+Both are probability densities. Equality through order $L^{-2}$
+in \eqref{eq:longnorm} gives
+\[
+ \int g^{1/p}\rho^{1-1/p}
+ \ge\frac{1+L^{-2}E_H}{A V\norm{f_H^2}_{q_p}}
+                  =1-o(1/p).
+\]
+The left side as a function of $1/p$, with the two
+densities fixed, is convex by the pointwise geometric
+interpolation formula. Using the chord from zero to
+$1/2$, with value one at zero, shows
+$\int\sqrt{g\rho}\to1$. Thus $\norm{g-\rho}_1\to0$
+by Cauchy--Schwarz on the two square roots.
+The bounds above give $\rho\to f_*^2$ in $L^1$.
+All subsequential limits are unique, completing the proof.
+\end{proof}
+
+\begin{theorem}[The Gaussian range]\label{th:longgauss}
+In \eqref{eq:longseq} now suppose $p=o(m^{2/3})$.
+Put $L=\sqrt p$, $V=L^{-1/p}$ and
+$K=\sqrt{1-d/V}$. With
+\[
+     f_0(x)=(2/\sqrt\pi)^{1/2}e^{-x^2/2},\qquad
+     \lambda_0=1-\log(2/\sqrt\pi)
+\]
+one has, for both choices of $X$,
+\begin{equation}\label{eq:longgauss}
+   \log X=-2KH+\frac m p\,\frac{\lambda_0}{k}
+                                  +o(m/p).
+\end{equation}
+Every corresponding relaxed optimizer satisfies
+$p(A V-1)\to\lambda_0$. For $f_H$ defined using the
+new $L$, we have $f_H\to f_0$ in $H^1(0,H/L)$ and
+$L|W(L\,\cdot)|^p\to f_0^2$ in $L^1(0,\infty)$ with
+the norm density extended by zero.
+\end{theorem}
+
+The Gaussian and the logarithmic Sobolev constant are classical,
+as is the passage to the logarithmic inequality from power
+interpolation on the line (see \cite[Secs.~2.3 and~3.3]{gnflow}).
+The role of the two spectral objectives here is to force
+saturation on the specified length scale and to determine
+the point at which a finite endpoint must be retained.
+
+\begin{proof}
+We give the steps which change. Use the trials
+\eqref{eq:longdual} with any fixed nonincreasing truncated
+Gaussian, normalized and vanishing at the last point $R$.
+The change from $b$ to $d$ costs $O(L)$ in the logarithm,
+and $L=o(m/p)$. Thus \eqref{eq:longray} with $\ell=1$
+gives
+\[
+     \limsup \frac p m(\log X+2KH)\le\lambda_1(f)/k .
+\]
+Here $\lambda_1(f)$ denotes the functional in
+\eqref{eq:longprofile} at $\ell=1$. Letting $R\to\infty$
+with a cutoff on the last unit gives $\lambda_0/k$ on the
+right by direct integration.
+
+Again $A$ is bounded, and by \eqref{eq:longground},
+$\lambda_H=p(A V-1)$ is bounded below. Use
+\eqref{eq:longloss}--\eqref{eq:longlow} with
+$L\lambda_H$ there replaced by $(m/p)\lambda_H$.
+It follows that $D=O(m/p)$ and $|\lambda_H|\le C$.
+The argument for \eqref{eq:longnorm} still bounds $E_H$.
+For tightness put $g_H=f_H^2$ extended by zero.
+It is nonincreasing, bounded by $C$ and of integral one.
+Writing $\delta=q_p-1$ we have by \eqref{eq:longnorm}
+\[
+    \int g_H(1-g_H^\delta)\le C\delta,\qquad
+    (1-R^{-\delta})\int_R^\infty g_H\le C'\delta
+                         \quad(R>1).
+\]
+Indeed $g_H(x)\le1/x$ and the negative contribution to
+the first integral has absolute value at most $C\delta$.
+Thus $\limsup\int_R^\infty g_H\le C'/\log R$.
+Along a locally uniformly convergent subsequence the limit
+$f$ has norm one, and
+\[
+    \limsup p\log\norm{g_H}_{q_p}
+             \le\int_0^\infty f^2\log f^2 .
+\]
+To see this use $\log t\le t-1$ and $p/q_p=1/\delta$,
+take the limit on $[0,R]$ and discard the nonpositive
+tail before sending $R$ to infinity.
+In particular the entropy is finite, by the lower bound
+on the left. As before $\liminf\lambda_H\ge\lambda_1(f)$.
+
+For completeness, let $a=f(0)$ and complete a square,
+using the nonincreasing representative,
+\[
+ \lambda_1(f)=
+  \int_0^\infty
+   \left(f'+f\sqrt{\log(a^2/f^2)}\right)^2
+       +\frac{\sqrt\pi}2 a^2-\log a^2\ \ge\ \lambda_0 .
+\]
+Here $2\int_0^a t\sqrt{\log(a^2/t^2)}\dd t=a^2\sqrt\pi/2$,
+and the product involving the logarithm is zero at $f=0$.
+Equality requires $a^2=2/\sqrt\pi$ and the first-order
+equation of the square. Once $f<a$, separation gives
+$a\exp(-(x-x_0)^2/2)$, where $x_0$ is the length of any
+initial plateau. The norm forces $x_0=0$. Thus $f=f_0$.
+The upper and lower limits agree, $D=o(m/p)$ and the
+same norm and chord arguments as in Theorem~\ref{th:longprofile}
+give the strong convergence assertions. For the chord argument
+$\rho=g_H^{q_p}/\int g_H^{q_p}\to f_0^2$ in $L^1$ by the
+uniform bound and tightness.
+\end{proof}
+
+\begin{corollary}[Shape of the correction]\label{cor:longcost}
+For $0<k\le1$, $\mathcal C(k,\ell)$ is analytic and strictly
+concave in $\ell\ge0$. It increases up to a single maximum,
+then decreases through zero to $-\infty$. As $\ell\to\infty$,
+\begin{equation}\label{eq:longmatch}
+ \mathcal C(k,\ell)
+ =\frac{\ell}{k}\left(\lambda_0-\tfrac12\log\ell\right)
+          +O\left(\sqrt{\frac{\log\ell}{\ell}}\right),
+ \qquad R_*\sim\sqrt{\frac{3\log\ell}{2\ell}} .
+\end{equation}
+In the range $p=\log H$ and fixed $0<\mu<1$ one has, with
+$d=\mu/e$ and $k=\sqrt{1-d}$,
+\[
+ \frac{-\log X}{2H}
+    =k-\frac{d}{4kp}(\log p+2\lambda_0)+o(1/p).
+\]
+\end{corollary}
+\begin{proof}
+In the integrals of Lemma~\ref{lem:longlimit} factor
+$1-t^2$ out of $Q(t)$. The quotient
+$-t^2\log t^2/(1-t^2)$ is bounded and nonnegative,
+so the integrals are analytic near every $c>0,\ell\ge0$.
+The root equation has derivative in $c$ strictly above one
+when written with both terms on the left. At the minimizing
+pair set $E=\int f_*'^2$ and $S=\int f_*^2\log f_*^2$.
+The test of the same pair gives
+$\partial_\ell\mathcal C=-S/k$ by the two signs of the
+increment. At zero this holds by continuity, or by using the
+minimizers for positive increments in the reverse comparison.
+The entropy varies continuously by the inverse integrals.
+The trial obtained by dilating the minimizing interval
+by $e^t$ gives
+\[
+ \mathcal C(k,\ell+h)\le k R_* e^t+
+             \{E e^{-2t}-(\ell+h)(S-t)\}/k .
+\]
+The first derivative in $t$ at the origin vanishes by
+stationarity. Put $t=-h/(k^2 R_*+4E)$ and expand at zero.
+It follows that
+\[
+         \partial_\ell^2\mathcal C
+               \le -1/\{k(k^2 R_*+4E)\}<0 .
+\]
+For the cosine, $S=1-\log(2R_*)<0$, by integration
+of $\cos^2 x\log(\cos^2 x)$ on a quadrant. For example
+write $\cos^2x=(1+\cos(2x))/2$, integrate the second
+term by parts, and use $\int_0^{\pi/2}\log(\cos x)\dd x
+=-(\pi/2)\log2$ by doubling the angle.
+
+To obtain \eqref{eq:longmatch}, dilate by $\ell^{-1/2}$
+in the variational problem. Completion of the square in
+Theorem~\ref{th:longgauss} gives the stated leading term
+as a lower bound. Use $f_0$ cut off linearly on the last
+unit before $3\sqrt{\log\ell}$, normalized and then dilated,
+for the upper bound. The change in its kinetic energy and
+entropy before dilation is $O(\ell^{-2})$ by Gaussian decay.
+For the length, $\sqrt\ell I_2(c)\to\sqrt\pi/2$
+by dominated convergence, since $c$ is bounded above by
+its value at zero. Indeed the limiting integrand is
+$t/\sqrt{-\log t^2}$. Thus
+$c\sim k^2\sqrt\pi/(2\sqrt\ell)$. Put
+$\alpha=c/\ell$ and $a=\sqrt{\log(1/\alpha)}$.
+Substitution $t=e^{-x^2/2}$ gives
+\[
+ \sqrt\ell R_*=\int_0^\infty
+       \left(1+\alpha\,\frac{e^{x^2}-1}{x^2}\right)^{-1/2}
+                  \dd x\sim a .
+\]
+For fixed $0<\delta<1$ the integrand tends uniformly to
+one up to $(1-\delta)a$ and is at most one up to
+$(1+\delta)a$. The remaining integral is bounded by
+$C\alpha^{-1/2}\int_{(1+\delta)a}^\infty x e^{-x^2/2}\dd x=o(1)$.
+This proves both asymptotics and the maximum and zero
+assertions. The last formula is \eqref{eq:longgauss}
+with $1/V=\exp((\log p)/(2p))$.
+\end{proof}
+
+\begin{proposition}[Certified profile data]\label{prop:longcert}
+Take $\mu=1/2$ and $p$ of order $H^{2/3}$ or larger,
+so $k=1/\sqrt2$. Each displayed number below is a strict
+lower endpoint with width $10^{-14}$.
+\[
+\begin{array}{crr}
+ \ell & R_* & \mathcal C(k,\ell)\\ \midrule
+ 0   &2.14502939711102&2.27514724881254\\
+ 1/4 &1.99485288073432&2.41818701179757\\
+ 1   &1.68436041596370&2.66194726291037\\
+ 4   &1.17600680520279&1.97133805481294
+\end{array}
+\]
+The corresponding lower endpoints for the maximizing $\ell$,
+the maximum and the zero in $\ell$ are respectively
+$1.50370416511507$, $2.70288573903870$ and $6.79199302229866$.
+\end{proposition}
+\begin{proof}
+In \texttt{numerics/long\_profile\_cert.py} the change of
+variable in Corollary~\ref{cor:longcost} writes both integrals as
+\[
+ \int_0^\infty e^{-(j+1)x^2/2}
+   \left(c\,\frac{1-e^{-x^2}}{x^2}+
+                  \ell e^{-x^2}\right)^{-1/2}\dd x .
+\]
+Use ball quadrature up to $12$. For $1/20<c<1$ the
+omitted tail is bounded by $5e^{-72}$ by integrating
+$x e^{-x^2/2}$. On $[0,1]$ use the first $24$ terms
+of the series of the quotient, with error at most $1/25!$.
+The radicand stays above $1/40$, so the additional integral
+error is at most $127/25!$.
+The script checks opposite signs of $I_2(c)/2-c$
+at the ends of each computed enclosure. For the maximum,
+$E=(\ell+R_*/2)/2$ by dilation and
+$\partial_\ell\mathcal C=(\lambda_*-E)/(k\ell)$.
+Check its signs at the two bracket ends and bound the maximum
+above by the left tangent. For the zero use the signs of the
+value itself. Corollary~\ref{cor:longcost} gives uniqueness.
+\end{proof}
+
+\subsubsection*{A relative estimate in the critical and capped range}
+
+The exponential equivalent in \eqref{eq:longprofile} can be
+refined without computing the first correction to the minimizing
+shape. The starting height and terminal slope of a short final
+piece must be compared jointly. Dropping the slope constraint on
+this piece gives an incorrect constant in the lower estimate.
+
+The estimate for the final interval uses the following identity.
+It holds at every length and is independent of the spectral
+problem.
+
+\begin{lemma}[Transfer and its deficit]\label{lem:longtransfer}
+For $K,B>0$ and $h\in L^2(0,B)$, define
+\[
+       J=\int_0^B\exp\left(2\int_0^x h\right)\dd x.
+\]
+Then
+\begin{equation}\label{eq:longtransfer}
+       \log J\le KB+K^{-1}\int_0^B h^2+1-\log(4K).
+\end{equation}
+If $B\to\infty$, $K$ stays in a compact subset of
+$(0,\infty)$ and the deficit goes to zero, then
+\[
+       \int_0^B \big|h(t)-K\tanh(K(B-t))\big|^2\dd t\to0 .
+\]
+The additive constant cannot be decreased uniformly in $B$.
+\end{lemma}
+\begin{proof}
+Use the reversed variable $y=B-x$. Put $g(y)=h(B-y)$,
+$J_0=\int_0^B\exp(-2\int_0^y g)\dd y$ and
+\[
+    \rho(y)=J_0^{-1}\exp\left(-2\int_0^y g\right),
+    \quad Q(y)=\int_y^B\rho,\quad F=K Q(2-Q).
+\]
+Thus $J=e^{2\int g}J_0$ and
+$\log J_0=-2\int g Q-\int\rho\log\rho$ by Fubini.
+The deficit on the right of \eqref{eq:longtransfer} is exactly
+\begin{equation}\label{eq:longentropy}
+   \int_0^B\left\{
+       \frac{(g-K(1-Q))^2}{K}+F-\rho+\rho\log(\rho/F)
+                        \right\}\dd y .
+\end{equation}
+Indeed expand the square and use
+$\int\rho(1+\log F)=\int_0^1(1+\log(Ku(2-u)))\dd u=\log(4K)-1$.
+The logarithm at $B$ is integrable since $\rho$ is positive
+and continuous. The last three terms together are at least
+$(\sqrt\rho-\sqrt F)^2$ by $\log t\le t-1$ at $t=\sqrt{F/\rho}$.
+
+If the deficit tends to zero, $\int\rho=1$ and
+Cauchy--Schwarz give $\norm{\rho-F}_1\to0$. Compare
+$Q$ with $Q_0=1-\tanh(Ky)$. Their difference starts at
+zero and satisfies
+\[
+    (Q-Q_0)'=-K(2-Q-Q_0)(Q-Q_0)+F-\rho.
+\]
+The coefficient $K(2-Q-Q_0)$ is nonnegative and, after
+$y=1$, uniformly positive. Variation of constants therefore
+gives $\norm{Q-Q_0}_\infty+\norm{Q-Q_0}_1\to0$. This proves
+the assertion by the square in \eqref{eq:longentropy}.
+Finally $h(t)=K\tanh(K(B-t))$ gives $J=\sinh(2KB)/(2K)$
+and $\int h^2=K^2B-K\tanh(KB)$, with deficit tending to zero.
+\end{proof}
+
+\begin{theorem}[Common prefactor]\label{th:longpref}
+In \eqref{eq:longseq}, suppose $\eta=L^2/p$ stays bounded with
+$L=m^{1/3}$. Put $V=L^{-1/p}$ and $K=\sqrt{1-d/V}$ as in
+Theorem~\ref{th:longprofile}. Then for either sharp bound,
+\begin{equation}\label{eq:longpref}
+ \boxed{\displaystyle
+ X=\frac{4K}{eL^3}
+       \exp\{-2KH+L\mathcal C(K,\eta)\}(1+o(1)).}
+\end{equation}
+The arguments of $\mathcal C$ are the current parameters.
+At $p=\infty$ and a fixed mean fraction $0<\mu<1$,
+$K=\sqrt{1-\mu}$, $m=\mu H$ and this specializes to
+\[
+ X\sim\frac{4K}{e m}
+       \exp\left\{-2KH+\tfrac32 K
+                   \left(\frac{\pi^2 m}{2K^2}\right)^{1/3}\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We can pass to subsequences with $\eta\to\ell$.
+All the estimates below are uniform on compact parameter
+sets $K>0,\ \eta\ge0$. Use $R_*,f_*,\lambda_*$ with
+parameters $K,\eta$ unless a limit is explicitly taken.
+
+\smallskip\noindent\emph{The last free interval of a trial.}
+Use \eqref{eq:longdual} with $f=f_*$ and $R=R_*$.
+On $0<x<R$ its rescaled density satisfies
+\begin{equation}\label{eq:longpot}
+       \frac{W(Lx)}{V}
+       =1+L^{-2}\eta\log f(x)^2+O_{L^1}(L^{-4}) .
+\end{equation}
+The error notation bounds the integral of the absolute
+remainder. In fact $f(x)\asymp R-x$ uniformly by
+Lemma~\ref{lem:longlimit} and $f'(R)=-K$. The powers of
+$\log f$ have uniformly bounded integrals, so Taylor's
+formula on a half-line bounded above applies, also to the
+normalizing factor since $\int f^2=1$. At the cap the
+formula is exact.
+
+Write $B=H-LR$, $\chi=\sqrt{1-A_b b}$.
+By \eqref{eq:longground} and \eqref{eq:longray},
+$\Lambda=L^2(A_b V-1)$ is bounded. In the variable $x=t/L$
+let $v$ be the actual trial ground mode normalized by $v(0)=f(0)$.
+Then
+\[
+ -v''=(\Lambda+\eta\log f^2+O_{L^1}(L^{-2}))v,\quad
+ v'(0)=0,\quad v'(R)=-L\chi\tanh(\chi B)v(R).
+\]
+The $L^1$ bound gives uniform $C^1$ bounds by the integral
+equation. In particular $v(R)=O(1/L)$. Subtraction of the
+equation for $f$ and integration give
+\begin{equation}\label{eq:longwr}
+  (\Lambda-\lambda_*)\int_0^R vf
+                   =-K v(R)+O(L^{-2}).
+\end{equation}
+The integral is bounded away from zero by the initial values,
+positivity and uniform derivative bounds. Thus
+$\Lambda-\lambda_*=O(1/L)$ and then
+$\norm{v-f}_{C^1}=O(1/L)$ by the integral equation.
+It follows that $v(R)=(1+o(1))/L$ and
+\[
+              \Lambda=\lambda_*-K/L+o(1/L).
+\]
+
+The trial peak mass is $LR+o(1)$ by
+\eqref{eq:longpot} and $1-V=O(L^{-2}\log L)$.
+As $m=L^3\le H$, this gives
+\[
+ H(\chi^2-K^2)=K^2 LR-L\Lambda+o(1).
+\]
+Indeed $H(b-d)=-(1-d)LR+o(1)$ and the difference between
+$1-d$ and $K^2$ is $O(L^{-2}\log L)$. The error from the
+second order in the square root is $O(L^2/H)=o(1)$ after
+multiplication by $H$. Consequently
+\[
+    2(KH-\chi B)=L\mathcal C(K,\eta)-1+o(1).
+\]
+Write $U(t)=v(t/L)$ continued by the Neumann hyperbolic
+cosine. Since $U$ decreases, the initial part of
+$S=\int_0^H U^{-2}$ is $O(L^3)$, giving
+\[
+  S\sim L^2 e^{2\chi B}/(4K).
+\]
+The upper test $U(1-S^{-1}\int_0^t U^{-2})$ of
+\eqref{eq:longpeak} has weighted denominator asymptotic
+to $L$, by the inner convergence and exponential decay
+on the rest. Its ground form is $1/S$. This proves the
+upper comparison in \eqref{eq:longpref}, since $A_b\to1$.
+
+\smallskip\noindent\emph{A sharp estimate for a final segment.}
+
+Use any actual optimizer, with $f_H$ normalized as before
+and $U(t)=f_H(t/L)$. Normalize the upper mode $Y$ with
+$Y(0)=U(0)$. Since $Y\le U$,
+$\int W Y^2\le L V\norm{f_H^2}_{q_p}=L(1+o(1))$.
+Also $A=1+o(1)$. Cut at $t=O(L)$ and apply
+\eqref{eq:longtransfer} to $\omega$ on the rest,
+where $D_0:=\int_t^H\omega^2=H-Am-\int_0^t\omega^2$. Here
+$D_0/(H-t)-K^2\to0$ by $D=O(L)$ and \eqref{eq:longshape}.
+The contribution before the cut to $\int U^{-2}$ is at
+most $t U(t)^{-2}$, negligible in this upper estimate.
+Use the ground identity on $Y$ and set
+\[
+       Z(t)=L U(t),\quad
+       \mathcal L=\log X+2KH+3\log L-\log(4K/e).
+\]
+This gives
+\begin{equation}\label{eq:longcutbound}
+ \mathcal L\ge
+  \frac{L\lambda_H+K^2 t+\int_0^t\omega^2}{K}
+                      +2\log Z(t)+o(1)
+\end{equation}
+where $L\lambda_H/V=L\lambda_H+o(1)$.
+For example, the terms at the cut are $K t$ from the
+interval length and $2\log U(t)$ from its initial height.
+
+\smallskip\noindent\emph{A lower bound before the cut.}
+For $a>0$ put
+\[
+ \gamma(a)=K^2/a^2-\eta\log a^2,\qquad
+ Q_a(v)=K^2-\gamma(a)v^2-\eta v^2\log v^2
+                      \qquad (0\le v\le a).
+\]
+This is nonnegative by the formula for $Q$ in
+Lemma~\ref{lem:longlimit}. If $h$ is nonnegative and
+nonincreasing on $[0,z]$, $h(0)=a$ and $\int h^2=1$, then
+\begin{align}
+ K^2z+\lambda_\eta(h)
+  &=\gamma(a)+2\int_{h(z)}^a \sqrt{Q_a(v)}\dd v
+                +\int_0^z(h'+\sqrt{Q_a(h)})^2 .   \label{eq:longsquare}
+\end{align}
+Here the functional is used also for a nonzero terminal
+value. Moreover
+\[
+     \gamma(a)+2\int_0^a\sqrt{Q_a(v)}\dd v
+                          \ge K\mathcal C(K,\eta).
+\]
+Indeed its derivative is
+$\gamma'(a)(1-a^2 I_2(K^2/a^2))$, with $I_2$ at $\eta$.
+Differentiation at the simple zero is justified by the
+integrable inverse square root, or by scaling $v=a t$.
+The derivative changes from negative to positive exactly
+at $f_*(0)$, where equality follows by \eqref{eq:longfree}.
+
+Take cuts with $1\le Z(t)\le2\log L$ and $t=O(L)$.
+Set $z=t/L$, $n=\int_0^z f_H^2$, $h=f_H/\sqrt n$
+on $[0,z]$ and $\zeta=L h(z)$. Uniformly at these cuts
+$n\to1$ by monotonicity, \eqref{eq:longshape} and
+$Z(t)/L\to0$. Thus $2\log Z(t)=2\log\zeta+o(1)$.
+Integrating the ground equation on the initial interval,
+including the boundary term, gives
+\[
+ 1+\frac1{L^2}\left\{\int_0^z h'^2+
+               \frac{\omega(t)\zeta^2}{L}\right\}
+              \le A V\norm{h^2}_{q_p}.
+\]
+The bounded interval and uniform sup bound give
+$\norm{h^2}_{q_p}
+=1+L^{-2}\eta\int h^2\log h^2+O(L^{-4})$.
+Also $2L\int_0^{h(z)}\sqrt{Q_a(v)}\dd v=2K\zeta+o(1)$
+since $h(z)=O((\log L)/L)$ and $a$ stays in a compact
+subset of $(0,\infty)$. Consequently
+\begin{align}
+ L\lambda_H+K^2 t\ge{}&
+ LK\mathcal C(K,\eta)-2K\zeta+\omega(t)\zeta^2
+     +L\int_0^z(h'+\sqrt{Q_a(h)})^2+o(1).       \label{eq:longshort}
+\end{align}
+
+Cut first at $t_0$ where $Z(t_0)=1$. Such a point
+exists with $t_0=O(L)$ by \eqref{eq:longsegment} and the
+bounds on $f_H$. Inserting \eqref{eq:longshort} in
+\eqref{eq:longcutbound} and using the trial upper estimate
+shows the square integral is $O(1/L)$. On the part where
+$\log L\le Z\le2\log L$ its square root term
+$\sqrt{Q_a(h)}$ is $K+o(1)$ uniformly. This part has
+length at least $c(\log L)/L$ in the $x$ coordinate.
+Indeed the drop of $h$ is at least $(\log L)/L$, whereas
+on length $b$ in this part its variation is at most
+$C(b+\sqrt{b/L})$ by the square bound.
+Thus at some point $t$ in this range,
+$-f_H'(t/L)=K+o(1)$ by averaging.
+Use this new cut and its own normalization $n,\zeta$
+in \eqref{eq:longshort}. It satisfies
+\begin{equation}\label{eq:longslope}
+              \omega(t)\zeta=K+o(1).
+\end{equation}
+
+\smallskip\noindent\emph{Moving the cut.}
+Put $b=\omega(t)$, $\widehat b=b+C/L$ and
+$r=1/\widehat b-1/K$. By \eqref{eq:longslope},
+$r>0$ and $r=O(\log L)$. With $C$ sufficiently large,
+\begin{equation}\label{eq:longmove}
+      0\le\omega(t+y)\le
+      \frac{\widehat b}{1-\widehat b y}\le K
+                            \qquad (0\le y\le r).
+\end{equation}
+Indeed $\omega'=\omega^2-1+AW$ and $AV-1=O(L^{-2})$.
+For finite $p$ we have
+$\int(W-V)_+\le V^{1-p}/p\le L/p=O(1/L)$ by convexity,
+and the excess vanishes at the cap. Thus
+$\omega(t+y)\le\widehat b+\int_0^y\omega(t+u)^2\dd u$.
+The derivative of this last majorant is at most its
+square, which proves \eqref{eq:longmove}.
+
+Apply \eqref{eq:longcutbound} at $t+r$.
+The change in its main terms from the cut at $t$ is
+exactly
+\[
+ \frac1K\int_t^{t+r}(\omega-K)^2
+          \ge \frac1v-v+2\log v,\qquad v=\widehat b/K ,
+\]
+by integrating \eqref{eq:longmove}. Combine this with
+\eqref{eq:longshort} at $t$ and drop the nonnegative
+integrals. Since $(\widehat b-b)\zeta^2=o(1)$,
+\begin{align*}
+ \mathcal L-L\mathcal C(K,\eta)
+ &\ge -2\zeta+v\zeta^2+1/v-v+2\log(v\zeta)+o(1)\\
+ &=v(\zeta-1/v)^2-v+2\log(v\zeta)+o(1).
+\end{align*}
+Here $v\to0$ and $v\zeta\to1$ by \eqref{eq:longslope}.
+This proves the matching lower estimate.
+\end{proof}
+
+\begin{corollary}[The two ends of the long tail]\label{cor:longends}
+Use the assumptions and normalization of
+Theorem~\ref{th:longpref}. For every optimizer there is a
+point $t_*$, unique for large $H$, with $Z(t_*)=1$.
+Along any sequence with $\eta\to\ell$,
+\[
+  \frac{t_*}{L}\to R_*(k,\ell),\qquad
+  Z(t_*+x)\longrightarrow
+   \begin{cases}
+      1-kx & x\le0,\\
+      e^{-kx} & x\ge0
+   \end{cases}
+   \qquad\text{in }C^1_{\rm loc}(\mathbb R).
+\]
+In addition, with the current $K$,
+\begin{align}
+ &\int_0^{t_*}\left|\omega(t)-\frac{K}{1+K(t_*-t)}\right|^2\dd t
+ +\int_{t_*}^H\big|\omega(t)-K\tanh(K(H-t))\big|^2\dd t
+                \longrightarrow0,                         \label{eq:longtwosides}\\
+ & L(\lambda_H-\lambda_*)+K^2(t_*-LR_*)+K=o(1),
+                       \qquad (R_*,\lambda_*)\text{ at }(K,\eta).
+                                                           \label{eq:longcorrelate}
+\end{align}
+On bounded intervals in $x$ the weights $W(t_*+x)$ converge
+weakly in each finite $L^j$, $1<j<\infty$, to $1$ on $x<0$
+and to $d_0$ on $x>0$. The same weak limit $d_0$ holds
+at $H-x$ on bounded positive intervals.
+\end{corollary}
+
+\begin{proof}
+Start with $\tau=t+r$ as in \eqref{eq:longmove}. All the
+nonnegative errors in the last comparison tend to zero,
+because the final lower and upper estimates agree to $o(1)$
+in the logarithm. In particular $\int_0^t\omega^2=o(1)$,
+and, writing $P(u)=K/(1+K(\tau-u))$ before $\tau$,
+\[
+   0\le\int_t^\tau(P-\omega)^2
+     \le\int_t^\tau\big((K-\omega)^2-(K-P)^2\big)=o(1).
+\]
+Also $\int_t^\tau(P-\omega)=o(1)$. Indeed on $P\le K/2$
+the last difference dominates $K(P-\omega)$, and the
+complement has bounded length. Thus
+\[
+      Z(\tau)=Z(t)\exp\left(-\int_t^\tau P+o(1)\right)
+                     = Z(t)\,v(1+o(1))\to1 .
+\]
+The deficit in \eqref{eq:longtransfer} at $\tau$ tends to
+zero as well. In detail, if $M$ denotes the exponential
+of the upper bound in that estimate, then $M$ grows at least
+exponentially in $H-\tau$. The initial contribution,
+after multiplication by $U(\tau)^2$, is at most $\tau=o(M)$.
+A subsequential bound $J/M\le1-\delta$ for some $\delta>0$
+would therefore improve \eqref{eq:longcutbound} by a fixed
+positive amount. Lemma~\ref{lem:longtransfer} proves
+\eqref{eq:longtwosides} with $\tau$ in place of $t_*$,
+since $\int_0^t P^2\le\widehat b\to0$.
+Consequently $\int_0^\tau\omega^2=K+o(1)$, by integrating
+$P^2$ and using $\tau\ge r\to\infty$. Equality up to $o(1)$
+in \eqref{eq:longcutbound} yields \eqref{eq:longcorrelate}
+with $\tau$ and proves $\tau/L\to R_*(k,\ell)$.
+
+On every interval of length at most two the $L^2$ norms of
+$\omega,W$ are now uniformly bounded. For $W$ use H\"older.
+The differential equation first bounds $\int|\omega'|$,
+hence $\sup\omega$ by working on intervals of length one,
+and then bounds $\int|\omega'|^2$ there. Thus on compact
+sets at $\tau$ and at $H$ the slope limits are uniform,
+by equicontinuity. Integrating $Z'=-\omega Z$ gives
+the stated $C^1$ limit at $\tau$. In particular monotonicity
+and strict decrease near the crossing give a unique $t_*$
+with $Z(t_*)=1$ and $t_*-\tau=o(1)$. This shift preserves
+both estimates, since the derivative of the rational profile
+has bounded $L^2$ norm. Finally
+$AW=1-\omega^2+\omega'$ gives the asserted weight limits
+in distributions and thus weakly by the local $L^j$ bounds.
+\end{proof}
+
 \subsection{The lower antiperiodic member}\label{sec:twistedhalf}
 
 Let $q=n\ge3$ be odd, with antiperiodic conditions. The
@@ -33232,6 +34096,19 @@ gap using a divided difference of the matching equation.
 Independent high precision roots check this method on four
 shorter examples. These tests concern the trials only.
 
+For Theorems~\ref{th:longprofile}, \ref{th:longgauss}
+and~\ref{th:longpref}, namespace \texttt{LongProfile} checks
+the first integral on positive arcs, the integrated square identity,
+the cap minimization, the pointwise entropy inequality
+and the integrated loss estimate at the moving cut.
+The compactness, optimal transfer and limiting arguments are
+analytic. The interval proof in Proposition~\ref{prop:longcert}
+concerns the limiting problem. The trial check in
+\texttt{numerics/long\_profile.py} uses the limiting shape at
+$k=1/\sqrt2$ and the leading exponential in the angular matching
+equations. It is a numerical check, with no error certificate
+for a finite optimum.
+
 For Theorems~\ref{th:half} and \ref{th:halfsys}, namespace
 \texttt{Half} checks the cancellation and the projected
 logarithmic slope comparison given the continuous derivative
@@ -33736,6 +34613,12 @@ Distributions with maximum entropy subject to constraints
 on their L-moments or expected order statistics,
 \emph{J. Statist. Plann. Inference} \textbf{137} (2007),
 \href{https://doi.org/10.1016/j.jspi.2006.10.010}{2870--2891}.
+
+\bibitem{gnflow}
+One-dimensional Gagliardo--Nirenberg--Sobolev inequalities.
+Remarks on duality and flows,
+\emph{J. Lond. Math. Soc.} (2) \textbf{90} (2014),
+\href{https://doi.org/10.1112/jlms/jdu040}{525--550}.
 
 \bibitem{kato}
 T. Kato, \emph{Perturbation Theory for Linear Operators}, second edition,
