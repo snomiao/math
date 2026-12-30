@@ -183,7 +183,12 @@ sufficiently close to one.
 The endpoints of the negative intervals have a
 different length scale. Theorem~\ref{th:robinedge}
 uses their profile to determine the term of order
-$(p-1)^{3/2}$.
+$(p-1)^{3/2}$. In Theorem~\ref{th:robinchange}
+the uniqueness for ratios and interior ceilings
+extends through changes of support. Theorems~\ref{th:robinselection}
+and~\ref{th:robinwidth} describe the limiting curvature,
+including the displacement of a transverse change
+and its width.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -13647,6 +13652,1177 @@ the two computations differed by less than $10^{-6}$
 in $I_p$ and $3\cdot10^{-4}$ in $D_p$. The
 finite-exponent numbers are diagnostics and do
 not enter the interval proof.
+
+\subsection{Changes of support at arbitrary Robin ends}
+\label{sec:robinchange}
+
+In this section $X_p$ is $\mathcal T_p$ at $0<\rho<1$
+or $\mathcal A_p$ at $0<\rho\le1$ under
+\eqref{eq:layeropen}. We write $d=(a,b_0,b_1,\rho)$,
+including also $T$ for the second problem. The integer
+$n\ge2$ is arbitrary and fixed. Derivatives in $d$
+at the boundary mean limits from within the parameter
+range. We now remove both strictness assumptions in
+the uniqueness part of Theorem~\ref{th:robinunique}.
+
+\begin{theorem}[Uniqueness through support changes]\label{th:robinchange}
+Locally about every such $d$ the following hold.
+\begin{enumerate}
+\item The measure value $X_1$ is $C^{1,1}$ and is
+given by finitely many analytic functions on regions
+defined by analytic inequalities. At a change of
+support one can obtain it by minimizing a single
+analytic function $V(d,z)$ over $z\ge0$ near zero,
+with $V_z=0$ and $V_{zz}$ positive definite at the
+base point. Each coordinate of $z$ has one of two meanings.
+\begin{itemize}
+\item It measures the new negative mass in a gap
+that is empty with $\min F=-1$.
+\item It gives the exterior length at a boundary
+atom with $L_i=0$.
+\end{itemize}
+\item For all sufficiently small $p-1>0$ there is a
+unique optimizing density. The values converge in
+$C^1$ with locally uniform Lipschitz bounds on the
+gradients in $d$. They are $C^j$ in $(d,p)$ for
+each fixed finite $j$ upon restricting $p-1>0$
+accordingly. Equations \eqref{eq:regmassder} and
+\eqref{eq:regpder} hold for these two problems.
+\item At fixed ceiling the reciprocal satisfies
+\[
+             \partial_\rho^2(1/\mathcal A_p)\le -c
+\]
+for some local constant $c>0$ independent of $p>1$
+close to one. At $p=1$ the same bound holds in
+the sense of distributions. On any compact interval
+of these balances at a common interior ceiling the
+least first level for a unit norm budget has a unique
+minimizing balance for all such $p$, including one.
+It occurs at $M=1$ if possible, and otherwise at an
+endpoint. Here $M$ for $p>1$ is in \eqref{eq:reglaw}.
+\end{enumerate}
+\end{theorem}
+
+The following description makes the second order
+conclusions more precise. Use all derivatives of
+$V$ at the base point $(d,0)$ and put $H_0=V_{zz}$.
+For a subset $I$ of the coordinates of $z$ let
+\[
+ B_I=V_{dd}-V_{dI}(H_0)_{II}^{-1}V_{Id},\qquad
+ B_\varnothing=V_{dd}.
+\]
+Thus $B_I$ is the Hessian obtained by imposing
+$V_I=0$ and fixing the other coordinates to zero,
+ignoring signs.
+
+\begin{theorem}[Curvature at a change of support]\label{th:robinhess}
+Every limit of $D_d^2 X_p$ as $p\downarrow1$ and
+the data tend to $d$ belongs to the convex hull
+of the $B_I$. More precisely it is of the form
+\begin{equation}\label{eq:changehess}
+ V_{dd}-V_{dI}\big((H_0)_{II}+\Lambda\big)^{-1}V_{Id}
+\end{equation}
+for some $I$ and some nonnegative diagonal matrix
+$\Lambda$ on $I$. In particular it lies between
+$B_{\rm all}$ and $B_\varnothing$ as quadratic forms.
+At each event in Theorem~\ref{th:chainchanges} the
+set of limiting $\rho$ curvatures is exactly the
+closed interval between the two one-sided curvatures.
+\end{theorem}
+
+\begin{corollary}[Local gap test]\label{cor:changegap}
+Suppose the measure gap is stationary at an interior
+ceiling, and the second $T$ derivative of
+$(T-1)V(d,z(d))$ with all $V_z=0$ is positive
+there. Then in a small closed interval of ratios
+there is a unique gap minimizer, for the measure
+and for all sufficiently small $p-1>0$, locally
+in the other data. Its ratio and value are locally
+Lipschitz in those data with common bounds and
+converge to the measure ratio and value as $p\downarrow1$.
+\end{corollary}
+
+\subsubsection*{The additional variables}
+Call the indicated empty gaps and boundary atoms
+critical. At a critical midpoint $F'=0$, $F''>0$,
+$H<0$, and the coordinate $\theta$ of
+\eqref{eq:regQ} is regular, with $\theta_x>0$
+after orienting $v$. At a critical end,
+\[
+     J+(a^2-b_i^2)Z=0,\quad Z=y^2-u^2>0,\quad
+     b_i>a,\quad M>0,\quad m_i A H=2b_i M>0 .
+\]
+These assertions follow from \eqref{eq:chainslope},
+\eqref{eq:chainend}, the minimum calculation on a
+free gap and \eqref{eq:layerphi}.
+
+Use the equations of Lemma~\ref{lem:robinrigid}
+with the following changes for prescribed
+$z=((q_j)_j,(t_i)_i)$ near zero.
+\begin{enumerate}
+\item On each critical gap stop the free transfer
+at its stationary point $F'=0$ near the midpoint.
+Write $\varphi_j=F+1$ there. Continue at constant
+$F$ for physical negative mass $q_j$, then continue
+freely to the next peak. The new piece uses
+\[
+      f=\frac{v'^2-u'^2+a^2 F}{-A H},\qquad
+      \frac{\dd x}{\dd s}=\frac1f,\qquad w=-f ,
+\]
+where $s$ is negative mass and the two mode
+equations are used in this coordinate. Here $f>0$
+near the base point by $F''>0$ on the incoming
+free piece. On the inserted piece $F''=0$ by
+construction and $J$ is preserved.
+\item At each critical end retain the mass as
+unknown. Append a free interval of length $t_i$
+after the jump, or equivalently use $e_i(t_i)$ at
+the atom and include $t_i$ in the length. Set
+\[
+           \Gamma_i=J+(a^2-e_i(t_i)^2)Z
+\]
+using the value of $Z$ at the peak.
+\end{enumerate}
+The integral equations count the new pieces,
+with signed lengths or masses for negative arguments.
+These maps are analytic near the base point. With
+$z$ held at zero, Lemma~\ref{lem:robinrigid}
+applies verbatim. In its proof only occupied
+intervals have to have positive length, all existing
+exteriors retain positive length and the remaining
+ends stay fixed. Hence there is a unique analytic
+solution for given $(d,z)$ near the base point.
+Let $V$ denote $T$ or $A$ of that solution as
+appropriate.
+
+Put $K=\int wF=M+\rho-\sum_j q_j\varphi_j$ and
+let $c_0=m_y$ for the ratio and $c_0=K$ for the
+ceiling. Both denominators are strictly positive
+in their respective problems. Then
+\begin{equation}\label{eq:changegrad}
+    c_0 V_z=\big((A\varphi_j)_j,(\Gamma_i)_i\big).
+\end{equation}
+Indeed let
+\[
+     \mathcal B=2a\int_0^1 (y^2-u^2)\dd x\,\dd a
+             +\sum_{i=0}^1 (y(i)^2-u(i)^2)\,\dd b_i .
+\]
+The two differentiated equations give
+\begin{equation}\label{eq:changeone}
+ K\,\dd A+A\,\dd\rho+m_y\,\dd T
+       =\mathcal B+\sum_j A\varphi_j\,\dd q_j
+                         +\sum_i \Gamma_i\,\dd t_i .
+\end{equation}
+To see this first take all the additional coordinates
+positive. The calculation of \eqref{eq:regdiff} is
+exact on every piece. In the transported weight term
+the new negative mass has pairing $1-\varphi_j$
+per unit, giving the displayed correction. Eliminate
+the critical exteriors in the metric variation.
+The shortening of the other pieces contributes
+$J\,\dd t_i$ and the boundary form contributes
+$e_i'(t_i)Z\,\dd t_i$. The ordinary coefficient
+derivatives are those of the full energy since
+free continuation is stationary at fixed inner trace.
+Analyticity extends the identity to signed lengths
+and masses with the same convention for integrals.
+For the ratio $K=0$ by its last equation. For the
+ceiling $T$ is prescribed. This proves
+\eqref{eq:changegrad}.
+
+\begin{lemma}[Rigidity with additional coordinates]\label{lem:changerigid}
+Linearize the augmented equations at the base point,
+holding $d$ fixed. As in Lemma~\ref{lem:robinrigid}
+we may also vary $\rho$ with velocity $\sigma$ at
+a fixed ceiling if $\dot M=0$. If
+\begin{equation}\label{eq:changecone}
+       \sum_j A\dot q_j\dot\varphi_j+
+                    \sum_i\dot t_i\dot\Gamma_i\le0 ,
+\end{equation}
+then every variation, including $\sigma$, is zero.
+\end{lemma}
+
+\begin{proof}
+We give details because the inserted lengths
+may have either sign in a linearization. Move
+the data along the vector with parameter $h$.
+Up to errors $O(h^2)$ in the matching equations,
+replace each added arc by free propagation of
+the same signed length and a negative point mass
+$q_j(h)$ at its start. Indeed both transfers
+have the same first-order term by the mode
+equations. One may place the point instead at
+any section through the base midpoint moving
+smoothly with the data. The error in the first
+integral across it is $O(h^2)$ since $F'=0$
+there at $h=0$. The adjacent free lengths after
+combining are positive. Use $e_i(t_i(h))$ as
+boundary coefficient at the critical ends.
+They remain positive for either sign of $t_i(h)$.
+
+As in Lemma~\ref{lem:robinrigid} correct lengths
+and masses by $O(h^2)$, now keeping the critical
+exterior variables unchanged, the remaining length
+equal to $1-\sum_i t_i(h)$ and counting the
+additional points in the negative mass with
+their signs. Denote the resulting true first
+level and ratio by $A_h,s_h$, respectively.
+Simplicity gives the same $O(h^2)$ agreement
+of levels and mode traces with the construction.
+All functions along this corrected path can be
+chosen analytic. On each new point use
+$F_h=-1+\varphi_j(h)+O(h^2)$, where $\varphi_j(h)$
+is from the construction. The mass $q_j(h)$ is
+itself $O(h)$. Thus the analogue of
+\eqref{eq:regdiff} is
+\[
+ (M_h+\rho_h)\dot A_h+\sigma A_h+m_{y,h}\dot s_h
+   =\sum_j A\varphi_j(h)\dot q_j(h)
+             +\sum_i\Gamma_i(h)\dot t_i(h)+O(h^2).
+\]
+Here the correction to the coefficient of $\dot A_h$
+is $O(h^2)$. The formula follows by the same pullback
+as \eqref{eq:changeone} on the shortened interval.
+
+Write $Q_h$ for the rescaled upper test used in
+\eqref{eq:chainsupport}, and $\E_h$ for the form
+on this interval with the indicated boundary terms.
+Integration gives
+\begin{align*}
+ &(M+\rho_h)A_h-(M+\rho)A
+                     +(s_h-T)\E_h(Q_h)/s_h\\
+ &\hspace{8mm}=\tfrac12 h^2
+    \left(\sum_j A\dot q_j\dot\varphi_j+
+                       \sum_i\dot t_i\dot\Gamma_i\right)
+                                         +O(|h|^3).
+\end{align*}
+Indeed $\E_h(Q_h)/s_h=m_y+O(|h|)$.
+For the ratio $M_h+\rho_h=O(h^2)$ and
+$\dot s_h=O(h)$. For a ceiling $\dot s_h=O(h)$
+and $(M_h-M)\dot A_h=O(h^2)$ by the alternative
+on $\sigma$.
+
+The left side still dominates the nonnegative
+errors of \eqref{eq:regdefect} up to $O(|h|^3)$.
+First, on critical ends the exterior term is
+exactly $Jt_i(h)+Ze_i(t_i(h))$ with $Z$ from the
+reference traces. It has a strict quadratic minimum
+at zero on a two-sided interval. Second, the
+upper test remains strictly monotone between peaks,
+piecewise, by the strict velocity bounds and the
+small jumps. At a new point its value differs by
+$O(|h|)$ from that at the original midpoint.
+The function $1+Tq^2-g(q)^2$ has a quadratic
+zero at the latter value. The error in counting
+a signed negative mass there is thus $O(|h|^3)$
+even for the wrong sign.
+
+Under \eqref{eq:changecone} we now have the
+$O(|h|^3)$ bounds on the squares, the exterior
+costs and the ground Rayleigh error in the proof
+of Lemma~\ref{lem:robinrigid}. In particular
+$t_i(h)=O(|h|^{3/2})$ so the boundary coefficients
+also have errors of this order. The same test
+by the reciprocal ground mode shows zero first
+variation of the measure. Each additional mass
+is isolated from all other supports and has zero
+variation. The rest of that proof gives $\sigma=0$
+and vanishing of the full vector.
+\end{proof}
+
+By \eqref{eq:changegrad} this proves $H_0>0$.
+The nearby measure optimizers are represented
+by the augmented equations. Indeed the existing
+intervals persist by convergence of the two sign
+parts, and any new one must shrink to a critical
+midpoint. On it $F=-1$ so that its incoming
+stationary point and its density give exactly
+the added piece. Similarly the only new free
+exteriors can be at critical ends. The conditions
+are precisely
+\[
+      z\ge0,\qquad V_z\ge0,\qquad z\cdot V_z=0 .
+\]
+Necessity follows from the range and
+\eqref{eq:chainend}. Strict convexity near zero
+gives sufficiency since an optimizer exists.
+Strong monotonicity of $V_z$ in $z$ makes the
+minimizer locally Lipschitz in $d$, by testing
+the two variational inequalities against one
+another. Comparison with the old and new
+minimizers gives $D X_1=V_d$ there. This is
+locally Lipschitz. Solving $V_I=0$ with the other
+coordinates zero for each subset $I$ gives the
+finite list of analytic functions by invertibility
+of the principal submatrices. The inequalities
+above select their regions of validity.
+
+\subsubsection*{Normalized differences for the densities}
+
+Use \eqref{eq:regdata} and the passages of
+Section~\ref{sec:regularrobin} at every interval
+of positive limiting negative mass and at all
+ordinary peaks. The following modifications give
+a square system at the optimizers for fixed
+$\epsilon=p-1>0$ small.
+\begin{itemize}
+\item In a critical gap take a short fixed
+$\theta$ interval about its limiting minimum,
+using the orientation of transfer. Use the actual
+initial value problem through this section.
+\item At a critical end use as last variable the
+height $h_b=\epsilon w$ at the physical endpoint,
+on the descending part of the passage towards the
+end. Record also $\zeta_b=(h_b/\epsilon)^\epsilon$,
+which is a function of this variable.
+\end{itemize}
+No matching conditions are added. On the critical
+sections $F<\gamma$, $H<0$ and $\theta_x>0$ by
+the limiting properties, convergence of the
+modes in $C^1$ there and the bound on the
+negative densities. At a critical end $h_b\to0$
+by \eqref{eq:layerhp}, and $\zeta_b\to1$ by
+\eqref{eq:reglaw}. The limiting passage reaches
+zero with strictly negative derivative in the
+outgoing coordinate. In particular the descending
+part from a sufficiently small fixed height
+$h_0>0$ to $h_b>0$ is well defined and stays in
+the positive region, whether or not the boundary
+density is less than the cut $\delta$.
+
+Consider sequences of optimizing roots tending to
+the given measure data, with $\epsilon\downarrow0$.
+Use either of the following operations, denoted by
+$\delta_0$.
+\begin{enumerate}
+\item Take differences of two such solutions at
+the same $\epsilon$, divided by a positive number.
+\item Take a vector solving the differentiated
+equations at one such root with $\epsilon$ fixed,
+also allowing a variation of $d$.
+\end{enumerate}
+Normalize by taking the largest absolute variation
+to be one. Include in this maximum the data $d$, the modified list \eqref{eq:regdata},
+the two traces of $(R_0,\dot R_0)$ at each critical
+section, and each $\zeta_b$. Here and in the next
+paragraph $\dot R_0$ denotes an angular derivative.
+Pass to a subsequence so all these variations
+converge. Denote limiting variations by $\delta_*$.
+All regular transfers converge with their first
+derivatives on common neighborhoods, so these
+variations pass to the ordinary linearized measure
+equations there. We prove what replaces this
+argument on the two types of critical pieces.
+
+\subsubsection*{An empty gap touching the lower bound}
+Write $r=R_0$ and use $\theta_*$ for the angle at the
+isolated minimum in this paragraph. On a sufficiently
+short fixed interval about it the numerator and
+denominator in \eqref{eq:regQ} are strictly positive
+and bounded away from zero. Indeed at the minimum
+$r=1$, $\dot r=0$ and $D>0$. The same bounds
+hold along straight segments between the data
+and states being compared. In particular
+\[
+ f=\left(1+\frac{r^2-1}{\beta}\right)^{1/\epsilon}
+\]
+stays bounded even on the segments. The bound
+$f\le C$ is equivalent here to
+$r^2\le 1+\beta(C^\epsilon-1)$, a convex constraint.
+The base of the power is bounded away from zero.
+Off any neighborhood of $\theta_*$ the powers
+and their first derivatives tend uniformly to zero.
+
+The only potentially unbounded coefficient is
+\[
+ f_r=\frac{2r}{\epsilon\beta}f^{1-\epsilon}\ge0 .
+\]
+Indeed $f_\beta=-(r^2-1)f_r/(2r\beta)$ is bounded
+by the logarithmic estimate for $f^{1-\epsilon}
+|\log f|$. The derivatives of $\epsilon f^{1+\epsilon}$
+are bounded as well. The coefficient multiplying
+$f$ directly on the right of \eqref{eq:regrad}
+is bounded below by a positive constant by $D>0$
+and $\dot r=0$ at the base minimum. Thus
+$Z_0=\delta_0 r$ satisfies on this short interval
+\begin{equation}\label{eq:changestiff}
+  Z_0''=b Z_0'+(c+k)Z_0+g_0,\qquad
+  |b|+|c|+|g_0|\le C,\qquad
+  k\ge c_*\,\overline{f_r}\ge0 ,
+\end{equation}
+where derivatives are angular, $c_*>0$ and the bar
+means the segment average, or evaluation for a
+derivative. Terms from the denominator $Q$ containing
+derivatives of $\epsilon f^{1+\epsilon}$ are
+included in the bounded coefficients.
+
+Equation \eqref{eq:changestiff} gives
+\begin{equation}\label{eq:changebv}
+  \norm{Z_0}_\infty+\norm{Z_0'}_\infty+
+      \int\big(|Z_0''|+\overline{f_r}|Z_0|\big)
+                                   \dd\theta\le C_1 .
+\end{equation}
+Here is a proof with no upper bound assumed on $k$.
+Divide by $P=1-K_1(\theta-\theta_*)^2$ for $K_1$
+large and the interval sufficiently short. Then
+$P\ge1/2$ and $P''-bP'-(c+k)P\le-1$.
+The test at a positive maximum or negative minimum
+of $Z_0/P$ bounds $Z_0$ by the forcing and endpoint
+values. For $\mu=\exp(-\int b)$ we have
+\[
+            (\mu |Z_0|')'\ge\mu k |Z_0|-C_2
+\]
+in distributions. This follows by convex smoothing
+with $\sqrt{Z_0^2+\delta^2}$ and then letting
+$\delta\downarrow0$ at fixed $\epsilon$.
+Integrate using the two bounded endpoint derivatives
+to bound $\int k|Z_0|$. The equation for
+$(\mu Z_0')'$ then gives the remaining bounds.
+
+Take a subsequence with uniform convergence of $Z_0$. The measures
+$\delta_0(f/\sqrt Q)\dd\theta$ have bounded total
+variation and converge weakly to
+$\delta_*q_j$ times a unit point mass at $\theta_*$.
+Indeed $\delta_0 Q$ is bounded by
+\eqref{eq:changebv} and the bounded derivatives
+in \eqref{eq:regQ}. The terms with $f\,\delta_0
+(1/\sqrt Q)$ and $f_\beta$ tend to zero in $L^1$
+by bounded convergence. The remaining term is
+$Z_0$ times a nonnegative coefficient, vanishing
+uniformly off neighborhoods of $\theta_*$.
+Since $F=-r^2$ and its spatial derivative is
+zero at the midpoint, this proves
+\begin{equation}\label{eq:changecontact}
+           \delta_*q_j\,\delta_*\varphi_j\le0,\qquad
+     \delta_*\varphi_j=-2\lim Z_0(\theta_*) .
+\end{equation}
+
+For clarity, the resulting variation of the transfer
+is exactly the one used in the augmented equations.
+In angle coordinates the mode state $(y,y_x)$ for
+either level $\lambda$ has derivatives
+\[
+        \frac{\dd y}{\dd\theta}=y_x/\sqrt Q,\qquad
+        \frac{\dd y_x}{\dd\theta}
+                    =(a^2+\lambda f)y/\sqrt Q .
+\]
+The variations of the state are bounded by
+\eqref{eq:changebv} and \eqref{eq:regQ}. Away from
+the point they satisfy in the limit the free
+variational equations. Across the point the values
+are continuous and the derivatives in space gain
+$\lambda y\,\delta_*q_j$ by integration. There
+is no length jump since $\delta_0(1/\sqrt Q)$
+is bounded. This is the added point of
+Lemma~\ref{lem:changerigid}. The same argument
+applies to moments with smooth mode factors.
+For the norm, $f^{1+\epsilon}=f(1+(r^2-1)/\beta)$,
+so the limiting variation has the same point
+coefficient as for $f$. In particular all these
+limits are those of the linearized augmented
+system, also when a nodal zero coincides with
+the midpoint.
+
+\subsubsection*{A peak at the threshold for a free exterior}
+Use the positive passage up to the descending
+height $h_0$. In the remaining part use $h$ as
+independent variable, with $\zeta=(h/\epsilon)^\epsilon$.
+In the outward coordinate the two differentials
+in \eqref{eq:regmass} are exactly
+\[
+            \dd s=\frac{\beta\zeta}{F_x}\dd h,\qquad
+            \dd x=\frac{\beta}{F_x}\dd\zeta .
+\]
+Here $F_x$ at the limiting end is $-2b_i M<0$.
+The transfer at fixed terminal height converges
+with first derivatives in the other arguments
+to the full jump. Indeed $\zeta\to1$ uniformly on
+this range and
+$\int_{h_b}^{h_0}\epsilon\dd h/h=o(1)$ by
+$\zeta_b\to1$. Thus the integral argument following
+\eqref{eq:regparabola} applies through this range
+also, using that the missing terminal mass tends to
+zero. For differences use the larger of the two
+terminal heights as common cut.
+
+On the final varying piece $F_x\to-2b_i M$
+uniformly. Thus variation of its terminal height
+adds to the full jump variation the two terms
+\begin{equation}\label{eq:changeterm}
+       \delta_*m_{\rm extra}
+              =-\frac{\beta}{2b_i M}\delta_*h_b,\qquad
+       \delta_*t_i=-\frac{\beta}{2b_i M}\delta_*\zeta_b .
+\end{equation}
+The first is extra physical mass at the peak and
+the second a free length after the jump. This
+follows by integration of the displayed differentials
+in the state equations. The errors in freezing the
+coefficients are $o(1)$ times the sum of the absolute
+increments of $h_b$ and $\zeta_b$, by monotonicity.
+It holds for the derivative by evaluation at the
+endpoint. In the mass and norm integrals the factors
+against $\dd s$ tend to one. The linearized end
+equations thus have exactly the form for an end
+mass and an independent exterior length, the end
+mass varying by the derivative of the full jump
+mass plus $\delta_*m_{\rm extra}$.
+
+At the physical end \eqref{eq:regenergy} gives
+\[
+        J+(a^2-b_i^2)Z_{\rm end}
+                         =A\beta h_b\zeta_b/p .
+\]
+On the left, variation of $Z_{\rm end}$ includes
+$-2b_i Z\,\delta_*t_i$ from the free length. This
+is precisely the correction in varying $e_i(t_i)$
+in $\Gamma_i$. Consequently
+\begin{equation}\label{eq:changebound}
+     \delta_*\Gamma_i=A\beta\,\delta_*h_b,\qquad
+     \delta_*t_i\,\delta_*\Gamma_i\le0 ,
+\end{equation}
+since $h_b$ and $\zeta_b$ are increasing functions
+of one another.
+
+\subsubsection*{Passage to the limit in derivatives}
+If the limiting data variation is zero, then
+\eqref{eq:changecontact} and \eqref{eq:changebound}
+give \eqref{eq:changecone}. By
+Lemma~\ref{lem:changerigid} the measure variation
+vanishes. This forces all the normalized entries
+to have limit zero. Indeed the critical section
+traces are now the free traces with zero
+variation, and both end variations vanish by
+\eqref{eq:changeterm} and \eqref{eq:changebound}.
+This contradicts the normalization.
+
+It follows first from the difference argument that
+any two optimizing roots have distance bounded by
+a common constant times their data distance at
+the same exponent, locally for small $\epsilon>0$.
+Otherwise sequences tending to the base point and
+$\epsilon=0$ would give the excluded normalization.
+All optimizers are covered by the passages, by
+Theorem~\ref{th:robinlayer} and the cut arguments
+above. The root determines the entire density.
+This proves uniqueness. The derivative argument
+excludes a kernel in the square system at any such
+optimizer. It gives a uniform bound on the first
+derivatives in $d$ of the listed entries. At fixed
+positive $\epsilon$ the initial value transfer
+through a critical section is smooth to any specified
+finite order once $\epsilon$ is sufficiently small,
+even if its derivative is large. The same holds for
+the terminal-height map since $h_b>0$.
+
+The implicit function theorem therefore gives the
+asserted regularity. To justify following the
+optimizing root also when varying $p$ about a
+fixed small positive $\epsilon$, use the local
+implicit solution as a competitor. Its modes retain
+their indices and its constraints hold. The
+optimizers for approaching data have convergent
+subsequences of mode states in $C^1$ by
+\eqref{eq:reglaw}, the bounded multipliers and the
+positive lower bound on $\epsilon$ in this step.
+The limit is optimal by the competitor, and all
+its maximizing and matching data give an optimizing
+root in the same neighborhoods. Here the bounds
+and transversality used for the passages may be
+taken on smaller closed neighborhoods, with
+$\epsilon$ sufficiently small. Uniqueness gives
+the required continuity, hence agreement with the
+local solution.
+
+The variations of the weighted squares and the
+energy coefficients in $\mathcal B$ are bounded
+and pass to the corresponding variations in the
+augmented equations. For the weighted squares
+this follows from the moment estimates already
+proved. For unweighted integrals of mode products
+insert the product in the length integral on
+each passage. The same estimates apply, including
+the free length term in \eqref{eq:changeterm}.
+For positive $\epsilon$ we have, at fixed exponent,
+\begin{equation}\label{eq:changedensity}
+ K\,\dd A+A(\beta R^\epsilon-\gamma)\,\dd\rho
+                       +m_y\,\dd T=\mathcal B ,
+      \qquad K=\gamma(1-\rho)+\beta R^p,\quad R=1+\rho .
+\end{equation}
+Indeed differentiate the mode equations at fixed
+spatial coordinate as in Corollary~\ref{cor:regslopes}.
+This also proves \eqref{eq:regmassder} and
+\eqref{eq:regpder}. Solving \eqref{eq:changedensity}
+for $\dd T$ or $\dd A$ gives convergence of the
+gradients to $V_d$ at the base point by
+\eqref{eq:changeone}. They have bounded derivatives
+in $d$ by the variation bounds. This proves the
+locally uniform assertions by applying the argument
+about each limit point.
+
+At a fixed ceiling $\partial_\rho M$ is bounded
+away from zero in absolute value. Otherwise use
+the bounded variations along $\partial_\rho$,
+passing to a limit as above with $\sigma=1$
+and $\delta_* M=0$ in Lemma~\ref{lem:changerigid}.
+This is impossible. The derivative is positive
+for small $\epsilon$ by continuity on a connected
+neighborhood and convergence of $M$ at two distinct
+mass balances there to the strictly ordered
+measure values. This works up to $\rho=1$ using
+two smaller balances. Differentiating
+\[
+       \partial_\rho(1/A)=
+                 (\beta R^\epsilon-\gamma)/(A K)
+\]
+gives $-\partial_\rho M/(A K^2)+o(1)$, since
+$\beta R^\epsilon-\gamma=1+O(\epsilon)$ with
+$\rho$ derivative $O(\epsilon)$ and
+$K=M+\rho+O(\epsilon)$ with the same error order
+in that derivative. This proves the uniform
+negative bound. The measure bound follows by
+passage to the limit against smooth tests.
+For unit norm the level is $R A$, whose derivative
+in $\rho$ is
+\[
+       \frac{A}{K}\big(K-R(\beta R^\epsilon-\gamma)\big)
+                           =\frac{A(M-1)}{K}.
+\]
+Apply strict increase of $M$, using a finite
+cover of the prescribed compact interval.
+This completes Theorem~\ref{th:robinchange}.
+
+\begin{proof}[Proof of Theorem~\ref{th:robinhess}]
+Extract simultaneous limits of the first variations
+in a basis of data directions. The limits are
+linear in the direction $\xi$. Let $L\xi=\delta_*z$
+be the additional coordinates so obtained.
+In particular the weak measure limits at the
+critical midpoints can be taken simultaneously.
+The limiting variations of the original coordinates
+are given by the derivatives of the analytic
+solution at $(\xi,L\xi)$ by the augmented equations.
+The limit of $D_d^2 X_p$ is therefore
+\begin{equation}\label{eq:changeresponse}
+                   V_{dd}+V_{dz} L .
+\end{equation}
+Indeed the differential giving $V_d$ for fixed $z$
+is \eqref{eq:changeone} with $\dd z=0$. Its
+coefficient $K=M+\rho-\sum q_j\varphi_j$ has
+the same linearization at the base point as the
+limiting $K$ in \eqref{eq:changedensity}. All the
+other coefficients and their variations agree
+by the preceding passage to the limit.
+
+By \eqref{eq:changecontact}, \eqref{eq:changebound}
+and \eqref{eq:changegrad}, for each component $i$,
+\[
+             (L\xi)_i\big((V_{zd}+H_0 L)\xi\big)_i
+                           \le0\quad\text{for all }\xi .
+\]
+If the first linear form is nonzero, the second
+must vanish on its kernel, by adding arbitrary
+multiples of a kernel vector. Thus on just the
+nonzero rows $I$ the second forms are nonpositive
+multiples of the first, giving
+\eqref{eq:changehess}.
+
+To see the convex hull assertion, for $S\subset I$
+use the weights
+\[
+  \frac{\det (H_0)_{SS}\prod_{j\in I\setminus S}\Lambda_{jj}}
+       {\det((H_0)_{II}+\Lambda)}
+\]
+with empty determinant one. They sum to one by
+multilinearity. Differentiating that determinant
+expansion in the entries of $(H_0)_{II}$ and dividing
+by the denominator gives the inverse as the same
+weighted average of the inverses on $S$ extended
+by zero. This proves the assertion. Minimizing
+the positive quadratic part in all or none of
+the $z$ directions gives the two form bounds.
+
+At each listed event there is one critical gap.
+The two choices of $I$ give exactly the analytic
+branches on the two sides. By $C^2$ convergence
+at nearby strict data and a diagonal choice,
+both endpoints arise as limits, and continuity
+of the curvature at each sufficiently small
+positive $\epsilon$ gives all intermediate values.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:changegap}]
+The lower bound in Theorem~\ref{th:robinhess}
+and $C^1$ convergence give a uniform strictly
+positive second derivative in $T$ of
+$(T-1)\mathcal A_p$ near the point, also in
+distributions at the limit. Thus the first
+derivative changes sign once on a small closed
+interval, persistently under small changes of
+the other data. Strong increase and the common
+Lipschitz bound on that first derivative give
+the Lipschitz assertion for the zero, and hence
+for the value. Use Theorem~\ref{th:robinlayer} for
+activity and Theorem~\ref{th:robinchange} for
+uniqueness at the selected ceiling.
+\end{proof}
+
+\subsubsection*{Which curvature is selected?}
+There is an observable for every critical piece
+that determines its contribution to the limiting
+matrix. At the base point put
+\[
+ \Phi_j=\varphi_j\ \text{or}\ \Gamma_j,\qquad
+ D_j^0=\partial_{z_j}\Phi_j>0 .
+\]
+The superscript distinguishes this derivative
+from the function $D$ of the angle. Keep these
+constants and other unmarked coefficients fixed
+at the base point. For the nearby density define
+\begin{equation}\label{eq:changeobs}
+ r_{p,j}=\begin{cases}
+  \displaystyle\frac{D_j^0 C_j}{\beta\sqrt\epsilon}
+       \max_{\text{section }j}(-w_p),\qquad
+  C_j=\sqrt{\pi\beta/U_j}
+                    &\text{critical gap},\\[6pt]
+  \displaystyle\frac{D_j^0}{2 A b_j M\,w_p(j)}
+                    &\text{critical end }j ,
+ \end{cases}
+\end{equation}
+where $U_j=v'^2-u'^2+a^2F$ at the critical midpoint.
+It is positive there. For the second line the
+boundary trace is taken from the continuous
+representative.
+
+\begin{theorem}[Selection by local density]\label{th:robinselection}
+Along any sequence approaching the base data and
+$p\downarrow1$ on which $r_{p,j}\to r_j\in[0,\infty]$
+for all critical pieces, $D_d^2 X_p$ converges to
+\eqref{eq:changehess} with
+\begin{equation}\label{eq:changelambda}
+       I=\{j:r_j>0\},\qquad
+       \Lambda_{jj}=(H_0)_{jj}/r_j\quad(j\in I).
+\end{equation}
+Here $1/\infty=0$. This includes simultaneous
+changes.
+\end{theorem}
+
+\begin{proof}
+Consider first a critical gap and let $h$ be
+the maximum of $f=-w_p$ on the section. A maximizing
+point $x_0$ tends to the critical midpoint. If
+$h=O(\sqrt\epsilon)$ then $F_p''$ converges
+uniformly to the free second derivative there,
+on a sufficiently small fixed section, by
+\eqref{eq:layerode}. There is a unique maximum.
+With the normalization \eqref{eq:reglaw},
+\[
+    \frac{f(x_0+\sqrt\epsilon s)}{h}
+          \longrightarrow \exp(-U_j s^2/\beta) .
+\]
+Indeed $F_p(x)-F_p(x_0)$ on this scale is
+$\epsilon U_j s^2+o(\epsilon)$ on bounded sets
+and $h^\epsilon\to1$. A uniform Gaussian upper
+bound follows from the strict curvature. Hence
+$\int f\dd x=(C_j+o(1))h\sqrt\epsilon$ on the
+section. In the derivative argument of
+\eqref{eq:changebv} the coefficient $f_r/\sqrt Q$
+uses the radial derivative in the notation of
+\eqref{eq:changestiff}. Its integral in angle
+tends to $2\lim C_j h/(\beta\sqrt\epsilon)$ by
+the same Gaussian bound, using $f^{1-\epsilon}$.
+Consequently
+\[
+          \delta_*q_j=-\frac{r_j}{D_j^0}
+                                    \delta_*\varphi_j .
+\]
+If $h/\sqrt\epsilon\to\infty$, the integral of that
+coefficient tends to infinity. Indeed on a physical
+interval of length $\sqrt\epsilon$ about a maximum
+one has $f\ge c h$ by boundedness of $F_p''$.
+Then \eqref{eq:changebv} and uniform convergence
+of $Z_0$ force $\delta_*\varphi_j=0$.
+
+At a critical end use
+$\dd h_b=(w_p(j)/\zeta_b)\,\dd\zeta_b$ at fixed
+exponent. Equations \eqref{eq:changeterm} and
+\eqref{eq:changebound} give
+$\delta_*t_j=-(r_j/D_j^0)\delta_*\Gamma_j$
+for finite $r_j$ and $\delta_*\Gamma_j=0$ for
+$r_j=\infty$. Thus \eqref{eq:changegrad} gives
+exactly the linear system of \eqref{eq:changelambda}
+for the response, including any rows that happen
+to vanish. Its solution is unique since $H_0>0$.
+This proves convergence by \eqref{eq:changeresponse}.
+\end{proof}
+
+\subsubsection*{A transverse change and its width}
+
+Suppose just one piece is critical. Let $d(s)$
+be a $C^2$ path through the base point at $s=0$.
+Use $\Phi,D^0$ for the quantities above, with
+\[
+       \ell=-\left.\frac{\dd}{\dd s}\Phi(d(s),0)
+                  \right|_{s=0}>0 .
+\]
+Then $z=0$ before the crossing and
+$z=(\ell/D^0)s+O(s^2)$ after it.
+This follows immediately from \eqref{eq:changegrad}.
+Write $K_-,K_+$ for the two one-sided second
+derivatives of $X_1(d(s))$. Thus
+\[
+            K_--K_+=(H_0)_{11}(\ell/D^0)^2>0 .
+\]
+Set $L=\log(1/\epsilon)$. Define the scale $\omega$,
+the shape $P_0$ and the constant $\chi$ in
+the following table, with $b$ the coefficient of
+the critical end when present.
+\[
+\begin{array}{cccc}
+\toprule
+ & \omega & P_0(r) & \chi \\
+\midrule
+\text{gap} & \beta/\ell & \log r+r-1 &
+          -\beta/(2\ell)\\[2pt]
+\text{end} & D^0\beta/(2bM\ell)& \log r+1-1/r &
+           D^0\beta/(2bM\ell)\\
+\bottomrule
+\end{array}
+\]
+
+\begin{theorem}[Transition law]\label{th:robinwidth}
+Near $s=0$ there is a unique $s_p$ at which
+$r_p$ in \eqref{eq:changeobs} equals one, for
+$p-1>0$ sufficiently small. Then
+\begin{equation}\label{eq:changecenter}
+    s_p=\left(\chi-\frac{1-\rho}{2\ell}
+                   \partial_\rho\Phi(d,0)\right)
+                    \epsilon L+O(\epsilon).
+\end{equation}
+On the scale $s=s_p+\epsilon\omega x$, locally
+uniformly for real $x$,
+\begin{equation}\label{eq:changesmooth}
+  r_p(s)\to r=P_0^{-1}(x),\qquad
+  \frac{\dd^2}{\dd s^2}X_p(d(s))
+        \longrightarrow \frac{K_-+rK_+}{1+r}.
+\end{equation}
+The first convergence also holds with one
+derivative in $x$.
+\end{theorem}
+
+\begin{proof}
+For a fixed small $s<0$ the observable tends
+to zero, by exponential decay in an empty gap
+or by positive limiting $\epsilon w_p$ at the
+end. For a fixed small $s>0$ it tends to infinity,
+by positive limiting negative density inside
+the new contact or exponential decay on the
+free exterior. For the latter, the limiting
+exterior height $F$ is strictly between the two
+extreme values at the end. Continuity gives a
+crossing, and any points with $r_p$ bounded
+above and bounded away from zero must tend to
+the event, by the same argument along converging
+data. We work on just such sequences with limiting
+observable $r$.
+
+The response in Theorem~\ref{th:robinselection}
+gives
+\[
+          \delta_*z=\frac{\ell}{D^0}\frac r{1+r},
+             \qquad \delta_*\Phi=-\frac{\ell}{1+r}
+\]
+for the limiting variations in the $s$ direction.
+At a gap maximum the
+implicit function theorem applies by strict
+curvature. Differentiation of
+$1+F_p=\beta_p(1-h^\epsilon)$ there gives
+$\epsilon\,\partial_s\log r_p\to
+-\delta_*\Phi/\beta$. Indeed the spatial derivative
+vanishes and the multiplier derivative is bounded.
+At an end $\zeta_b=w_p(j)^\epsilon$ and
+\eqref{eq:changeterm} gives
+$\epsilon\,\partial_s\log r_p\to(2bM/\beta)
+\delta_*z$. Thus in both cases
+\[
+             \epsilon\omega\,\partial_s P_0(r_p)\to1
+\]
+uniformly while $r_p$ lies in any fixed compact
+subinterval of $(0,\infty)$. This proves uniqueness
+of the crossing since all crossings have positive
+derivative. Integrate from it on such subintervals,
+using the fact that $P_0$ maps $(0,\infty)$ onto
+$\mathbb R$. This gives the first assertion of
+\eqref{eq:changesmooth}, and the curvature
+assertion follows from \eqref{eq:changelambda}
+and $C^1$ convergence.
+
+It remains to locate the center. We give the
+matching estimates to order $O(\epsilon)$,
+retaining all terms of order $\epsilon L$.
+Evaluate the density at $s_p$ and let $\rho'$
+denote the current balance on the path. Use $d'$
+for the current data vector. The positive mass is
+$1-\Delta_p$, and by \eqref{eq:layermass}
+\[
+ \Delta_p=\epsilon L/2+O(\epsilon),\qquad
+ \widehat\rho=\frac{\rho'-\Delta_p}{1-\Delta_p}
+        =\rho'-\tfrac12(1-\rho')\epsilon L+O(\epsilon).
+\]
+Use data $\widehat d$ with this replacement only
+and take the following inputs for the augmented
+measure equations,
+\begin{equation}\label{eq:changeeffective}
+  \widehat A=(1-\Delta_p)A_p,\qquad
+  \widehat M=M_p+\beta_p\epsilon L,\qquad
+  \widehat T=T_p,\qquad \widehat J=J_p .
+\end{equation}
+Here $T_p$ is the actual ratio. We explain why,
+with appropriate remaining inputs, the residuals
+are $O(\epsilon)$.
+
+Use the contact adjustment \eqref{eq:edgecorrect}
+at each existing interval. The estimates through
+\eqref{eq:edgeweak} apply unchanged, since only
+that passage is involved. The division of the
+physical weight by $1-\Delta_p$ is compensated
+by $\widehat A$, leaving the mode equations
+unchanged. At a critical gap $h=O(\sqrt\epsilon)$
+and its mass is $O(\epsilon)$ by the Gaussian
+bound. Set $\widehat z=0$ there, incurring only
+$O(\epsilon)$ error in the transfer.
+
+Replace each positive peak by an atom of the
+same mass at the median of the peak, using
+instead the physical boundary at a strictly
+pinned end. The first absolute moment about this
+position is $O(\epsilon)$ by \eqref{eq:layerquantile}
+and its moment assertion. Thus the output traces
+after the peak and the mode values at the chosen
+position have error $O(\epsilon)$. Indeed in the
+free integral equation replace the mode multiplying
+the mass by its value there, with this error by
+the uniform Lipschitz bound. The free kernels
+for the output traces are smooth and bounded,
+and the value kernel at the chosen position is
+Lipschitz and zero on the diagonal. These estimates
+apply also with the output at the physical end,
+counting any end jump. The discarded portions
+up to fixed sections in the surrounding free
+pieces have exponentially small mass.
+
+At each chosen position $\epsilon w_p$ stays
+bounded above and away from zero. Consequently
+$F_p=\widehat M+O(\epsilon)$ there by
+\eqref{eq:reglaw}. The incoming trace reaches
+$\widehat M$ transversely in the comparison, so
+the position has at most $O(\epsilon)$ error
+in this test. At a full peak the jump preserves
+$J_p$ to that accuracy by evaluation on the two
+free sections. Since $H>0$ and the jump is nonzero
+in the limit, its mass therefore satisfies
+\eqref{eq:regjump} with error $O(\epsilon)$.
+Use the actual rescaled masses at boundary peaks.
+In the ratio case $\widehat M+\widehat\rho
+=O(\epsilon)$ by the explicit formula for $\beta_p$
+in Corollary~\ref{cor:regslopes}. These estimates
+verify all the residuals, including the integral
+conditions.
+
+At a critical end choose $\widehat z$ equal to
+the distance from the median to the end. Here
+$w_p$ at the end is a fixed positive constant
+by $r_p=1$, giving $F_p=M_p+O(\epsilon)$ there.
+The preceding free extension comparison, or
+Taylor expansion of the free solution back from
+the boundary, yields
+\[
+      \beta_p\epsilon L=2bM_p\widehat z+
+                          O(\epsilon+\widehat z^2).
+\]
+Thus $\widehat z=\beta_p\epsilon L/(2bM_p)+
+O(\epsilon)$ since $\widehat z\to0$. At this end
+$\Gamma$ has error $O(\epsilon)$ from zero by
+\eqref{eq:regenergy}, since its last term is
+$O(\epsilon)$ at the boundary and the effective
+free extension preserves the other terms.
+
+The analytic system at prescribed $\widehat z$
+has uniformly bounded local inverse. Hence its
+exact solution differs from the adjusted data
+by $O(\epsilon)$. In particular
+\[
+  \Phi(\widehat d,\widehat z)=
+  \begin{cases}
+    \beta_p\epsilon L/2+O(\epsilon)&\text{gap},\\
+    O(\epsilon)&\text{end}.
+  \end{cases}
+\]
+The first line uses the free comparison at the
+minimum and $h$ equal to a fixed positive constant
+times $\sqrt\epsilon$. By transversality this
+first implies $s_p=O(\epsilon L)$. All the
+entries in \eqref{eq:changeeffective} therefore
+differ from their base values by $O(\epsilon L)$.
+Taylor expansion of $\Phi$ in $(s,\rho,z)$, with
+$\rho$ varying additionally by $\widehat\rho-\rho'$,
+now gives \eqref{eq:changecenter}, since
+$(\epsilon L)^2=o(\epsilon)$.
+\end{proof}
+
+\begin{theorem}[Release of a boundary atom]\label{th:robinrelease}
+For the least first level at $n=2$, $a=1/2$,
+$(b_0,b_1)=(0,25)$ and $\rho=1/10$, the right
+atom moves away from the end as $T$ increases
+through a ceiling $T_c$. The one-sided curvatures in $T$ and the ceiling
+satisfy the strict enclosures
+\begin{align*}
+ 1.215942800909294468&<T_c<1.215942800909294469,\\
+ 36054.705&<K_-<36054.706,\qquad
+   787.423<K_+<787.424 .
+\end{align*}
+In Theorem~\ref{th:robinwidth} with $s=T-T_c$,
+$0.639152245<\omega<0.639152246$. The coefficient
+of $\epsilon L$ in \eqref{eq:changecenter} lies
+strictly between $1.2635727$ and $1.2635728$.
+The condition $r_p=1$ prescribes a density at
+the right boundary between $2130.985135$ and
+$2130.985136$.
+\end{theorem}
+
+\begin{proof}
+Use $(T,M,\eta,x,y)$ with $x,y$ the hyperbolic
+sines of the two outward angles and $z$ the
+length at the right. Impose \eqref{eq:paireq}
+at both ends with $e=0,e_1(z)$ respectively,
+the length and mass balance equations, and
+$\Gamma=0$ with $z=0$. These are the five
+equations checked by \texttt{robin\_release\_cert.py}.
+They use the same ball quadrature and derivative
+calculation as Theorem~\ref{th:robincorner}.
+From the decimal seed in the script take two
+midpoint Newton steps. On the box of radii
+$10^{-22}(1,10,100,5,1)$ about the resulting
+center, the maximum of the five ratios of
+absolute center correction plus interval
+derivative bound to radius for the preconditioned
+step is below $1/4$. Here the preconditioner is
+the inverse midpoint Jacobian on the box, as in
+Theorem~\ref{th:chainchanges}. The other tests
+give $M>0$, $\eta>0$, $x+y>0$, the angle, trace
+and slope inequalities, $Z<0$ on the left and
+$Z>0$ on the right.
+
+This gives a physical trial at its ratio. That
+ratio exceeds $T_*$ since equality would give
+the unique ratio measure and hence $M=-\rho$ by
+the normalization on its negative interval. Also
+$T_{\rm at}>2$ by \eqref{eq:pairat}. Indeed
+$1/3\le L\le1/2$ in \eqref{eq:pairnodal},
+$2<C<25$, $e_1^*=C$, and $B_{\rm at}(2)/
+A_{\rm at}(2)>1/10$. Thus the trial is the unique
+solution at an interior ceiling.
+
+Solve the first four linearized equations for
+variations in $(M,\eta,x,y)$, varying $T,z,\rho$
+separately. For $z$ the effective end derivative
+is $a^2-25^2$ and the length includes $z$.
+Interval evaluation gives
+\[
+ \begin{split}
+ -46421.839&<\Gamma_T<-46421.838,\\
+ 292093.183&<D^0=\Gamma_z<292093.184,\\
+ -64414.993&<\Gamma_\rho<-64414.992 .
+ \end{split}
+\]
+Thus the passage is transverse in the stated
+direction. For the curvatures differentiate
+$-m_y/(M+\rho)$ at $z=0$ and then with
+$z'=-\Gamma_T/D^0$. Substitution with the full
+ball bounds gives the stated enclosures and
+the three constants in the density law.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=3.25cm]
+\draw[->] (-4,0)--(4.25,0) node[right] {$x$};
+\draw[->] (-4,0)--(-4,1.12);
+\foreach \x in {-4,-2,0,2,4}{
+  \draw (\x,0)--(\x,-.023) node[below] {\small $\x$};
+}
+\foreach \y/\labelval in {0/0,.5/{1/2},1/1}{
+  \node[left] at (-4,\y) {\small $\labelval$};
+}
+\draw[black!25] (-4,.5)--(4,.5);
+\draw[black!25] (0,0)--(0,1);
+\begin{scope}
+\clip (-4,0) rectangle (4,1);
+\draw[blue!75!black,very thick] plot[variable=\t,domain=-4:1.5,samples=110]
+   ({\t+exp(\t)-1},{1/(1+exp(\t))});
+\draw[orange!75!black,very thick,dashed]
+   plot[variable=\t,domain=-1.5:4,samples=110]
+   ({\t+1-exp(-\t)},{1/(1+exp(\t))});
+\end{scope}
+\fill (0,.5) circle (1.35pt);
+\draw[blue!75!black,very thick] (1.15,.95)--(1.8,.95);
+\node[right] at (1.8,.95) {\small new interval};
+\draw[orange!75!black,very thick,dashed] (1.15,.80)--(1.8,.80);
+\node[right] at (1.8,.80) {\small free exterior};
+\end{tikzpicture}
+\caption{Limiting fraction of the curvature drop
+still to come, $(K(x)-K_+)/(K_--K_+)=1/(1+r)$
+in \eqref{eq:changesmooth}. The horizontal coordinate
+is displacement from the center divided by
+$(p-1)\omega$. The curves are parametrized by
+$\log r$.}
+\label{fig:robinwidth}
+\end{figure}
+
+\subsubsection*{Numerical checks along the transition}
+Figure~\ref{fig:robinwidth} shows the two limiting
+laws. The script \texttt{robin\_width.py} tests
+them against independent solves of the density
+equations. In each of the four changes of
+Theorem~\ref{th:chainchanges} replace the two
+angles on the new interval by its central angle
+and the unknown balance. At that angle prescribe
+the negative maximum by \eqref{eq:changeobs},
+set $\dot R_0=0$ and use \eqref{eq:regQ} to
+start both transfers. In
+Theorem~\ref{th:robinrelease} use the unknown
+ceiling in place of the terminal mass, integrating
+to a prescribed descending log density. The other
+passages are as in Section~\ref{sec:regularrobin}.
+The wide contact in the second example uses a mesh
+refined at both ends.
+
+For $r=1/4,1,4$ take $r_p=r e^{\pm h}$,
+$h=0.05$. Write $g=\sinh(h)/h$ and use
+$\Delta$ for the difference between the two
+samples. Integration of \eqref{eq:changesmooth}
+gives the limiting chord quantities
+\[
+ \begin{array}{ccc}
+ \toprule
+ & \Delta s/(2h\epsilon) & \Delta X_p'/\Delta s\\
+ \midrule
+ \text{gap} & \omega(1+gr)&(K_-+grK_+)/(1+gr)\\
+ \text{end} & \omega(1+g/r)&(gK_-+rK_+)/(g+r)\\
+ \bottomrule
+ \end{array}
+\]
+where $X_p'$ is evaluated by \eqref{eq:regmassder}.
+The numerical calculation uses centered differences
+of the measure branch data to set the constants.
+For a gap one can use $D^0=\ell/z'(0+)$.
+For example the first gap event at $r=1$ gives
+$22.3437$ for the curvature chord at
+$\epsilon=10^{-6}$, with limiting chord $22.3445$.
+At release the corresponding values at
+$\epsilon=10^{-7}$ are $18429.4$ and $18424.7$.
+These comparisons are diagnostics. The enclosure
+of the measure event and the convergence proof
+are separate.
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -31140,6 +32316,20 @@ The spectral reduction, the comparison with
 adjusted interval lengths and the coefficients
 in \eqref{eq:edgecost} are analytic. The coefficient
 enclosures are separate interval calculations.
+For Theorems~\ref{th:robinchange}--\ref{th:robinwidth},
+\texttt{RobinChange} checks the orthant comparison,
+the two quadratic bounds and the convex hull of
+the joint response under the linearized sign and
+positivity conditions. It proves the hull inclusion
+by varying one row at a time. \texttt{RobinWidth}
+constructs the inverse functions in
+\eqref{eq:changesmooth}, differentiates them and
+checks the scalar curvature interpolation.
+The reduction to these hypotheses, passage to
+the limit through the critical sections and
+determination of the center are analytic.
+The enclosures in Theorem~\ref{th:robinrelease}
+use separate interval calculations.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

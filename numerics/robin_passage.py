@@ -13,6 +13,7 @@ from scipy.integrate import solve_bvp, solve_ivp
 
 DATA = (0.5, 0.6, 0.8, 6)
 GX, GW = np.polynomial.legendre.leggauss(8)
+MGX, MGW = np.polynomial.legendre.leggauss(32)
 
 
 def seed(rho, data=DATA):
@@ -63,6 +64,7 @@ class Transfer:
         self.check = False
 
     def negative(self, l, r):
+        assert l < r
         e, a, t, A, b, h = self.e, self.a, self.t, self.A, self.beta, self.eta
         tau = t - 1
         se = sqrt(e)
@@ -144,10 +146,11 @@ class Transfer:
 
         return cut(l, -1), cut(r, 1)
 
-    def integrate(self, Y, peak=False, target=None, flip=False):
+    def integrate(self, Y, peak=False, target=None, flip=False, stop_log=None):
         """Use x in the free region and x/eps inside a positive peak.
         In a peak the fifth variable is log(w). Bound the nonlinearity
-        outside the integration interval for event detection.
+        outside the integration interval for event detection. A terminal
+        peak can end at prescribed mass or at a descending log density.
         """
         e, a, t, A, b = self.e, self.a, self.t, self.A, self.beta
         cut = self.logcut
@@ -185,7 +188,9 @@ class Transfer:
         def stop(x, z):
             if not peak:
                 return z[1] ** 2 - z[0] ** 2 - top
-            return z[4] - cut if target is None else target - z[5]
+            if target is not None:
+                return target - z[5]
+            return z[4] - (cut if stop_log is None else stop_log)
 
         stop.terminal = True
         stop.direction = -1 if peak else 1
@@ -244,7 +249,6 @@ class Transfer:
         self.traces, self.incoming, self.masses = [], [], []
         pairs = []
         for l, h in Z[3:-2].reshape(-1, 2):
-            assert l < h
             pairs.append(tuple(self.integrate(Y) for Y in self.negative(l, h)))
 
         def end(state, k, m, b):
@@ -269,6 +273,7 @@ class Measure(Transfer):
     """Limit passages used to precondition the finite-exponent solve."""
 
     def negative(self, l, r):
+        assert l < r
         a, t, A, h = self.a, self.t, self.A, self.eta
 
         def modes(x):
@@ -284,9 +289,9 @@ class Measure(Transfer):
             u, v, dx, _ = modes(q)
             return np.array([u, i * v, i * v * dx, u * dx])
 
-        u, v, dx, f = modes(l + (GX + 1) * (r - l) / 2)
+        u, v, dx, f = modes(l + (MGX + 1) * (r - l) / 2)
         self.tot += np.array([np.ones_like(f), -f, f, -f * v * v / t, -f * u * u]) @ (
-            GW * (r - l) / (2 * dx)
+            MGW * (r - l) / (2 * dx)
         )
         return cut(l, -1), cut(r, 1)
 

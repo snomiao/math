@@ -671,6 +671,55 @@ The [numerical test](numerics/robin_edge.py) checks both stationary
 branches down to $p-1=10^{-12}$ using two cuts and the derivative
 in the exponent.
 
+### Uniqueness across changes of support
+
+The two strict inequalities above give convergence of higher
+derivatives. **Uniqueness of the density holds through the
+changes as well** for all sufficiently small $p-1>0$, locally
+at each positive balance $\rho<1$ for the ratio and at each
+interior ceiling for $0<\rho\le1$. This applies to levels $1$ and $n$ with any
+finite nonnegative Robin coefficients at both ends.
+
+At $p=1$ the sharp ratio and least first level are locally
+$C^{1,1}$ and piecewise analytic. The variables in the local
+minimization are the negative masses on intervals just appearing
+and the lengths of newly exposed free exteriors. Its Hessian in
+these variables is positive definite. For $p>1$ the sharp values
+converge with their first derivatives, with a common local
+Lipschitz bound on those derivatives. At a fixed interior ceiling
+the reciprocal first level is uniformly strictly concave in the
+balance. At unit norm the optimal balance on a compact interval
+is still given by $M=1$ or an endpoint.
+
+At a single transverse change the curvature passes from $K_-$ to
+$K_+$ on scale $p-1$. In the centered coordinate $x$ of the paper
+the limiting curvature is
+
+$$
+ \frac{K_-+rK_+}{1+r},\qquad
+ x=\begin{cases}
+       \log r+r-1 & \text{new negative interval},\\
+       \log r+1-1/r & \text{new free exterior}.
+    \end{cases}
+$$
+
+The paper gives the displacement of the center to within $O(p-1)$.
+For example, take $a=1/2$, $(b_0,b_1)=(0,25)$, $n=2$ and
+$\rho=1/10$. As the ceiling increases through
+$1.215942800909294468\ldots$, the right atom leaves the boundary.
+The one-sided second derivatives of the least first level in the
+ceiling lie in $(36054.705,36054.706)$ and $(787.423,787.424)$.
+The [interval computation](numerics/robin_release_cert.py)
+checks the measure event and coefficients. The
+[density solver](numerics/robin_width.py) checks the two laws
+there and at the four six-level changes.
+
+[RobinChange](Spectral/RobinChange.lean) proves the finite-dimensional
+response and convex hull statements from positivity and the sign
+conditions. [RobinWidth](Spectral/RobinWidth.lean) proves the inverse
+laws and curvature identities. The reduction from the differential
+equations and the limiting estimates are in the manuscript.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1412,6 +1461,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [enclosed coefficients as the exponent decreases to one](numerics/robin_layer_cert.py),
 [Robin density values and mass derivatives at six levels](numerics/robin_passage.py),
 [the two negative transitions](numerics/robin_edge.py) and [their coefficient enclosures](numerics/robin_edge_cert.py),
+[changes in the support](numerics/robin_width.py) and [the boundary release](numerics/robin_release_cert.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1456,6 +1506,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [RobinPassage](Spectral/RobinPassage.lean) | Scalar Dirichlet maximum principle, uniqueness and exponential barrier with drift |
 | [RobinBranch](Spectral/RobinBranch.lean) | Existence and uniqueness from a derivative bound in a ball, mode projection, positive jump and scalar sensitivity identities |
 | [RobinEdge](Spectral/RobinEdge.lean) | Normalized increasing solution, uniqueness, mass balance, integrability and entropy by change of variables |
+| [RobinChange](Spectral/RobinChange.lean) | Orthant comparison, positive linear systems, simultaneous response in a convex hull, the unit norm threshold |
+| [RobinWidth](Spectral/RobinWidth.lean) | Two inverse functions for the scaled curvature, derivatives and strict monotonicity |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

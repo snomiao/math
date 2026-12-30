@@ -52,15 +52,16 @@ At all indices we determine the shapes of the positive
 peaks as $p$ decreases to one and the first two corrections
 to the sharp bounds. We obtain the displacement of the
 transition from these corrections.
-Under strict conditions on the limiting support
-we prove uniqueness of the optimizing densities
-for the ratio and for the first level at an interior
-ratio ceiling. At the transition there are exactly
-two minimizing densities for all sufficiently small $p-1>0$.
-The ends of the negative intervals have a common
-profile on scale $\sqrt{p-1}$. They give a negative
-correction of order $(p-1)^{3/2}$ to the sharp
-values on these branches.
+For all sufficiently small $p-1>0$ there are exactly
+two minimizing densities at the gap transition.
+The ratio at positive mean and the first level at
+an interior ratio ceiling select unique densities
+even through simultaneous changes of support.
+We compute how jumps in curvature are smoothed on
+scale $p-1$. On strict branches the ends of the
+negative intervals have a common profile on scale
+$\sqrt{p-1}$ and give a negative correction of
+order $(p-1)^{3/2}$ to the sharp values.
 \end{abstract}
 
 \section{The problem}
@@ -115,6 +116,13 @@ conditions and uniqueness on each of the two
 branches at exponents close to one.
 Theorem~\ref{th:robinedge} gives the next term
 from the negative intervals.
+Theorems~\ref{th:robinchange} and~\ref{th:robinhess}
+remove the strictness requirement for uniqueness of
+the density at a ratio or interior ceiling, and bound
+the curvatures even at simultaneous changes.
+Theorems~\ref{th:robinselection} and~\ref{th:robinwidth}
+give the limiting curvature laws. Theorem~\ref{th:robinrelease}
+certifies a jump when a boundary atom moves inside.
 For the local support bound and the cost of restricting
 negative mass to points see Theorems~\ref{th:robinfinite}
 and~\ref{th:robink}.

@@ -98,6 +98,8 @@ build/floor
 .venv/bin/python numerics/robin_passage.py
 .venv/bin/python numerics/robin_edge_cert.py
 .venv/bin/python numerics/robin_edge.py
+.venv/bin/python numerics/robin_release_cert.py
+.venv/bin/python numerics/robin_width.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -175,6 +177,8 @@ from the repository root with the same virtual environment.
 | `robin_passage.py` | Six positive levels, separate integrations across the two signs, matching, first integral and mass derivatives |
 | `robin_edge_cert.py` | Ball enclosures for the universal entropy integral and four coefficients of order 3/2 |
 | `robin_edge.py` | Negative endpoint positions, slopes, entropy losses and the two gap corrections at four exponents |
+| `robin_release_cert.py` | Certify the ceiling at release of the right atom, curvature jump, width and center coefficients |
+| `robin_width.py` | Five changes of support, two exponents for each and simultaneous width and curvature checks |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -319,6 +323,17 @@ negative cuts and central collocation tolerances. It tests
 the endpoint positions and slopes as well as the normalized
 entropy and derivative in the exponent. The smallest increment
 is 1e-12. It is used directly in the differential equations.
+
+For the four changes of support at six levels and the release
+of the right atom at two levels, `robin_width.py` parameterizes
+the solution by a density value. It solves for the balance or
+ceiling, computes slopes by the weighted squares and tests
+chords against the limiting curvature at three heights per
+transition. The increments are 1e-5 and 1e-6 for a new negative
+interval and 1e-6 and 1e-7 for release. The latter uses a refined
+mesh at the ends of the contact interval. The assertions check
+floating point convergence. The proof for the release point
+uses the separate interval script `robin_release_cert.py`.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,
