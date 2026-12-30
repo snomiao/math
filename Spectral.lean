@@ -27,6 +27,7 @@ import Spectral.RobinLayer
 import Spectral.RobinMotion
 import Spectral.RobinPassage
 import Spectral.RobinBranch
+import Spectral.RobinEdge
 import Spectral.RobinNodes
 import Spectral.RobinSwitch
 import Spectral.Quantile

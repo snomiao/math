@@ -57,6 +57,10 @@ we prove uniqueness of the optimizing densities
 for the ratio and for the first level at an interior
 ratio ceiling. At the transition there are exactly
 two minimizing densities for all sufficiently small $p-1>0$.
+The ends of the negative intervals have a common
+profile on scale $\sqrt{p-1}$. They give a negative
+correction of order $(p-1)^{3/2}$ to the sharp
+values on these branches.
 \end{abstract}
 
 \section{The problem}
@@ -109,6 +113,8 @@ Corollary~\ref{cor:robintwo} give analytic dependence
 in the measure problem under strict support
 conditions and uniqueness on each of the two
 branches at exponents close to one.
+Theorem~\ref{th:robinedge} gives the next term
+from the negative intervals.
 For the local support bound and the cost of restricting
 negative mass to points see Theorems~\ref{th:robinfinite}
 and~\ref{th:robink}.

@@ -63,6 +63,8 @@ numerical: floor-check
 	$(PYTHON) numerics/robin_layer_cert.py
 	$(PYTHON) numerics/robin_layer.py
 	$(PYTHON) numerics/robin_passage.py
+	$(PYTHON) numerics/robin_edge_cert.py
+	$(PYTHON) numerics/robin_edge.py
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
 	$(PYTHON) numerics/half.py

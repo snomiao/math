@@ -644,6 +644,33 @@ $-65.60686$. For a ceiling of $39.16$ the corresponding first
 level is near $2.598108$ with mass slope $-7.11626$. Centered
 differences check both slopes. These are floating point samples.
 
+### Endpoints of the negative density
+
+Under the same strictness conditions a negative interval has
+a transition of width $\sqrt{p-1}$ at each end. Its shape, after
+rescaling, is $\exp(-\Psi)$, where
+
+$$
+ \Psi''=1-e^{-\Psi},\qquad
+ \Psi(-\infty)=0,\qquad \Psi'(s)-s\to0\quad(s\to\infty).
+$$
+
+The origin is the limiting measure endpoint.
+[The Lean proof](Spectral/RobinEdge.lean) constructs this scalar
+profile, proves uniqueness with the derivative normalization and
+checks the two integral identities. The passage from the spectral
+equations to that scalar problem is analytic.
+
+The endpoints produce a negative correction of order
+$(p-1)^{3/2}$ to the sharp ratio, to the least first level at a
+ceiling and to each nondegenerate local gap. In the two-branch
+example the [interval proof](numerics/robin_edge_cert.py)
+encloses the coefficient at that order in the switch mass near
+$0.08186213117909$ and in the switch gap near $-4.50488445036454$.
+The [numerical test](numerics/robin_edge.py) checks both stationary
+branches down to $p-1=10^{-12}$ using two cuts and the derivative
+in the exponent.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1384,6 +1411,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [two peak profiles and the finite-exponent gap](numerics/robin_layer.py),
 [enclosed coefficients as the exponent decreases to one](numerics/robin_layer_cert.py),
 [Robin density values and mass derivatives at six levels](numerics/robin_passage.py),
+[the two negative transitions](numerics/robin_edge.py) and [their coefficient enclosures](numerics/robin_edge_cert.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1427,6 +1455,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [RobinMotion](Spectral/RobinMotion.lean) | Logarithmic remainder and displacement and value limits from the two transverse branch expansions |
 | [RobinPassage](Spectral/RobinPassage.lean) | Scalar Dirichlet maximum principle, uniqueness and exponential barrier with drift |
 | [RobinBranch](Spectral/RobinBranch.lean) | Existence and uniqueness from a derivative bound in a ball, mode projection, positive jump and scalar sensitivity identities |
+| [RobinEdge](Spectral/RobinEdge.lean) | Normalized increasing solution, uniqueness, mass balance, integrability and entropy by change of variables |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

@@ -57,6 +57,8 @@ class Transfer:
         self.delta = 0.54 * self.a**2 * sol[2] / sol[3]
         self.logcut = -15.0
         self.tol = rtol
+        self.radial_tolerance = 1.0e-7
+        self.edge_mesh = False
         self.calls = 0
         self.check = False
 
@@ -94,17 +96,24 @@ class Transfer:
             return np.array([L[0] - z0, R[0] - z0])
 
         x = np.linspace(l, r, 34)
+        if self.edge_mesh:
+            mesh = np.geomspace(se * 0.01, (r - l) * 0.48, 65)
+            x = np.sort(np.r_[x, l + mesh, r - mesh])
         D = 1 - tau * np.sinh(x) ** 2
         z = b * np.log(a * a * h / (A * D**2)) / 2
+        if self.edge_mesh:
+            z += (z0 - z[0]) * np.exp(-(x - l) / se) + (z0 - z[-1]) * np.exp(
+                -(r - x) / se
+            )
         out = solve_bvp(
             rhs,
             bc,
             x,
             np.array([z, z * 0]),
-            tol=max(1.0e-7, self.tol * 3000),
+            tol=max(self.radial_tolerance, self.tol * 3000),
             max_nodes=4000,
         )
-        assert out.success
+        assert out.success, (out.message, len(out.x), np.max(out.rms_residuals))
         if self.check:
             assert np.min(out.y[0]) > z0 - 1.0e-6
             self.zeros += int(l < 0 < r)
@@ -131,6 +140,8 @@ class Transfer:
         )
         assert np.min(D) > 0 and np.min(f) > 0
         self.tot += vals @ weight
+        self.central_entropy = (f ** (1 + e) * np.log(f)) @ weight
+
         return cut(l, -1), cut(r, 1)
 
     def integrate(self, Y, peak=False, target=None, flip=False):
@@ -168,6 +179,7 @@ class Transfer:
                 abs(w) ** (1 + e) / (d**e),
                 w * v * v / t,
                 w * u * u,
+                w * exp(e * l) * l if peak else 0.0,
             )
 
         def stop(x, z):
@@ -177,7 +189,7 @@ class Transfer:
 
         stop.terminal = True
         stop.direction = -1 if peak else 1
-        init = np.r_[Y, cut, 0.0, 0.0, 0.0, 0.0]
+        init = np.r_[Y, cut, 0.0, 0.0, 0.0, 0.0, 0.0]
         out = solve_ivp(
             rhs,
             (0.0, 50.0 if peak else 1.2),
@@ -189,7 +201,8 @@ class Transfer:
         )
         assert out.status == 1, (out.message, out.y[:5, -1])
         z = out.y[:, -1]
-        self.tot += np.r_[out.t[-1] * (e if peak else 1.0), z[5:]]
+        self.tot += np.r_[out.t[-1] * (e if peak else 1.0), z[5:9]]
+        self.peak_entropy = z[9]
         u, v, p, q = z[:4]
         if self.check:
             assert np.min(out.y[0]) > 0

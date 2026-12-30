@@ -180,6 +180,10 @@ Theorem~\ref{th:robinunique} proves uniqueness of
 the densities under strict support conditions,
 giving exactly two at the transition for $p>1$
 sufficiently close to one.
+The endpoints of the negative intervals have a
+different length scale. Theorem~\ref{th:robinedge}
+uses their profile to determine the term of order
+$(p-1)^{3/2}$.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -13123,6 +13127,526 @@ with both slope formulas to within $4\cdot10^{-5}$
 at both positive increments of the exponent.
 These diagnostics do not enclose the roots or
 give an explicit range of $p$ for the theorem.
+
+\subsection{The ends of the negative intervals}
+\label{sec:robinedge}
+
+The negative part, although bounded, contributes a
+term of order $(p-1)^{3/2}$ to the sharp values.
+Here the relevant length is $\sqrt{p-1}$. We prove
+a common profile at every end of every occupied
+interval and determine its origin from the
+unperturbed measure. We retain the strictness and,
+for a local gap, the nondegeneracy assumptions of
+Theorem~\ref{th:robinunique}.
+
+Use a star for the measure quantities at the
+specified data and write $f_*$ for the magnitude
+of the negative density. For an endpoint $e$ of
+one of its intervals take the one-sided value
+$f_e>0$ on the contact. Set $\sigma_e=1$ at a
+right endpoint and $-1$ at a left endpoint. Put
+\begin{equation}\label{eq:edgeschord}
+   U_e=A_*|H_*(e)| f_e,\qquad
+   d_e=\sqrt{\frac{\beta_*}{2U_e}},\qquad
+   B_*=\sum_e d_e f_e .
+\end{equation}
+In particular $U_e=a^2\eta_*/D(\theta_e)$.
+Use the physical density and peak normalization of
+\eqref{eq:layerconstraint} and \eqref{eq:reglaw}.
+Let $\Psi$ be the positive increasing solution
+on $\mathbb R$ of
+\begin{equation}\label{eq:edgeode}
+     \Psi''=1-e^{-\Psi},\qquad
+     \Psi(-\infty)=0,\qquad
+     \lim_{s\to\infty}(\Psi'(s)-s)=0 .
+\end{equation}
+Define
+\begin{equation}\label{eq:edgeI}
+  P(v)=\sqrt{2(v+e^{-v}-1)},\qquad
+  I=\int_0^\infty \frac{v e^{-v}}{P(v)}\dd v
+    =1.162956367782940783\ldots .
+\end{equation}
+
+\begin{theorem}[Negative profile and third correction]\label{th:robinedge}
+Write $f_p=(w_p)_-$ and $L=\log(1/\epsilon)$.
+For each endpoint,
+\begin{equation}\label{eq:negprofile}
+ \frac{f_p(e+\sigma_e d_e\sqrt\epsilon\,s)}{f_e}
+                     \longrightarrow e^{-\Psi(s)}
+           \qquad\text{in } C^1_{\mathrm{loc}}(\mathbb R) .
+\end{equation}
+In this formula the center $e$ is the endpoint
+of the measure interval. There is no translation
+depending on the density.
+The two masses of $w_p$ are $1-d,\rho-d$, with
+\[
+         2d=\epsilon(L+S_*)-\epsilon^{3/2} B_* I
+                                      +o(\epsilon^{3/2}).
+\]
+For each sharp value $X$ in \eqref{eq:regscale},
+let $K_*=k_{X,*}\beta_*$. Then
+\begin{align}
+ \partial_p X
+   &=K_*\big(L+S_*-B_* I\sqrt\epsilon\big)
+                                +o(\sqrt\epsilon),\label{eq:edgeder}\\
+ X &=X_*+K_*\epsilon(L+1+S_*)
+             +D_X\epsilon^{3/2}+o(\epsilon^{3/2}),
+       &D_X&=-\tfrac23 K_* B_* I <0 .
+                                  \label{eq:edgecost}
+\end{align}
+These conclusions are locally uniform in the data.
+\end{theorem}
+
+A related square-root length occurs in the entropy
+regularization of a Coulomb equilibrium measure
+\cite{thermal}. In fact the equation for the
+logarithm of that density, with constant Laplacian
+of the confining potential and just the normal
+coordinate retained, gives the same scalar equation
+after rescaling. Here it is the two-mode equation
+\eqref{eq:layerode} that gives the profile, and the
+spectral matching conditions fix its position.
+
+\subsubsection*{The normalized scalar solution}
+For $v>0$ set
+\begin{equation}\label{eq:edgecoordinate}
+      Z(v)=P(v)-\int_v^\infty\frac{e^{-t}}{P(t)}\dd t.
+\end{equation}
+Then $Z'=1/P$, $P(v)\sim v$ as $v\downarrow0$ and
+$P(v)\sim\sqrt{2v}$ at infinity. Thus $Z$ increases
+onto $\mathbb R$ and $\Psi=Z^{-1}$ satisfies
+\eqref{eq:edgeode}. Indeed $\Psi'=P(\Psi)$ and
+the integral tends to zero at infinity. Every
+positive increasing solution with left limit zero
+satisfies the first order equation. Its derivative
+tends to zero at the left end by convexity, and
+multiplying the equation by the derivative gives
+the first integral. Thus it is a translate of
+$\Psi$, and the last condition in \eqref{eq:edgeode}
+fixes the translation. In particular
+$\Psi(s)=O(e^s)$ as $s\to-\infty$, since
+$1/P(v)-1/v=O(1)$ at zero, and
+$\Psi(s)=1+s^2/2+o(1)$ at positive infinity
+by \eqref{eq:edgecoordinate}.
+
+Two identities we will use are
+\begin{equation}\label{eq:edgetwo}
+ \int_{\mathbb R}(e^{-\Psi(s)}-\mathbf1_{\{s<0\}})\dd s=0,\qquad
+ \int_{\mathbb R}\Psi(s)e^{-\Psi(s)}\dd s=I .
+\end{equation}
+The first follows by integrating the differential
+equation and using both derivative limits. For the
+second change to $v=\Psi(s)$. Both integrands are
+absolutely integrable. Thus a translate
+$\Psi(s+c)$ gives $-c$ in the first integral and
+the same $I$ in the second.
+
+\subsubsection*{Replacing a passage by a contact of adjusted length}
+\begin{proof}[Proof of Theorem~\ref{th:robinedge}]
+We work with the equations just proved for the
+minimizers. First compare a single negative passage
+with the measure equation at the \emph{current}
+$A,T,\eta$, before returning to the limiting data.
+The two ends of this comparison contact are at
+the two current cut angles, as in \eqref{eq:regdata}.
+Write $f^0=a^2\eta/(A D^2)$ for its density.
+Split at the middle angle. On each half use
+physical distance $x$ from that angle towards
+the outer end, separately for the two solutions.
+Denote the comparison length by $l$ and the
+distance to the cut in the true solution by $l_p$.
+Continue the comparison freely from $l$ to $l+b$
+with a fixed small $b>0$. Put $f^0=0$ on this
+continuation and write $f_b=f^0(l-)$.
+
+The following estimates, with uniform constants,
+follow from the negative passage bounds. We give
+details since an error of order $\sqrt\epsilon$
+in the length could change the profile.
+\begin{align}
+ |l_p-l|&\le C\epsilon,\label{eq:edgelen}\\
+ \int_0^{l+b}|f_p-f^0|\dd x&\le C\sqrt\epsilon,\qquad
+ \int_0^{l+b}|x-l|\,|f_p-f^0|\dd x\le C\epsilon .
+                                             \label{eq:edgemom}
+\end{align}
+On the unit interval in \eqref{eq:regdir} let
+$E(s)$ be the sum of the two exponentials in
+\eqref{eq:regbarrier}. We have
+\[
+        |\epsilon z_s|\le C(\epsilon+\sqrt\epsilon E(s)).
+\]
+Indeed $\epsilon (z-z_*)_{ss}$ is bounded in
+modulus by $C(\epsilon+E(s)+|\epsilon z_s|)$.
+Use the previously proved uniform bound
+$|\epsilon z_s|\le C\sqrt\epsilon$ on this right
+side and apply Taylor's formula to $z-z_*$ on
+one-sided intervals of length $\sqrt\epsilon$.
+On each such interval the exponential sum varies
+by at most a constant factor. This proves the
+estimate. Hence $Q-Q_0=O(\epsilon+\sqrt\epsilon E)$.
+The change from angle to distance therefore has
+error $O(\epsilon)$ uniformly for the integrated
+length, proving \eqref{eq:edgelen}. At the middle
+angle the two states, including the spatial
+derivatives, differ by $O(\epsilon)$.
+
+On the common inner part, \eqref{eq:regbarrier}
+and the length estimate give
+\begin{equation}\label{eq:edgeinner}
+       |f_p(x)-f^0(x)|
+        \le C\big(\epsilon+e^{-c(l-x)/\sqrt\epsilon}\big),
+               \qquad 0\le x\le\min(l,l_p).
+\end{equation}
+This uses bounded derivatives of $f^0$ in the
+angle and the positive lower speed bound. On
+$[l_p,l+b]$ there is the Gaussian bound
+$C\exp(-c(x-l_p)^2/\epsilon)$ from
+\eqref{eq:regoutside}, also for $|f_p\log f_p|$
+after decreasing $c$. Together these prove
+\eqref{eq:edgemom}.
+
+Define a signed displacement and an adjusted
+measure density by
+\begin{equation}\label{eq:edgecorrect}
+        \Delta=\frac1{f_b}\int_0^{l+b}(f_p-f^0)\dd x,
+                   \qquad f^\natural=f^0
+              \text{ with contact ending at } l+\Delta .
+\end{equation}
+For positive $\Delta$ use the same contact equation
+for the extra length and continue freely thereafter.
+For negative $\Delta$ start the free continuation
+earlier. We have $\Delta=O(\sqrt\epsilon)$ and
+\begin{equation}\label{eq:edgeweak}
+       \left|\int_0^{l+b} H_1(f_p-f^\natural)\dd x\right|
+           \le C\epsilon\big(\norm{H_1}_\infty+
+                                     \operatorname{Lip}(H_1)\big)
+\end{equation}
+for every Lipschitz test. Indeed the integral
+against one is $O(\Delta^2)$ by the smooth
+one-sided formula. For $H_1-H_1(l)$ use the first
+moment bound in \eqref{eq:edgemom}, which still
+holds with the adjusted density.
+
+The two output states at $l+b$ now differ by
+$O(\epsilon)$. For a direct verification, write
+the state equations on the half in the form
+$Y'=(C_0+f C_1)Y$ with constant matrices. Use
+variation of constants with the adjusted measure
+propagator. The integral for the difference at
+$l+b$ pairs $f_p-f^\natural$ with the propagator
+from $x$ to $l+b$ times $C_1Y_p(x)$. This test
+is uniformly Lipschitz by boundedness of densities,
+so \eqref{eq:edgeweak} applies. All integral
+moments used in matching have the same accuracy.
+For moments involving mode values, one may adjoin
+their integrals to the system in products of
+two mode components. Those products satisfy a
+linear equation of the same form. For the norm
+integral use $f_p^p=f_p+O(\epsilon)$ on this
+bounded range.
+
+Change each cut angle in \eqref{eq:regdata} to
+the angle reached by the comparison contact at
+$l+\Delta$. The middle angle used to make the
+comparison need not be the midpoint of the new
+pair of angles. It lies between them, and the
+two contact portions still concatenate by the
+same autonomous equation. With these adjusted
+angles the measure residuals are $O(\epsilon L)$.
+In fact the negative comparison has just been
+proved with error $O(\epsilon)$ at the end of the
+short continuation, whose free portion now has
+length $b-\Delta$. This keeps its total length
+equal to $l+b$. All remaining passage errors
+at fixed inputs are $O(\epsilon L)$ by
+\eqref{eq:regmass} and the free transfer estimates.
+We include the stationarity equation in the case
+of the local gap and use $R^p=R+O(\epsilon)$.
+
+By the nonsingular measure Jacobian, the adjusted
+vector of data is within $O(\epsilon L)$ of the
+measure root. This improves the earlier
+$O(\sqrt\epsilon)$ estimate for all entries except
+the original cut angles. The same estimate holds
+for the total weighted squares, the multipliers,
+the positive peak masses between the cuts, and
+the mode values and one-sided derivatives at
+the incoming positive cuts. For the last assertion
+use smooth dependence of the comparison transfers
+including the transverse hit. In particular, in
+the original physical coordinate, if $x_p$ denotes
+the cut $w_p=-\delta$ at the end under consideration,
+then
+\begin{equation}\label{eq:edgealign}
+              \sigma_e(e-x_p)=\Delta+O(\epsilon L).
+\end{equation}
+Indeed the total lengths from the left end to any
+comparison middle angle agree up to $O(\epsilon L)$
+between the actual and adjusted traversals. This
+follows by adding their lengths to the common
+comparison sections and using the positive passage
+length estimate. From the middle angle the
+adjusted length is $l+\Delta$ and the length to
+the actual cut is $l+O(\epsilon)$ by
+\eqref{eq:edgelen}. The adjusted endpoint itself
+differs from $e$ by $O(\epsilon L)$ by regular
+dependence on the adjusted data.
+
+\subsubsection*{Limit on the square-root scale}
+In the outward coordinate based at the cut put
+\[
+      x=x_p+\sigma_e d_e\sqrt\epsilon\,s,\qquad
+      \psi_p(s)=\log f_e+\frac{1+F_p(x)}{\epsilon\beta_p}.
+\]
+Here $\beta_p$ denotes the multiplier of
+\eqref{eq:reglaw} and $F_p$ has that normalization.
+Then $\psi_p(0)\to\log(f_e/\delta)>0$ and
+$\psi_p'(0)$ is bounded by the cut slope estimate.
+By \eqref{eq:layerode},
+\[
+ \psi_p''=\frac{2d_e^2}{\beta_p}
+              (U_p+A_p H_p f_p),\qquad
+ f_p=\big(1+\epsilon(\log f_e-\psi_p)\big)^{1/\epsilon}.
+\]
+The first equation gives a uniform second derivative
+bound on each compact set. The modes and their
+spatial derivatives converge uniformly here to
+the traces at $e$. Thus every subsequential limit
+in $C^1_{\rm loc}$ satisfies
+$\psi''=1-e^{-\psi}$. By \eqref{eq:edgeinner}
+it tends to zero at the left end of the line.
+It is nonnegative there and throughout the line.
+Indeed on the inner half below the positive value
+at zero a negative minimum is impossible by the
+equation, and on the outer half the cut slope is
+nonnegative and the acceleration stays positive.
+The left derivative limit is zero by convexity.
+The first integral and the value at zero therefore
+give $\psi(s)=\Psi(s+c)$ with
+\[
+                         c=Z(\log(f_e/\delta)).
+\]
+This also proves convergence of the full family,
+and the powers for $f_p$ converge with first
+derivatives in $s$ on compact sets.
+
+In the same coordinates the density $f^0$ tends,
+away from zero, to $f_e\mathbf1_{\{s<0\}}$ by
+\eqref{eq:edgelen}. The inner exponential and
+the outer Gaussian bounds allow integration of
+the difference, since the additional $O(\epsilon)$
+on a scaled interval of length $O(1/\sqrt\epsilon)$
+has vanishing integral. Hence
+\[
+       \frac{\Delta}{d_e\sqrt\epsilon}
+          \longrightarrow
+         \int_{\mathbb R}\left(e^{-\Psi(s+c)}
+                         -\mathbf1_{\{s<0\}}\right)\dd s=-c.
+\]
+Combining with \eqref{eq:edgealign} proves
+\eqref{eq:negprofile}, including its origin.
+
+\subsubsection*{The entropy loss}
+On the same half interval,
+\begin{equation}\label{eq:negativeentropy}
+ \int_0^{l+b}\big(f_p\log f_p-
+              f^\natural\log f^\natural\big)\dd x
+                   =-\sqrt\epsilon\, d_e f_e I+o(\sqrt\epsilon).
+\end{equation}
+To see this, subtract $\log f_e$ times the
+difference of masses, which costs $O(\epsilon)$.
+Before this subtraction the entropy of the
+comparison depends to first order on the displacement.
+After subtraction the integrand for the comparison
+is $s\log(s/f_e)$ at density $s$. The change of
+the comparison integral from $f^0$ to $f^\natural$
+is now $o(\sqrt\epsilon)$ since the altered
+interval has length $O(\sqrt\epsilon)$ and its
+one-sided densities tend to $f_e$. Use the
+cut coordinates for the remaining difference.
+On the common inner interval both positive
+magnitudes are bounded below, so
+\eqref{eq:edgeinner} bounds the entropy difference
+up to a constant. The outer entropy has the
+Gaussian bound. The limiting integrand is
+$-f_e\Psi(s+c)e^{-\Psi(s+c)}$ and
+\eqref{eq:edgetwo} gives \eqref{eq:negativeentropy}.
+Summing and using the $O(\epsilon L)$ accuracy
+of the adjusted angles and parameters yields
+\[
+ \int f_p\log f_p
+       =\int f_*\log f_*-\sqrt\epsilon B_* I+o(\sqrt\epsilon).
+\]
+The negative part on the remaining pieces is
+exponentially small by strictness.
+
+For clarity, the corresponding positive estimate is
+\begin{equation}\label{eq:edgepos}
+ \int (w_p)_+\log (w_p)_+
+       =L+\sum_i\int_0^{m_i}\log\phi_i(s)\dd s+O(\epsilon L^2).
+\end{equation}
+Indeed in a peak the integral is that of
+$L+\log h$ against $\dd s$ in \eqref{eq:regmass}.
+The error in total mass there is $O(\epsilon L)$.
+On the monotone portions with
+$\epsilon\delta\le h\le h_0$ the state errors in
+the $h$ coordinate are $O(\epsilon L)$ uniformly
+as just proved. Thus $\dd s/\dd h$ has the same
+uniform error relative to \eqref{eq:regparabola}
+in absolute value, by the transverse derivative
+and $(h/\epsilon)^\epsilon=1+O(\epsilon L)$.
+Integrate against $|\log h|$, allowing
+$O(\epsilon L)$ for the missing part below
+$\epsilon\delta$. On the remaining portion use
+regular dependence in the mass coordinate away
+from zero height. The limiting profile in these
+equations gives the same log integral as $\phi_i$
+by reversing the mass at an end. The small positive
+part outside the cuts contributes $O(\epsilon)$
+by the transverse integration in
+$t=(F-\gamma)/\beta$ near the cuts, and exponential
+decay elsewhere. This proves \eqref{eq:edgepos}.
+
+Expansion of the norm constraint gives
+\[
+        2d=\epsilon\left(\int |w_p|\log|w_p|-R\log R\right)
+                                       +O(\epsilon^2 L^2).
+\]
+Use the two entropy estimates. For
+\eqref{eq:regpder} one may again replace the
+density power by its first power with error
+$O(\epsilon L^2)$ in the entropy integral.
+As $k_X\beta=K_*+O(\epsilon L)$ this proves
+\eqref{eq:edgeder}. Integration down to one,
+using continuity of the value there, gives
+\eqref{eq:edgecost}. All estimates and limits
+apply on converging sequences of data with a
+strict limit and the stated second derivative
+condition for a local gap. This proves local
+uniformity.
+\end{proof}
+
+\begin{corollary}[Third term at the switch]\label{cor:edgeswitch}
+In \eqref{eq:layershift} and \eqref{eq:layervalue}
+replace the respective $o(\epsilon)$ terms by
+\begin{equation}\label{eq:edgeshift}
+  \epsilon^{3/2}\frac{D_--D_+}{\kappa_--\kappa_+}
+       +o(\epsilon^{3/2}),\qquad
+  \epsilon^{3/2}\frac{\kappa_-D_+-\kappa_+D_-}
+                          {\kappa_--\kappa_+}+o(\epsilon^{3/2}),
+\end{equation}
+where $D_\pm$ is $D_X$ for the corresponding local
+minimum gap at $\rho_c$. Strict lower endpoints
+for $D_-,D_+$ and the two fractions in
+\eqref{eq:edgeshift}, respectively, are
+\[
+ \begin{array}{rr}
+ -2.08774065954791,& -3.91373594000379,\\
+  0.08186213117908,& -4.50488445036455 .
+ \end{array}
+\]
+Add $10^{-14}$ to each for strict upper endpoints.
+\end{corollary}
+
+\begin{proof}
+The measure branches are analytic and all coefficient
+functions in \eqref{eq:edgecost} are smooth in the
+data here. For the positive log integrals this follows
+from $L_i>0$ or an identically zero $L_i$, using a
+fixed integration interval in normalized mass.
+At the switch the measure gap on each branch is
+\[
+   g_c-\kappa_\pm(\rho_c(p)-\rho_c)+O(\epsilon^2 L^2).
+\]
+In the other terms of \eqref{eq:edgecost} one may
+use the data at $\rho_c$ with the same error.
+This is $o(\epsilon^{3/2})$. Equate the two values
+and use the identity for $\kappa_\pm\beta_\pm$
+in Corollary~\ref{cor:regslopes}.
+
+To verify \eqref{eq:edgeI} and the coefficients
+we use \texttt{robin\_edge\_cert.py}. On $[0,1]$
+cancel $v$ and replace $P(v)^2/v^2$ by
+\[
+              2\sum_{i=0}^{24}\frac{(-v)^i}{(i+2)!}.
+\]
+The error is at most $2/27!$. The exact quotient
+is at least $e^{-v}$ by integrating the second
+derivative of $v+e^{-v}-1$ twice. Both the sum
+and the quotient are therefore greater than $1/3$,
+so the integral error is at most $6/27!$ by the
+derivative bound for the inverse square root.
+Use the unmodified integrand on $[1,64]$.
+The omitted tail is at most $65e^{-64}$ since
+$P(v)>1$ there. We enclose the two finite
+integrals by complex ball integration and enlarge
+by $2\cdot10^{-26}$ for both errors together.
+The resulting interval is strictly between
+$1.162956367782940783$ and $1.162956367782940784$.
+Finally use the joint box from
+Theorem~\ref{th:robincorner} in \eqref{eq:edgeschord},
+\eqref{eq:edgecost} and \eqref{eq:edgeshift}.
+\end{proof}
+
+\subsubsection*{Resolving small differences numerically}
+At $\rho=\rho_c$ we can check the third term
+without subtracting two nearly equal gap values.
+Write $H_p^-=\int f_p^p\log f_p$, with
+$H_*^-=\int f_*\log f_*$. The two diagnostics
+on each branch are
+\[
+       I_p=\frac{H_*^--H_p^-}{B_*\sqrt\epsilon},
+       \qquad
+       D_p=\frac{2}{3\sqrt\epsilon}
+          \big(\partial_p X-K_*(L+S_*)\big) .
+\]
+They tend to $I,D_X$ respectively. Use
+\eqref{eq:regpder} to evaluate the derivative.
+The following samples are from
+\texttt{robin\_edge.py}.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ &\multicolumn{2}{c}{Lower ratio}&\multicolumn{2}{c}{Higher ratio}\\
+$\epsilon$ & $I_p$ & $D_p$ & $I_p$ & $D_p$\\
+\midrule
+$10^{-6}$  & 1.134607 &  6.58038 & 1.158918 & $-4.42607$\\
+$10^{-8}$  & 1.159296 & $-0.52723$ & 1.162436 & $-4.00020$\\
+$10^{-10}$ & 1.162508 & $-1.84217$ & 1.162893 & $-3.92681$\\
+$10^{-12}$ & 1.162903 & $-2.05222$ & 1.162949 & $-3.91569$\\
+\midrule
+Limit & 1.162956 & $-2.08774$ & 1.162956 & $-3.91374$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We solve the two stationary systems at the same
+fixed mass. The negative central passage uses a
+mesh graded towards both ends. From each cut use
+distance divided by $\sqrt\epsilon$, evolving
+$\log f_p$ and $F_p'/\sqrt\epsilon$ until
+$\log f_p=-24$. Use free transfer through the
+small tails, then the positive passage from
+$\log w_p=-24$ in \eqref{eq:regmass}, using
+scaled distance and the logarithm as in the
+six-level check. We retain $\epsilon$ directly
+in the equations. The diagnostics include
+\[
+  \frac{\sigma_e(x_p-e)}{d_e\sqrt\epsilon}
+               \longrightarrow Z(\log(f_e/\delta)),
+  \qquad
+  \frac{\sigma_e d_e F_p'(x_p)}{\sqrt\epsilon\,\beta_*}
+               \longrightarrow P(\log(f_e/\delta)).
+\]
+With $\delta=0.4a^2\eta_*/A_*$ and again at
+$0.32a^2\eta_*/A_*$ with tighter central tolerance,
+both discrepancies were below $10^{-4}$ at the
+smallest increment in the sample. Across all rows
+the two computations differed by less than $10^{-6}$
+in $I_p$ and $3\cdot10^{-4}$ in $D_p$. The
+finite-exponent numbers are diagnostics and do
+not enter the interval proof.
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -30607,6 +31131,15 @@ projection, jump, reciprocal curvature and some
 scalar derivative identities. The spectral rigidity
 argument, the construction of the maps and their
 convergence in the required norms are analytic.
+For Theorem~\ref{th:robinedge}, \texttt{RobinEdge}
+constructs the normalized solution of
+\eqref{eq:edgeode}, proves its uniqueness with
+the flat left slope, and proves the mass and
+entropy identities and finiteness of $I$.
+The spectral reduction, the comparison with
+adjusted interval lengths and the coefficients
+in \eqref{eq:edgecost} are analytic. The coefficient
+enclosures are separate interval calculations.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the
@@ -30910,6 +31443,11 @@ Extremal norms of potentials from fixed eigenvalues or eigenvalues ratio
 for Camassa--Holm equations,
 \emph{Adv. Math.} \textbf{487} (2026),
 \href{https://doi.org/10.1016/j.aim.2025.110766}{110766}.
+\bibitem{thermal}
+Thermal approximation of the equilibrium measure and obstacle problem,
+\emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{31} (2022),
+\href{https://doi.org/10.5802/afst.1714}{1085--1110}.
+
 \bibitem{lquant}
 Distributions with maximum entropy subject to constraints
 on their L-moments or expected order statistics,
