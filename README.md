@@ -144,18 +144,41 @@ $$
 | --- | --- |
 | Two strictly positive finite Robin coefficients, $n=2$ | $2-1/p$ |
 | All other finite Robin cases, including Neumann | $7/3-1/p$ |
-| Periodic, even $n\ge2$ | $7/3-1/p$ |
+| Periodic $n\ge2$ and antiperiodic $n\ge3$ | $7/3-1/p$ |
 
 The leading constant $L_p$ is explicit in the first row and at
 $p=1,\infty$ in all three rows. Each interior pole in the last two
 rows contributes the equivalent of two Neumann ends. The proof uses
 index scaling and allows a free central trace on the full line.
+The unique minimizing profile there is odd up to a change on a
+null set. For total variation this allows a jump at the origin.
 For $1<p<\infty$ the only remaining profile is a unique solution
 of a scalar equation on the half-line, independent of the background,
 index and boundary coefficients. For $p=\infty$ it consists of two
 linear pieces followed by the inverse cube. For the first Neumann
 pair with $a=1/2$ we find $L_1\simeq18.0639022$ and
 $L_\infty\simeq34.1066735$.
+
+**Both members of a coupled pair.** Write $R=r/s_0$ and let
+$T_R$ be the sharp lower ratio at that budget. Then
+$T_R=T_n+L_p^{1/\kappa_p}R^{-1/\kappa_p}+o(R^{-1/\kappa_p})$.
+The table gives the **forward** coefficient $L_p^{1/\kappa_p}$
+at $a=1/2$ from the [coupled calculation](numerics/paired.py).
+
+| Boundary | Index $n$ | Threshold $T_n$ | $p=1$ | $p=\infty$ |
+| --- | ---: | ---: | ---: | ---: |
+| Periodic | 2 | 6.558608 | 32.469905 | 13.618326 |
+| Periodic | 3 | 8.623053 | 58.013414 | 20.655165 |
+| Antiperiodic | 3 | 1.783712 | 1.725583 | 1.099048 |
+| Antiperiodic | 4 | 2.121750 | 2.905965 | 1.679151 |
+
+At sufficiently large $R$ every relaxed minimizer changes
+sign. The antiperiodic ground level is double. For either sign
+the target is simple at the lower member and double at the
+upper member. When $p<\infty$ the normalized $p$th power of
+the absolute weight concentrates equally at $n$ equidistant
+points, using the variation measure at $p=1$. The proof also
+identifies the local profile on the scale $R^{-1/\kappa_p}$.
 
 ## Forward bounds at an exact norm and mean
 
@@ -789,6 +812,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
+[local profiles and coupled ratio costs](numerics/paired.py),
 [short-interval profiles at four norm exponents](numerics/rates.py)
 and [global enclosures and the transition](numerics/certificate.py).
 
@@ -857,6 +881,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Isospectral](Spectral/Isospectral.lean) and [Resonance](Spectral/Resonance.lean) | Four integral identities for the isospectral variation, the frequency difference, recurrence denominators, reduced signs and endpoint comparison |
 | [HighMean](Spectral/HighMean.lean) | Selection by the squared primitive of an arbitrary probability measure, contact geometry, first integral and optimal correction to the length of a constant interval |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
+| [FullProfile](Spectral/FullProfile.lean) | Uniqueness for the transformed equation on both sides given a common first integral and the endpoint estimates, and the sup norm matching test |
+| [Paired](Spectral/Paired.lean) and [Flux](Spectral/Flux.lean) | Gauge and first-integral identities, integral comparisons for square-integrable slopes, the mean square fixed by the fluxes at the two ends and the sharp scalar minimum |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |

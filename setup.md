@@ -98,6 +98,7 @@ build/floor
 .venv/bin/python numerics/small.py
 .venv/bin/python numerics/cone.py
 .venv/bin/python numerics/threshold_cost.py
+.venv/bin/python numerics/paired.py
 .venv/bin/python numerics/rates.py
 .venv/bin/python numerics/certificate.py
 mkdir -p build
@@ -146,6 +147,7 @@ from the repository root with the same virtual environment.
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
 | `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |
 | `threshold_cost.py` | Two formulas for the leading variation cost and a large-background comparison |
+| `paired.py` | Both coupled signs, both indices, two backgrounds and four exponents on 256 cells, with final relative errors in shift and mass below 0.00035 |
 | `rates.py` | Short intervals and shooting for the norm growth exponents |
 | `certificate.py` | Rational enclosures of the two sharp infima, the minimizing ratio and the universal transition |
 

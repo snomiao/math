@@ -269,25 +269,34 @@ theorem Solution.tangent (U : Solution G γ d k C u p) (V : Solution G γ d k C 
   apply no_touch ht order df V.slope dg (V.flux _ ht) less _ (sub_eq_zero.mp eq)
   exact above.mono (fun _ hy => sub_nonneg.mp hy)
 
-theorem Solution.compare (U : Solution G γ d k C u p) (V : Solution G γ d k C v q)
-    (order : StrictMono G) (hg : 0 < γ) (le : γ ≤ 1)
-    (hd : d < 1) (hk : k < 1) (hc : 0 < C) :
+/-- Sliding comparison from a tangency test and two endpoint powers.
+The values need only be continuous away from zero. -/
+theorem compare_general {u v : ℝ → ℝ} {d k C : ℝ}
+    (hd : d < 1) (hk : k < 1) (hc : 0 < C)
+    (pos : ∀ t, 0 < t → 0 < u t)
+    (cu : ∀ t, 0 < t → ContinuousAt u t) (cv : ∀ t, 0 < t → ContinuousAt v t)
+    (u₀ : Tendsto (fun t => u t/t^d) (𝓝[>] 0) (𝓝 C))
+    (v₀ : Tendsto (fun t => v t/t^d) (𝓝[>] 0) (𝓝 C))
+    (u₁ : Tendsto (fun t => u t/t^k) atTop (𝓝 1))
+    (v₁ : Tendsto (fun t => v t/t^k) atTop (𝓝 1))
+    (strict : ∀ {r t : ℝ}, 1 < r → 0 < t →
+       (∀ᶠ y in 𝓝 t, 0 ≤ r*u (y/r)-v y) → r*u (t/r)-v t ≠ 0) :
     ∀ t, 0 < t → v t ≤ u t := by
-  apply limit (fun t ht => (U.slope t ht).continuousAt)
+  apply limit cu
   intro s hs t ht
   have sp : 0 < s := by linarith
-  obtain ⟨a,ha,⟨ap,at'⟩⟩ := ((near hs hc hd U.positive U.origin V.origin).and
+  obtain ⟨a,ha,⟨ap,at'⟩⟩ := ((near hs hc hd pos u₀ v₀).and
     (eventually_mem_set.mpr (Ioo_mem_nhdsGT ht))).exists
-  obtain ⟨b,hb,tb⟩ := ((far hs hk U.positive (fun y hy => (U.slope y hy).continuousAt)
-    (chords hc hd U.origin) U.tail V.tail).and (eventually_gt_atTop t)).exists
+  obtain ⟨b,hb,tb⟩ := ((far hs hk pos cu
+    (chords hc hd u₀) u₁ v₁).and (eventually_gt_atTop t)).exists
   have ab := at'.trans tb
   have cp : ContinuousOn (fun x => v x / x) (Icc a b) := by
     intro x hx
     have xp := ap.trans_le hx.1
-    exact ((V.slope x xp).continuousAt.div continuousAt_id xp.ne').continuousWithinAt
+    exact ((cv x xp).div continuousAt_id xp.ne').continuousWithinAt
   obtain ⟨c,_,hmax⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr ab.le) cp
   obtain ⟨δ,hδ,hsmall⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp
-    ((chords hc hd U.origin).eventually (eventually_gt_atTop (v c/c)))
+    ((chords hc hd u₀).eventually (eventually_gt_atTop (v c/c)))
   change 0 < δ at hδ
   obtain ⟨R,hR⟩ := exists_gt (max s (b/δ))
   have rs := (le_max_left s (b/δ)).trans_lt hR
@@ -310,13 +319,21 @@ theorem Solution.compare (U : Solution G γ d k C u p) (V : Solution G γ d k C 
     have div : ContinuousAt (fun p : ℝ × ℝ => p.2/p.1) (r,x) :=
       continuousAt_snd.div continuousAt_fst rr.ne'
     have cx : ContinuousAt (fun p : ℝ × ℝ => u (p.2/p.1)) (r,x) :=
-      (U.slope _ (div_pos xp rr)).continuousAt.comp
+      (cu _ (div_pos xp rr)).comp
         (f := fun p : ℝ × ℝ => p.2/p.1) div
     have cv : ContinuousAt (fun p : ℝ × ℝ => v p.2) (r,x) :=
-      (V.slope _ xp).continuousAt.comp (f := Prod.snd) continuousAt_snd
+      (cv x xp).comp (f := Prod.snd) continuousAt_snd
     exact (continuousAt_fst.mul cx).sub cv
   · exact fun r hr => ⟨sub_pos.mpr (ha r hr.1),sub_pos.mpr (hb r hr.1)⟩
-  exact fun r hr x hx => U.tangent V order hg le (hs.trans_le hr.1) (ap.trans hx.1)
+  exact fun r hr x hx => strict (hs.trans_le hr.1) (ap.trans hx.1)
+
+theorem Solution.compare (U : Solution G γ d k C u p) (V : Solution G γ d k C v q)
+    (order : StrictMono G) (hg : 0 < γ) (le : γ ≤ 1)
+    (hd : d < 1) (hk : k < 1) (hc : 0 < C) :
+    ∀ t, 0 < t → v t ≤ u t :=
+  compare_general hd hk hc U.positive (fun t ht => (U.slope t ht).continuousAt)
+    (fun t ht => (V.slope t ht).continuousAt) U.origin V.origin U.tail V.tail
+    (fun hr ht => U.tangent V order hg le hr ht)
 
 /-- Comparison in both directions. No initial slope at zero is needed. -/
 theorem unique (U : Solution G γ d k C u p) (V : Solution G γ d k C v q)

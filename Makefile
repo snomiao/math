@@ -65,6 +65,7 @@ numerical: floor-check
 	$(PYTHON) numerics/small.py
 	$(PYTHON) numerics/cone.py
 	$(PYTHON) numerics/threshold_cost.py
+	$(PYTHON) numerics/paired.py
 	$(PYTHON) numerics/rates.py
 	$(PYTHON) numerics/certificate.py
 

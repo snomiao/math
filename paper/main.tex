@@ -33,14 +33,14 @@ For $-u''+a^2u=\lambda wu$ with $a>0$, we determine the
 ranges of gaps and ratios of two positive levels for smooth
 sign-changing weights at prescribed mean and $L^p$ norm.
 With Dirichlet ends every ratio above one and every positive gap
-occur at any two positive sign masses. With Neumann or periodic
-conditions, ratios to the first level have a strict lower threshold
-at nonnegative mean. For Neumann and lower periodic levels the
-least norm at positive mean diverges there with exponent $7/3-1/p$.
-We give the leading constants and the change of exponent for
-the second level with two positive Robin coefficients.
+occur at any two positive sign masses. For ratios to the first
+level we find the lower thresholds at nonnegative mean. At every
+strict threshold the least norm at positive mean diverges with
+exponent $7/3-1/p$, except at the second level with two positive
+Robin coefficients. We compute the leading constants, including
+both members of each periodic and higher antiperiodic pair.
 
-For these Neumann and periodic indices a short interval determines
+For Neumann and lower periodic indices a short interval determines
 the principal minima. Under a sup norm cap, the gap-minimizing
 nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
 $q$ counts passages between peaks. Near maximal mean the sharp
@@ -148,6 +148,11 @@ short interval dominates the cost. Theorems~\ref{th:rise},
 Theorem~\ref{th:pole} evaluates the profile constants by a
 single equation for each finite exponent above one. At the sup
 norm the profile joins two linear segments to an inverse cube.
+Theorems~\ref{th:fullprofile} and \ref{th:pairedcost} give
+uniqueness on the full line and the sharp asymptotic cost
+for both coupled signs. The squared logarithmic derivative
+of the ground radius enters a local comparison that also
+works when both levels are double.
 
 At unit sup norm with the same background $a=1/2$ and nonnegative
 mean, the least first Neumann gap is about $9.83876263$,
@@ -8525,6 +8530,864 @@ Its $7/3$ power equals the right side of \eqref{eq:leading}
 by inversion of \eqref{eq:ratioanalytic}, using the same strict
 comparisons as in the proof of \eqref{eq:fullhalf}.
 
+\subsection{Uniqueness on the whole line}\label{sec:fullprofile}
+
+The free trace in \eqref{eq:bl} might allow an asymmetric
+minimizing profile with $P(0)\ne0$. The following result rules
+this out. We give the details because the center in the next
+application is determined by a zero of a flux and does not
+prescribe the trace of the slope.
+
+\begin{theorem}[Rigidity of a full profile]\label{th:fullprofile}
+For all $B,k,c>0$ and $1\le e\le\infty$ the only minimizers
+on the full line in \eqref{eq:Kbl}, up to dilation and equality
+almost everywhere, are the odd reflections of the minimizing
+right half-line profile. In particular the choice of $S_J>0$
+fixes the profile uniquely.
+\end{theorem}
+
+\begin{proof}
+At $e=1$ equality in the proof of \eqref{eq:blTV} gives
+$M_+=M_-=M$. The zero set of $P$ has measure zero since it
+costs positive slack in the distance estimate. The nearest
+point to $-kZ$ is unique for $Z\ne0$, so
+$P=-\operatorname{sgn}(Z)\min(M,1/(k|Z|))$ there. The
+equation for $Z$ with $Z(0)=0$ gives the result.
+
+For $e>1$ use $m,\gamma$ as in Theorem~\ref{th:pole}. Make
+the same change $t=kZ$ on the full line, now with
+$v=-\operatorname{sgn}(P)|P|^m$. Put $f(v)=\operatorname{sgn}(v)
+|v|^{-\gamma}$ off zero. The problem becomes minimization of
+\[
+ D(v)\mathcal S(v)^\xi,\qquad D(v)=\norm{v'}_{L^e(\R)},\qquad
+ \mathcal S(v)=\int_\R(f(v)-t)^2\dd t
+\]
+over locally absolutely continuous $v$, with infinite integrand
+at zero. Indeed \eqref{eq:polesub} and its inverse hold on
+both sides, using $|v|$ for the change back. The only possible
+loss is the slack on $\{P=0\}$, which must vanish at a minimum.
+Existence follows from Theorem~\ref{th:pole}. Use dilation to
+minimize $D^e+\mathcal S$ for finite $e$ or $\mathcal S$ with
+$D\le1$ at infinity.
+
+There is a zero $d$ across which the sign of $v$ changes from
+negative to positive. More precisely, if $v(0)\le0$ take the
+first zero at or to the right of zero, which exists by finite
+slack. Otherwise reflect by $v(t)\mapsto-v(-t)$ first.
+Make the sign agree with that of $t$ on $t<0$ and $t>d$.
+This preserves continuity, does not increase $D$, and strictly
+improves the integral if any sign there was wrong.
+On each side of $d$, the modulus is positive throughout the
+interior. Any other zero could be lifted to a small constant
+between nearby positive values as in the proof of
+Theorem~\ref{th:pole}. Thus we have two positive functions
+$u(s)=|v(d\pm s)|$, $s>0$, with $u(0)=0$ and slack
+\[
+                  \int_0^\infty (u^{-\gamma}-s-D_0)^2\dd s,
+                  \qquad D_0=d,\ -d
+\]
+respectively. We show that the two shifts coincide.
+
+\smallskip\noindent\emph{Finite $e$.}
+On each half the equation is \eqref{eq:polediff} with $t$
+replaced by $s+D_0$. As in the proof of that equation,
+$u$ tends to zero at infinity. It is strictly concave before
+the first meeting with $(s+D_0)^{-m}$ on $s+D_0>0$, then
+convex and decreasing. Indeed while $s+D_0\le0$ the flux
+is strictly decreasing, and on the positive range the argument
+excluding any further crossing is unchanged. In particular
+$u\sim s^{-m}$ at infinity. Put
+\[
+ E=(e-1)|u'|^e-(u^{-\gamma}-s-D_0)^2 .
+\]
+The identity $E'=2(u^{-\gamma}-s-D_0)$ holds throughout
+the interior, since $|u'|^e$ is a continuously differentiable
+function of the flux. This gives a finite limit $E(0)$ and
+the leading behavior \eqref{eq:poleorigin} at zero.
+
+The two $E(0)$ are equal. To see this, transport the graph
+of $v$ by a compactly supported change $t\mapsto t+\delta l(t)$
+with $l$ smooth. Differentiation at zero is justified by
+integrability of both terms of the functional on the support.
+The first variation is
+\[
+       \int_\R\{-E l'-2(f(v)-t)l\}\dd t=0
+\]
+where $E$ is read on the appropriate half. Its derivative in
+$t$ off $d$ is $2(f(v)-t)$, so integration by parts gives
+equality of the two traces.
+
+Now put $\alpha=2-1/e$, $\zeta=1/\alpha$ and
+\[
+ r=\int_0^s u^{-\gamma}\dd s,\quad
+ w(r)=u(s)^{\alpha/m},\quad
+ H=D_0^2+E(0),\quad G(z)=e|z|^{e-2}z .
+\]
+Thus $H$ is common to both halves. We have
+$E=2r-(s+D_0)^2+H$ and $w'=(\alpha/m)u^{\gamma/e}u'$.
+The resulting equation in $r$ is
+\begin{equation}\label{eq:fullprofileode}
+ (m/\alpha)^e G(w')'
+   =\zeta w^{-1-\zeta}\big((2r+H)w^{2\zeta}-1\big).
+\end{equation}
+For example, multiply the identity for $E$ by
+$u^\gamma=w^\zeta$ and differentiate
+\[
+ (e-1)(m/\alpha)^e|w'|^e-w^{-\zeta}-(2r+H)w^\zeta
+                 =-2(s+D_0).
+\]
+Use $\dd s/\dd r=w^\zeta$. Cancellation of $w'$ is allowed
+off the maximum and the flux equation extends across it by
+continuity of the flux and of the right hand side.
+
+Both positive solutions behave as positive multiples of
+$r^{\alpha/2}$ at zero and $r^{-\alpha/2}$ at infinity.
+For $\lambda>1$ replace a solution $w$ by
+$\widetilde w(r)=\lambda w(r/\lambda^\delta)$,
+$\delta=1-\zeta/e>0$. This is a strict supersolution, with
+the left hand side of \eqref{eq:fullprofileode} strictly
+smaller than the right. In fact at $l=r/\lambda^\delta$,
+$W=w(l)$, the right minus left divided by $\zeta W^{-1-\zeta}$
+is
+\[
+ \lambda^{\zeta-1}-\lambda^{-1-\zeta}
+   +2l\lambda^{\zeta-1}(\lambda^\delta-1) W^{2\zeta}>0 .
+\]
+The two endpoint equivalents have the same constants on both
+halves by \eqref{eq:poleorigin} and $u\sim s^{-m}$.
+Their ratios after this dilation tend to
+$\lambda^{1\mp\delta\alpha/2}>1$ locally uniformly in
+$\lambda>1$. For large $\lambda$ the dilated function dominates
+the other everywhere by comparison with
+$\min(r^{\alpha/2},r^{-\alpha/2})$. The open and closed
+comparison with the strictly increasing flux, as in
+\eqref{eq:polesuper}, now gives equality of the two solutions
+in the limit $\lambda\downarrow1$ by using both orders.
+Since $\dd s/\dd r=w^\zeta$, the original functions $u$
+coincide, and their flux equations give $d=-d$.
+
+\smallskip\noindent\emph{The sup norm.}
+On a half use $t=s+D_0$. Now $\gamma=1/3$ and $u$ is
+$1$-Lipschitz. Denote its expression in $t$ by $v_0$.
+Let $\rho=3^{1/4}$, $D_c=\rho-\rho^{-3}$. If $D_0\ge D_c$
+the pointwise best feasible choice is $v_0=t-D_0$ up to
+$b$ satisfying $b-D_0=b^{-3}$, then $t^{-3}$. Here $b\ge\rho$.
+
+If $D_0<D_c$, the comparison in the proof of
+\eqref{eq:poleramp} gives
+\[
+ v_0(t)=
+ \begin{cases}
+ \min(t-D_0,A-t)&D_0\le t\le b,\\
+ t^{-3}&t\ge b,
+ \end{cases}
+ \quad
+ A=b+b^{-3},\qquad l=(A-D_0)/2 ,
+\]
+with $b\ge\rho$ and maximum $l$. Indeed take the first
+meeting $a_1$ with $t^{-3}$ in $0<t\le\rho$ or use $\rho$
+if none, then $A=a_1+a_1^{-3}$. On the initial part the
+upper envelope improves the error, also where $t\le0$.
+Between $a_1$ and $b$ the lower envelope improves it, and
+the target can be followed after $b$. Equality forces this
+profile. The allowable $a_1$ range is from the positive
+root of $a_1-D_0=a_1^{-3}$ to $\rho$.
+
+At a minimizing choice both inequalities on $a_1$ are
+strict. The derivative of the half slack in $A$ at fixed
+$D_0$, with one-sided derivatives at the ends, is
+\[
+ -\frac23\int_{b^{-3}}^{l}
+        (u^{-1/3}-A+u)u^{-4/3}\dd u .
+\]
+Put $z=l^{-1/3}$ and $q_0=b/z>1$. Using the primitive
+in the proof of \eqref{eq:poleramp}, the integral equals
+\[
+ \frac32 (q_0-1)^2 z^{-2}
+       \left(\frac{q_0+2}{q_0^3}-z^4\right).
+\]
+At the smallest $A$ we have $b^4=3<q_0(q_0+2)$.
+At the largest $A$ we have $z=a_1$ and
+$b^4=q_0(q_0^2+q_0+1)>q_0(q_0+2)$, by the two
+representations of $A$. The derivative excludes both ends.
+It follows that
+\begin{equation}\label{eq:fullq}
+                 b^4=q_0(q_0+2).
+\end{equation}
+
+For either type the quantity
+\[
+ H=b^2-2\int_{D_0}^b v_0(t)^{-1/3}\dd t
+\]
+must coincide on the two halves. Indeed move the sign change
+by a small amount, translating the profiles out to a large
+fixed distance on each side and tapering the translation to
+zero in the tails. This preserves the Lipschitz bound because
+the tails have strict slack in that bound and the pieces are
+continuous. The tails have zero first variation of the error.
+On the translated part, varying $D_0$ has derivative of the
+integral equal to $H-D_0^2$, by direct differentiation at
+fixed $s$. The two shifts vary in opposite directions.
+
+On the first type $H=b^2-3b^{-2}\ge0$. On the second type,
+by \eqref{eq:fullq},
+\[
+ H=b^2+3b^{-2}-6l^{2/3}
+   =\frac{3+2q_0-5q_0^2}{\sqrt{q_0(q_0+2)}}<0 .
+\]
+The last function decreases strictly for $q_0>1$ by
+differentiation. At least one half has $D_0\le0$, hence both
+must be of the second type. They have the same $q_0$, thus
+the same $b,l,D_0$. Again $d=0$.
+
+The two halves therefore agree at the minimizing scale and
+the inverse substitution gives odd reflection in $X$.
+Theorem~\ref{th:pole} and the dilation of \eqref{eq:Kbl}
+finish the proof.
+\end{proof}
+
+\subsection{Leading costs for both members of either coupled pair}
+\label{sec:pairedcost}
+
+We now include the upper periodic member and both antiperiodic
+members. The ground solution need not be real and zero-free.
+At an upper member there is also a two-dimensional target space.
+We compare the full spectral blocks on short intervals.
+
+Fix $q\ge2$, sign $(-1)^q$ and $n=q$ or $q+1$.
+Set $T_*=T_n$ and use $r,y,x,L$ from \eqref{eq:xy}--\eqref{eq:L}
+and $t,p_*,k_*,U_*$ from \eqref{eq:arcs} with $v=x$,
+taking $n$ trips. The following constants replace the angular
+ones used for \eqref{eq:leading}:
+\begin{equation}\label{eq:paireddat}
+ \begin{aligned}
+ I&=\int_0^1 (a^2+k_*^2+p_*^2)(x+t)\dd s,
+ &Z_0&=(1+L)/I,\\
+ d&=(T_*-1)Z_0,&
+ B_0&=T_*d,\\
+ C_0&=\frac{B_0 a^2 y(1+r)}{(1+x)^3},&
+ \xi&=4/3-1/e,\qquad \kappa=1+\xi .
+ \end{aligned}
+\end{equation}
+Take $n$ full lines in \eqref{eq:bl}--\eqref{eq:Kbl} with
+\[
+        B=B_0,\qquad c=C_0,\qquad k=1/C_0.
+\]
+Thus $K_e=(2n)^{4/3} R_{\rm half}$, evaluated in
+\eqref{eq:blTV} and Theorem~\ref{th:pole}. In the following
+proof we use $s$ for the spatial coordinate on the circle,
+$X$ for a stretched coordinate and $R$ for the norm budget
+divided by the prescribed mean.
+
+\begin{theorem}[Coupled threshold and concentration]\label{th:pairedcost}
+For every $1\le e\le\infty$ let $T_R$ be the sharp lower
+ratio at positive mean $s_0$ and norm $R s_0$. Then
+\begin{align}
+ \lim_{R\to\infty} R^{1/\kappa}(T_R-T_*)
+    &= T_*\kappa\left(dK_e/\xi^\xi\right)^{1/\kappa},
+                        \label{eq:pairedforward}\\
+ \lim_{T\downarrow T_*}(T-T_*)^\kappa\,r_{*,e}(T)/s_0
+    &= (T_*\kappa)^\kappa dK_e/\xi^\xi .\label{eq:pairedinverse}
+\end{align}
+For all sufficiently large $R$ every relaxed minimizer changes
+sign. Its first level is double in the antiperiodic case,
+simple in the periodic case. The higher level is simple for
+$n=q$ and double for $n=q+1$.
+
+For such a minimizer $w_R$ put $U_R=\la_1(w_R)w_R$,
+$M_R=\la_1(w_R)s_0$ and $\epsilon=R^{-1/\kappa}$.
+After translation $U_R\to U_*$ in periodic $H^{-1}$ and
+\begin{equation}\label{eq:pairedmass}
+ \frac{M_R}{\epsilon}\longrightarrow b_*=
+              \frac1d\left(dK_e/\xi^\xi\right)^{1/\kappa}.
+\end{equation}
+For $e<\infty$ the probability measure
+$|w_R|^e\dd s/(R s_0)^e$, interpreted using variation at
+$e=1$, converges weak star to equal atoms at the $n$ peaks.
+The local limit of the weight about each peak is specified
+in \eqref{eq:pairedlocal} below.
+\end{theorem}
+
+\begin{proof}
+We may take $s_0=1$. Theorem~\ref{th:forward} gives relaxed
+minimizers, with saturated budget by Theorem~\ref{th:open}.
+Theorem~\ref{th:groundratio} gives $T_R\downarrow T_*$.
+For $U=U_R$, $M=M_R$ and $T=T_R$ we have
+\[
+    \la_1(U)=1,\qquad \la_n(U)=T,\qquad
+    \ip{U}{1}=M,\qquad \norm U_e=RM .
+\]
+Use variation at $e=1$ throughout. By the proof of
+Theorem~\ref{th:groundratio} every limit \eqref{eq:defect}
+of these controls has zero defect, zero mean and the unique
+distribution $U_*$ up to translation. In particular the
+mean-free primitives converge strongly in $L^2$ by convergence
+of their squared norms. This proves the asserted convergence
+in $H^{-1}$. Since $U_*<0$ off the peaks and $M>0$, the
+weights eventually change sign.
+
+We record the estimate
+\begin{equation}\label{eq:pairedM}
+                         M=O(T-T_*).
+\end{equation}
+In \eqref{eq:controls} take the same $U$ and add
+$\dd\sigma=M\dd s$. On the span of the first $n$ modes of
+$U$ the $L^2$ norm bounds the energy norm uniformly from
+below up to a positive factor. Indeed these subspaces are
+contained in a fixed finite cluster of positive reciprocal
+levels bounded away from zero, whose projections converge
+by operator norm convergence. Thus the extra term still gives
+$n$ nonpositive directions at $T-c_1M$ for some fixed small
+$c_1>0$, using $T_*>1$ and uniform boundedness of the
+original forms. This proves \eqref{eq:pairedM}.
+
+\smallskip\noindent\emph{Ground and target products.}
+At levels $1,T$ use bases orthonormal for $\ip{U}{uv}$ on
+the respective kernels. For a positive semidefinite matrix
+of trace one on each space, let $\mathbf X,\mathbf Y$ denote
+the vectors of basis functions multiplied by the respective
+matrix square roots. Put $F=|\mathbf X|^2,Z=|\mathbf Y|^2$.
+At the limit, rescale the relation \eqref{eq:radlink} to
+these normalizations. It gives
+\[
+ F_*=(x+t)/I,\qquad Z_*=(L+t)/I,\qquad F_*-Z_*=d .
+\]
+In fact the first pairing equals one by the ground equation
+and \eqref{eq:paireddat}, and the second then equals one
+by zero mean. Both matrices are positive definite on their
+respective kernels. For the ground space this follows from
+the zero count and $F_*>0$. For $n=q$ the cut at the peaks
+excludes $q+1$ nonpositive directions, so the target kernel
+is simple. For $n=q+1$ the rank argument after
+\eqref{eq:common} requires two components.
+
+This relation is unique up to a common factor even for
+arbitrary symmetric matrices in place of the two positive
+ones. To see this, denote the two resulting quadratic
+combinations by $F_1,Z_1$, with $F_1-Z_1=d_1$ constant.
+Then $U_*(F_1-T_* Z_1)$ is integrable by subtracting the
+two second derivative identities for products. Near a peak,
+writing $\sigma$ here for signed distance, \eqref{eq:arcs}
+and \eqref{eq:common} give
+\begin{equation}\label{eq:pairedcusp}
+ \begin{aligned}
+ p_*&=-D\,\operatorname{sgn}(\sigma)|\sigma|^{-1/3}
+                                  +O(|\sigma|^{1/3}),\\
+ U_*&=-\tfrac13D|\sigma|^{-4/3}(1+O(|\sigma|^{2/3})),\qquad
+ D=\left(\frac{C_0}{3B_0}\right)^{1/3}.
+ \end{aligned}
+\end{equation}
+Indeed $(1-t)^{3/2}$ is asymptotic to
+$3a\sqrt{y(1+r)}|\sigma|$ with a convergent expansion after
+factoring out $|\sigma|$ in powers of $|\sigma|^{2/3}$.
+Thus $F_1-T_* Z_1$ must vanish at each peak.
+Subtract a multiple of the known relation to make $d_1=0$.
+Now $F_1=Z_1$ vanishes at all peaks. It is initially
+$O(|\sigma|^{1/2})$, so its product with $U_*$ is integrable
+on each side and its second derivative is integrable there.
+Consequently it is $O(|\sigma|)$. Off the peaks subtraction
+of the two third order product equations gives
+\[
+ 2U_*(F_1-T_*Z_1)'+U_*'(F_1-T_*Z_1)=0 .
+\]
+On each arc the difference is a constant times
+$(-U_*)^{-1/2}$, of order $|\sigma|^{2/3}$ for a nonzero
+constant. Hence it vanishes, so both combinations are zero.
+The products at each single level are independent by the
+Wronskian, using the ratio of two solutions on a subinterval
+where the denominator does not vanish.
+
+\smallskip\noindent\emph{The supporting functional and first integral.}
+At the finite budget there are trace-one matrices as above
+and a number $d_R\ge0$ such that, with $e'$ conjugate to $e$,
+\begin{equation}\label{eq:pairedH}
+ H=Z-F+d_R,\qquad \norm H_{e'}=d_R/R,\qquad
+ HU\ge0,\qquad \ip{U}{H}=d_R M .
+\end{equation}
+The same choice gives the constant
+\begin{equation}\label{eq:pairedenergy}
+ \mathcal H=\frac{|\mathbf Y'|^2}{T}-|\mathbf X'|^2+
+       a^2(F-Z/T)+(1-1/e) HU
+                \quad\text{almost everywhere},
+\end{equation}
+where the last term is omitted at $e=1$.
+
+Indeed, in the stated bases the first derivatives of the log
+levels under an addition $h$ have matrices with quadratic
+forms $-\ip{h}{u^2}$ on both kernels, by \eqref{eq:mat}.
+The convex set of pairs of matrices from segments toward
+other weights of mass $M$ and cost at most $RM$ cannot
+strictly decrease every higher branch relative to every
+lower one. Separation as in the proof of Theorem~\ref{th:open}
+gives the two matrices with $\ip{h}{Z-F}\le0$ on these
+directions. For $e=1$ include simultaneously every change
+of variable with derivative $1+\delta l$ as at
+\eqref{eq:radlink}, with bounded mean-zero $l$ and $\delta$
+the same small step as for the segment. Transport preserves
+mass and variation. The same separation then requires
+\eqref{eq:pairedenergy} since both signs of $l$ are allowed.
+
+The support value of $Z-F$ on this ball at mass $M$ is zero
+by normalization. It equals
+$\min_v\{RM\norm{Z-F+v}_{e'}-vM\}$, by taking a supporting
+line of the concave support value as a function of mass at
+the interior point $M$. This proves \eqref{eq:pairedH} by
+H\"older equality, including the continuous test against
+measures. For $e>1$ the derivative of the first three terms
+in \eqref{eq:pairedenergy} is $-UH'$. H\"older equality
+gives $(1-1/e)(HU)'=UH'$ since $HU$ is a constant multiple
+of $|H|^{e'}$, using $U$ proportional to
+$|H|^{e'-2}H$ off its zero set. At $e=\infty$ use
+$H'=0$ almost everywhere on that set. The assertion also
+holds if $H\equiv0$.
+
+The products are uniformly bounded in $H^1$, since the
+energies in the chosen bases are $1,T$. Thus $d_R$ is
+bounded by \eqref{eq:pairedH}. Along every convergent
+subsequence of the orthonormal frames and matrices, $H$
+limits to zero. Here the frames are precompact in $H^1$
+by form convergence and the spectral equations, and limiting
+matrices can be extended by zero on missing kernel directions.
+Uniqueness of the product relation and the trace normalization
+give exactly the two full-rank matrices above. This proves
+the multiplicity assertions by spectral separation and gives
+$d_R\to d$ and strong $H^1$ convergence of the products.
+
+\smallskip\noindent\emph{Variables for comparison.}
+On the circle set
+\[
+ p=F'/(2F),\quad k=\det(\mathbf X,\mathbf X')/F,\quad
+ S=F-TZ,\quad \mathbf W=\mathbf Y'-Tp\mathbf Y,\quad
+ w=\mathbf Y\cdot\mathbf W ,
+\]
+taking $k=0$ in dimension one. The use of $w$ in this proof
+is for a scalar flux. We have $F$ bounded below, $p\to p_*$
+strongly in $L^2$ and, after orientation, $k\to k_*$
+uniformly by constancy of the determinant. By the radial
+equation and \eqref{eq:vec},
+\begin{equation}\label{eq:pairedflux}
+ \begin{aligned}
+ U&=a^2+k^2-p'-p^2,\qquad H'=2(w-Sp),\\
+ S'&=2Sp-2T(T-1)Zp-2Tw,\\
+ w'&=|\mathbf W|^2-\{(T-1)a^2+T(T-1)p^2+Tk^2\}Z .
+ \end{aligned}
+\end{equation}
+In particular $p$ has bounded variation for each finite $R$,
+and $\mathbf W$ converges uniformly in converging frames
+since its derivative in \eqref{eq:vec} converges in $L^1$.
+The same formulas apply at the singular limit with $H_*=0$,
+$w_*=S_*p_*$. By \eqref{eq:arcs},
+\begin{equation}\label{eq:pairedC}
+ S_*p_*^2\longrightarrow C_0
+               \qquad\text{at every peak}.
+\end{equation}
+Here $S_*=(T_*-1)(1-t)/I$.
+The first integral gives a useful uniform form of this identity:
+\begin{equation}\label{eq:pairedpoint}
+ pw+\tfrac12 pH'+(1-1/e)HU
+   =\mathcal H-\frac{|\mathbf W|^2}{T}
+                   + k^2 F-a^2(F-Z/T).
+\end{equation}
+The right hand side converges uniformly to a continuous
+function with value $C_0$ at all peaks. Indeed the constants
+in \eqref{eq:pairedenergy} converge by integration since
+$\int HU=d_R M\to0$ and the frames converge in $H^1$.
+Then use \eqref{eq:pairedC} and continuity of the flux.
+
+\smallskip\noindent\emph{A local change preserving the integral
+of the squared slope.}
+We give one comparison for use in both directions. Take as
+base either the finite optimum or the limiting distribution,
+using the same letters without subscripts. In the second
+case take $d_R=d$ and $H=0$. Put $h=\epsilon^{1/3}$.
+Use disjoint intervals $J_i$ of length $O(\epsilon)$ tending
+to distinct peaks, with $\int_{J_i}p^2=O(h)$. Replace $p$
+on each by $p+\ell$ with the same squared integral. Extend
+$\ell$ by zero elsewhere except for a multiple of one fixed
+smooth bump away from the peaks imposing $\int\ell=0$.
+Write
+\[
+   J'=\ell,\qquad \Delta=(p+\ell)^2-p^2,\qquad
+   \widehat U=U-\ell'+j+g ,
+\]
+choosing the primitive $J$ to vanish at a fixed point.
+Here $j$ is an optional $L^1$ density of zero integral on
+each $J_i$, supported on their union, with $\norm j_1=O(h)$.
+We use it only at the limiting base. The smooth density $g$
+will have a prescribed integral $\mu=O(\epsilon)$.
+We have $\norm\ell_1+\norm J_\infty=O(h^2)$, the exterior
+bump has size $O(h^2)$ in every fixed smooth norm and
+$\norm\Delta_1=O(h)$.
+
+We claim one can choose $g$ of size $O(h^2)$ in fixed smooth
+norms so that for the new ratio $\widehat T$,
+\begin{equation}\label{eq:pairedpatch}
+ \log(\widehat T/T)
+   =d_R\mu+\sum_i\int_{J_i}
+          \{-2\ell w+(S-2B_0 J)\Delta\}\dd s+o(\epsilon).
+\end{equation}
+Here and in the comparison below the exterior bump ensures
+periodicity of $J$. We do not need $p+\ell$ to be the new
+ground slope.
+
+To prove the claim use the invertible substitution
+$u\mapsto e^{bJ}u$ at a level parameter $b$. The new form is
+\begin{equation}\label{eq:pairedgauge}
+ \int e^{2bJ}\big\{(u'-bpu)^2+
+   [(1-b)a^2-bk^2-b(b-1)p^2-b^2\Delta-b(j+g)]u^2\big\}\dd s .
+\end{equation}
+This identity follows by integration by parts using
+\eqref{eq:pairedflux} and holds for $L^2$ slopes. With
+$g=O(h^2)$ the change from the old form, also after one
+$b$ derivative, is $O(h^2)$ in form norm on bounded parameter
+intervals. Indeed the zero integrals of $\Delta$ and $j$
+on each interval gain a factor $O(\sqrt\epsilon)$ from
+the oscillation of $u^2$ on the $H^1$ unit ball.
+The exponential minus one is uniformly $O(h^2)$, also after
+differentiation. The exterior part of $\Delta$ has
+$L^1$ norm $O(h^2)$.
+
+On the old kernel at $b=1,T$ subtract the old form paired
+at $(u,e^{2bJ}u)$, which vanishes. Divide by $b$ to obtain
+the matrix of first-order log shifts with quadratic form
+\begin{equation}\label{eq:pairedmatrix}
+       \int e^{2bJ}\{-2\ell u(u'-bpu)-b\Delta u^2
+                                     -(j+g)u^2\}\dd s .
+\end{equation}
+The error in reading the shifts from these matrices is
+$O(h^4)$. In fact at $b e^\lambda$ the old block divided
+by $b$ is $-\lambda I_{\rm ker}+O(\lambda^2)$ by the weighted
+normalization. The inverse on the orthogonal complement is
+uniformly bounded by the multiplicity result and convergence.
+Elimination thus changes this block by $O((|\lambda|+h^2)^2)$
+in addition to the two displayed terms for the old block and
+\eqref{eq:pairedmatrix}. The roots are $O(h^2)$ in $\lambda$,
+by testing on either side with a sufficiently large multiple
+of $h^2$ and using inertia. This argument applies to the
+linear pencil in the original variables since the substitution
+preserves inertia at each parameter.
+
+Write $\mathcal L$ for trace with the target matrix minus
+trace with the ground matrix on pairs of blocks.
+At the limit the pairs given by smooth mean-zero $g$ alone
+in \eqref{eq:pairedmatrix} with $J=0$ span exactly
+$\ker\mathcal L$, by the uniqueness of the relation between
+products. Indeed a functional annihilating these pairs gives
+a constant difference of the corresponding products. Choose
+a basis of this image from finitely many such densities.
+Projecting the two blocks along $(0,I_{\rm ker})$ onto
+$\ker\mathcal L$, these densities still give an invertible
+map with uniformly bounded inverse for small $h$, by
+convergence in the chosen frames. Start with a fixed smooth
+density of integral one multiplied by $\mu$, then add this
+linear combination to make the projection zero. Its size
+is $O(h^2)$ by the form estimate. Thus the ground block
+vanishes, the target block is scalar, and $\mathcal L$
+gives the log ratio shift up to $O(h^4)$.
+
+In the trace of the ground term linear in $\ell$ there is
+cancellation since $\mathbf X\cdot(\mathbf X'-p\mathbf X)=0$.
+The contribution of $g$ is
+$d_R\mu-\int Hg+O(h^4)=d_R\mu+o(\epsilon)$ by
+\eqref{eq:pairedH}. For $j$ the unweighted pairing with
+$F-Z=d$ vanishes and the linear correction in $J$ has
+coefficient $2S$, uniformly small near the peaks at the
+limiting base. The change in the term with $\ell w$ from
+the exponential is $O(h^4)$. For $\Delta$ retain the linear
+correction $2J(F-T^2Z)\Delta$. Its coefficient $F-T^2Z$
+tends uniformly to $-B_0$ on these intervals, since
+$F_*=T_* Z_0$ at a peak. Finally outside the intervals the
+zeroth-order expression $-2\ell w+S\Delta$ equals
+$-\ell H'+S\ell^2$ and has integral $o(\epsilon)$ by parts
+on the smooth bump. This proves \eqref{eq:pairedpatch}.
+
+On each interval take $X=(s-s_i)/\epsilon$ in a fixed
+bounded interval $[l,r_1]$. Suppose
+\[
+ hp\to P,\qquad h(p+\ell)\to \widetilde P
+             \quad\text{in }L^2,\qquad w/h\to V
+             \quad\text{uniformly}
+\]
+in this coordinate. By \eqref{eq:pairedflux}, $V'=-B_0 P^2$.
+Define $\widetilde V$ by $\widetilde V'=-B_0\widetilde P^2$
+with the same initial value, hence also the same terminal
+value. The contribution of this interval to
+\eqref{eq:pairedpatch} divided by $\epsilon$ tends to
+\begin{equation}\label{eq:pairedchange}
+                   2\int_l^{r_1}(P V-\widetilde P\widetilde V)
+                                    \dd X .
+\end{equation}
+Indeed $h^{-2}(S-2B_0 J)$ after subtraction of its initial
+value converges uniformly to $-2B_0\int_l^X\widetilde P$
+by the derivative of $S$ in \eqref{eq:pairedflux}. The
+subtraction is allowed by $\int_{J_i}\Delta=0$.
+Integrate the product with $\widetilde P^2-P^2$ by parts
+using $\widetilde V-V$ to obtain \eqref{eq:pairedchange}.
+The calculation also holds on intervals with converging
+endpoints by the same integral estimates.
+
+\smallskip\noindent\emph{Upper estimate.}
+Start at the limiting base, with centers the peaks themselves.
+Equations \eqref{eq:pairedcusp}--\eqref{eq:pairedC} give
+\[
+ P_*=-D\,\operatorname{sgn}(X)|X|^{-1/3},\quad
+ V_*^3=-3B_0C_0^2 X,\quad P_* V_*=C_0
+                      \quad\text{almost everywhere}.
+\]
+Choose trial profiles $\widetilde P$ on the $n$ lines.
+Use $\widetilde V=-B_0\int_0^X\widetilde P^2$, so the
+profile slack is
+\begin{equation}\label{eq:pairedslack}
+     S_i=\frac1{C_0}\int_\R(\widetilde P\widetilde V-C_0)^2\dd X .
+\end{equation}
+For the infimum it suffices to use locally absolutely
+continuous profiles with $(\widetilde P,\widetilde V)$
+equal to $(P_*,V_*)$ on both far tails. Indeed the
+approximation in the proof of Theorem~\ref{th:constant}
+gives $\widetilde P\widetilde V=C_0$ on the tails. The
+remaining discrepancy in $\widetilde V^3$ there is constant.
+On a distant strip $N<|X|<2N$ prescribe
+$\widetilde P\widetilde V=C_0+\alpha_N\phi(|X|/N)$ with
+a smooth nonnegative bump supported in $(1,2)$ and nonzero
+integral. Use
+$(\widetilde V^3)'=-3B_0(\widetilde P\widetilde V)^2$
+and choose $\alpha_N=O(1/N)$ separately on each strip
+to remove the discrepancy exactly by its end. This is
+possible by the nonzero derivative of the integrated square.
+It adds $O(1/N)$ slack and vanishing derivative norm, since
+$\widetilde V$ has modulus comparable to $N^{1/3}$ and
+$|\widetilde P'|=O(N^{-4/3})$ on the strips.
+
+Cut in the exact tails at fixed finite ends straddling zero.
+The integrals of $\widetilde P^2,P_*^2$ on the cut interval
+agree. For finite $h$ match the traces of $hp_*$ at the two
+ends by $o(1)$ smooth changes of the profile there, then match
+the integral of $(hp_*)^2$ exactly by a further $o(1)$ smooth
+change with nonzero pairing against the profile. These changes
+tend to zero also in derivative norm. Insert the result as
+$h(p_*+\ell)$. Use $j$ on each interval equal to $p_*^2$
+minus its average there. This removes the nonintegrable
+higher powers of $p_*^2$ from the formula for the weight.
+Since the new slope has matching traces and the original
+slope is smooth outside the cuts, the new weight is a density.
+We obtain
+\begin{equation}\label{eq:pairedtrial}
+ \epsilon^\xi\norm{\widehat U}_e\longrightarrow
+      D_{\rm tot}:=\norm{(\norm{\widetilde P_i'}_e)_i}_{\ell^e}.
+\end{equation}
+In fact on the inserted intervals $h^4\widehat U$ in the
+stretched variable converges in $L^e$ to $-\widetilde P_i'$.
+The average removed above is $O(h^{-2})$.
+On the exterior near each peak use \eqref{eq:pairedcusp}
+to get convergence to $-P_*'$ on the remaining tails, with
+bound by a constant times $|X|^{-4/3}$. This works also
+for $e=\infty$ by uniform convergence on compact sets there
+and the uniform tail bound. Away from the peaks the scaled
+norm tends to zero.
+
+Take $\mu=b\epsilon$ with $b>D_{\rm tot}$. Rescaling the
+new weight to mean one gives cost below $R$ eventually.
+Since the endpoint fluxes agree, the integrals of
+$(\widetilde P\widetilde V)^2$ and of $C_0^2$ agree on the
+inserted interval. Thus \eqref{eq:pairedchange} is exactly
+$S_i$ from \eqref{eq:pairedslack}. We have proved
+\begin{equation}\label{eq:pairedlimsup}
+ \limsup\frac{T_R-T_*}{T_*\epsilon}
+       \le\inf\{dD_{\rm tot}+\textstyle\sum_i S_i\},
+\end{equation}
+with infimum over all full-line profiles including the
+variation class. In particular $T_R-T_*=O(\epsilon)$ and
+$M_R=O(\epsilon)$.
+
+\smallskip\noindent\emph{The scale of the slopes.}
+Take finite optima, passing to a sequence with $M/\epsilon\to b$
+and with the left side of \eqref{eq:pairedlimsup} approaching
+its lower limit. At each peak choose a nearby zero $s_i$
+of $w$ tending to the peak. Such zeros exist by uniform
+convergence and the change of sign of $w_*$.
+For each fixed $N\ge1$ write $X=(s-s_i)/\epsilon$.
+The variation of $p$ on $|X|\le N$ satisfies
+\begin{equation}\label{eq:pairedvar}
+ \operatorname{Var} p
+      \le O(1)+(2N\epsilon)^{1/e'}RM
+      \lesssim 1+h^{-1}N^{1/e'},
+\end{equation}
+by \eqref{eq:pairedflux}, with constants independent of
+$N$ as long as the interval fits in a turn. We claim
+$h p$ is bounded on every such fixed window.
+
+Otherwise on $|X|\le1$ we can pass to a subsequence with
+$p$ of one sign and $|p|=(1+o(1))A_h$ uniformly in essential
+values, $h A_h\to\infty$. Here $A_h=o(\epsilon^{-1/2})$
+by strong $L^2$ convergence. Also $w'=-(B_0+o(1))A_h^2$
+there. On one of $1/2<X<1$, $-1<X<-1/2$ this gives
+$pw\le-c_2\epsilon A_h^3$ for fixed $c_2>0$.
+On just that interval change $p$ to $-p$, using $\ell=-2p$,
+so $\Delta=0$ there. Compensate by the same exterior bump
+and take $\mu=-M$, $j=0$. The proof of
+\eqref{eq:pairedpatch} in this case gives
+\[
+   \log(\widehat T/T)=-d_R M+4\int_{\rm interval}p w\dd s
+                                      +o(\epsilon).
+\]
+Indeed $\norm J_\infty,\norm\ell_1$ and the smooth
+corrections are $O(\epsilon A_h)=o(\sqrt\epsilon)$, all
+quadratic errors are $o(\epsilon)$, and there is no
+$\Delta$ error on the interval. The same argument applies
+to discontinuous changes since only $L^2$ slopes are needed.
+The new distribution has zero mean and $\widehat T\ge T_*$
+by \eqref{eq:controls}, after normalization by its positive
+first level. But the negative term has size at least a
+positive multiple of $\epsilon^2 A_h^3\gg\epsilon$,
+contradicting $T-T_*=O(\epsilon)$. This proves the claim.
+
+Write $P_h(X)=hp(s)$ and $V_h(X)=w(s)/h$. As in
+\eqref{eq:stretch}, compactness in bounded variation and
+\eqref{eq:pairedflux} give on every compact interval,
+along a common subsequence,
+\begin{align}
+ P_h&\longrightarrow P\quad\text{in }L^2,\qquad
+ V_h\longrightarrow V=-B_0\int_0^X P^2
+                      \quad\text{uniformly},\nonumber\\
+ \norm{(D_i)_i}_{\ell^e}&\le b,\qquad
+                     D_i=\norm{P_i'}_e .\label{eq:pairedD}
+\end{align}
+Indeed in the stretched variable
+$P_h'=h^4(a^2+k^2)-h^2P_h^2-h^4 U$ in distributions.
+Here a scaled measure $h^4U$ means $h$ times its pushforward.
+The scaled norms over disjoint intervals are bounded together
+by $\epsilon^\xi RM=M/\epsilon$ for the last term, and
+the other terms vanish locally. This proves the derivative
+bound by exhaustion. For $e>1$ convergence of the slopes is
+also locally uniform.
+
+\smallskip\noindent\emph{Comparison with singular arcs.}
+Use any fixed finite interval $[l,r_1]$ containing zero on
+each line. Write $L_i=r_1-l$ and
+\[
+        m_i=\frac1{L_i}\int_l^{r_1}PV,\qquad
+        A_i=\left(\frac1{L_i}\int_l^{r_1}(PV)^2\right)^{1/2}.
+\]
+Keeping the endpoint values of $V$ fixed and
+$V'=-B_0P^2$ keeps $A_i$ fixed by integrating $(V^3)'$.
+The greatest possible mean of $PV$ is $A_i$. For $A_i>0$
+make $\widetilde V^3$ affine with the given endpoint values
+and set $\widetilde P=A_i/\widetilde V$, which is square
+integrable even at a zero. For $A_i=0$ the flux is constant
+and the slope is zero. In either case the squared slope
+integral is unchanged. In the nonzero case rescale the new
+slope by a factor tending to one to match the actual integral
+at finite $h$, and in the zero case keep the actual slope.
+Use \eqref{eq:pairedpatch}--\eqref{eq:pairedchange} with
+$\mu=-M$ and $j=0$. The resulting distribution again has
+zero mean, so $\widehat T\ge T_*$. Hence
+\begin{equation}\label{eq:pairedliminf}
+ \liminf\frac{T_R-T_*}{T_*\epsilon}
+        \ge db+2\sum_i L_i(A_i-m_i).
+\end{equation}
+All summands are nonnegative, and the estimate applies for
+every choice of intervals for the same limiting profiles.
+
+We identify the large-interval limit in
+\eqref{eq:pairedliminf} by the first integral. For each
+integer $N\ge1$ choose endpoints with
+$-2N\le l\le-N$, $N\le r_1\le2N$ at the finite scale
+where
+\[
+  |H|\lesssim h^4N^{-1/e'},\qquad
+  |p|\lesssim h^{-1}(1+N^{1/e'}).
+\]
+Indeed use \eqref{eq:pairedH} and the length $N\epsilon$
+on each side for the first bound, and \eqref{eq:pairedvar}
+and the bound at the center for the second. Choose points
+of continuity of $p$. In \eqref{eq:pairedpoint} the integral
+of $HU$ over the corresponding physical interval is
+$O(\epsilon)$ by its sign and total integral. Moreover
+\[
+  \int pH'\dd s=[pH]_{\rm ends}+\int H\dd U
+                  -\int H(a^2+k^2-p^2)\dd s .
+\]
+The boundary term is $O(\epsilon)$ independently of $N$.
+The last integral is $o(\epsilon)$ for fixed $N$ since
+$\int|H|\dd s\le d_R(4N\epsilon)^{1/e}/R
+=O_N(\epsilon h^4)$ on this interval by H\"older, and
+$|p|=O_N(h^{-1})$ there.
+For $e=1$ integration by parts uses the continuous
+representative of $H$ and the variation measure of the
+derivative with its sign. Let $h$ tend to zero first, taking
+convergent subsequences of the endpoints. The right hand
+side of \eqref{eq:pairedpoint} converges to $C_0$ in each
+window. This gives
+\[
+              L_i(m_i-C_0)=O(1),\qquad
+              L_i(A_i-C_0)=O(1)
+\]
+for the limiting intervals, uniformly in $N$, the second
+bound by \eqref{eq:pairedliminf}. In particular
+\[
+  2L_i(A_i-m_i)
+    =\frac1{C_0}\int_l^{r_1}(PV-C_0)^2\dd X
+                            -\frac{L_i}{C_0}(A_i-C_0)^2 .
+\]
+The last term tends to zero. Exhaustion now proves the
+opposite bound to \eqref{eq:pairedlimsup}, since
+\[
+       \liminf\frac{T_R-T_*}{T_*\epsilon}
+          \ge db+\sum_i S_i,\qquad
+          \norm{(D_i)_i}_{\ell^e}\le b ,
+\]
+with \eqref{eq:pairedslack} for the limits. The lower
+argument applies to any subsequential limit of the scaled
+ratios.
+
+\smallskip\noindent\emph{Allocation and equality.}
+At fixed total slack $s'>0$ the least derivative norm is
+$K_e(s')^{-\xi}$ by the allocation in the proof of
+Theorem~\ref{th:constant}. The minimum of
+$dK_e(s')^{-\xi}+s'$ occurs at
+$s'=\xi(dK_e/\xi^\xi)^{1/\kappa}$.
+This proves \eqref{eq:pairedforward} and
+\eqref{eq:pairedmass}. For inversion take budgets on either
+side of the predicted cost by an arbitrary fixed relative
+amount. The smaller budget has lower bound above the target.
+For the larger budget the target lies strictly between the
+lower bound and a fixed trial value above $T_*$, so it occurs
+at exact cost by Theorem~\ref{th:forward}. This proves
+\eqref{eq:pairedinverse}.
+
+Equality forces equal slack on all lines and each individual
+profile to minimize its product. At $e=\infty$ every line
+must achieve the common maximal derivative norm since a
+smaller value would require strictly more slack. By
+Theorem~\ref{th:fullprofile} all the limiting $P_i$ are
+therefore the same odd profile $P$ with slack
+$\xi d b_*/n$. This identifies the limit for any sequence
+of minimizers, with the centers chosen as above.
+
+In the coordinates $X=(s-s_i)/\epsilon$ the conclusion for
+the weight is
+\begin{equation}\label{eq:pairedlocal}
+             h^4 U_R(s_i+\epsilon X)\longrightarrow -P'(X).
+\end{equation}
+For $1<e<\infty$ convergence is strong in $L^e$ on the
+disjoint union of $n$ lines, taking neighborhoods up to
+the midpoints between centers and extending by zero.
+Indeed the local weak limit follows from the scaled equation
+for $P_h$, giving weak convergence on the union by bounded
+norms. The norms converge to that of the limit by
+\eqref{eq:pairedmass} and equality in \eqref{eq:pairedD},
+so use uniform convexity. At $e=1$ use $h$ times the
+pushforwards with a disjoint assignment of the midpoints.
+There is weak star convergence against continuous functions
+vanishing at infinity and convergence of the variation norms.
+In particular the variations converge weakly as finite
+measures, by local lower semicontinuity and equality of the
+total masses. For $e=\infty$ the convergence is weak star
+in $L^\infty$ by the uniform bound. This proves also the
+assertion on the normalized probability measures by the
+equal allocation and concentration on the shrinking scale.
+\end{proof}
+
 \subsection{Sharp expansions as the mean approaches the norm}
 The compact formulas give four finite extrema for $s_0>0$ and $p>1$.
 We next compute their leading variations, including the effect of
@@ -16516,6 +17379,45 @@ $\delta=10^{-3},10^{-4},10^{-5},10^{-6}$ differed from
 \eqref{eq:rates} by less than $0.006$. The trials test the powers,
 without optimizing the profiles in \eqref{eq:Kbl}.
 
+For Theorem~\ref{th:pairedcost}, \texttt{numerics/paired.py}
+computes the constants by \eqref{eq:paireddat} and tests
+independent trial weights of period $1/n$. Retain the
+negative arc from $\phi=0$ to $\pi/2-\theta$ in
+\eqref{eq:xy} on a rising half trip. Insert the central
+part of a stretched profile at the peak, rescaling the
+retained length to fit. Use the end flux of the inserted
+profile to determine the old length from $V_*^3$ in the
+proof. In variation the inserted weight has just the positive
+atom. At $e>1$ use the two constant values from the slopes
+of \eqref{eq:poleramp}. Adjust the common strength on the
+inserted part to give the mass $b_*\epsilon$. At $e=2,4$
+compute $b_*$ and the forward coefficient using this trial
+profile, replacing the optimal $v$ in \eqref{eq:halfuniv}
+by the function in \eqref{eq:poleramp} raised to $m/3$.
+Its predicted shifts exceed the optimum by about $14.40\%$
+and $5.88\%$, respectively. At $e=1,\infty$ the reference
+coefficients are the sharp ones.
+
+Propagate a Neumann and a Dirichlet solution from the trough,
+using adaptive integration on the smooth part and exact
+step transfers thereafter. With end values $N,D$ and
+derivatives $V,Z$ before any atom, the crossing test is
+\[
+    \cos^2(\psi/2)V/N+\sin^2(\psi/2)Z/D=\la m_0,
+\]
+where $m_0$ is half the central atom, zero for densities.
+This follows by reflection and the unit determinant of the
+transfer, with $\psi=\gamma/n$ at the ground level and
+$q\pi/n$ at the target. Take $a=1/2,2$, $q=2,3,4,5$,
+both indices, $e=1,2,4,\infty$ and
+$\theta=0.18,0.09,0.045,0.0225$. Among these $256$ trials
+the largest relative errors at the last cut were below
+$0.000166$ in the forward coefficient and $0.000148$ in
+the mass coefficient, using the actual budgets. The periodic
+variation constants at $n=q$ agreed with \eqref{eq:leading}
+to relative error below $10^{-9}$. These are floating point
+tests of the asymptotic formulas.
+
 For Theorems~\ref{th:near} and \ref{th:nearcoupled},
 \texttt{numerics/near.py} tests the first two Neumann levels at
 $a=1/2$ for $\delta=10^{-3}/4^j$, $0\le j\le3$. It iterates the
@@ -17255,6 +18157,25 @@ checks the pointwise comparisons given the Lipschitz bounds,
 the factorization of the derivative from its primitive
 and the sign change. The spectral scaling, existence,
 endpoint equivalents and integral substitutions are analytic.
+
+For Theorem~\ref{th:fullprofile}, \texttt{FullProfile.unique}
+uses twice the variable $r$ of \eqref{eq:fullprofileode}
+and assumes the transformed flux equations, positivity and
+endpoint equivalents with a common $H$. It proves equality
+by strict comparison. The namespace also checks the factor
+in the sup norm derivative and the equality of shifts given
+the stationarity and matching equations. For
+Theorem~\ref{th:pairedcost}, \texttt{Paired} checks the
+scalar identities in the first integral and in
+\eqref{eq:pairedgauge}--\eqref{eq:pairedmatrix}, and the
+final one-variable minimum for real $\xi>0$.
+The namespace \texttt{Flux} verifies \eqref{eq:pairedchange}
+at the level of limiting integrals, the cubic identity
+and the comparison with the mean square using Fubini for
+an atomless finite measure. It allows unbounded slopes with
+integrable squares. Compactness, spectral projection,
+construction of the competitors and passage to the limit
+remain on paper.
 
 In namespace \texttt{Attractive}, \texttt{cut} proves the shifted
 energy comparison of Lemma~\ref{lem:addcut} from the flux and
