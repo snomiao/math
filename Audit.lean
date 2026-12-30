@@ -78,3 +78,5 @@ import Spectral
 #print axioms Spectral.Orbit.turning_polynomial
 #print axioms Spectral.Orbit.regular_difference
 #print axioms Spectral.Orbit.contact_sign
+#print axioms Spectral.Contrast.invariant
+#print axioms Spectral.Contrast.nonconstant

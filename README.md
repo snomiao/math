@@ -157,6 +157,7 @@ and [fixed-mean level lists](numerics/means.py).
 | [GapCompare](Spectral/GapCompare.lean), [GapTrial](Spectral/GapTrial.lean), [Gap](Spectral/Gap.lean) | Two-sided gap comparison and exact set of attainable costs |
 | [Pruefer](Spectral/Pruefer.lean), [Cusp](Spectral/Cusp.lean) | Integrated angular speed bound for continuous controls and injectivity of the three periodic quadratures |
 | [Orbit](Spectral/Orbit.lean) | Identities for the squared radius, common potential and sign on the contact set |
+| [Transversality](Spectral/Transversality.lean) | A conservation law for squared solutions at distinct levels and the sign obstruction in the [research note](paper/contrast.md) |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |

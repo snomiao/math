@@ -10,3 +10,4 @@ import Spectral.Ratio
 import Spectral.Gap
 import Spectral.Cusp
 import Spectral.Orbit
+import Spectral.Transversality
