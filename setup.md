@@ -12,17 +12,21 @@ releases. All build targets run without a graphical session.
 | Proofs | Lean 4.24.0, Lake 5.0.0 | `lean-toolchain` |
 | Libraries | Mathlib v4.24.0 and dependencies | `lakefile.toml` and `lake-manifest.json` |
 | Numerical checks | CPython 3.12.15, [uv](https://github.com/astral-sh/uv/releases) 0.13.1 | Python 3.12 |
+| Interval proof for the positive floor | Apple Clang 21.0.0 | C++17 with signed `__int128` |
 | Linear algebra and integration | NumPy 2.6.0, SciPy 1.18.1 | `numerics/requirements.txt` |
 | Manuscript | [Tectonic](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) 0.17.0 | Standard LaTeX with TikZ |
 | Build orchestration | Make | Optional |
 
 ## Install
 
-If Git, elan, uv and Tectonic are already on your PATH, skip the
+If Git, elan, uv, a C++ compiler and Tectonic are already on your PATH, skip the
 installation commands. On macOS with Homebrew, `brew install elan-init uv
 tectonic` is one option. For the exact tested elan and Tectonic versions
 on Apple silicon, the following commands keep binaries and caches in
-ignored directories. Install Git and uv first.
+ignored directories. Install Git and uv first. On macOS the Command
+Line Tools provide Clang and Make. On 64-bit Linux, GCC or Clang with
+the signed 128-bit integer extension can compile the interval proof.
+Use `make CXX=clang++ floor-check` to override the default compiler.
 
 ```sh
 mkdir -p .tools
@@ -63,6 +67,10 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/cross.py
 .venv/bin/python numerics/curvature.py
 .venv/bin/python numerics/attractive.py
+.venv/bin/python numerics/floor.py
+mkdir -p build
+c++ -std=c++17 -O3 -Wall -Wextra numerics/floor.cpp -o build/floor
+build/floor
 .venv/bin/python numerics/contrast.py
 .venv/bin/python numerics/near.py
 .venv/bin/python numerics/peaks.py
@@ -94,6 +102,8 @@ from the repository root with the same virtual environment.
 | `cross.py` | Periodic transfer at antipodes, exact inverse costs, splitting and displacing signed masses |
 | `curvature.py` | Exact integer certificate for the second mass derivative of the upper Neumann level |
 | `attractive.py` | Neumann ground matrices, phase jumps, finite differences and the small and large budget estimates |
+| `floor.py` | Two-coordinate curvature tests, Neumann gap and ratio searches, and the moving large-budget transition |
+| `floor.cpp` | Integer interval proof of the two-site inequality above a positive weight floor |
 | `contrast.py` | Reduced matrices against the full perturbed Fourier spectra |
 | `near.py` | Near-constant expansions and direct transfer or Fourier calculations |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
@@ -106,13 +116,34 @@ from the repository root with the same virtual environment.
 | `rates.py` | Short intervals and shooting for the norm growth exponents |
 | `certificate.py` | Rational enclosures of the two sharp infima, the minimizing ratio and the universal transition |
 
-Run without `-O`. The interval cover uses floating point to propose cuts.
-The acceptance tests in the interval certificates use integer arithmetic.
+Run Python without `-O`. Several Python scripts use floating point to
+propose cuts. The interval certificates use integer acceptance tests.
 The precise inputs to the narrower enclosures are also in the paper.
+
+`make floor-check` runs the positive-floor proof separately. The C++
+program uses integer arithmetic throughout, rounding endpoints outwards
+on a grid with spacing `2^(-32)`. The three runs should verify 14,853,
+1,813 and 7,123,547 terminal boxes. This can take several minutes.
+For an independent precision and overflow check, run
+
+```sh
+c++ -std=c++17 -O3 -DFRACTION_BITS=34 -fsanitize=undefined \
+  -fno-sanitize-recover=all numerics/floor.cpp -o build/floor-34
+build/floor-34
+```
+
+The two precisions gave the same counts on the tested host.
 
 For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
 paper/main.tex`. The source includes its own bibliography and figures.
-The arXiv source archive is produced with `make source`.
+Use `make source` for both deterministic source archives. The TeX-only
+version is `build/arxiv.tar.gz`. The version with verification sources is
+`build/arxiv-with-code.tar.gz`. It keeps `main.tex` at the root and
+places the Lean, Python and C++ sources in the
+[arXiv ancillary directory](https://info.arxiv.org/help/ancillary_files.html).
+After extraction, follow `anc/README.txt` to run the checks independently.
+The build verifies file contents and archive metadata. Submission and
+author metadata remain separate.
 
 ## Troubleshooting
 

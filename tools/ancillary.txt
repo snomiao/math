@@ -1,0 +1,35 @@
+Reproducing the spectral optimization calculations
+==================================================
+
+This directory contains the Lean project and computational checks.
+The accompanying article describes which claims are proved in Lean,
+which use finite interval calculations and which are proved analytically.
+The software license is in LICENSE. It does not apply to the article.
+
+Run the commands below from the directory containing this file.
+Use elan with the pinned Lean version, Git, Python 3.12, Make and a
+C++17 compiler with signed 128-bit integer support such as Clang or GCC.
+The first build downloads Mathlib and the pinned Python packages.
+
+    elan toolchain install "$(cat lean-toolchain)"
+    lake exe cache get
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install -r numerics/requirements.txt
+    make check
+
+Use "make audit-all" for the dependency check of the full Lean library.
+Use "make audit" for the separate reports on selected theorems.
+The two checks write logs in build/. Use "make numerical" to repeat just
+the computational part. Keep Python assertions enabled.
+
+To check the positive-floor proof without Lean or Python, run
+
+    make floor-check
+
+For the additive proof use
+
+    .venv/bin/python numerics/curvature.py
+
+Both checks use integer arithmetic. Floating point diagnostics for the
+same wave numbers and phase derivatives are in numerics/attractive.py
+and numerics/floor.py. None of the calculations needs external data.

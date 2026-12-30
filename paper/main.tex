@@ -71,8 +71,10 @@ For attractive additive potentials under a mass budget we prove
 finite support of relaxed maximizers of gaps and of ratios with
 uniformly positive denominator for separated ends. For Neumann
 comparisons with the first level every maximizing measure is
-a single atom at every upper index and every budget. The
-location is determined by a finite search.
+a single atom at every upper index and every budget. We obtain
+the same reduction for excess weights above a positive floor
+by a rational interval comparison. In both problems a finite
+search determines the location.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -178,8 +180,9 @@ Theorems~\ref{th:coupled} and \ref{th:upper}. Section~\ref{sec:add}
 treats the additive problem. Theorem~\ref{th:alladd} reduces
 all Neumann comparisons with the first level to one atom.
 Theorems~\ref{th:addsmall} and \ref{th:addlarge} locate the
-maximizing sites in two budget regimes. The small-budget
-argument also applies to weights with a fixed positive lower bound.
+maximizing sites in two budget regimes. Theorem~\ref{th:floor}
+gives the single-site formula at every budget for Neumann gaps
+and ratios above a positive weight floor.
 Section~\ref{sec:dual} gives a common
 variational framework and Section~\ref{sec:pairp} treats the coupled
 shooting and quadrature problems. We use $+\infty$ for the infimum
@@ -7019,7 +7022,7 @@ each required moment of the probability by $O(\delta)$, which
 suffices for \eqref{eq:coupledsup}.
 \end{proof}
 
-\section{Attractive additive potentials}\label{sec:add}
+\section{Attractive additive potentials and positive weight floors}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
 numerator
@@ -7926,6 +7929,764 @@ For $m<M/2$ this first term already controls the rest and the
 objective difference is $O(M)$. For the winning ratio $c$,
 divide the deficit by $\theta_1(m\nu)+s$, bounded above and
 away from zero.
+\end{proof}
+
+\subsection{Every budget above a positive weight floor}\label{sec:floor}
+
+We return to \eqref{eq:joint} with $\rho,\tau>0$ and put
+$H(\theta)=\rho+\tau\theta$, $s_*=\rho/\tau$.
+Here $\mathcal M$ denotes the budget on the excess measure.
+Keep $n=q+1$, $T=q\pi$, $x_0=1/(2q)$.
+For $0\le x\le x_0$ define $k(x),t(x)$ by
+\begin{align}
+ k\{\tanh(kx)+\tanh(k(1-x))\}&=\mathcal M H(-k^2),
+        &0<k<\sqrt{s_*},\label{eq:floorlow}\\
+ t\sin t+\mathcal M H(t^2)\cos(tx)\cos(t(1-x))&=0,
+        &T-\pi/2<t\le T .\label{eq:floorhigh}
+\end{align}
+
+\begin{theorem}[Positive floor, Neumann ends]\label{th:floor}
+For $\mathcal M>0$ and $c\ge1$,
+\[
+ \max_{\mu\ge0,\ \int\dd\mu\le\mathcal M}(\theta_n-c\theta_1)
+   =\max_{0\le x\le x_0}\{t(x)^2+c k(x)^2\}.
+\]
+For $w=B\dd x+\mu$, $B>0$, use $\rho=a^2/B$, $\tau=1/B$.
+The maximum positive gap and ratio relative to the first level are
+\begin{equation}\label{eq:floormax}
+ \max_x\frac{t(x)^2+k(x)^2}{B},\qquad
+ \max_x\frac{t(x)^2+a^2}{a^2-k(x)^2},
+ \qquad 0\le x\le x_0 .
+\end{equation}
+For each objective the only maximizing measures are
+$\mathcal M\delta_x$ at maximizing sites and their reflections.
+Each search reduces to finitely many stationary points and endpoints.
+Smooth excess densities approach these values, and no density attains them.
+\end{theorem}
+
+This is a one-sided weight constraint. In particular, reversing
+the sign convention to $m=-w$ retains the strict negative bound
+in the original ratio problem. The dilation and two-well
+constructions for sign-changing weights concern a different
+admissible class. The proof here includes a finite calculation
+with rational intervals in Lemma~\ref{lem:floorbox}.
+
+\begin{lemma}[Localization with unequal jumps]\label{lem:floorcut}
+For a maximizing measure let $\theta_1=-k^2$, $\theta_n=t^2$.
+After reflection the support lies in the closed first nodal
+interval $[0,z]$ of the upper mode and $z\le x_0$.
+Use the normalization of \eqref{eq:addsense}, writing
+\[
+ H_1=H(-k^2),\quad H_n=H(t^2),\quad \gamma=H_n/H_1,\qquad
+ U=\sqrt{c H_1}\,u_1,\quad V=\sqrt{H_n}\,u_n.
+\]
+The measure has mass $\mathcal M$, and $U^2-V^2$ has a positive
+maximum on the whole support. On $[0,z)$, choose both modes
+positive. Then $w_0=V^2/U^2$ is strictly decreasing, and
+$\gamma w_0\le1$ at every support point there. Away from the
+leftmost support point the support is locally finite.
+If there is more than one point then $z$ lies outside the support,
+and $U'(b-)<0$ whenever $0<b\le z$ has mass strictly to its left.
+\end{lemma}
+\begin{proof}
+All levels exceed $-s_*$ by positivity of the form shifted by $s_*$.
+The simplicity and nodal proof of Theorem~\ref{th:atoms} applies
+with jump factor $H(\theta)>0$, since the initial value equation
+at a fixed level only changes the multiplier of $\mu$.
+Compactness follows from Proposition~\ref{prop:grid} by using
+$B=1/\tau$, $a^2=s_*$. The first variation \eqref{eq:addsense}
+holds throughout the ball by the same complement argument,
+using the denominator inner product. Testing at an upper zero
+gives a strictly positive maximum, saturation and the support
+condition. Testing the constant function gives $\theta_1<0$.
+
+At each fixed level $\theta$ count the negative directions of
+the form $\int(u'^2-\theta u^2)\dd x-H(\theta)\int u^2\dd\mu$.
+A single atom changes the count by at most one. This gives the
+interlacing used in Lemma~\ref{lem:addcut}, and the signs at the
+two ends of the wave number interval are unchanged. Thus
+\eqref{eq:floorhigh} selects the unique upper level in that
+interval. Equation~\eqref{eq:floorlow} has a unique solution by
+strict monotonicity. The ground comparison by the largest
+diagonal uses $H_1\mu$ at the trial level. In particular the
+endpoint minimizes $\theta_1$. Comparison with the endpoint
+and with $x_0$ gives $t(0)\le t\le T$ and $k\ge k(x_0)$.
+
+Now apply the cut proof of Lemma~\ref{lem:addcut}.
+In the shifted ground energy every moved mass $m$ is replaced
+by $H_1m$. In the upper comparison a mass can again be added at
+a zero with the level unchanged, and the derivative on removal
+has the same sign since $H_n>0$. These arguments use only
+integration by parts for the measure equation and hold before
+any discreteness conclusion. The column bound on the interior
+strip uses $H_1\mathcal M$, giving the same equality conclusion
+by \eqref{eq:floorlow}. The free right segment gives
+$z=1-(T-\pi/2)/t$, and moving all earlier mass to $b$ gives
+the asserted derivative sign by the same Dirichlet cut and
+gluing argument.
+
+On $[0,z)$ the Wronskian satisfies
+\[
+ \dd(UV'-U'V)=-(k^2+t^2)UV\dd x-(H_n-H_1)UV\dd\mu.
+\]
+The left exterior value is zero. This proves the strict decrease.
+At any atom of mass $m$, the jump of the derivative of
+$F=U^2-V^2$ is $-2H_1mU^2(1-\gamma w_0)$, with exterior
+derivative zero at the left end. Thus $\gamma w_0\le1$ at an atom.
+It suffices to check the leftmost support point. If this point
+is interior and precedes $z$, free propagation gives $F'_->0$,
+so it must be an atom. If it is zero and carries no atom,
+$\gamma w_0(0)>1$ would give
+\[
+ \dd F'=2(U'^2-V'^2+k^2U^2+t^2V^2)\dd x
+              -2H_1 U^2(1-\gamma w_0)\dd\mu>0
+\]
+near zero, since the two right derivatives there vanish. This
+contradicts maximality at zero.
+
+For a transfer $D_{xy}$, the second derivative of a normalized
+level is
+\[
+ -2H(\theta)^2\ip{uD_{xy}}{R(uD_{xy})}
+        +2\tau H(\theta)\left(\int u^2\dd D_{xy}\right)^2
+\]
+by differentiating the equation and the denominator normalization.
+Here $R$ is the reduced inverse of the shifted form on the
+denominator-orthogonal complement. The local estimate
+\eqref{eq:local} still holds. Indeed the lower order terms include
+finite measure integrals, and the projection of the comparison
+function is still $O(|x-y|)$ by its uniform bound.
+Hence for the objective the leading term is
+$2H_1U(x)^2(1-\gamma w_0(x))|x-y|$ with error
+$O(|x-y|^{3/2})$. At $z$ use $w_0(z)=0$.
+The normalized restriction argument following \eqref{eq:local}
+rules out accumulation wherever this coefficient is positive.
+This includes every point after the leftmost one.
+
+Finally, an atom at $z$ is isolated. Its position derivative
+is given by \eqref{eq:moving} multiplied by $H(\theta)$.
+Consequently $H_1\mu\{z\}=2k\tanh(k(1-z))\ge H_1\mathcal M$,
+as in Lemma~\ref{lem:addcut}.
+\end{proof}
+
+\begin{lemma}[Two interior sites]\label{lem:floormove}
+Under the hypotheses of Lemma~\ref{lem:floorcut}, at most one
+point of the support is interior to $[0,z]$.
+\end{lemma}
+\begin{proof}
+If there are at least two such points, take two consecutive
+isolated ones. This is possible even if there is accumulation at
+the leftmost point, by local finiteness on every compact segment
+strictly to its right. Use the rescaling of Lemma~\ref{lem:addmove}.
+Let $h$ be the lower jump strength at the first site, so the
+upper jump strength is $\gamma h$. Use the notation $K,L,A,B,w,S$
+of that lemma, now with $w=V^2/U^2$ at the first site. In particular
+\[
+ 0<B<A<1,\quad A^2-wB^2=1-w,\quad \gamma w\le1.
+\]
+The slopes in the two normalized profiles $a(v),b(v)$ become
+\[
+ p=\frac{h+w S}2,\qquad r=\frac{\gamma h+S}2,
+       \qquad \gamma h<r<L\cot L<1.
+\]
+Again $p\le K$ and $A\ge e^{-K}$. Set
+\[
+ D=\frac{1-B^2}{hS},\quad
+ J=A^2-\gamma w B^2>0,\qquad
+ I=K^2+wL^2-\frac{(1-\gamma^2w)h^2+w(1-w)S^2}{4}.
+\]
+
+Vary the lower strength at the fixed trial ground level and
+compensate at the second site. At the fixed upper trial level
+the change of strength is $\gamma$ times as large.
+The two residual gradients satisfy $\nabla F_1=(w/\gamma)\nabla F_n$
+and the constraint again has $l'=-D$.
+In the upper row of the derivative formulas of
+Lemma~\ref{lem:addmove}, use strength $\gamma h$ and multiply
+each differentiation in $h$ by $\gamma$. Consequently the
+constrained half second derivative of the lower residual is
+\begin{equation}\label{eq:floorhess}
+  -\frac{\sinh K}{K}A^3+\gamma w\frac{\sin L}{L}B^3
+           +JhD-hD^2 I .
+\end{equation}
+Indeed the mixed term $DwS(A^2-B^2)$ combines with the
+$S^2$ term by $hSD=1-B^2$ and $A^2-B^2=(1-w)(1-B^2)$.
+
+Put $\Delta=1-\gamma w$, $R=(\gamma-1)w$ and $f=a^2-wb^2$.
+Now $f'(0)=-\Delta h$, $f''(0)/2=I+\Delta h^2/2-Rhr$.
+The same integration as before, using also
+$b(v)\le1-rv$ and $1-b(v)^2\ge rv$, gives
+\[
+ I\ge\Delta h(1-h/2)+Rhr+
+          \tfrac23 K^2(1-A^2)+\tfrac23 w L^2 r .
+\]
+Here $J=\Delta+R(1-B^2)$ and $1-B^2\le2r+L^2$
+by integrating $-b''=L^2 b$ with $0<b\le1$.
+Since $2r/3>(\gamma-1)h/2$, the right hand side is strictly
+larger than $Jh/2+2K^2(1-A^2)/3$.
+Thus $I>Jh/(4A)$ for $A\ge1/2$. For $A<1/2$ use
+$K>\log 2>2/3$ and $Jh/(4A)\le Ah/4<1/8$.
+The first two terms of \eqref{eq:floorhess} have sum at most
+$-AJ$. Completing the square gives strict negativity.
+The derivative of the lower residual in the spectral parameter
+has the same negative sign as before, with the denominator
+norm in place of the ordinary norm. This gives the contradiction.
+\end{proof}
+
+\begin{lemma}[An endpoint and an interior site]\label{lem:floortwo}
+A maximizer in Theorem~\ref{th:floor} cannot have two sites.
+\end{lemma}
+
+We derive the comparison and then verify the remaining scalar
+inequality in Lemma~\ref{lem:floorbox}.
+Rescale the distance to one as in Lemma~\ref{lem:addtwo}.
+Write $[0,1+d]$ for the interval and $-K^2,t^2$ for the
+two rescaled levels, so $d\ge1$, $t<\pi/2$, $dt>\pi/2$.
+Divide the affine jump factor by its value at $-K^2$, absorbing
+that value into the masses. It now reads
+\[
+      j(\lambda)=1+\beta(\lambda+K^2),\qquad
+      j(t^2)=\gamma,\qquad
+      \beta=\frac{\gamma-1}{K^2+t^2}.
+\]
+Here $K,t$ are fixed base values, also when differentiating.
+Use $m,rm$ for the lower jump strengths at $0,1$ and $M,rM$
+for the upper ones. Thus $M=\gamma m$ denotes a local strength,
+distinct from the original budget $\mathcal M$.
+The two modes of value one at zero start as
+\[
+ f(\xi)=\cosh(K\xi)-m\frac{\sinh(K\xi)}K,\qquad
+ g(\xi)=\cos(t\xi)-M\frac{\sin(t\xi)}t .
+\]
+Write $A=f(1)$, $B=g(1)$, $P=-f'(1-)/A$, $Q=-g'(1-)/B$,
+$X_1=K\coth K$, $X=t\cot t$. As in \eqref{eq:addends},
+\begin{equation}\label{eq:floorends}
+ \begin{gathered}
+ 0<B<A<1,\quad 0<P<m,\quad P+rm=K\tanh(Kd),\\
+ K\tanh K<m<K,\qquad m\le M<X<1.
+ \end{gathered}
+\end{equation}
+The mass and location stationarity conditions give
+\begin{align}
+ \frac{1-A^2}{1-B^2}&=w_0(0)\le m/M,\nonumber\\
+ \frac{(2P+rm)A^2}{1-A^2}
+             &=\frac{(2Q+rM)B^2}{1-B^2}. \label{eq:floorcontacts}
+\end{align}
+Put $d_1=mA^2/(1-A^2)$, $d_2=MB^2/(1-B^2)$.
+Then $d_1>d_2$ by the first condition and $A>B$.
+As in \eqref{eq:addcontact}, the second gives
+\[
+  2(X_1-X+M-m)=(2-r)(d_1-d_2),\qquad 0<r<2.
+\]
+Since $m-P=(K^2-m^2)/(X_1-m)$ and
+$Q-M=(t^2+M^2)/(X-M)$, one has
+\[
+  2d_1=X_1-m+\frac{K^2-m^2}{m+P},\qquad
+  2d_2=X-M-\frac{t^2+M^2}{M+Q}.
+\]
+Consequently
+\begin{equation}\label{eq:floorcontact2}
+ (2+r)(X_1-X+M-m)
+   =(2-r)\left(\frac{K^2-m^2}{m+P}+\frac{t^2+M^2}{M+Q}\right).
+\end{equation}
+
+Vary the mass at zero with the sum of the two masses fixed.
+All symbols specifying ratios of masses or strengths continue to
+refer to the base point unless varied explicitly. Let $Z_1,Z_n$
+be the normalized second derivatives $\lambda''/(2\lambda')$
+of the two levels. With $f,g$ continued to the right end, put
+\begin{align*}
+ I_f&=\int_0^{1+d} f^2\dd\xi+\beta m(1+rA^2),
+ & I_g&=\int_0^{1+d} g^2\dd\xi+\beta m(1+rB^2),\\
+ C&=\beta m(1-A^2)/I_f,&
+ \mathcal T&=\beta m(1-B^2)/I_g .
+\end{align*}
+By mass stationarity
+\begin{equation}\label{eq:floorlink}
+  \lambda_n'=-\gamma(1-B^2)/I_g=c\lambda_1'
+        =-c(1-A^2)/I_f,\qquad
+  \mathcal T=cu C,\qquad u=m/M=1/\gamma .
+\end{equation}
+Set
+\begin{equation}\label{eq:floorvars}
+ x=t/M,\qquad v=\frac{K^2-m^2}{mM},\qquad
+ y=v(1/2-m/3),\qquad
+ \omega=\frac{\beta t^2}{\gamma}=\frac{(1-u)x^2}{x^2+u(u+v)} .
+\end{equation}
+
+\paragraph{Lower curvature.}
+Write $\alpha_0=1-A^2$ and $J(\xi)=\int_0^\xi f^2$.
+For $b=(\partial_m f)/f$, with the sum fixed as above,
+\[
+ f^2 b'=-(1-C)+\alpha_0 J(\xi)/I_f\quad(0<\xi<1),\qquad
+ Z_1=\frac1{\alpha_0}\int_0^{1+d} f^2(b')^2\dd\xi-C/m .
+\]
+For the first identity the initial slope is $-m j(\lambda_1)$
+during variation, hence its derivative at the base point is
+$-1-\beta m\lambda_1'=-(1-C)$. For the second, let a dot on a
+form indicate differentiation of the masses at fixed level,
+let $\mathcal B$ be the denominator form and put
+$D(f,h)=f(0)h(0)-f(1)h(1)$. The differentiated equation tested
+on $\partial_m f$, followed by the ground-state transform, gives
+\[
+ \int f^2(b')^2=D(f,\partial_m f)+\lambda_1'\mathcal B(f,\partial_m f).
+\]
+Differentiating $\lambda_1'\mathcal B(f,f)=-j(\lambda_1)D(f,f)$
+contributes $\beta\lambda_1'D(f,f)$ on each side after moving
+the terms to the left, giving the asserted correction.
+
+As in Lemma~\ref{lem:addtwo},
+$\alpha_0 J(\xi)\le(1-f(\xi)^2)J(1)$ on the first segment.
+Since $(1-C)I_f\ge J(1)$, it follows that $-b'\ge1-C>0$ there.
+Apply the same bound for $J(1)/\alpha_0$ as in that lemma to get
+\begin{equation}\label{eq:floorcurvlow}
+           2m Z_1\ge (1-C)^2(1+My)-2C .
+\end{equation}
+For an upper estimate on $C$ put
+\begin{equation}\label{eq:floorcorrection}
+ E_0=\frac{\beta K^2}{1+2\beta K^2}
+       =\frac{(1-u)(u+v)}{x^2+(2-u)(u+v)},\qquad
+ S_0=\frac{4u E_0(1-m/2)}
+            {1+r(1-m)^2+Mv(1-2E_0)} .
+\end{equation}
+Then $C/M\le S_0\le 11/16$. Indeed the identity
+$(ff')'=2K^2 f^2+(f'^2-K^2 f^2)$, integrated separately on
+the two segments, gives
+\[
+ 2K^2 I_f=K^2-m^2+m(1+rA^2)(1+2\beta K^2)
+             +d A^2\{K^2-(P+rm)^2\}.
+\]
+Discard the last nonnegative term and use $A\ge1-m$.
+The universal bound follows from
+$4u E_0\le4u(1-u)/(2-u)\le11/16$ by completing the square.
+
+\paragraph{Upper curvature.}
+In the next calculation $t$ is varied near its base value.
+In quantities depending on $t$ replace $\gamma$ by $j(t^2)$,
+including in $M=\gamma m$ and $\omega=\beta t^2/\gamma$.
+Put $s=t^2$, $p=X-M$, $H=s+X^2$, and set
+\begin{align*}
+ V&=s+M^2+2Mp, &Y&=s+M^2+(1+r)Mp,\\
+ L&=sp^2+Y^2,&
+ N&=\{s+M^2+(2\omega-1)M\}H+(2\omega-1)rMp^2,\\
+ D&=dL+N .
+\end{align*}
+The upper phase after propagation is
+$\Phi=dt+\arctan(Y/(tp))=q\pi$. Its two partial derivatives are
+\[
+      \Phi_m=\frac{\gamma t V}{L},\qquad \Phi_t=\frac{D}{L}.
+\]
+For the first partial derivative the two upper strengths change
+by $\gamma,-\gamma$ at constant $t$. For the second, the partial
+derivatives with respect to the two strengths separately are
+$tH/L,tp^2/L$. Their additional contributions to $N$ are thus
+$2\omega M(H+rp^2)$. In particular $D>0$ by $\lambda_n'<0$.
+Use a dot for $t\partial_t$ at fixed masses. Thus
+\[
+ \dot X=X-H,\quad \dot M=2\omega M,\quad
+ \dot\omega=2\omega(1-\omega),\quad
+ \big((2\omega-1)M\big)^{\displaystyle\cdot}=2\omega M .
+\]
+Repeating the implicit differentiation of
+Lemma~\ref{lem:addtwo} gives
+\begin{align}
+ \frac{Z_n}{\gamma}
+  &=\frac pV+\frac{sp+(r-1)M Y}L
+   -\frac{\{(3+4\omega)V+2\dot V-2V\dot L/L\}D
+                 -V(\dot N-N\dot L/L)}{2D^2},\nonumber\\
+ \mathcal T&=2\omega M V/D. \label{eq:floorcurvtop}
+\end{align}
+The extra $4\omega$ comes from differentiating the factor
+$\gamma$ in $\Phi_m$. The second line uses
+$\lambda_n'=-2\gamma t^2 V/D$ in \eqref{eq:floorlink}.
+
+\paragraph{The scalar sign test.}
+Define
+\[
+ \mathcal F=\frac{1-2mZ_n-3\mathcal T}{M}.
+\]
+The coefficient three lets us use $\mathcal T\ge uC$ from
+\eqref{eq:floorlink}. In particular \eqref{eq:floorcurvlow} gives
+\begin{equation}\label{eq:floordiff}
+ \frac{2m(Z_1-Z_n)}M\ge
+        \mathcal F+y(1-2MS_0)-(4-3u)S_0 .
+\end{equation}
+This follows by dropping the nonnegative $C^2(1+My)$
+and using $4+2My-3u>0$.
+
+\begin{lemma}[Rational interval comparison]\label{lem:floorbox}
+With the data of \eqref{eq:floorends}--\eqref{eq:floorvars},
+the following strict inequalities hold:
+\begin{align*}
+ x\ge6 &: \qquad \mathcal F>11/4,\\
+ 0<x\le6,\ v\ge16 &: \qquad \mathcal F>-3,\\
+ 0<x\le6,\ 0<v\le16 &: \qquad
+      \mathcal F+y(1-2MS_0)-(4-3u)S_0>0 .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We give the reduction to polynomial comparisons on intervals
+and the full subdivision rule. All tests use integer arithmetic.
+We first record the restrictions used for discarding boxes.
+By the trigonometric estimates in Lemma~\ref{lem:addtwo} and
+their hyperbolic counterparts,
+\[
+ 1-t^2/2\le X\le1-t^2/3,\qquad
+ 1+3K^2/10\le X_1\le1+K^2/3,\qquad K^2(1-m/3)<m .
+\]
+Indeed $z\cosh z-\sinh z\ge0$ for $z\ge0$, and differentiation
+then gives $(1+z^2/3)\sinh z\ge z\cosh z$.
+This proves the last inequality using $K\tanh K<m$, and
+$K^2<3/2$. Differentiation once more, using both preceding
+comparisons, gives $z\cosh z\ge(1+z^2/3-z^4/45)\sinh z$.
+Thus the stated lower bound follows.
+
+With $k_0=u(u+v)$ we have $K^2=M^2 k_0$, $m=uM$.
+In the central region the tests are
+\begin{align}
+ M(u+v)(1-m/3)&\le1,\qquad v\ge u(r^2-1),\nonumber\\
+ v\{1+(1+2r)m\}&\ge r(r+2)u(1-m),\nonumber\\
+ M-m+3mM(u+v)/10+1-X&\le(2-r)/2, \label{eq:floorregion}\\
+ (2+r)\{1-u+M(3k_0/10+x^2/3)\}
+       &\le(2-r)\{v+(x^2+1)/2\},\nonumber\\
+ (2+r)\{1-u+M(k_0/3+x^2/2)\}
+       &\ge(2-r)\left\{v/2+\frac{(1+x^2)p}{M(1+x^2)+2p}\right\}.
+           \nonumber
+\end{align}
+For the first two lines use $K\ge P+rm>rm$ and
+$(m-P)(1-m)\le K^2-m^2$, expanding the square of the lower
+bound on $K$ by the tangent inequality
+$K^2\ge 2(1+r)mK-(1+r)^2m^2$.
+For the third use $d_1=m(X_1-m)/(m+P)<1$.
+For the last two use \eqref{eq:floorcontact2}, $0<P<m$ and
+$Q=M+(t^2+M^2)/p$. In the large $v$ region the first
+inequality implies $M\le1/10$.
+
+For the computation set $b=1$, $l=x$, $z=M$ in the two
+regions where $x\le6$. For $x\ge6$ set $b=1/x$, $l=1$, $z=t$.
+In all cases $t=zl$, $M=zb$. Use
+\[
+ \begin{gathered}
+ W=bV/M,\quad Y_0=bY/M,\quad L_0=b^2L/M^2,\quad N_0=bN/M,\\
+ V_1=b\dot V/M,\quad Y_1=b\dot Y/M,\quad
+ L_1=b^2\dot L/M^2,\quad N_1=b\dot N/M .
+ \end{gathered}
+\]
+The dots are taken \emph{before} rescaling.
+Putting $h=2\omega-1$, $w=b^2+l^2$, the evaluation formulas are
+\begin{align*}
+ W&=zw+2bp,& Y_0&=zw+(1+r)bp,\\
+ L_0&=l^2p^2+Y_0^2,&
+ N_0&=(zw+bh)H+bhrp^2,\\
+ \dot p&=\dot X-2\omega M,&
+ V_1&=2zl^2+2b\dot X+4\omega bp,\\
+ Y_1&=2zl^2+(1+r)b\dot X+
+       2\omega b\{(1-r)M+(1+r)p\},&
+ L_1&=2l^2p(p+\dot p)+2Y_0Y_1 .
+\end{align*}
+Also
+\begin{align*}
+ N_1={}&(2zl^2+4\omega bM+2\omega b)H+2(zw+bh)(s+X\dot X)\\
+        &\quad+2\omega brp^2+2bhrp\dot p.
+\end{align*}
+With $R=M/(bD)$, substitution in \eqref{eq:floorcurvtop} gives
+\begin{align}
+ \mathcal F&=F+G R+J R^2,\qquad
+ R=\frac{l}{dt L_0+lN_0},\label{eq:floorquad}\\
+ F&=\frac{w}{bW}-\frac{2\{l^2p+b(r-1)Y_0\}}{L_0},\nonumber\\
+ G&=(3-2\omega)W+2V_1-2W L_1/L_0,\quad
+ J=W(N_0L_1/L_0-N_1).\nonumber
+\end{align}
+This representation includes arbitrarily small positive $m,t$.
+On any box where $D_0=1.57L_0+lN_0>0$, put $R_0=l/D_0$.
+Then $0<R/R_0<1$ since $dt>\pi/2$.
+
+Here are the initial boxes in order of their coordinates and
+the counts of terminal boxes. Let $\mathcal B$ denote the addition
+to $F$ in the sign test. Write $[d]=[0,d]$ within this table only.
+\[
+\begin{array}{c|ccccc|r|r}
+ & z & l\text{ or }b &r& u\text{ or }\omega & v &\text{count}&
+       \text{depth}\\ \hline
+ x\ge6 &[8/5]&[1/6]&[2]&[1]&0&14853&17\\
+ x\le6,\ v\ge16 &[1/10]&[6]&[2]&[1]&0&1813&15\\
+ \text{central}&[1]&[6]&[2]&[1]&[16]&7123547&41
+\end{array}
+\]
+In row one vary $b$, in the others vary $l$.
+The first two rows use independent $\omega$, omit $v$ and take
+$\mathcal B=-11/4,3$ respectively. The central row varies $u,v$,
+computes $\omega$ by \eqref{eq:floorvars} and takes
+$\mathcal B=y(1-2MS_0)-(4-3u)S_0$.
+
+The following recursion gives the verification.
+For the precise order of the endpoint operations see
+\texttt{numerics/floor.cpp}.
+\begin{enumerate}
+\item Enclose all operations by ordinary interval arithmetic,
+rounding endpoints outwards in multiples of $2^{-32}$, including
+the initial rational bounds. Discard violations of $s<5/2$,
+$M+s/3<1$ and $p>0$, and in the central row also of
+\eqref{eq:floorregion}. Discard a box only if the entire interval
+violates a test. Intersect $p$ with $[0,1]$.
+For $X$ and $H$ use respectively decrease and increase in $s$,
+as $H=(t/\sin t)^2$. At either endpoint use the alternating
+sums through powers $s^4$ and $s^5$ of $\cos\sqrt s$ and
+$\sin(\sqrt s)/\sqrt s$ to bound their quotient. For upper
+endpoints beyond $\pi^2/4$ one can extend $X$ by zero and use
+$H=s+X^2$ there. Take the positive part of the quotient up to
+$5/2$ and zero thereafter. The bounds for $E_0$ use increase
+in $u+v$ and decrease in $u,x^2$ when these arguments are
+regarded independently. Use the same endpoint method for
+$\omega$, increasing in $x^2$ and decreasing in $u,k_0$.
+Intersect $E_0,S_0$ with $[0,1/2],[0,11/16]$.
+\item Intersect the enclosures of $Y_0,W$ with those from
+$(1+r)bX+z(l^2-rb^2)$ and $2bX+z(l^2-b^2)$ respectively.
+Require lower bounds $L_0\ge1/16$, $D_0\ge1/32$ before division.
+For $w/(bW)$ only the lower bound from the lower numerator
+and upper denominator is needed. Thus $b=0$ at a box boundary
+causes no problem.
+\item Take the lower endpoints $A_0,A_1,A_2$ of
+$F+\mathcal B, GR_0, JR_0^2$. Test
+$A_0>0$, $A_0+A_1+A_2>0$, and if
+$A_2>0$, $A_1<0<A_1+2A_2$, test also
+$4A_0A_2>A_1^2$. These are precisely the positivity checks for
+the lower quadratic on $[0,1]$.
+\item If an enclosure is too wide for the prescribed divisions
+or the positivity test, bisect one coordinate. Score the widths
+in integer units with factors $(40,20,14,14,3)$, dividing the
+second score by $1+l_{\min}/2$ when varying $l$, and the last
+by $1+v_{\min}/4$. Round scores down to integers. Choose the
+first largest score, round the midpoint down to grid units and
+include it in both halves. Repeat from step one.
+\end{enumerate}
+The counts above result with every terminal box either excluded
+or certified positive. All integer products use at most 128 signed
+bits. The implementation checks the endpoint bounds at each step
+and fails on an unresolved box. This proves all three comparisons.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:floortwo}]
+In the central region \eqref{eq:floordiff} is strictly positive.
+For $x\ge6$ use \eqref{eq:floorcurvlow} in the simpler form
+$2mZ_1\ge1-4C\ge1-11M/4$. For $v\ge16$ we have $M\le1/10$,
+$y\ge7$, $(1-C)^2>6/7$, so
+$2mZ_1\ge 1-4C+6M>1+3M$.
+In both outer regions use $\mathcal T\ge0$.
+Thus $Z_n<Z_1$ in all cases, and
+$\lambda_n''-c\lambda_1''=2\lambda_n'(Z_n-Z_1)>0$ by
+\eqref{eq:floorlink}. This rules out the pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:floor}]
+Lemmas~\ref{lem:floorcut}, \ref{lem:floormove} and
+\ref{lem:floortwo} force one atom in $[0,x_0]$ up to reflection.
+The ratio uses $c$ equal to the winning ratio, which exceeds
+one. Substituting $\theta_j=B\la_j-a^2$ gives \eqref{eq:floormax}.
+Weak star approximation proves the density claims.
+
+As in the additive case simplicity gives analytic branches past
+both endpoints of the search interval. To verify nonconstancy
+even if an endpoint derivative vanishes, suppose
+$t^2+c k^2=A_*$ on the interval. Near $x=0$ use $k$ as variable
+and put $\sigma=1-2x$. By \eqref{eq:floorlow},
+\[
+ \cosh(k\sigma)=\frac{2k\sinh k}{\mathcal M H(-k^2)}-\cosh k.
+\]
+The right hand side is greater than one for
+$k(0)<k<\sqrt{s_*}$, since $k\tanh k>\mathcal M H(-k^2)$
+there. The positive inverse branch therefore extends analytically
+up to this open endpoint, with $\sigma\to\infty$ logarithmically.
+By the identity theorem
+\[
+  2t\sin t+\mathcal M H(t^2)(\cos t+\cos(t\sigma))=0
+\]
+persists there with $t^2=A_*-c k^2$, using entire functions of
+$t^2$. A positive limiting $t^2$ is impossible by oscillation,
+and a zero limit gives $t\sigma\to0$, also impossible.
+For a negative limit the hyperbolic cosine diverges, requiring
+$t^2\to-s_*$. Then $H(t^2)=cH(-k^2)$ and
+$\cos(t\sigma)/\cosh(k\sigma)\to1$, since
+$(\sqrt{-t^2}-k)\sigma\to0$. The last equation now limits to
+$2(c-1)\sqrt{s_*}\sinh\sqrt{s_*}=0$. This forces $c=1$ and
+$A_*=0$, contradicting positivity. A constant ratio would
+give the same constant-difference identity. The stationary sets
+are therefore finite by compactness.
+\end{proof}
+
+\subsection{Switch of the maximizing ratio above a floor}\label{sec:floorlimit}
+
+Fix $B>0$ in \eqref{eq:floormax} and write
+\[
+ e=\frac B{\mathcal M},\qquad
+ T=q\pi,\quad L=T-\pi/2,\quad x_0=\frac1{2q},\quad
+ A=a^2+T^2,\quad A_e=a^2+L^2 .
+\]
+Use $D(\kappa,x)=\sqrt\kappa
+(\tanh(x\sqrt\kappa)+\tanh((1-x)\sqrt\kappa))$.
+A subscript $*$ or $0$ on $D$ or its derivatives denotes
+evaluation at $(a^2,x_0)$ or $(a^2,0)$, respectively.
+Let $\Gamma,R$ be the optimal gap and ratio, and take the sites
+$x_G,x_R$ in $[0,x_0]$.
+
+\begin{theorem}[Large excess mass]\label{th:floorlimit}
+There is a unique $a_q>0$ such that
+\begin{equation}\label{eq:floortrans}
+ \tanh(a_q x_0)\tanh(a_q(1-x_0))
+       =\frac{T^2-L^2}{a_q^2+L^2}.
+\end{equation}
+For each fixed $a>0$ and all small $e>0$ both sites are unique
+up to reflection. For the gap one has
+\begin{align}
+ B\Gamma&=A-eD_*+e^2 D_*D_{\kappa,*}+O(e^3),\nonumber\\
+ x_G&=x_0-e^2\frac{D_{x,*}}{4T^2 A}+O(e^3).
+ \label{eq:floorG}
+\end{align}
+For the ratio put $F_0=A_e/D_0$, $F_*=A/D_*$.
+When $a>a_q$, the endpoint wins, $x_R=0$, and
+\[
+ R=F_0/e+C_0+O(e),\qquad
+ C_0=F_0D_{\kappa,0}+\frac{2L^2}{A_eD_0}.
+\]
+When $a\le a_q$ the winning site approaches the first free node.
+More precisely, define $w(z)$ for $z\ge0$ by
+\begin{equation}\label{eq:floorw}
+ Tz=\frac{1-2x_0}{2}w+\sqrt{w^2/4+Tw/A},\qquad w\ge0 .
+\end{equation}
+Then
+\begin{align}
+ C_*&=\max_{z\ge0}\left\{F_*D_{\kappa,*}
+       +\frac{A D_{x,*}}{D_*^2}z-\frac{2T}{D_*}w(z)\right\},\nonumber\\
+ R&=F_*/e+C_*+O(e),\qquad x_R=x_0-e z_*+O(e^2),\label{eq:floorR}
+\end{align}
+where $z_*$ is the unique point giving the maximum.
+For $q=1$ either site tending to $x_0$ stays there exactly.
+For $q>1$ both displayed displacement coefficients are positive.
+
+Locally about $a_q$ the finite-budget transition occurs at an
+analytic curve
+\begin{equation}\label{eq:floorcurve}
+ a_q(e)=a_q+\frac{C_*-C_0}{\partial_a(F_0-F_*)}\,e+O(e^2),
+\end{equation}
+with a strictly positive linear coefficient evaluated at $a_q$.
+There are exactly two winning sites in $[0,x_0]$ at the transition,
+one endpoint and one on the branch in \eqref{eq:floorR}.
+\end{theorem}
+\begin{proof}
+The lower equation is $k^2=a^2-e D(k^2,x)$, giving a uniform
+analytic expansion on the whole interval.
+For the upper equation put $\delta=x_0-x$, $\theta=T-t$.
+It becomes
+\begin{equation}\label{eq:floorsine}
+ e t\sin\theta=(a^2+t^2)
+    \sin(t\delta+x_0\theta)\sin(t\delta-(1-x_0)\theta).
+\end{equation}
+The first argument is $\pi/2-tx$ and the second is
+$t(1-x)-L$. Both lie in $[0,\pi/2]$ by this equation and
+$0\le\theta<\pi/2$. In particular $\theta=O(\delta)$.
+Using $\sin u\ge 2u/\pi$ on this interval gives, uniformly,
+\[
+ 0\le t-\frac L{1-x}=O(e),\qquad
+       \theta\ge c_1\frac{\delta^2}{e+\delta}
+\]
+for a fixed $c_1>0$. Indeed
+$eT\theta\ge c_2\delta\{t\delta-(1-x_0)\theta\}$
+for a positive constant $c_2$.
+
+For a winning gap site comparison with $x_0$ shows
+$T\theta\le T^2-t^2\le k(x)^2-k(x_0)^2=O(e\delta)$.
+Thus $\delta=O(e^2)$. Use $\sin(t\delta+x_0\theta)=O(\delta)$
+in \eqref{eq:floorsine} to get $\theta=O(e^3)$.
+Writing $\delta=e^2 z$, $\theta=e^3 v$ and dividing by $e^4$
+leaves the simple equation $v=AT z^2$ at $e=0$.
+The change of $B\Gamma$ from the value at the node, divided by
+$e^3$, therefore has analytic extension on bounded $z$ intervals
+with limit $D_{x,*}z-2T^2 A z^2$.
+Its strictly negative second derivative gives the unique maximizer
+and \eqref{eq:floorG}. Here and below, when $q=1$ symmetry fixes
+a nondegenerate critical point at the midpoint.
+
+The normalized ratio $eR$ is the maximum of
+$(a^2+t^2)/D(k^2,x)$, with uniform limit for the function being
+maximized
+\[
+            \mathcal R(x)=\frac{a^2+L^2/(1-x)^2}{D(a^2,x)} .
+\]
+The numerator is strictly convex and the denominator positive
+and concave. Subtracting a positive multiple of the latter
+from the former shows that maxima occur only at the ends of
+the search interval and have strict one-sided slopes there.
+The hyperbolic addition formula gives
+$D_*/D_0=1+\tanh(ax_0)\tanh(a(1-x_0))$, yielding the transition
+\eqref{eq:floortrans} by strict monotonicity of its two sides.
+In a small neighborhood of a winning endpoint at zero the limiting
+upper equation has the simple root $L/(1-x)$. The slope stays
+strictly negative there. At zero, expansion gives
+$t=L+e L/A_e+O(e^2)$, proving the formula for $C_0$.
+
+For the branch near a winning node, the strict limiting slope
+and uniform $O(e)$ error imply $\delta=O(e)$ by comparison with
+the node. Put $\delta=e z$, $\theta=e w$ and divide
+\eqref{eq:floorsine} by $e^2$. The equation at zero is
+\[
+    Tw=A(Tz+x_0 w)(Tz-(1-x_0)w).
+\]
+Its unique nonnegative solution is \eqref{eq:floorw} and is
+simple, including at zero. Thus the analytic implicit function
+theorem gives the expansion with its derivatives on bounded
+$z$ intervals. Subtract $F_*$ from the normalized ratio and
+divide by $e$ to obtain the function maximized in
+\eqref{eq:floorR} at $e=0$.
+It is strictly concave with strictly negative second derivative,
+since the right side of \eqref{eq:floorw} is strictly concave
+with negative second derivative for $w>0$ and $w''(0)=2AT$.
+Its limiting slope is $-\mathcal R'(x_0)<0$.
+Thus the optimizer is unique and nondegenerate, positive when
+$D_{x,*}>0$, which holds for $q>1$. The same reasoning constructs
+the local branches uniformly for $a$ near $a_q$, since both
+limiting slopes there are strict. Compactness excludes other
+branches from the maximum in a neighborhood of the transition.
+
+At the tie $F_0=F_*$ it suffices to compare with $z=0$.
+In fact $F_*D_{\kappa,*}>C_0$. To see this, differentiating
+the formula for $D_*/D_0$ in $\kappa=a^2$ shows that
+\[
+ D_{\kappa,*}-D_{\kappa,0}>
+       \frac{T^2-L^2}{A_e}\frac{\tanh a}{2a}.
+\]
+Here $a=a_q<4$. Indeed at $4$ the left side of
+\eqref{eq:floortrans} exceeds the right directly for $q=1,2$.
+For $q\ge3$, its product with $q$ is at least
+$2\tanh(1)\tanh(3)>1.4$ by concavity, while
+$q(q-1/4)/(q-1/2)^2\le1.32$.
+For $q\ge2$ we now have
+$(T^2-L^2)\tanh(a)/(2a)>2>2L^2/A_e$.
+For $q=1$ the same left side exceeds $2/3$ and $2L^2/A_e<2/3$
+by \eqref{eq:floortrans}. This proves the strict comparison.
+Finally $\partial_a(F_0-F_*)>0$ at the crossing by
+\eqref{eq:floortrans}. The implicit function theorem for the
+difference of the two analytic normalized values yields
+\eqref{eq:floorcurve} and the assertions about the tie.
+\end{proof}
+
+\begin{corollary}[Inverse excess]\label{cor:floorinv}
+The infimum of the $L^1$ norm of a smooth nonnegative excess
+prescribing a gap $G>T^2/B$ is finite
+precisely for $G<A/B$. It is the unique inverse budget of
+\eqref{eq:floormax}, asymptotic to $D_* /(A/B-G)$
+as $G\uparrow A/B$. For every ratio $R>A/a^2$ the corresponding
+infimum is also the unique inverse budget and is asymptotic to
+$BR/\max(F_0,F_*)$ as $R\to\infty$. Neither infimum is attained
+by a density. For the norm of the entire weight add $B$.
+\end{corollary}
+\begin{proof}
+Continuity in the budget follows by scaling to a fixed compact
+ball. The first variation at an upper zero is positive, hence
+the maxima are strictly increasing. For any larger budget
+smooth the optimizing measure and scale the resulting excess
+down to hit the target exactly. The assertions now follow from
+Theorems~\ref{th:floor} and \ref{th:floorlimit}.
 \end{proof}
 
 \subsection{Endpoint rigidity for large additive budgets}
@@ -9161,6 +9922,37 @@ At $M=8q\pi$, $q=1,2,5$, moving the endpoint atom by $10^{-6}/M$
 gave relative errors below $3\cdot10^{-6}$ in the first-order
 deficit in Corollary~\ref{cor:addlargestab}.
 
+For the positive floor, \texttt{numerics/floor.py} compares
+\eqref{eq:floorquad} in both coordinate charts with five-point
+differences at step $0.001$. Use the same triples $q,m,h/m$
+as in the additive curvature check, with $h/m=r$ and
+$\beta=0.05,0.3,1$. The jump strengths change with the computed
+levels. The largest absolute error for $Z_n$ in the $81$ comparisons
+was below $10^{-8}$. In $3840$ multisite trials for $B=1$,
+$a=0.5,2,6$, $q=1,2,3,6$ and $\mathcal M=0.05,0.5,2,20,100$,
+neither objective exceeded the predicted maximum. This test uses
+the ground Green matrix and phase transfer, with a floor on the
+computed upper level given by the endpoint trial as before.
+
+Here are numerical values for the transition in
+\eqref{eq:floorcurve}.
+\[
+\begin{array}{c|cc}
+ q&a_q&a_q'(0)\\ \hline
+ 1&2.69149092&0.55311561\\
+ 2&2.75959740&0.83572304\\
+ 3&2.59460314&1.02051335\\
+ 6&2.33226455&1.06964231
+\end{array}
+\]
+At $e=0.0005$ the relative errors for the first-order
+transition shift and the two nonzero site displacements were
+below $0.0012$. For the gap the location uses the stationary
+equation since the value improvement over the node can be
+smaller than the floating point spacing. These numerical
+tests are separate from the integer comparison in
+Lemma~\ref{lem:floorbox}.
+
 \subsection{Formal statements}
 The accompanying Lean 4 development uses Mathlib v4.24.0. It is a
 partial formalization. In namespace \texttt{Spectral},
@@ -9404,6 +10196,21 @@ the averaged deficit. For Theorem~\ref{th:addlarge} it gives
 the distance bound from the ground comparison, the rise of
 the upper level given the transfer residual estimate, and the
 two constants in the final deficit argument.
+
+For the positive floor the namespace
+\texttt{Spectral.WeightFloor} checks the unequal-jump Hessian
+and its sign from the integrated bounds, the reduction of the
+two contacts, the logarithmic slope restrictions and hyperbolic
+estimates, and the lower curvature integral given the differentiated
+identity. The theorem \texttt{phase\_rescale} checks the passage
+from \eqref{eq:floorcurvtop} to \eqref{eq:floorquad}.
+Lean also checks positivity from the three coefficient intervals
+and the final comparisons from the scalar bounds.
+The integer enumeration itself is in C++.
+The namespace \texttt{Spectral.FloorLimit} proves the endpoint
+rule from the chord inequalities, the hyperbolic identity,
+existence and uniqueness in \eqref{eq:floortrans}, and selection
+at the tie given the derivative comparisons.
 
 The construction and relaxation of the controls,
 the higher coupled and nodal arguments, atomic

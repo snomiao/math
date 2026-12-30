@@ -394,6 +394,52 @@ Its transformation and reproduction rule are in the manuscript.
 The [transfer tests](numerics/attractive.py) independently compare the
 curvature with finite differences and test the predicted maxima.
 
+## Neumann weights above a positive floor
+
+For $-u''+a^2u=\lambda w u$, let $w=B\,dx+\mu$ with $B>0$,
+$\mu\ge0$ and $\int d\mu\le M$. This one-sided restriction is
+separate from the sign-changing problem above. The gap and ratio
+maxima relative to the first level have a common construction at
+every budget $M>0$ and index $n=q+1\ge2$.
+
+For $0\le x\le 1/(2q)$ solve
+
+$$
+\begin{aligned}
+k(\tanh(kx)+\tanh(k(1-x)))&=\frac{M}{B}(a^2-k^2),\\
+t\sin t+\frac{M}{B}(a^2+t^2)\cos(tx)\cos(t(1-x))&=0.
+\end{aligned}
+$$
+
+Use $0<k<a$ and $(q-1/2)\pi<t\le q\pi$. The two sharp values are
+
+$$
+\max_x\frac{t^2+k^2}{B},\qquad \max_x\frac{a^2+t^2}{a^2-k^2}.
+$$
+
+Only a single excess atom at a winning site or its reflection
+attains either maximum. The search reduces to the two ends and
+finitely many stationary points. For smooth excess densities the
+suprema agree. Inverting the maxima gives their exact infimal mass
+for prescribed targets above the free values. The gap must stay
+below $(a^2+q^2\pi^2)/B$, while ratios can grow arbitrarily large.
+
+At large $M$, the gap site approaches $x_0=1/(2q)$. The ratio
+site approaches $x_0$ when $a\le a_q$ and is exactly an endpoint
+for sufficiently large $M$ when $a>a_q$. The unique transition solves
+
+$$
+\tanh(a_q x_0)\tanh(a_q(1-x_0))=
+\frac{(q-1/4)\pi^2}{a_q^2+(q-1/2)^2\pi^2}.
+$$
+
+For $q=1,2$ the thresholds are approximately 2.691491 and 2.759597.
+The manuscript gives the leading shift of the transition at finite
+budget and the different displacement rates of the two sites.
+The proof uses an [integer interval calculation](numerics/floor.cpp)
+for the endpoint and interior pair. [Independent numerical tests](numerics/floor.py)
+check curvature by mass transfers, multisite comparisons and asymptotics.
+
 ## Other results in the manuscript
 
 * For translated and dilated finite lists the paper gives a construction
@@ -429,9 +475,12 @@ If using a checkout-local installation, start with `source tools/env.sh`.
 make check
 ```
 
-The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
-`build/axioms.txt`. The source archive contains only the self-contained
-LaTeX file. The numerical scripts use no external data. In addition to the
+The build produces `build/main.pdf`, `build/axioms.txt` and
+`build/modules.txt`. The archive `build/arxiv.tar.gz` contains the
+self-contained LaTeX file. The second archive `build/arxiv-with-code.tar.gz`
+includes the same article and an `anc/` directory with the verification
+sources and reproduction instructions. Both omit local metadata.
+The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
 weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [Dirichlet ratios at prescribed masses](numerics/ratio.py),
@@ -442,6 +491,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [periodic transfer, inverse costs and two-sided stability](numerics/cross.py),
 [the endpoint curvature certificate](numerics/curvature.py),
 [Neumann maximizing sites and transfer equations](numerics/attractive.py),
+[the positive-floor interval proof](numerics/floor.cpp),
+[weight jumps and the large-budget transition](numerics/floor.py),
 [the second-order comparison](numerics/contrast.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
@@ -491,6 +542,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
 | [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |
+| [WeightFloor](Spectral/WeightFloor.lean) | Unequal jump Hessians, contact restrictions, integral and hyperbolic bounds, phase rescaling, quadratic test and strict comparison given interval bounds |
+| [FloorLimit](Spectral/FloorLimit.lean) | Limiting endpoint selection from chord estimates, existence and uniqueness of the transition, and the tie comparison under the derivative bounds |
 | [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
 | [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
 | [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |
@@ -514,7 +567,8 @@ verifies that all project modules were included. The full measure equality class
 higher coupled and nodal theory, atomic splitting asymptotics, construction of the wells, analytic
 perturbation arguments, norm asymptotics and general duality results
 remain on paper. The shooting tests use floating point. The polynomial
-coefficient checks and rational enclosures run separately in Python.
+coefficient checks and rational enclosures run separately in Python
+and C++.
 
 The software is licensed under Apache-2.0. The manuscript is separate from
 the software license. Bibliographic links refer to the original publications.

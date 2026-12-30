@@ -2,7 +2,7 @@ PYTHON ?= .venv/bin/python
 TECTONIC ?= tectonic
 TEXFLAGS ?=
 
-.PHONY: check proof audit audit-all numerical paper source
+.PHONY: check proof audit audit-all numerical floor-check paper source
 check: audit audit-all numerical paper source
 
 proof:
@@ -20,7 +20,14 @@ audit-all: proof
 	tail -2 build/modules.txt
 	$(PYTHON) tools/check_modules.py
 
-numerical:
+build/floor: numerics/floor.cpp
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra $< -o $@
+
+floor-check: build/floor
+	build/floor
+
+numerical: floor-check
 	$(PYTHON) numerics/check.py
 	$(PYTHON) numerics/coupled.py
 	$(PYTHON) numerics/radial.py
@@ -33,6 +40,7 @@ numerical:
 	$(PYTHON) numerics/cross.py
 	$(PYTHON) numerics/curvature.py
 	$(PYTHON) numerics/attractive.py
+	$(PYTHON) numerics/floor.py
 	$(PYTHON) numerics/contrast.py
 	$(PYTHON) numerics/near.py
 	$(PYTHON) numerics/peaks.py
