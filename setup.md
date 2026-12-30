@@ -90,6 +90,8 @@ build/floor
 .venv/bin/python numerics/robin_pair.py
 .venv/bin/python numerics/robin_pair_cert.py
 .venv/bin/python numerics/robin_switch.py
+.venv/bin/python numerics/robin_chain.py
+.venv/bin/python numerics/robin_chain_cert.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -159,6 +161,8 @@ from the repository root with the same virtual environment.
 | `robin_pair.py` | Two-mode Robin equations, direct shooting, grid bounds and coordinates in the stationary point plot |
 | `robin_pair_cert.py` | Four rigorous ratio brackets of width 1e-20 with 220-bit quadrature and interval differentiation |
 | `robin_switch.py` | 11 step competitors and global gap exclusions for 1 ≤ p ≤ 1.0001 using 160-bit ball arithmetic |
+| `robin_chain.py` | Four matching equations, six support paths, 72 ratio and 24 ceiling checks by independent transfer |
+| `robin_chain_cert.py` | Four changes of support for six sites, with contraction proofs and enclosures of the one-sided second derivatives |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -256,6 +260,15 @@ run `robin_pair_cert.py` and `robin_switch.py` independently. The former
 checks four contraction bounds below 1/4. The latter checks 100 and
 140 endpoint subintervals and 2,700 rectangles in the two parameters.
 All three scripts run with the same packages as the other numerical checks.
+
+At higher indices run `robin_chain.py` from the same directory as
+the other scripts or use the project-root command above. It imports
+`robin_sites.py` and `robin_pair.py` and prints the coordinates in
+the support figure. For the separate proof run `robin_chain_cert.py`.
+It uses 220-bit ball arithmetic and reports four contraction bounds
+below 1/4 and two derivative tests per transition. The script
+checks the printed endpoints for the mass ratio, the sharp ratio
+and the curvature jump at each transition.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

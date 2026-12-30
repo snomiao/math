@@ -434,14 +434,35 @@ Run `make robin` for a self-contained article on this problem.
 
 For the first and $n$th positive levels, $n\ge2$, fix
 $P=\int w_+\ge N=\int w_-$ with $P>0$. Both Robin coefficients
-may be any finite nonnegative numbers. The gap minimum, and
-the ratio minimum for $P>N$, admit a finite search. In the
-measure relaxation **every** optimizer has at most $15n+27$
-atoms and $8n+15$ analytic density intervals. The paper gives
-the ordinary differential equations on these intervals and
-a second variation proof that bounds the number of sites.
-For $N>0$ these minima are sharp infima for smooth sign-changing
-weights. At $P=N$ the separate ratio rule above applies.
+may be any finite nonnegative numbers. The measure minimizers
+of the gap, and of the ratio for $P>N$, have **exactly $n$
+positive atoms**, one in each nodal interval of the upper
+mode. For $N>0$ the negative part occupies a consecutive group
+of gaps between the atoms. Each of those gaps contains one
+interval of analytic negative density. At a Neumann end the
+nearest gap must belong to that group. These minima are sharp
+infima for smooth sign-changing densities. At $P=N$ the
+separate ratio rule above applies.
+
+For $P>N$ the ratio minimizer is unique, including at ties
+of the longest spacings. The two extreme positive atoms are
+at the boundary. For $0<N<P$ its ratio follows from four
+equations, with two integers counting empty gaps at the
+ends. The same construction works for the gap at $0<N\le P$,
+with one more minimization over the ratio. It starts with a
+restricted class of $n$ positive sites. A comparison on each
+arc between successive peaks proves global optimality over
+all measures. The [shooting calculation](numerics/robin_chain.py)
+solves the equations and checks both modes independently.
+
+At any ratio ceiling strictly between the minimum ratio and
+the smallest ratio minimizing the upper level, one measure
+minimizes both levels under that ceiling. With $P=1$ fixed,
+the reciprocal first level is strictly concave in $N$ within
+this range. The paper gives the first derivatives even as
+a new interval of negative density appears. A separate local
+second variation argument bounds the support of **local**
+minimizers by $15n+27$ atoms and $8n+15$ analytic intervals.
 
 * At $N=0$ every optimizer has exactly one atom in each nodal
   interval of the upper mode. For the ratio, the two extreme
@@ -453,8 +474,8 @@ weights. At $P=N$ the separate ratio rule above applies.
   positive optimizer. If either Robin coefficient is nonzero
   there are at most two such gaps and a tie can only involve
   neighbors.
-* With one longest gap the ratio optimizer is unique. Requiring
-  at most $k$ negative atoms raises the minimum by
+* With one longest gap, requiring at most $k$ negative atoms
+  raises the minimum by
   $C\rho^3 k^{-2}(1+O(\rho))$ with an explicit $C>0$. The
   relative estimate holds uniformly over all $k\ge1$.
 
@@ -465,6 +486,20 @@ $8\times10^{-28}$. The third gap is longest. The
 [continuous and discrete comparison](numerics/robin_signed.py)
 checks the predicted width $0.01829388\rho$ and leading loss
 $0.17155342\rho^3/k^2$ using direct transfer for the point masses.
+
+The [six-level interval proof](numerics/robin_chain_cert.py)
+certifies **four distinct changes** in this same example. The
+sharp ratio is continuously differentiable at all four. Its
+second derivative jumps down as an extra interval appears.
+The table lists approximate values. Each mass ratio is enclosed
+to width $10^{-18}$ in the paper.
+
+| $N/P$ | Gap gaining negative density, counted from the left | Second derivative before and after |
+| --- | --- | --- |
+| 0.0859684400 | 2 | 27.343 → 17.348 |
+| 0.2237459129 | 4 | 26.056 → 12.486 |
+| 0.4934966643 | 1 | 34.404 → 24.152 |
+| 0.5958594332 | 5 | 36.567 → 21.540 |
 
 ### The first two positive Robin levels at every mass balance
 
@@ -1243,6 +1278,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the two-mode Robin search](numerics/robin_pair.py),
 [certified ratios](numerics/robin_pair_cert.py),
 [coexistence at fixed mean](numerics/robin_switch.py),
+[the higher-index Robin equations](numerics/robin_chain.py),
+[four support changes and curvature jumps](numerics/robin_chain_cert.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1278,6 +1315,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Quantile](Spectral/Quantile.lean) | Sharp step error bounds given quantile slope bounds, cubic excess identity and leading loss coefficient |
 | [RobinPair](Spectral/RobinPair.lean) | Mode matching, crossing sign, exterior envelope and the integrated support inequality from the two spectral tests and the arc hypotheses |
 | [RobinSwitch](Spectral/RobinSwitch.lean) | Chord bound, scaling, exclusion on a rectangle and existence of two optimal ratios from closedness, coverage and exclusions for a compact graph |
+| [RobinNodes](Spectral/RobinNodes.lean) | Weighted square identity, positivity and uniqueness of the least diagonal allocation given the contact and node equations |
+| [RobinChain](Spectral/RobinChain.lean) | Slope and last minimum tests, sign inequalities and consecutive ordering of occupied gaps from the matching rules |
+| [RobinFront](Spectral/RobinFront.lean) | First derivative formulas from comparisons and limits, strict chord test and growth of the contact value |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

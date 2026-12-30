@@ -29,66 +29,35 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For $-u''+a^2u=\lambda wu$ with $a>0$, we determine the
-ranges of gaps and ratios of two positive levels for smooth
-sign-changing weights at prescribed mean and $L^p$ norm.
-With Dirichlet ends every ratio above one and every positive gap
-occur at any two positive sign masses. For ratios to the first
-level we find the lower thresholds at nonnegative mean. At every
-strict threshold the least norm at positive mean diverges with
-exponent $7/3-1/p$, except at the second level with two positive
-Robin coefficients. We compute the leading constants, including
-both members of each periodic and higher antiperiodic pair.
+For $-u''+a^2u=\lambda w u$ on a unit interval, we
+determine the ranges of gaps and ratios of two positive
+levels for smooth sign-changing weights at prescribed mean
+and $L^p$ norm. With two Dirichlet ends any ratio above
+one and any positive gap occur at any two positive sign
+masses. With finite nonnegative Robin coefficients, write
+$P,N$ for these masses and assume $P\ge N$. For the
+first and $n$th levels the least ratio at positive
+mean selects a unique measure with $n$ positive atoms.
+Negative density occupies one interval in each of
+a consecutive group of gaps between them. We give four
+scalar matching equations at every index. A further
+one-dimensional minimization gives the sharp gap.
+For unequal ends two global minimizers can have different
+ratios, even for smooth sign-changing densities under
+a strictly convex norm constraint.
 
-For finite Robin coefficients the principal minima at
-fixed variation reduce to at most $15n+27$ atoms and
-$8n+15$ analytic density intervals, with the separate
-zero-mean ratio rule. In the limit of vanishing negative
-mass the least ratio determines a unique positive grid.
-The negative density first appears in its longest gaps.
-For the first two positive levels the ratio selects a
-unique measure at positive mean. A scalar minimization
-gives the gap. With unequal ends two global gap minimizers
-can have different ratios, even for smooth sign-changing
-weights at fixed mean and fixed $L^p$ norm for a sequence
-$p\downarrow1$.
-
-For Neumann and lower periodic and antiperiodic indices
-a short interval determines the principal minima. At fixed
-positive and negative masses with nonnegative mean the gap
-minimizer is unique up to symmetry, with sharp stability.
-Allowing an interval of nonnegative means selects an endpoint.
-The transition between the grid and a signed measure depends
-on the ground phase, with a quadratic correction at zero phase.
-For Neumann and lower periodic indices under a sup norm cap, the gap-minimizing
-nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
-$q$ counts passages between peaks. Near maximal mean the sharp
-values have jumps in their second and fifth derivatives in the
-background parameter.
-At upper coupled indices near maximal mean for a variation
-budget, the negative mass occupies midpoint atoms or short
-intervals. The gain from spreading the atoms is cubic in the
-negative mass and of order five at the transition.
-
-At positive mean and $p>1$ the relaxed Neumann and periodic
-maximizers from the first level are positive and, under a sup
-norm cap, unique up to symmetry. At finite $p$ near maximal mean,
-two harmonics compete at a lower periodic level. For the fourth
-level an eighth-order calculation gives an interval where
-every gap maximizer lacks reflection symmetry.
-
-We also determine the variation cost for the principal periodic
-Camassa--Holm level and the gap across zero at prescribed mean.
-For the two levels nearest zero on opposite sides,
-we characterize every admissible pair at fixed mean.
-With finite Robin ends or any phase on the circle the
-cost at a boundary of the region has exponent $4/3-1/p$.
-For periodic and Neumann conditions we also compute
-the joint range of gap and ratio at fixed sign masses.
-The optimizer for the ratio changes from two atoms
-to an atom opposite an interval.
-For attractive Neumann potentials with a mass budget a single
-atom maximizes every gap from the first level.
+We compute thresholds and norm growth rates for prescribed
+ratios, including the two members of periodic and
+antiperiodic pairs. For Neumann and periodic conditions
+we determine changes of optimal mean and symmetry as
+the background or the norm exponent varies. We also
+compute the variation cost of the principal periodic
+Camassa--Holm level and of the gap across zero. For the
+two levels nearest zero on opposite sides, we characterize
+all admissible pairs at fixed mean and give sharp costs
+near the boundary of their range. For attractive Neumann
+potentials under a mass budget, a single atom maximizes
+every gap from the first level.
 \end{abstract}
 
 \clearpage
@@ -186,6 +155,19 @@ can prescribe any ratio above one at any two positive sign masses
 sizes of both masses at nonnegative mean leaves a strict threshold
 $T_n>1$ for ratios to the first level (Theorem~\ref{th:groundratio}).
 Theorem~\ref{th:forward} gives the complete range table.
+For arbitrary finite nonnegative Robin coefficients
+Theorems~\ref{th:robinchain} and \ref{th:chainshoot}
+reduce both principal minima at prescribed signed
+masses to four scalar equations and a choice of two
+integers, with one outer minimization for the gap.
+Only consecutive gaps between the positive atoms
+can contain negative density. The derivative formulas
+of Theorem~\ref{th:robinfront} hold as the number
+of these gaps changes. Theorem~\ref{th:chainchanges}
+certifies four jumps of the second derivative of a
+single sharp ratio. For the first pair with unequal
+ends Theorem~\ref{th:robinswitch} gives two distinct
+global gap minimizers at the same fixed mean and norm.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -6950,6 +6932,9 @@ a finite search for Robin ends and the limit near full mean.
 Theorems~\ref{th:robinpair} and \ref{th:robinswitch}
 give the first pair for all mass balances and an example
 of two different gap minimizers.
+Theorems~\ref{th:robinchain}--\ref{th:chainchanges}
+give the exact support, equations and derivatives at
+all Robin indices.
 Theorems~\ref{th:cell}, \ref{th:meanends}, \ref{th:transition},
 \ref{th:apends} and \ref{th:aptransition} give the cell and
 the change of optimal mean.\\
@@ -8059,6 +8044,11 @@ Every minimizer has at least one atom. It consists of
 at most $15n+27$ atoms and at most $8n+15$ disjoint
 intervals of analytic density, with zero weight elsewhere.
 An endpoint atom may meet a density interval.
+Every \emph{local} minimum for convergence against
+continuous tests subject to the same constraints
+also has this support bound and uses full variation.
+The sharper description for global minima is given
+in Theorem~\ref{th:robinchain}.
 
 Here are the density equations. Divide the levels by
 $\lambda_1$ by using the measure $W=\lambda_1 w$, and put
@@ -8097,6 +8087,11 @@ a vanishing fraction of the positive mass to a new site
 with reversed sign before smooth approximation.
 
 \subsubsection*{Stationarity and a bound on the number of sites}
+All the variations below tend to the original
+measure against continuous tests, so the same
+necessary conditions apply at a local minimum.
+When considering a ratio, local minimality gives
+local nonnegativity of $\lambda_n-T\lambda_1$.
 Existence for $N>0$ follows from Theorem~\ref{th:forward}.
 At $N=0$ compactness gives existence directly. Indeed
 for a positive measure of mass $P$, $\rho_1$ is bounded
@@ -9898,6 +9893,1041 @@ The shaded ratio interval is excluded for global minimizers
 by Theorem~\ref{th:robinswitch} over the whole mass range
 $0.09\le\rho\le0.11$. The exclusion uses separate inequalities.}
 \label{fig:robinswitch}
+\end{figure}
+
+\subsection{One positive peak per nodal interval at every index}
+\label{sec:robinchain}
+We now solve the fixed-mass problem from level one to
+\emph{every} positive level $n\ge2$. The order of the
+matching equations will be independent of $n$. The
+idea is to solve a restricted problem first. Its upper
+mode traces a strictly monotone path between adjacent
+peaks. A separate comparison on each path gives the
+global result over all measures.
+
+Use finite $b_0,b_1\ge0$, $P>0$, $N=\rho P$ with
+$0\le\rho\le1$, and the normalization $W=\lambda_1 w$.
+As in Theorem~\ref{th:robinpair} allow cancellation
+in the two prescribed masses. Let $T_{\min}$ denote
+the infimum of $\lambda_n/\lambda_1$ and $T_{\rm at}$
+the \emph{smallest} ratio among the minimizers of
+$\lambda_n$. We give an explicit computation of the
+latter below. Call the open span between successive
+positive atoms a gap in the support. An occupied gap
+contains negative mass.
+
+\begin{theorem}[Arbitrary Robin coefficients and index]\label{th:robinchain}
+At the prescribed masses the following hold.
+\begin{enumerate}
+\item For $\rho<1$ the least ratio $T_{\min}$ is
+attained by a unique measure. The positive part
+consists of $n$ atoms, including both endpoints.
+The function $T_{\min}$ is continuous and strictly
+decreasing in $\rho$ on $[0,1]$. At $\rho=1$ the
+infimum is unattained except when $n=2$ and $b_0b_1>0$,
+as in Theorem~\ref{th:robinpair}.
+\item For $T_{\min}<T<T_{\rm at}$, there is a
+unique measure minimizing $\lambda_1$ under the
+constraint $\lambda_n/\lambda_1\le T$. It has
+ratio $T$ and also uniquely minimizes $\lambda_n$
+under that constraint. Write $A_\rho(T)=P\lambda_1$
+there, and use the same least-first-level convention
+at both attained endpoints.
+\item The sharp gap is
+\begin{equation}\label{eq:chainmin}
+ \frac1P\min_{T_{\min}\le T\le T_{\rm at}}
+                             (T-1) A_\rho(T)
+\end{equation}
+with an unattained endpoint omitted. For $\rho>0$
+one has $T_{\min}<T_{\rm at}$ and every minimum is
+strictly interior. The grid brackets in
+Corollary~\ref{cor:pairbracket} hold with this $A_\rho$.
+\item For the least ratio, each interior ceiling
+in part 2 and the least gap, the optimizing measures
+have exactly $n$ positive atoms, one per nodal interval
+of the upper mode. The negative part is zero off
+a consecutive group of occupied gaps. Each of these
+contains a single interval of analytic negative density.
+For the exceptional attained zero-mean ratio, take the
+profile in Theorem~\ref{th:robinpair}. In all other
+cases each interval is strictly inside its gap and
+the two parts use the full prescribed masses.
+\end{enumerate}
+In particular the sharp bounds at $N>0$ apply to
+smooth sign-changing densities of the two exact masses.
+At a fixed positive $\rho<1$ there is no ambiguity of
+allocation in Theorem~\ref{th:robinsmall}, even in a tie.
+\end{theorem}
+Theorems~\ref{th:robinchain} and \ref{th:chainshoot}
+below give a smaller search than the general second
+variation bound of Theorem~\ref{th:robinfinite}.
+For $\rho>0$, to find the ratio at positive mean
+or either level at an interior ratio ceiling,
+one needs four scalar equations with two nonnegative
+integer choices, counting the empty gaps at the ends.
+At most $\binom{n}{2}$ such pairs need consideration.
+Each evaluation uses free transfer and two scalar
+quadratures. The sharp gap then has a single outer
+minimization. The example in Theorem~\ref{th:robinswitch}
+explains the importance of making this last step global.
+
+\subsubsection*{The least upper level}
+Use $C(l),S(l),e_i,d_i$ as in the first-pair
+construction. Define
+\begin{equation}\label{eq:chainone}
+ 2(n-1)L+\sum_{i=0,1}(L-d_i)_+=1,\quad
+ C=C(L),\quad S=S(L),\quad e_i^*=\min(b_i,C).
+\end{equation}
+Set $D_1=C+e_0^*$, $D_n=C+e_1^*$, $D_i=2C$ for
+$1<i<n$ and $K=\sum D_i$. Then
+\[
+                         P\lambda_n\ge K .
+\]
+In the equality case the $n$ peaks are spaced by
+$2L$, the exterior lengths are $(L-d_i)_+$,
+the positive masses are $PD_i/K$ and all negative
+mass is at the $n-1$ midpoints.
+
+Indeed, split a mode into nodal pieces and normalize
+each to peak modulus one. Its energy on each such
+piece, including any exterior Robin term, is at
+most $\lambda_n$ times the positive mass there.
+For the two exterior pieces use the minimum energy
+at that peak from the proof of \eqref{eq:pairone}.
+On any interior piece of length $l$ the minimum is
+$2C(l/2)$ by strict convexity of $C$ and free
+interpolation. The derivatives of these minima
+are strictly increasing, each equal to $a^2-C(z)^2$
+at distance $z$ from peak to node. Thus all distances
+must equal $L$. Equality requires the free pieces
+and the stated masses. Conversely alternate the sign
+at the nodes, with equal peak moduli. This solves
+the equation at level $K/P$ by the jumps and equal
+derivatives on the two sides of each node, for any
+allocation of the negative mass among the nodes.
+
+To select the smallest ratio in this equality class,
+write $q=n-1$. Define a symmetric matrix $R$ by
+\[
+ x^\intercal R x=\sum_{i=1}^n (x_{i-1}+x_i)^2/D_i,
+                  \qquad x_0=x_n=0,\quad x\in\mathbb R^q .
+\]
+With $\kappa=S^2 T/(T-1)$ put
+\begin{equation}\label{eq:chaincost}
+ \Phi(T)=\max_{x\in[0,1]^q} x^\intercal(\kappa R-2C I)x .
+\end{equation}
+For $\rho>0$ take the unique solution of
+$T\Phi(T)=\rho K$. For $\rho=0$ take the smallest
+$T$ with $\Phi(T)=0$. This gives $T_{\rm at}$ and
+the measure attaining it is unique within the
+equality class.
+
+In fact the ratio is at most $T$ just when the form
+at trial level $K/(PT)$ is nonnegative.
+Scale the negative masses by this trial level and
+call them $m_j$. Minimize over functions with
+given traces $x_j$ at the nodes. Free interpolation
+leaves a quadratic expression in the peak traces,
+with positive diagonal $(1-1/T)D_i$ and linear terms
+$-2S(x_{i-1}+x_i)$ times the respective traces.
+Eliminating these traces yields the matrix
+\[
+                       2C I-\kappa R+\operatorname{diag}(m).
+\]
+Its nonnegativity requires $\sum m_j\ge\Phi(T)$.
+This is sufficient for some allocation. If $\Phi=0$
+use nonnegativity without the extra diagonal, by
+homogeneity and replacement of any vector by its
+moduli. If $\Phi>0$, a maximizing $x$ is strictly
+positive by the positive entries between neighbors,
+and $m=(\kappa R-2C I)x$ is nonnegative and supported
+where $x_j=1$, by one-sided differentiation.
+
+Thus $\sum m_j=\Phi(T)$ and the matrix annihilates
+$x$. It is nonnegative, since after congruence by
+$\operatorname{diag}(x)$ it has zero row sums and
+nonpositive off-diagonal entries. Equality of the
+total forces the same allocation, by testing on $x$.
+Any excess can be added to this diagonal.
+
+The row sums of $R$ are at most $2/C$, so $S^2R<2CI$
+as quadratic forms. Each nonzero test in $T\Phi(T)$
+is strictly decreasing since $(T^2/(T-1))'=1-(T-1)^{-2}$.
+The continuous maximum decreases strictly from infinity
+until it becomes zero and stays zero. This proves the
+claims, including continuity of $T_{\rm at}$ in $\rho$.
+The maximization can also be carried out by finite
+linear algebra. For $\Phi>0$ enumerate the nonempty
+sets of indices where $x_j=1$ and solve
+$(\kappa R-2CI)x=0$ at the remaining indices.
+The corresponding submatrix is invertible at the
+solution, since the quadratic form just constructed
+has kernel the line spanned by $x$ by connectivity.
+Keep the admissible solutions with $m\ge0$.
+In fact it suffices to check consecutive sets of
+indices. For $\Phi>0$ we have $\kappa>C^2$ by
+the row bound on $R$. At a free internal coordinate
+$1<j<q$ the equation reads
+$x_{j-1}+x_{j+1}=(4C^2/\kappa-2)x_j<2x_j$.
+At $x_j=1$ the weak inequality follows from the
+cap. Thus $x$ is a concave sequence and its maximum
+set is consecutive. When $\Phi=0$ first occurs the largest eigenvalue
+of $\kappa R$ equals $2C$.
+
+\subsubsection*{Restriction, multipliers and a first integral}
+Use a temporary restriction on $\mu-\nu$, where
+$\mu,\nu$ have the prescribed masses. Require $\mu$
+to be on at most $n$ sites $z_1\le\cdots\le z_n$,
+with $\nu$ supported in $[z_1,z_n]$. Allow repeated
+sites, zero masses and cancellations. This class is
+compact in the sense of convergence against continuous
+tests, by taking limits of the sites and measures.
+When $\lambda_n$ exists there are $n$ distinct sites
+with strictly positive net mass, one in each nodal
+interval of an upper mode $v$. Indeed each nodal
+piece has positive weighted square. The upper mode
+has a zero in each intersite gap. Starting at such
+a zero and going towards either peak, $|v|$ increases
+strictly with positive derivative, since
+$\dd |v|'=a^2|v|\dd x+\lambda_n |v|\dd\nu$ on
+that half of the nodal interval in its outward
+coordinate. Free exterior Robin tails show that the
+sites are the peaks of $|v|$.
+
+First use $\rho<1$. Minimize the ratio in this class,
+or minimize $\lambda_n$ there under a ratio ceiling
+below $T_{\rm at}$ and above the restricted least
+ratio. Existence follows by compactness as in
+Theorem~\ref{th:forward}. Put $T=\lambda_n/\lambda_1$
+at a restricted optimum. Make the scaling to $W$
+and denote its total prescribed positive mass by
+$A=P\lambda_1$. In first variations there is a
+multiplier $0\le c\le T$ such that
+\[
+                 \delta(\lambda_n-c\lambda_1)\ge0
+\]
+at $W$ for all the following directions. Use $c=T$
+for the ratio problem.
+
+Allow transfers between positive sites, arbitrary
+relocation of negative mass inside the span, and
+smooth interior displacements of the entire weight.
+In the constrained problem with active ceiling, the
+cone of derivative pairs of $\lambda_n$ and
+$\lambda_n-T\lambda_1$ misses the strictly negative
+quadrant. Indeed these variations may be added by
+performing the linear changes first, then the common
+displacement. The derivatives add by pulling back
+the forms. Plane separation gives weights on this
+pair, nonnegative and summing to one. Then $c$ is
+the second weight times $T$. With slack use $c=0$.
+
+Choose modes $u,v$ with energies $c,T^2$, respectively,
+taking $u=0$ when $c=0$, $u>0$ otherwise. Set
+$y=v/\sqrt T$, $F=v^2-u^2$, $H=T v^2-u^2$.
+As in \eqref{eq:robinsite}, the variations show that
+\begin{equation}\label{eq:chainstat}
+\begin{aligned}
+  &F(z_i)=M,\qquad
+   F=m=\min_{[z_1,z_n]} F\quad\text{on }\operatorname{supp}\nu,
+          \qquad A(M-\rho m)=T-c,\\
+  &y'^2-u'^2-a^2(y^2-u^2)=J\qquad\text{on }(z_1,z_n).
+\end{aligned}
+\end{equation}
+The last identity holds for either trace at interior
+jumps and for the inside traces at the two extreme
+sites. The mean condition implies $M>m$ when $c>0$
+since $m<0$. If $c=0$ then $m=0$ and $M>0$.
+Thus the two supports are disjoint. We can now
+include in the same separation the inward motions
+of sites at physical boundaries, since the adjacent
+pieces are free. More precisely, if necessary repeat
+separation with these added directions. Disjointness
+has already been established for the measure itself.
+
+At an extreme peak write $Z=y^2-u^2$ there and $t_i$
+for the distance from the corresponding end $i=0,1$.
+The length variation gives
+\begin{equation}\label{eq:chainend}
+       J+(a^2-e_i(t_i)^2)Z\ge0,\qquad
+              \text{with equality if }t_i>0 .
+\end{equation}
+Indeed a unit inward motion shortens the middle span
+and contributes $J$ by the pullback derivative
+\eqref{eq:frontjump} for $y$ minus that for $u$.
+Eliminate the exterior piece by free continuation.
+The derivative of its energy difference is $e_i'(t_i)Z$.
+This argument also gives additivity with the previous
+variations by using affine changes on the span with
+the two exterior energies already eliminated.
+
+If $c=0$, all negative mass lies at nodes and all
+peak moduli of $v$ agree. On a gap between peaks
+free interpolation places the node at the midpoint.
+The common $J$ fixes a common half length $L$, since
+at a peak of modulus $Y$ for $y$ we have
+$J=Y^2(C(L)^2-a^2)$. Equation \eqref{eq:chainend}
+then forces $t_i=(L-d_i)_+$. The jumps give precisely
+the positive masses of \eqref{eq:chainone} in physical
+units. This contradicts $T<T_{\rm at}$ in the
+constrained problem. Thus $c>0$ and that problem
+always has an active ceiling.
+
+\subsubsection*{The slope bound}
+Suppose $c>0$. Rescale both modes by the same factor
+so that $m=-1$, rescaling also $M,J$ and the two
+energies by the square of that factor. In particular
+$M\ge-\rho>-1$. We prove
+\begin{equation}\label{eq:chainslope}
+  G=J+a^2(y^2-u^2)>0
+       \quad\text{throughout the closed middle span}.
+\end{equation}
+Write $U_i=u(z_i)$, $V_i=|v(z_i)|$ and
+$Y_i=V_i/\sqrt T$. At each site $V_i^2=U_i^2+M$.
+Hence $G$ is smallest among the sites where $U_i$
+is largest. We start at one such largest peak.
+
+For a gap incident to that peak use derivatives $p,q$
+of $u,|v|$ pointing towards the peak, taken just
+before the jump. We have $p>0$ by strict convexity of
+$u$ in each gap and the maximal value at this end,
+and $q>0$. For an exterior piece include the two
+terms $e U_i,e V_i$ as its derivatives, $e=e_j(t_j)$.
+If the mass in $W$ at the site is $\mu_i$ then
+\[
+               \sum p=\mu_i U_i,\qquad \sum q=T\mu_i V_i .
+\]
+Suppose $G\le0$ at the peak. Then $q\le\sqrt T p$
+on each incident interior gap, implying $\sqrt T V_i
+\le U_i$ at an interior peak. At an exterior peak
+one has $q=T V_i p/U_i+(T-1)e V_i$ on the inside,
+with the same implication. Thus $H\le0$ there.
+Since $H=(T-1)u^2+TF$, at all sites this gives
+$H\le0$, $M<0$ and $U_i^2\le -TM/(T-1)$.
+
+This is already impossible when $N=0$. Otherwise
+on each arc from the node to either peak, $|v|/u$
+is strictly increasing. Indeed its derivative times
+$u^2$ starts positive and has nonnegative differential
+$(T-1)u|v|\lambda_1\dd\nu$. Hence $H<0$ in the open
+gaps. We record the consequence, which applies
+whenever $H<0$ on the negative support.
+
+There can be no negative atom by the corner of
+$F$ at its minimum. The derivative jump there would
+be $2|\mu|H<0$ at a negative atom of mass $\mu$.
+Inside any gap with negative mass the convex hull of
+its negative support is now a nontrivial interval
+on which $F=-1$. Indeed any missing interval between
+contacts has $F'=0$ at both ends and $F'''=4a^2 F'$
+inside. On the hull $H<0$ throughout by monotonicity
+from the node, so \eqref{eq:flux}--\eqref{eq:constantflux}
+give a smooth strictly negative density in its
+interior. In a coordinate where $v$ increases through
+the gap, put $u=\cosh\theta$, $v=\sinh\theta$ after
+choosing the sign of $v$. Substitution in
+\eqref{eq:chainstat} and the equations gives
+\begin{equation}\label{eq:chaineta}
+ \eta=TJ/a^2-T-1>0,\qquad
+ \theta'=a\sqrt{1+\eta/D},\qquad
+ W=-a^2\eta/D^2,\qquad D=1-(T-1)\sinh^2\theta .
+\end{equation}
+In particular $J>a^2(1+1/T)$. But the assumed
+$H\le0$ at the largest peak gives
+$U_i^2-Y_i^2\le(-M)(1+1/T)<1+1/T$. This contradicts
+$G\le0$ there. Thus $G>0$ at all the peaks.
+
+We next rule out $H\ge0$ at any negative support
+point. If there were such a point, take the last
+support point of that sign on the way from the
+node to the adjacent peak. By monotonicity it
+still satisfies $H\ge0$. In the same outward
+coordinate put $\widetilde v=|v|$. At that last
+point $F'_-\le0$, hence
+\[
+         u'_-\ge\frac{\widetilde v}u\widetilde v'_-
+                                \ge\widetilde v'_-/\sqrt T>0 .
+\]
+Consequently $G\le0$ there by \eqref{eq:chainstat},
+also on the outgoing side. The derivative of $u$
+can only jump up there, so $u'_+\ge\widetilde v'_+/\sqrt T$.
+On the remaining free piece $u'/\widetilde v'$
+is strictly increasing by the positive Wronskian.
+This contradicts $G>0$ at the peak. The preceding
+description \eqref{eq:chaineta} therefore applies
+to every occupied gap.
+
+In each gap use the sign that makes $v$ strictly
+increasing. Then $g(y)=u$ defines a separate curve
+on $[-Y_i,Y_{i+1}]$. At the ends $|g'|<1$ by the
+peak inequality. It is also strictly below one in
+modulus on contact since $g'=\sqrt T\tanh\theta$
+there. On any free piece $g'$ increases strictly
+since $u v'-u'v>0$. This proves \eqref{eq:chainslope}
+and $|g'|<1$ on the full closed arc. In particular
+$J>0$ by taking a node.
+
+\subsubsection*{The pointwise range and global comparison}
+In the middle span we still need $F\le M$, since
+positive mass relocation to new sites was forbidden.
+In an occupied gap each free part leaves the contact
+with $F=-1$, $F'=0$ and reaches $M>-1$, so $F$
+increases strictly on the way to the peak. On an
+empty gap $F$ has equal end values and $F'''=4a^2F'$,
+so it is symmetric about the midpoint. Its midpoint
+is a strict minimum if $M\ge0$, by the negative
+value at the node. Suppose it is a maximum, possibly
+nonstrict, when $M<0$. There is then some negative
+mass by \eqref{eq:chainstat}. Write $F=-h$ at
+the midpoint. We have $0<h\le -M<1$. Indeed if
+the maximum were nonnegative, $F'=0$ and $|g'|<1$
+would fail together since $F'=0$ implies
+$g'=\sqrt T v/u$. Parametrize $u=\sqrt h\cosh\theta$,
+$v=\sqrt h\sinh\theta$ there. Since $F'=0$, the
+two derivatives are tangent to this hyperbola, with
+parameter speed $\omega$. Then
+\[
+  D=1-(T-1)\sinh^2\theta>0,\quad
+  F''/2=h(\omega^2-a^2),\qquad
+  J=a^2h(1+1/T)+h D(\omega^2-a^2)/T .
+\]
+This contradicts \eqref{eq:chaineta}. The midpoint
+is therefore a strict minimum in every empty gap,
+and $-1\le F\le M$ throughout.
+
+At either extreme peak with $Z\le0$,
+\eqref{eq:chainslope} implies
+$J+(a^2-e_i(t_i)^2)Z>0$, so $t_i=0$.
+For $Z>0$ condition \eqref{eq:chainend} gives
+exactly the unique minimum of $Jt+e_i(t)Z$ over
+$t\ge0$, as in \eqref{eq:pairtail}.
+
+We can now apply the full comparison of
+\eqref{eq:pairsupport}, on each of the $n-1$ arcs.
+Normalize any competitor by its own first level
+and call its scaled masses $A',B'$ and ratio $t\le T$.
+Rescale its upper mode independently on each of
+its $n$ nodal intervals to have maximum modulus $Y_i$
+there, and call the result $q$. This is a single
+$H^1$ function. Between successive chosen extrema
+use $f=g(\pm q)$ for the corresponding curve, with
+sign chosen to go from $-Y_i$ to $Y_{i+1}$.
+The pieces have common trace $U_i$ at every join.
+For the two exterior pieces use just the adjacent
+curve in the exterior comparison. All the hypotheses
+in \eqref{eq:paircurve} hold separately on each
+arc, with common $M,J,T$. For the trial itself
+the negative mass is on $F=-1$ and the positive
+mass on $F=M$. Adding the estimates therefore gives
+\begin{equation}\label{eq:chainsupport}
+               MA'+B'\ \ge\
+        (M+\rho)A+(T-t)\E(q)/t .
+\end{equation}
+Here the last term is the exact margin of the
+upper test, by testing separately on each nodal
+piece. Equality without this margin requires
+$t=T$, every traversal and both exterior lengths
+to agree, and $f$ to be the competing ground mode.
+Thus the scaled signed measure is the same, by its
+equation. These conclusions hold over all competitors.
+In particular the comparison is also a sufficient
+test for any proposed profile satisfying the stated
+range, slope, energy and exterior conditions together
+with the two mode equations and support equalities.
+
+For the restricted ratio minimum at $\rho<1$,
+$M=-\rho$. Thus \eqref{eq:chainsupport} proves
+global minimality and uniqueness at the prescribed
+masses. Also $Z<0$ at each peak and so both outer
+peaks are at the physical ends. For a ceiling in the
+specified open interval, $M=-\rho$ would contradict
+the strict margin by a competitor of smaller ratio.
+Thus $M>-\rho$ and the comparison proves the unique
+least-first-level assertion. Indeed at equal mass
+balance $B'=\rho A'$ and equality forces $A'=A$.
+The same argument with addition of negative mass
+at a node and compactness as in the first-pair
+problem proves continuity and strict decrease of
+the ratio bound, including continuity at one by
+left approximation of any competitor.
+
+For $n>2$ the ratio at $\rho=1$ is unattained.
+If attained then the first variation for every
+mean-zero direction vanishes by homogeneity, as
+in the proof of Theorem~\ref{th:robinpair}.
+This gives constant negative $F$, and $H<0$ by
+\eqref{eq:flux}--\eqref{eq:constantflux} and the
+same endpoint identity and moment contradiction
+at a zero of $H$. Since $\int H\dd W=T^2-T>0$
+in the initial normalization and both endpoint
+contributions are nonpositive, the density in
+the open interval must be strictly negative, by
+constancy of $RH$ in \eqref{eq:constantflux}.
+But $v$ cannot have two zeros with nonpositive
+weight between them, by testing that nodal piece.
+
+\subsubsection*{Ceilings at zero mean and the gap formula}
+For $\rho=1$ consider a ceiling strictly between the
+two ratio endpoints. In the restricted class choose
+minimizers of $\lambda_n$ at this ceiling as
+$\rho_j\uparrow1$, $\rho_j<1$, with $P$ fixed.
+For large $j$ the ceiling is interior by continuity.
+There is a uniform upper bound on these levels.
+Take one restricted measure at $\rho_*<1$ with
+ratio strictly below the ceiling and add the extra
+negative mass at a node. The upper mode survives
+at the same level while the first level increases.
+Compactness now gives a limit with all $n$ levels,
+$n$ distinct positive sites and ratio $T$ equal to
+the ceiling.
+
+Before rescaling $m$, pass to a subsequence with
+$c_j\to c$ and uniform convergence of the modes,
+by form norm convergence and simplicity. Equations
+\eqref{eq:chainstat} and \eqref{eq:chainend} pass
+to the limit. For the first integral this follows
+also by strong convergence in energy and testing
+on compact subintervals between sites. The constants
+$J_j$ converge by averaging on any such subinterval.
+The case $c=0$ would again give the equality class
+of \eqref{eq:chainone}, impossible. Thus the factors
+normalizing $m$ are bounded above and away from zero,
+by the nodes and strict positivity of the limiting
+ground mode.
+
+After that normalization $M>-1$ still holds.
+Indeed take the same strictly better ratio competitor,
+now padded at the node to mean zero, and use it in
+\eqref{eq:chainsupport}. The margin is uniformly
+positive because each limiting $Y_i$ is positive
+and the fixed nodal energies are positive. Dropping
+the nonnegative term $(M_j+\rho_j)A_j$ therefore
+bounds $(M_j+1)A'$ away from zero. The limit has
+disjoint supports. All the slope and comparison
+arguments apply with $M>-1$, proving the
+least-first-level conclusion as before.
+
+For clarity, the unrestricted minimum of $\lambda_n$
+at each interior ceiling is also given by this
+measure. At $\rho<1$ the restricted minimum is
+strictly decreasing in the ceiling, since every
+restricted optimum has active constraint. At
+$\rho=1$ every restricted minimum must also have
+active constraint, since with slack the argument
+at $c=0$ applies directly (then $m=0<M$).
+The measure just constructed at zero mean minimizes
+$\lambda_n$ in the restricted class. In fact every
+restricted competitor of ratio strictly below the
+ceiling can be approximated there at the smaller
+$\rho_j$ by reducing its negative mass, and those
+of ratio equal to the ceiling are bounded by the
+least-first-level comparison. This proves strict
+decrease here too. For any unrestricted competitor
+of smaller ratio, replace it at its own ratio by the
+restricted solution of least first level, including
+the least ratio optimizer if applicable. The upper
+level does not increase, proving the assertion
+and its uniqueness. At $T_{\rm at}$ the lower bound
+$\lambda_1\ge K/(PT_{\rm at})$ follows directly.
+
+All larger ratios give strictly larger gaps than
+the equality measure at $T_{\rm at}$, by the factor
+$1-1/T$ multiplying $\lambda_n$. When $\rho>0$
+no such equality measure minimizes either the ratio
+or the gap, since it has a negative atom at a node
+where $H<0$. This is the same corner contradiction
+as at \eqref{eq:pairone}. An attained least ratio
+with $\rho>0$ does not minimize the gap either.
+Varying the negative density on an open contact
+interval in both directions with zero integral
+would force constant ground modulus there, as
+for the first pair. This proves \eqref{eq:chainmin}
+and interiority by existence of a gap minimizer.
+The grid proof uses only the least-first-level
+property and applies verbatim. Smooth sharpness
+follows from Theorem~\ref{th:forward}. It remains
+to prove the ordering of the occupied gaps.
+
+\subsubsection*{Which gaps can be occupied?}
+Assume $\rho>0$, excluding the exceptional least
+ratio at zero mean. Work with $\tau=T-1$.
+At the end of any gap let $U,V$ denote the values
+of $u,|v|$ and $p,q$ their derivatives pointing
+outward towards the peak, before the jump.
+Define
+\begin{equation}\label{eq:chainhalf}
+ B=Vq-Up,\qquad
+ E=\frac{q/V-Tp/U}{\tau},\qquad
+ m_{\rm side}=\frac{q/V-p/U}{\tau}.
+\end{equation}
+Here $B$ denotes half the outward derivative of $F$,
+strictly positive by the range proof. The identities
+$p/U=m_{\rm side}-E$ and $q/V=T m_{\rm side}-E$
+give the following rules.
+\begin{itemize}
+\item At an extreme peak, $E=e_i(t_i)$ and
+$m_{\rm side}$ is its atom.
+\item At an interior peak the two $E$ sum to zero,
+the two $m_{\rm side}$ sum to its atom $\mu$, and
+the two $B$ agree by \eqref{eq:robinsite}. Thus
+$2B=\mu H>0$. In particular $H>0$ at every
+interior peak.
+\end{itemize}
+
+On either side of the contact interval of an
+occupied gap one has exactly \eqref{eq:pairangle}
+and \eqref{eq:pairfree}, with $p=aP_1$, $q=aQ_1$
+and the common $\eta$ of \eqref{eq:chaineta}.
+Use the angle for which $v$ has been chosen positive
+at this peak. Equation \eqref{eq:paireq} holds with
+$e=E$ by the determinant. Also
+\begin{equation}\label{eq:chainB}
+         B^2=a^2(1+M)(1+M+\eta/D(\theta)).
+\end{equation}
+We claim that $E\ge0$ on every such side.
+
+At an extreme peak this follows from the boundary
+rule. At a peak shared by two occupied gaps, equality
+of $B$ forces the same absolute angle by
+\eqref{eq:chainB}. The two angles agree since
+\eqref{eq:pairfree} gives different $U$ for opposite
+nonzero angles. The two identical values of $E$
+must therefore vanish.
+
+Suppose instead that the other incident gap is empty.
+Use subscripts $c,f$ for the occupied and empty sides.
+From the peak continue both pieces freely inwards
+at distance $r$, ignoring any contact. The same
+initial values $F=M$, $\dot F=-2B$ give
+\[
+ F_f(r)-F_c(r)=
+  \frac{\tau(p_f^2-p_c^2)}{a^2}\sinh^2(ar),
+\]
+since $q_f^2/T-p_f^2=q_c^2/T-p_c^2$ by
+\eqref{eq:chainstat}. The free extrapolation $F_c$
+has minimum $-1$ at $r=d/a$ and first returns to
+$M$ at $2d/a$. If $p_f^2<p_c^2$ the empty gap must
+be longer than $2d/a$ and must drop below $-1$.
+Thus $p_f\ge p_c$ since $p_f+p_c=\mu U>0$.
+But
+\[
+                p/U=(B-\tau V^2 E)/H .
+\]
+Hence $E_c\ge E_f$ and $E_c\ge0$, as claimed.
+
+Let $\theta_{\rm N}$ be the root of \eqref{eq:paireq}
+at $e=0$. Both outward angles of every occupied
+gap are at most $\theta_{\rm N}$ and have positive
+sum. Thus $\theta_{\rm N}>0$, or equivalently
+\begin{equation}\label{eq:chainshort}
+                 \eta>\tau(1+M)
+\end{equation}
+by evaluating the one-end test at zero.
+
+For an empty gap of length $l$, let $-h$ be the
+midpoint value of $F$. Then $0<h\le1$ and, using
+the same hyperbolic coordinates as at the midpoint
+in the range proof,
+\[
+ \sinh^2(al/2)=
+       \frac{(M+h)D}{TJ/a^2-h(T+1)}
+       \le \frac{1+M}{\eta}<\frac1{\tau}.
+\]
+Indeed $F=-h+h(\omega^2/a^2-1)\sinh^2(ar)$ at
+distance $r$ from the midpoint. Consequently
+$\cosh(al)<(T+1)/\tau$. The two ends $i,j$ of
+this gap have opposite signs of $v$. Free transfer
+from the two traces gives
+\begin{equation}\label{eq:chainfree}
+ E_i=\frac{S(l)}{\tau}
+          \left(\frac{V_j}{V_i}+T\frac{U_j}{U_i}\right)-C(l),
+ \qquad E_i+E_j\ge\frac{2S(l)(1+T)}{\tau}-2C(l)>0 .
+\end{equation}
+Sum over a consecutive run of empty gaps. The
+inside contributions cancel. If there were occupied
+gaps on both sides the two outside terms would be
+nonpositive, a contradiction. This proves
+Theorem~\ref{th:robinchain}.
+
+In particular no empty run starts at a Neumann end.
+On an empty run starting at a physical end, the
+values $E$ at the near sides of the successive gaps
+decrease strictly towards the occupied group, staying
+positive until they reach it. On each such gap the
+near $E$ is positive and the far $E$ nonpositive.
+Hence $U$ and $V$ increase strictly along the peaks
+towards the occupied group by \eqref{eq:chainfree}.
+
+\subsubsection*{Four equations at any index}
+\begin{theorem}[Shooting from the occupied gaps]\label{th:chainshoot}
+Take $0<\rho\le1$.
+For the least ratio with $\rho<1$ put $M=-\rho$ and
+solve for $T>1$. For a ceiling $T_{\min}<T<T_{\rm at}$
+fix $T$ and solve for $M>-\rho$. In either case
+there are three further unknowns $\eta,\theta_0,\theta_1$.
+The four equations below have exactly one admissible
+solution, including the choices of the two counts of
+empty gaps. The resulting $T$ in the first problem is
+$T_{\min}$ and the mass $A$ in the second is
+$A_\rho(T)$.
+\end{theorem}
+
+Choose counts $k_0,k_1\ge0$ of empty gaps from the
+left and right, with $r=n-1-k_0-k_1\ge1$.
+Use \eqref{eq:chainshort} and \eqref{eq:pairangle}.
+List the outward angles of the $r$ occupied gaps
+from left to right. Use $\theta_0$ on the leftmost
+side and $\theta_1$ on the rightmost side. For the
+$2(r-1)$ other entries use $\theta_{\rm N}$,
+the unique root at $e=0$ already described. Require the two angles of each gap to
+be in $(-\theta_*,\theta_*)$ and to have positive
+sum. Use the arc and weight from \eqref{eq:pairmodes}
+and \eqref{eq:pairfree} in each such gap.
+Each entry $\theta$ contributes
+\begin{equation}\label{eq:chainquad}
+ \frac{d(\theta)}a+\int_0^\theta\frac{\dd v}{ak(v)}
+  \quad\text{to length},\qquad
+ a\eta\int_0^\theta\frac{\dd v}{k(v)D(v)^2}
+  \quad\text{to negative mass}.
+\end{equation}
+These are signed contributions when the angle is
+negative. Use \eqref{eq:chainhalf} for each side,
+adding both side masses at a shared peak.
+
+At each of the two extreme peaks of this group,
+continue towards end $i$ over $k_i$ more gaps.
+To make one such step place the positive atom
+$\mu=2B/H$ where $H=TV^2-U^2>0$ and use
+\begin{equation}\label{eq:chainstep}
+ p_*=p-\mu U,\qquad q_*=q-T\mu V,\qquad
+ \tanh(al)=\frac{2aB}{q_*^2-p_*^2+a^2M}\in(0,1).
+\end{equation}
+Transfer $(U,p_*),(V,q_*)$ freely over $l$ and
+reverse both signs in the second pair to obtain
+the new $(U,p),(V,q)$. At the last peak use the
+atom $m_{\rm side}$ from \eqref{eq:chainhalf}.
+Use the minimizing length $t_i$ of the exterior
+comparison with the resulting $Z=V^2/T-U^2$.
+Writing $A$ for the sum of all atoms and $B_-$
+for the total negative mass in \eqref{eq:chainquad},
+the four equations are
+\begin{equation}\label{eq:chainfour}
+       E_{\rm last,i}=e_i(t_i)\quad(i=0,1),\qquad
+            \text{total length}=1,\qquad B_-=\rho A .
+\end{equation}
+Require positive $U,V,q,B$ and $T p^2<q^2$ on each
+side of every gap, and positive atoms. On each new
+free gap require $q_*<0$, $T p_*^2<q_*^2$ and test
+$F\ge-1$ at its midpoint. Include all empty gaps and
+exterior lengths in the length sum.
+
+\begin{proof}
+The preceding construction supplies a solution.
+Indeed \eqref{eq:chainstep} uses the inside jump of
+the modes followed by the first return to $F=M$.
+Explicitly, after the jump at distance $s$,
+\[
+ F=M-\frac{B}{a}\sinh(2as)
+            +\frac{q_*^2-p_*^2+a^2M}{a^2}\sinh^2(as).
+\]
+Conversely every admissible step preserves $J$,
+since the change at the jump is
+$-2\mu B+\mu^2 H=0$. It has the required positive
+ground mode by free interpolation and exactly one
+upper zero by the sign reversal. Between peaks
+$|g'|<1$ follows from the terminal slope tests and
+the monotonicity of the slope on free pieces.
+The range follows from the midpoint tests and
+the explicit expressions on occupied gaps.
+Equation \eqref{eq:chainfour} gives the exterior
+conditions and prescribed mass balance. The resulting
+modes have the required indices. Hence
+\eqref{eq:chainsupport} verifies optimality in both
+problems, with the unique scaled measure there.
+On the negative interval of any occupied gap the
+two independent squares and the value $F=-1$
+fix both mode multipliers in modulus. Thus $M,J$,
+the angles and counts are unique as well.
+\end{proof}
+
+\subsection{Dependence on mass and ratio, and jumps in curvature}
+\label{sec:robinfront}
+We give derivative formulas that apply even where
+the counts $k_i$ change. In this subsection varying
+the mass balance means holding $P=1$ and using
+$N=\rho$, before any rescaling to a common norm.
+Write $T_*(\rho)=T_{\min}$ and
+$\mathcal A(T,\rho)=A_\rho(T)$. For each optimizer
+use the normalization of the preceding construction,
+in particular $\min F=-1$, and write
+\[
+                  m_u=\int u^2\dd W,\qquad
+                  m_y=\int y^2\dd W .
+\]
+Thus $(M+\rho)A=T m_y-m_u$ by the contact conditions,
+where $A$ denotes the scaled positive mass.
+
+\begin{theorem}[First derivatives]\label{th:robinfront}
+The least ratio is continuously differentiable for
+$0<\rho<1$ with
+\begin{equation}\label{eq:chainder}
+                        T_*'(\rho)=-A/m_y .
+\end{equation}
+On the open set
+$0<\rho<1$, $T_*(\rho)<T<T_{\rm at}(\rho)$,
+the least first level is continuously differentiable with
+\begin{equation}\label{eq:chainfront}
+ \partial_T\mathcal A=-\frac{m_y}{M+\rho},
+ \qquad \partial_\rho\mathcal A=-\frac{\mathcal A}{M+\rho},
+ \qquad
+ \partial_T((T-1)\mathcal A)=\frac{m_y-m_u}{M+\rho}.
+\end{equation}
+At fixed $T$ in this region, $1/\mathcal A$ is strictly
+concave in $\rho$ and $M$ strictly increases. In
+particular on a compact interval of such mass balances
+the least first level at \emph{unit variation} under
+the ratio ceiling is minimized at a unique balance,
+given by $M=1$ if there is such a point, and by an
+endpoint otherwise.
+\end{theorem}
+
+\begin{proof}
+In both problems the optimizing measures and their
+two sign parts vary continuously against continuous
+tests. For the ratio this follows by compactness,
+uniqueness, continuity of the least ratio and
+saturation. For the ceiling problem one also needs
+nearby competitors with strict slack. On a negative
+interval take smooth variations of zero integral.
+The first variation of the ratio, up to a nonzero
+factor, pairs the variation with
+\[
+                   v^2-\frac{T m_y}{m_u}u^2 .
+\]
+This is nonconstant since $v^2=u^2-1$ there, $u$
+is strictly convex and $T m_y>m_u$. Thus arbitrarily
+small variations can give strict slack. One can then
+adjust the negative mass by a small factor. This
+proves upper semicontinuity of the least first level,
+and compactness gives the assertion.
+
+The multipliers of both modes are continuous in
+their respective problems. Indeed energy-normalized
+modes converge in energy and uniformly after
+choosing signs, by simplicity. In the interior
+of a negative interval take two points at which
+$u^2$ differs. Both can be approached by negative
+support points of nearby optimizers. The identities
+$v^2-u^2=-1$ at these points fix the two squared
+multipliers by a nonsingular linear system.
+Thus $m_u,m_y,A,M$ are continuous.
+For the ratio, varying $\rho$ by multiplying the
+negative part gives derivative $-A/m_y$ at the
+optimizer by \eqref{eq:mat}, since $m_u=T m_y$
+and $F=-1$ on that part. Using this comparison in
+both directions proves \eqref{eq:chainder}, by the
+uniform quadratic remainder near each simple level.
+
+For the ceiling problem the proof of
+\eqref{eq:chainsupport} still applies when the
+competing ratio $t$ exceeds $T$. In this case the
+last term is negative. With the optimum for $(t,s)$
+as competitor, that comparison reads
+\[
+ (M+s)\mathcal A(t,s)\ \ge\
+   (M+\rho)\mathcal A(T,\rho)+(T-t)\E(q)/t .
+\]
+As $(t,s)\to(T,\rho)$, $\E(q)/t\to m_y$.
+In fact the peak heights vary continuously by uniform
+convergence and simplicity of the nodal zeros.
+The separate factors rescaling a converging sequence
+of upper modes therefore tend to the same common
+factor on all nodal intervals. Using the comparison
+also with the roles reversed gives
+\eqref{eq:chainfront}, by subtraction and the moment
+identity. The same argument for the $T$ derivative
+applies at $\rho=1$ with an interior ceiling.
+
+For $t=T$, $s\ne\rho$ the inequality is strict by
+the equality case and the different Jordan balances.
+Hence
+\[
+     \frac1{\mathcal A(T,s)}
+       <\frac1{\mathcal A(T,\rho)}
+             +\frac{s-\rho}{(M+\rho)\mathcal A(T,\rho)} .
+\]
+This proves strict concavity. Multiplying the strict
+comparisons for two distinct balances (all factors
+are positive by the inequalities) gives
+$M(T,s)>M(T,\rho)$ if $s>\rho$.
+The derivative of $(1+\rho)\mathcal A$ in $\rho$
+is $\mathcal A(M-1)/(M+\rho)$, giving the last
+assertion.
+\end{proof}
+
+Figure~\ref{fig:robinchain} shows numerical samples of the
+support. The following result locates four changes.
+
+\begin{theorem}[Four changes of support]\label{th:chainchanges}
+Take $a=1/2$, $(b_0,b_1)=(3/5,4/5)$ and $n=6$.
+There are at least four distinct points in $0<\rho<1$
+where $T_*$ fails to be twice differentiable. At each
+listed point an occupied gap is added as $\rho$
+increases. The second derivatives from the two sides
+exist. Each entry in a numerical column below is a
+strict lower endpoint. Add $10^{-18}$ in the first
+column or $10^{-3}$ in a curvature column for the strict
+upper endpoint.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\rho$ & $(k_0,k_1)$ before and after
+& $T_*''(\rho-)$ & $T_*''(\rho+)$\\
+\midrule
+$0.085968440040334376$ & $(2,2)\to(1,2)$ & $27.343$ & $17.348$\\
+$0.223745912873021872$ & $(1,2)\to(1,1)$ & $26.056$ & $12.485$\\
+$0.493496664309792140$ & $(1,1)\to(0,1)$ & $34.403$ & $24.152$\\
+$0.595859433196987892$ & $(0,1)\to(0,0)$ & $36.566$ & $21.539$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+The validated calculations are in
+\texttt{robin\_chain\_cert.py}. We give the equations
+and the tests for a change, including the side of
+validity of each local branch. The six variables are
+\[
+ z=(T,\eta,\rho,x_0,x_1,v),\qquad
+          x_i=\sinh\theta_i,\qquad
+          v=\sinh\theta_{\rm N}.
+\]
+Use $M=-\rho$. Take the counts before the arrow.
+Use the four equations of \eqref{eq:chainfour},
+with the Neumann matching equation $E(v)=0$
+included as a fifth equation. Adjoin $x_i=v$ on
+the side $i$ whose count decreases. This is the
+equation of the event. At an extreme peak the tail
+is zero since $M<0$.
+
+To see why the two descriptions join, consider the
+peak adjoining the first empty gap on that side.
+At the event $E=0$ on the occupied side.
+The atom is twice $m_{\rm side}$, so both derivatives
+after the jump are the negatives of the incoming
+derivatives. The next free gap therefore has length
+$2d(\theta_{\rm N})/a$ and its midpoint has $F=-1$.
+Its second half is the transfer from the same cut
+with the outward angle $-\theta_{\rm N}$, after
+reorienting the upper sign. In the counts after
+the arrow one therefore uses $x_i=-v$. This inserts
+a contact of zero length with the same modes and
+masses. These assertions follow also by substitution
+in \eqref{eq:pairfree}. The strict positive traces
+at the next peak are among the interval tests.
+
+For the six equations let $R$ be the residual vector.
+Two midpoint Newton updates from the decimal seeds
+in the script give centers $c$. On the box with
+radii $10^{-23}(100,500,1,1,1,1)$ check
+\[
+ |(Y R(c))_j|+\sum_k |(I-YR')_{jk}|r_k<r_j/4
+\]
+with $Y$ the inverse of the midpoint of the interval
+Jacobian $R'$. The proof is the scaled contraction
+argument of Corollary~\ref{cor:pairdigits}.
+For clarity, the free step uses $w=\tanh(al)$
+from \eqref{eq:chainstep}, with length
+$\log((1+w)/(1-w))/(2a)$. For each integral change
+variable to $s=\sinh\theta$. The integrands for
+length, negative mass and the negative contribution
+in modulus to $m_y$ are
+\[
+ \frac{D}{aQ},\qquad \frac{a\eta}{D Q},\qquad
+          \frac{a\eta s^2}{TD Q},\qquad
+ D=1-(T-1)s^2,\quad Q=\sqrt{D(D+\eta)(1+s^2)} .
+\]
+The 220-bit computation uses complex ball quadrature
+on each signed interval from zero to the endpoint.
+It integrates the partial derivatives in $T,\eta$
+at fixed endpoint in the same way. The derivative
+in the endpoint is the integrand itself.
+The remaining derivatives use first-order series
+with interval coefficients.
+
+Before and after the change, replace the last
+Jacobian row by that of the coordinate $\rho$
+and solve against the last unit vector. Both systems
+are invertible by the interval solves. These vectors
+are the branch derivatives with respect to $\rho$,
+by the implicit function theorem. Here the formulas
+are analytic even for slightly negative signed
+contact lengths. The inequalities selecting the
+physical side must be checked separately.
+On the incoming branch the derivative of the
+midpoint excess
+\[
+                    1+M-(B/a)\tanh(al/2)
+\]
+for the first empty gap on the changing side is
+strictly negative. On the outgoing branch the
+derivative of $x_i+v$ is strictly positive.
+All other admissibility tests are strict at the
+event, as checked on the boxes. Thus the two branches
+give actual optimizers on the indicated sides by
+Theorem~\ref{th:chainshoot}. Differentiating the
+quantity $-A/m_y$ along each branch gives the
+enclosures in the table by \eqref{eq:chainder}.
+These are local results at the four certified
+changes. They do not require excluding other changes
+between the listed points.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10.4cm,y=0.61cm,font=\small]
+\node at (-.074,6) {$\rho$};
+\node at (1.11,6) {$T_*(\rho)$};
+\node at (.5,6) {Positive sites and negative intervals};
+\def\chainrow#1#2#3#4#5{%
+ \node at (-.074,#1) {$#2$};
+ \node at (1.11,#1) {$#3$};
+ \draw[black!28] (0,#1) -- (1,#1);
+ \foreach \xt in {#4}
+    \fill[blue!55!black] (\xt,#1) circle[radius=2.05pt];
+ \foreach \xt/\zt in {#5}
+    \draw[orange!88!black,line cap=round,line width=2.3pt]
+             (\xt,#1) -- (\zt,#1);
+}
+\chainrow{5}{0.05}{63.2791}
+ {0.000000,0.190265,0.404292,0.622078,0.826581,1.000000}
+ {0.512502/0.513501}
+\chainrow{4}{0.10}{59.6794}
+ {0.000000,0.190540,0.404590,0.621079,0.826330,1.000000}
+ {0.297550/0.297690,0.511490/0.513540}
+\chainrow{3}{0.30}{45.7955}
+ {0.000000,0.190980,0.402050,0.614281,0.823088,1.000000}
+ {0.295453/0.298756,0.505345/0.510987,0.717576/0.718913}
+\chainrow{2}{0.50}{32.7049}
+ {0.000000,0.196670,0.403955,0.611240,0.817890,1.000000}
+ {0.098328/0.098479,0.294862/0.305764,0.502147/0.513049,0.709431/0.718117}
+\chainrow{1}{0.65}{23.6197}
+ {0.000000,0.195191,0.400327,0.605463,0.810599,1.000000}
+ {0.096320/0.102826,0.287556/0.307962,0.492692/0.513098,0.697828/0.718234,0.902964/0.905562}
+\chainrow{0}{0.90}{10.4831}
+ {0.000000,0.196502,0.400395,0.604289,0.808182,1.000000}
+ {0.070326/0.137695,0.255309/0.341588,0.459202/0.545481,0.663096/0.749375,0.866989/0.927678}
+\foreach \x in {0,0.2,0.4,0.6,0.8,1}
+   \node at (\x,-0.8) {$\x$};
+\end{tikzpicture}
+\caption{Six positive sites for $(a,b_0,b_1)=(1/2,3/5,4/5)$.
+Dark dots mark positive atoms. Orange strokes show the
+negative intervals, with round caps to make even short
+intervals visible. Values and positions are numerical
+samples from \texttt{robin\_chain.py}. Theorem~\ref{th:chainchanges}
+certifies four local changes by a separate calculation.}
+\label{fig:robinchain}
 \end{figure}
 
 \subsection{A closed formula for the Neumann and periodic gaps}
@@ -27340,6 +28370,19 @@ given the compact graph, coverage and exclusions.
 The differential equations, continuation and compactness
 arguments are analytic. The strict numerical exclusions
 are verified separately with ball arithmetic.
+For Theorems~\ref{th:robinchain}--\ref{th:robinfront},
+\texttt{RobinNodes} proves uniqueness of the least
+diagonal allocation from the node equations and
+saturation. \texttt{RobinChain} verifies the algebra
+of the peak slope and last minimum tests, the sign
+comparisons for occupied and empty gaps, and the
+consecutive ordering given the matching and sign
+rules. \texttt{RobinFront} proves the derivative
+tests from both support inequalities and convergence
+of the coefficients, and the strict chord and
+monotonicity comparisons. The spectral reduction,
+regularity of the inputs, shooting and the interval
+certificates are outside these formal results.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

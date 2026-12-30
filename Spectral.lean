@@ -20,6 +20,9 @@ import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
 import Spectral.RobinPair
+import Spectral.RobinChain
+import Spectral.RobinFront
+import Spectral.RobinNodes
 import Spectral.RobinSwitch
 import Spectral.Quantile
 import Spectral.RobinSites

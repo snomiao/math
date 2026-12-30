@@ -21,31 +21,30 @@
 \begin{abstract}
 For $-u''+a^2u=\lambda wu$ on a unit interval we
 minimize the gap and ratio between positive levels
-$1$ and $n$ with the positive and negative masses
-of $w$ prescribed. The two finite Robin coefficients
-are independently nonnegative. At positive mean, and
-also at zero mean for the gap, every minimizing measure
-consists of atoms and analytic density intervals with
-a total count bounded linearly in $n$. We give the
-finite search and the equations on the intervals.
-With only positive mass we find exactly $n$ atoms and
-a unique ratio optimizer determined by a scalar zero.
-As the negative mass $\rho$ increases from zero at
-positive mass one, negative density first appears near
-the midpoints of the longest gaps in this configuration.
-When the longest gap is unique, the minimizing ratio
-increases by $C\rho^3/k^2$ to leading order if the
-negative support is limited to $k$ points. We give
-the coefficient and a relative error uniform in $k$.
-For the first two positive levels we solve the ratio
-problem for every mass balance by scalar equations.
-The sharp gap is a minimum over one real variable.
-With unequal ends two different ratios can give the
-same global minimum, even with a strictly convex
-$L^p$ budget. For $a=1/2$ and Robin coefficients $0,25$,
-this occurs at some positive mean for every
-$1\le p\le1.0001$. The minimizers are smooth
-sign-changing densities if $1/(p-1)$ is an odd integer.
+$1$ and $n$ at prescribed masses $P\ge N$ of the
+positive and negative parts of $w$. The two finite
+Robin coefficients are independently nonnegative.
+At positive mean the least ratio selects a unique
+measure. Every minimizing measure for either objective
+has exactly $n$ positive atoms, with negative density
+on one interval in each of a consecutive group of
+gaps. We prove this by first restricting the positive
+support and then comparing the resulting modes with
+every competitor. Four scalar equations suffice at
+all indices, with an additional minimization over
+one real variable for the gap. We also treat zero mean.
+
+As $\rho=N/P$ increases from zero the negative intervals
+appear first in the longest gaps. For a unique longest
+gap the leading cost of restricting the negative part
+to $k$ points is $C\rho^3/k^2$, uniformly in $k$.
+The sharp ratio is continuously differentiable on
+$(0,1)$. We certify four jumps of its second derivative
+in a six-peak example. For $a=1/2$ and Robin coefficients
+$0,25$, two different ratios can give the same minimum
+gap at a fixed positive mean under a unit $L^p$ budget.
+This occurs for every $1\le p\le1.0001$, with smooth
+sign-changing minimizers when $1/(p-1)$ is an odd integer.
 \end{abstract}
 
 \section{The problem}
@@ -72,12 +71,25 @@ We seek sharp lower bounds for
 \]
 at masses $P=\int w_+$ and $N=\int w_-$ with $P\ge N$,
 $P>0$. The two masses fix both the variation $P+N$
-and the mean $P-N$. The ratio at zero mean for $n>2$
-is outside the scope of this article. The statements
+and the mean $P-N$. The statements
 about fixed masses give sharp infima for smooth
 sign-changing densities when $N>0$. We study attainment
 in the measure relaxation. At $n=2$ we also consider
 the gap at fixed mean and $L^p$ budget for $p$ near one.
+
+The main results are Theorems~\ref{th:robinchain}
+and~\ref{th:chainshoot}. They give the support,
+uniqueness for the ratio at positive mean and a
+search over two integer counts with four equations
+for $N>0$. The first-pair construction in
+Theorem~\ref{th:robinpair} introduces the comparison
+used in the proof. Theorem~\ref{th:robinswitch} shows
+why the outer minimization for the gap matters.
+Theorems~\ref{th:robinfront} and~\ref{th:chainchanges}
+describe differentiability in the mass balance.
+For the local support bound and the cost of restricting
+negative mass to points see Theorems~\ref{th:robinfinite}
+and~\ref{th:robink}.
 
 The choice $a=1/2$ occurs for the Camassa--Holm equation
 with $w=-m$ in the convention of \cite{cmz}.
