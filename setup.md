@@ -64,6 +64,7 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/near.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
+.venv/bin/python numerics/cone.py
 .venv/bin/python numerics/threshold_cost.py
 .venv/bin/python numerics/rates.py
 .venv/bin/python numerics/certificate.py
@@ -78,22 +79,25 @@ traversal. Use `make audit` for individual reports on the named results.
 The logs are `build/modules.txt` and `build/axioms.txt`. The PDF is `build/main.pdf`.
 The Robin atom locations and their spectral indices can be checked
 separately with `.venv/bin/python numerics/partition.py`.
-For a focused check of the forward bounds, run the last eight Python scripts
-from the repository root. The first uses signed Green matrices, Robin
-shooting with boundary atoms and exact cell elimination. The second
-compares reduced matrices with the full perturbed Fourier spectra.
-The third tests the near-constant expansions using the normalized
-sensitivity, exact segment transfers and periodic Fourier matrices.
-The fourth tests the sharp variation bounds, stability exponents and
-large-background competitor. The fifth solves the two-mass problem and
-shoots the two modes independently. The sixth compares the two expressions
-for the leading variation cost at the ratio threshold. The seventh
-constructs short transition intervals and shoots the ordinary equation
-to check the norm exponents. The eighth verifies rational bounds
-on both sharp infima in the Neumann example with mean 0.1. It uses
-floating point for guesses, then checks every inequality with integer
-arithmetic, including the full interval cover. Run without `-O`.
-All eight use the existing NumPy and SciPy pins.
+For focused checks of the forward bounds, run the following scripts
+from the repository root with the same virtual environment.
+
+| Script in `numerics/` | What it checks |
+| --- | --- |
+| `forward.py` | Signed Green matrices, Robin shooting with boundary atoms and exact cell elimination |
+| `contrast.py` | Reduced matrices against the full perturbed Fourier spectra |
+| `near.py` | Near-constant expansions and direct transfer or Fourier calculations |
+| `peaks.py` | Variation bounds, stability exponents and a large-background trial |
+| `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
+| `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |
+| `threshold_cost.py` | Two formulas for the leading variation cost and a large-background comparison |
+| `rates.py` | Short intervals and shooting for the norm growth exponents |
+| `certificate.py` | Rational enclosures of the two sharp infima, the minimizing ratio and the universal transition |
+
+Run without `-O`. The interval cover uses floating point to propose cuts.
+The acceptance tests in both certificates use integer arithmetic.
+The precise inputs to the narrower enclosures are also in the paper.
+
 For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
 paper/main.tex`. The source includes its own bibliography and figures.
 The arXiv source archive is produced with `make source`.

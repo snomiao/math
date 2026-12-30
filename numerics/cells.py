@@ -2,7 +2,8 @@
 
 Solve the free matching equation in the half cell, and independently
 propagate the state using the computed signed density. Positive masses
-are imposed as boundary jumps. The outer gap search is numerical.
+are imposed as boundary jumps. Bracket the unique zero of the gap
+derivative by comparing the two weighted squares.
 """
 from dataclasses import dataclass
 from functools import lru_cache
@@ -10,7 +11,7 @@ from math import atanh, cosh, exp, log, sinh, sqrt, tanh
 
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.optimize import brentq, minimize_scalar
+from scipy.optimize import brentq, root
 from scipy.special import roots_legendre
 
 
@@ -113,8 +114,67 @@ def first_root(a, q, T, rho, order=112):
     return solve(v)
 
 
+def mode_integrals(c, order=112):
+    """Compute the weighted squares directly in the central coordinate."""
+    x, weights = quadrature(order)
+    r = atanh(c.cut)
+    v = np.tanh(x*r)
+    u2 = 1/(1-v*v/c.T)
+    h = 1/(u2*(1-v*v))
+    dm = (c.a*c.eta*r*weights*h/np.sqrt(c.T*(1+c.eta*h)))
+    return (c.A*c.ground**2-dm@u2,
+            c.A*c.upper**2-dm@(u2*v**2/c.T**2))
+
+
+def polish(a, q, rho, T, cut, eta, order=112):
+    """Resolve both masses and the two terminal conditions simultaneously.
+
+    Work at background one. The terminal equation uses the Wronskian
+    K/sqrt(T) on the free part, avoiding the subtraction of two slopes
+    close to one. The third equation uses the difference of the weighted
+    squares in its contact form.
+    """
+    x, weights = quadrature(order)
+    H = a/(2*q)
+
+    def residual(params, output=False):
+        ls, le, lX = params
+        s, eta = exp(ls), exp(le)
+        X = 1/(1+exp(-lX))
+        T = 1+s
+        angle = np.arcsinh(X/sqrt(s))
+        theta = x*angle
+        R = 1-s*np.sinh(theta)**2
+        K = sqrt(1+eta/(1-X*X))
+        dt = angle*weights/np.sqrt(1+eta/R)
+        ell = dt.sum()
+        v = eta*dt/(R*R)
+        B, I = v.sum(), v@(np.sinh(theta)**2/T)
+        h, k = sinh(H-ell), cosh(H-ell)
+        p, r = sinh(angle), cosh(angle)
+        U = r*k+K*p*h
+        P = r*h+K*p*k
+        Y = (p*k+K*r*h)/sqrt(T)
+        A = P/U
+        M = eta*h*h/(1-X*X)-1
+        if output:
+            cut = sqrt(T)*tanh(angle)
+            return Cell(a, q, T, cut, eta, ell/a, a*A, a*B, M, U, Y)
+        return [s*P*Y*sqrt(T)/K-1, B/(rho*A)-1,
+                (M+rho-s*(Y*Y-I/A))/(1+abs(M))]
+
+    X = cut*sqrt((T-1)/(T-cut**2))
+    guess = [log(T-1), log(eta), log(X/(1-X))]
+    sol = root(residual, guess, tol=2e-13)
+    assert np.max(np.abs(sol.fun)) < 1e-10
+    refined = residual(sol.x, True)
+    assert 0 < refined.length < H/a and refined.M+rho > 0
+    return refined
+
+
 def gap_search(a, q, mean, order=112):
-    """Search the first-root branch. The theorem does not assume unimodality."""
+    """The first-root gap derivative has exactly one zero."""
+    assert 0 <= mean < 1
     rho = (1-mean)/(1+mean)
     T1, A1 = atomic(a, q, rho)
     if mean > 0:
@@ -123,25 +183,31 @@ def gap_search(a, q, mean, order=112):
         from angles import Ends, threshold
         T0 = threshold(Ends(a, 0., 0., q+1), order=196)[0]
 
-    def value(t):
-        c = first_root(a, q, t, rho, order)
-        return 4*q*(c.T-1)*c.A/(1+mean)
+    def residual(t):
+        u, y = mode_integrals(first_root(a, q, t, rho, order), order)
+        return y-u
 
-    nodes = T0+(T1-T0)*np.linspace(.001, .999, 21)
-    scores = np.array([value(t) for t in nodes])
-    locations = [i for i, g in enumerate(scores)
-                 if (not i or g <= scores[i-1]) and
-                 (i == len(nodes)-1 or g <= scores[i+1])]
-    hits = []
-    for i in locations:
-        lo, hi = (nodes[i-1] if i else T0), (nodes[i+1] if i+1 < len(nodes) else T1)
-        hit = minimize_scalar(value, method="bounded", bounds=(lo, hi),
-                              options={"xatol": 2e-12})
-        assert hit.success
-        hits.append(hit)
-    best = min(hits, key=lambda m: m.fun)
-    assert best.fun < 4*q*(T1-1)*A1/(1+mean)
-    return T0, first_root(a, q, best.x, rho, order), best.fun
+    for j in range(1, 36):
+        lo = T0+(T1-T0)*2.**(-j)
+        if residual(lo) < 0:
+            break
+    else:
+        raise ArithmeticError("left bracket unresolved in double precision")
+    for j in range(1, 36):
+        hi = T1-(T1-T0)*2.**(-j)
+        if residual(hi) > 0:
+            break
+    else:
+        raise ArithmeticError("right bracket unresolved in double precision")
+    T = brentq(residual, lo, hi, xtol=2e-15)
+    c = first_root(a, q, T, rho, order)
+    u, y = mode_integrals(c, order)
+    if abs(u/y-1) > 1e-10:
+        c = polish(a, q, rho, c.T, c.cut, c.eta, order)
+        assert T0 < c.T < T1
+    g = 4*q*(c.T-1)*c.A/(1+mean)
+    assert g < 4*q*(T1-1)*A1/(1+mean)
+    return T0, c, g
 
 
 def shooting(c):
@@ -198,7 +264,7 @@ def tangent_tests(a, q, rho):
     return c.T, c.cut, 2*q*c.A/positive
 
 
-def displaced_ratio(c, eps):
+def displaced_levels(c, eps):
     """Perturb the interior of the central density with fixed total mass."""
     a, q, T, eta = c.a, c.q, c.T, c.eta
 
@@ -232,7 +298,7 @@ def displaced_ratio(c, eps):
         if max(abs(f), abs(g)) < 8e-14:
             assert min(sol.y[1]) > 0 and min(sol.y[3][1:]) > 0
             assert min(u, y, h*u+k*p/a, h*y+k*r/a) > 0
-            return mu/lam
+            return lam, mu
         lam -= f/df
         mu -= g/dg
     raise AssertionError("two-level perturbation did not converge")
@@ -240,28 +306,96 @@ def displaced_ratio(c, eps):
 
 def stability_tests():
     c = tangent(.5, 1, 9/11)
-    excess = np.array([displaced_ratio(c, 2.**(-j))-c.T for j in range(4, 9)])
+    pairs = np.array([displaced_levels(c, 2.**(-j)) for j in range(4, 9)])
+    excess = pairs[:, 1]/pairs[:, 0]-c.T
     assert np.min(excess) > 0
     orders = np.log2(excess[:-1]/excess[1:])
     assert np.max(abs(orders-2)) < .003
     print("Ratio excess orders under fixed masses", np.round(orders, 6))
+    _, c, _ = gap_search(.5, 1, 0.)
+    pairs = np.array([displaced_levels(c, 2.**(-j)) for j in range(4, 9)])
+    excess = pairs[:, 1]-pairs[:, 0]-(c.T-1)
+    assert np.min(excess) > 0
+    orders = np.log2(excess[:-1]/excess[1:])
+    assert np.max(abs(orders-2)) < .01
+    print("Gap excess orders under fixed masses", np.round(orders, 6))
+
+
+def phase_tests():
+    """Compare the length derivative with finite differences of the optimum."""
+    worst = 0.
+    for rho in [1., .5]:
+        mean = (1-rho)/(1+rho)
+
+        def evaluate(a):
+            _, c, g = gap_search(a, 1, mean, 96)
+            return c, log(g*sinh(a)/(4*a))
+
+        prev = log(1+rho)
+        for a in [.5, 2., 4., 6.]:
+            c, score = evaluate(a)
+            assert log(1+rho)-rho < score < prev
+            prev = score
+            step = 1e-4*a
+            fd = (evaluate(a+step)[1]-evaluate(a-step)[1])/(2*step)
+            J = 1+(1+c.eta)/c.T
+            predicted = 1/tanh(a)-J*a/(2*c.A*(c.M+rho))
+            assert fd < 0 and predicted < 0
+            worst = max(worst, abs(fd-predicted))
+    print(f"Eight length derivatives, largest absolute error {worst:.3g}")
+    assert worst < 1e-7
+
+    # Close to the atomic endpoint the cut needs separate refinement.
+    c = gap_search(.1, 1, .7)[1]
+    _, u, y = shooting(c)
+    assert c.length < 1e-6 and abs(y/u-1) < 1e-10
+
+
+def small_balance_tests():
+    """Continue the transition towards an almost positive measure."""
+    d0 = brentq(lambda d: exp(4*d)*(1+4*d-8*d*d)-1, .5, 1.)
+    coefficient = 8*d0*exp(2*d0)
+    errors = []
+    for rho in [.01, .005, .0025, .00125]:
+        def trial(a):
+            return polish(a, 1, rho, 1+4*exp(-a), tanh(d0), rho/d0)
+
+        def residual(a):
+            c = trial(a)
+            z2 = c.cut*c.cut
+            k = sqrt(1+c.eta*(1-z2/c.T)/(1-z2))
+            return (1+rho)*sinh(a)*k/(2*sqrt(c.T)*c.ground*c.upper)-1
+
+        guess = log(coefficient/rho)
+        a = brentq(residual, guess-.05, guess+.05, xtol=1e-12)
+        c = trial(a)
+        _, u, v = shooting(c)
+        assert abs(u/v-1) < 1e-9
+        _, b, g = gap_search(a, 1, (1-rho)/(1+rho), 96)
+        assert abs(g*sinh(a)/(4*a)-1) < 1e-9
+        assert abs(c.cut-b.cut) < 1e-7
+        errors.append([abs(a-guess), abs(a*c.length-d0)])
+    rates = np.log2(np.array(errors[:-1])/np.array(errors[1:]))
+    assert np.max(abs(rates-1)) < .02
+    print("Small-balance remainder orders", np.round(rates, 5))
+
 
 def full_tests():
     cases = [(.5, 1, 0.), (.5, 1, .1), (.5, 1, .5),
              (.5, 2, 0.), (.5, 2, .1), (1., 1, .1), (2., 1, .5)]
-    print("   a  q   mean      ratio inf       gap trial   ratio at gap   shooting")
+    print("   a  q   mean      ratio inf         gap inf   ratio at gap   shooting")
     for a, q, mean in cases:
         rho = (1-mean)/(1+mean)
         threshold, c, g = gap_search(a, q, mean)
         fine, d, refined = gap_search(a, q, mean, 164)
         assert abs(threshold-fine) < 1e-9 and abs(refined-g) < 1e-8
-        assert abs(d.T-c.T) < 2e-6
+        assert abs(d.T-c.T) < 1e-10
         assert abs(c.B/c.A-rho) < 1e-10
         assert c.M > -rho and threshold < c.T < atomic(a, q, rho)[0]
         e, u, v = shooting(c)
-        assert abs(u/v-1) < .0005
+        assert abs(u/v-1) < 1e-10
         # Derivative of the least gap along the first-root branch.
-        assert abs((c.M+rho)*c.A/((c.T-1)*v)-1) < .0005
+        assert abs((c.M+rho)*c.A/((c.T-1)*v)-1) < 1e-10
         if mean:
             ratio, _, alpha = tangent_tests(a, q, rho)
             assert abs(threshold-ratio) < 1e-9 and alpha*(ratio-1) > g
@@ -272,3 +406,5 @@ def full_tests():
 if __name__ == "__main__":
     stability_tests()
     full_tests()
+    phase_tests()
+    small_balance_tests()

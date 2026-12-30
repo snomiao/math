@@ -153,28 +153,34 @@ measure problem by a weight with positive endpoint atoms. Every
 density lies strictly above it. The [proof guide](paper/contrast.md)
 summarizes this exception and the second-order comparison.
 
-### A closed formula at nonnegative mean
+### A sharp transition at nonnegative mean
 
-Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. For $a/q\le4/3$,
-the sharp gap infimum from the first level is
+Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
+transition at $2.50492098941596<\xi_*<2.50492098941597$.
+For $a/q\le\xi_*$ the sharp gap infimum from the first level is
 
 $$
 \inf_w(\lambda_n-\lambda_1)=\frac{4qa}{R\sinh(a/q)} .
 $$
 
 * On the Neumann interval take $n=q+1$ for any integer $q\ge1$.
-  The minimizing measure has sites $i/q$ for $0\le i\le q$.
+  The positive grid has sites $i/q$ for $0\le i\le q$.
   Each interior site has mass $R/q$ and each endpoint has mass $R/(2q)$.
-* On the circle take even $q\ge2$ and $n=q$. The minimizing measures
+* On the circle take even $q\ge2$ and $n=q$. The positive grids
   have $q$ equally spaced atoms of mass $R/q$. For the upper member
   $n=q+1$ the infimum is strictly larger.
 
-Every larger gap occurs for a smooth sign-changing weight. No density
-attains the bound. For instance at $a=1/2$, $R=1$, the first Neumann
-gap has infimum $2/\sinh(1/2)$. The theorem covers every Neumann index
-at this value of $a$. The manuscript also proves stability with sharp
-exponents and gives a large-$a$ counterexample to an unrestricted
-extrapolation.
+Below the transition only the positive grid minimizes. Above it
+only the signed cell with **zero mean** described below minimizes.
+At the transition both minimize. Uniqueness on the circle allows
+rotation. For any closed interval of allowed means in $[0,R]$, the
+least gap is the smaller of the two endpoint values. Every interior
+mean has strictly larger minimum.
+
+At nonnegative mean every larger gap occurs for a smooth sign-changing
+weight. No density attains the bound. For instance at $a=1/2$, $R=1$,
+the first Neumann gap has infimum $2/\sinh(1/2)$. The theorem covers
+every Neumann index at this value of $a$.
 
 ### Two prescribed masses for any $a>0$
 
@@ -191,25 +197,35 @@ At a trial ratio $T$ one solves a monotone length equation and
 intersects a strictly convex graph with a line of slope $N/P$.
 The first intersection gives the least first eigenvalue at ratio $T$
 up to the explicitly specified atomic endpoint. At positive mean,
-tangency gives the sharp ratio. The gap minimizes at an interior
-ratio strictly above the ratio infimum. A geometric grid in $T-1$
-gives two-sided relative error bounds. The same graph handles
-the case where only the nonnegative sign of the mean is imposed.
+tangency gives the sharp ratio. The gap decreases and then increases
+on the first-root branch. The unique stationary ratio is strictly
+above the ratio infimum. The second derivative there is positive.
+One can locate the minimum by bisection on the difference of two
+weighted integrals. A geometric grid in $T-1$ gives independent
+two-sided relative error bounds.
 
 The comparison gives quantitative stability. At positive mean, if the
 ratio exceeds its sharp lower bound by $\epsilon$, the bounded Lipschitz
 distance of the two sign measures from the optimizer is
-$O(\sqrt{\epsilon})$, with sharp exponent. There are only finitely
-many ratios that minimize the gap. The manuscript gives a stationarity
-test and a stability estimate at each, without assuming uniqueness.
+$O(\sqrt{\epsilon})$, with sharp exponent. The same estimate holds
+for the gap and its unique minimizing measure even at zero mean.
+For $\rho=N/P$ fixed in $(0,1]$, the ratio of the least gap to
+the positive grid gap at the same variation decreases strictly with
+$a/q$, from $1+\rho$ to $(1+\rho)e^{-\rho}$.
+If the mean must be at least $v_0\in[0,R)$, set
+$\rho=(R-v_0)/(R+v_0)$. The positive grid and the cell of mean
+$v_0$ exchange optimality once. As $\rho$ decreases to zero the
+transition is $\log(\Lambda/\rho)+O(\rho)$ with
+$\Lambda\simeq20.69460$.
 
 For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
 [a rational interval certificate](numerics/certificate.py) gives
 
-| Observable | Strict lower bound on its infimum | Strict upper bound on its infimum |
+| Quantity | Strict lower bound | Strict upper bound |
 | --- | ---: | ---: |
-| $\lambda_2/\lambda_1$ | 5.35350366 | 5.35350367 |
-| $\lambda_2-\lambda_1$ | 6.0708 | 6.07083 |
+| Infimum of $\lambda_2/\lambda_1$ | 5.35350366047584905 | 5.35350366047584907 |
+| Ratio at the gap minimum | 5.47026557610635550 | 5.47026557610635551 |
+| Infimum of $\lambda_2-\lambda_1$ | 6.07082419037077851 | 6.07082419037077855 |
 
 ### Other exponents
 
@@ -287,9 +303,10 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
+[the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
 [short-interval profiles at four norm exponents](numerics/rates.py)
-and [global enclosures for one example](numerics/certificate.py).
+and [global enclosures and the transition](numerics/certificate.py).
 
 ## What Lean checks
 
@@ -330,6 +347,8 @@ and [global enclosures for one example](numerics/certificate.py).
 | [UpperRegularity](Spectral/UpperRegularity.lean) | Sign at a flat contact, projected integrating-factor comparison and the radial bound when the lower solution has no zeros |
 | [Peaks](Spectral/Peaks.lean) | Two-peak cost, scalar cutoff, both branches given the transfer and energy bounds, negative mass estimate and cell energy comparison |
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
+| [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
+| [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
@@ -341,8 +360,8 @@ dependencies across every imported project declaration, and the build
 verifies that all project modules were included. The full measure equality classification,
 higher coupled and nodal theory, atomic splitting asymptotics, construction of the wells, analytic
 perturbation arguments, norm asymptotics and general duality results
-remain on paper. The shooting tests use floating point. The rational
-certificate is a separate Python check outside Lean.
+remain on paper. The shooting tests use floating point. The polynomial
+coefficient checks and rational enclosures run separately in Python.
 
 The software is licensed under Apache-2.0. The manuscript is separate from
 the software license. Bibliographic links refer to the original publications.

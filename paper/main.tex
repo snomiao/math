@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,bookmarksdepth=2,
   pdfauthor={},pdftitle={Forward and reverse spectral optimization for signed strings and attractive potentials}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,14 +35,19 @@ and $L^p$ norm we give sharp forward ranges for gaps and ratios,
 with grid error estimates for the compact extrema. For the first
 and any higher Neumann level, and for lower periodic levels relative
 to the first, we reduce the two-mass minima at nonnegative mean to a
-strictly convex graph and a scalar search. An integral comparison
-determines the positive atoms and the intervening negative density.
+strictly convex graph. The gap has a unique minimizing ratio and
+quadratic growth there. An integral comparison determines the positive
+atoms and the intervening negative density, with sharp stability.
 We compute the leading growth of the least norm near the open
 ratio threshold. For finite Robin ends its power is $7/3-1/p$,
 changing to $2-1/p$ at the second level when both coefficients
 are strictly positive.
-When only the sign of the mean is fixed we evaluate a family of gap
-minima and prove stability. For two finite Robin ends and nonnegative
+When the mean ranges over a nonnegative interval, the least gap
+in these variation problems occurs at an endpoint. Under the sign
+restriction alone a single transition at $a/q\simeq2.504921$
+separates a positive grid from a zero-mean optimizer, where $q$
+counts passages between peaks.
+For two finite Robin ends and nonnegative
 mean the least gap from the first level admits a smooth signed
 optimizer exactly at $p=1+1/(2j+1)$, $j=0,1,\ldots$.
 A second-order perturbation compares whole eigenspaces at repeated
@@ -59,6 +64,16 @@ For attractive additive potentials under a mass budget we prove
 finite support of relaxed maximizers of gaps and of ratios with
 uniformly positive denominator for separated ends.
 \end{abstract}
+
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.2em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 
 \section{Two inverse problems}
 Consider on $[0,1]$ the problems
@@ -117,11 +132,15 @@ attainment from approximation of a relaxed extremum.
 For example, take $a=1/2$ and the first two Neumann levels.
 At variation one with mean free to be nonnegative, the gap infimum
 is $2/\sinh(1/2)$ by Theorem~\ref{th:peaks}. Fixing the mean
-at $1/10$ raises it to between $6.0708$ and $6.07083$ by
-Corollary~\ref{cor:certified}. The common tool for the prescribed
+at $1/10$ raises it to approximately $6.07082419$, with certified
+enclosures in Corollaries~\ref{cor:certified} and \ref{cor:digit}.
+The common tool for the prescribed
 masses in Theorem~\ref{th:cell} is a comparison of two quadratic
 forms along one scalar curve. Its deficit controls both measures
-in Theorem~\ref{th:cellstab}. Near the open ratio threshold a
+in Theorem~\ref{th:cellstab}. Theorems~\ref{th:meanends}
+and \ref{th:transition} classify the optimizers when the mean
+varies and locate the change from the grid to a signed cell.
+Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
 
@@ -3267,6 +3286,7 @@ For $\rho<1$ the ratio infimum is the unique $T$ admitting a tangency
 For $\rho=1$ it equals $T_n$ and is unattained even among measures.
 The gap minimum in \eqref{eq:cellmin} occurs at a ratio strictly
 between the two ratio endpoints $\inf\mathcal R$ and $T_{\rm at}$.
+Theorem~\ref{th:cellstab} below proves uniqueness of this ratio.
 Every optimizing measure for a gap, or for an attained ratio
 minimum, has equally spaced positive atoms with the endpoint
 convention of Theorem~\ref{th:peaks}. Its negative part is absolutely
@@ -3882,7 +3902,141 @@ and $\norm{f-f_*}_\infty\lesssim\sqrt e$. These estimates give
 \eqref{eq:align} and the uniform displacement of $\psi$.
 \end{proof}
 
-\begin{theorem}[Rigidity and rates at fixed masses]\label{th:cellstab}
+\subsection{Uniqueness of the minimizing gap at prescribed masses}
+The derivative of the gap along the first-root curve will have the
+sign of the difference of two weighted integrals. We show that
+this difference crosses zero strictly in one direction. In particular
+the scalar search in Theorem~\ref{th:cell} can use bisection.
+
+\begin{lemma}[Crossing at a critical cell]\label{lem:cellcross}
+Write $s=T-1$ and let a half cell vary differentiably with $s$,
+keeping $a,L$ and $\rho=B/A\in(0,1]$ fixed. Use a dot for
+$s\,\dd/\dd s$ and put
+\[
+ m_u=\int u^2\dd\omega_{\rm half},\qquad
+ m_y=\int y^2\dd\omega_{\rm half},\qquad
+ \omega_{\rm half}=A\delta_L+W\dd x .
+\]
+At a point with $m_u=m_y$ and $\dot A=-A$, one has
+$\dot m_u<\dot m_y$.
+\end{lemma}
+
+\begin{proof}
+Change the central coordinate to $t=\sqrt{sT}\,y$, with
+$X=t(\ell)$. Then $0<X<1$ since $X^2=sz^2/(T-z^2)$.
+In this coordinate $u^2=1+t^2/s$ and
+\[
+ D(t)=\sqrt{s+t^2},\quad K(t)=\sqrt{1+\eta/(1-t^2)},\quad
+ \frac{\dd t}{\dd x}=aD(t)K(t),\quad
+ V=-W=\frac{a^2\eta}{(1-t^2)^2}.
+\]
+Here and below $V$ is zero on the free part. Set $D=D(X)$,
+$K=K(X)$, $d=a(L-\ell)$, $h=\sinh d$, $c=\cosh d$, $b=h/c$.
+The matching equations and the central mass element read
+\begin{align}
+ 1-X^2&=XD(K+1/K)b+(T+X^2)b^2,\qquad
+ A/a=\frac{p+b}{1+pb},\quad p=KX/D, \label{eq:crossmatch}\\
+ f(t)&=\frac{a\eta}{(1-t^2)^2 D(t)K(t)},\qquad
+ V\dd x=f(t)\dd t,\quad B=\int_0^X f(t)\dd t .\nonumber
+\end{align}
+Use an overline for the average with density $f/B$ on $[0,X]$.
+On the central part $u^2-y^2=1+t^2/T$. At $L$ free propagation
+gives $u(L)=(Dc+KXh)/\sqrt s$ and
+$y(L)=(Xc+KDh)/\sqrt{sT}$. Thus
+\begin{align}
+ \frac{T(m_u-m_y)}A={}&(1-\rho)(T+X^2)+\rho(X^2-\overline{t^2})
+ \nonumber\\
+ &+2XDKhc+(s+2X^2-\eta)h^2 .\label{eq:crossmass}
+\end{align}
+At equality this implies $(\eta-s-2X^2)b^2>2XDKb$.
+Subtract the right side and apply \eqref{eq:crossmatch} to get
+\[
+ (1-X^2)(K^2b^2-1)>XD(K-1/K)b>0 .
+\]
+In particular $Kb>1$, $X^2<1/2$ by \eqref{eq:crossmatch}, and
+\begin{equation}\label{eq:crossfree}
+ s\{u(L)^2-u(\ell)^2\}
+   =(D^2+K^2X^2)h^2+2XDKhc>3X^2.
+\end{equation}
+
+\smallskip\noindent\emph{Growth of the density parameter.}
+We claim $H=\dot\eta/\eta>1$. We have $\dot B=-B$.
+Regard $V\dd x$ as a measure $\nu$ including the moving cutoff
+in its derivative. The first variation of the ground equation,
+as in \eqref{eq:cellvariation}, gives
+$\int u^2\dd\dot\nu=\dot A u(L)^2$. Consequently
+\[
+ s m_u=\int_0^\ell (X^2-t^2)(V+\dot V)\dd x>3X^2 B.
+\]
+Indeed $\nu+\dot\nu$ has mass zero and its cut atom disappears
+after subtraction of $u(\ell)^2$. The strict bound follows from
+\eqref{eq:crossfree}, $A\ge B$ and $u\le u(\ell)$ on the support
+of $\nu$.
+
+Suppose $H\le1$. For $0<x<\ell$ differentiate the integral for
+$x$ at fixed $x$, writing $t=t(x)$ and $r=t/X$. We obtain
+\[
+ 2t\dot t=t D(t)K(t)\int_0^t
+ \left(\frac{s}{s+j^2}+\frac{H\eta}{1+\eta-j^2}\right)
+                         \frac{\dd j}{D(j)K(j)}
+ \ \le\ r^2+r.
+\]
+For the first term use
+$\int_0^t s\,\dd j/D(j)^3=t/D(t)$ and
+$t^2K(t)/K(0)\le t^2/\sqrt{1-X^2}\le r^2$.
+For the second, replace $H$ by one and bound the integral by
+$B/(a(1+\eta))$, since $(1-j^2)^2/(1+\eta-j^2)\le1/(1+\eta)$.
+The remaining factor satisfies
+\[
+ \frac{XDK}{1+\eta}\frac Ba
+ \le\frac{XDK(p+b)}{1+\eta}
+ \le\frac{X^2+XDb/K}{1-X^2}<1
+\]
+by \eqref{eq:crossmatch} and $DKb>X$. It follows that
+\[
+ \frac{(X^2-t^2)(V+\dot V)}{X^2V}
+ =(1-r^2)\left(1+H+\frac{4t\dot t}{1-t^2}\right)
+ \le (1-r^2)\left(2+\frac{2(r^2+r)}{1-r^2/2}\right)<3 .
+\]
+The last difference multiplied by $1-r^2/2$ is
+$(1-r-r^2)^2+r^2/2$. Integration contradicts the preceding
+strict lower bound. This proves $H>1$.
+
+\smallskip\noindent\emph{Direction of crossing.}
+At fixed $t$, $\dot f/f=H-\tfrac12(s/D(t)^2+
+H\eta/(1+\eta-t^2))>(H-1)/2$. Differentiating the mass gives
+\[
+ Q=-\dot X/X>\frac{1+H}{2}\frac{B}{X f(X)}>\frac14 ,
+\]
+since $f(t)/f(X)\ge(1-X^2)^2$. The length
+$a\ell=\int_0^X\dd t/(D(t)K(t))$ decreases strictly, so $\dot h>0$
+and $\dot b>0$.
+
+Divide \eqref{eq:crossmass} by $\eta h^2$. The terms
+$(1-\rho)(T+X^2)/(\eta h^2)$ and $(s+2X^2)/\eta$ have
+nonpositive and strictly negative derivatives, respectively.
+Write the remaining terms as $I+J-1$ with
+\[
+ I=\frac{\rho(X^2-\overline{t^2})}{\eta h^2},\qquad
+ J=\frac{2XDK}{\eta b}.
+\]
+Then $0<I<J/2$ since $DKb>X$. Moreover $\dot J/J<-Q$,
+because $\dot D/D\le1/2$, $\dot K/K\le H/2$ and $H>1$.
+Finally
+\[
+ I=\frac{a\rho}{B h^2}\int_0^X
+ \frac{(X^2-t^2)\dd t}
+ {(1-t^2)^{3/2}D(t)\sqrt{1+\eta-t^2}} .
+\]
+There is no boundary term. The two varying factors in the
+denominator increase, and $2X\dot X\le-2Q(X^2-t^2)$.
+Thus $\dot I/I\le 1-2Q<1/2$. It follows that
+$\dot I+\dot J<I/2-J/4<0$. Since the left side of
+\eqref{eq:crossmass} vanishes at the point under consideration,
+this gives $\dot m_u-\dot m_y<0$.
+\end{proof}
+
+\begin{theorem}[Uniqueness and sharp stability at fixed masses]\label{th:cellstab}
 Fix $P\ge N>0$ in Theorem~\ref{th:cell}. All distances below allow
 rotation on the circle.
 \begin{enumerate}
@@ -3893,8 +4047,11 @@ The exponent is sharp.
 \[
              G(T)=2q(T-1)A_\rho(T)/P ,
 \]
-is real analytic. There are finitely many minimizing ratios.
-Writing $E_z$ as in the proof of Theorem~\ref{th:rise}, each satisfies
+is real analytic. It decreases strictly up to a unique critical
+point $T_g$ and increases strictly afterwards, with $G''(T_g)>0$.
+The gap optimizer $w_g$ is unique up to rotation on the circle.
+With $E_z$ as in the proof of Theorem~\ref{th:rise}, the two
+equivalent characterizations of $T_g$ on this branch are
 \begin{equation}\label{eq:gapcritical}
   (M+\rho)A=(T-1)E_z(T),\qquad
              \int u^2\dd\omega_{\rm half}=\int y^2\dd\omega_{\rm half},
@@ -3902,16 +4059,13 @@ Writing $E_z$ as in the proof of Theorem~\ref{th:rise}, each satisfies
 where $\omega_{\rm half}=A\delta_L+W\dd x$ is the half cell.
 \item If $\mathcal G-\inf\mathcal G=\epsilon$ is small, the
 bounded Lipschitz distance to the first-root cell at the
-\emph{actual} ratio is $O(\sqrt\epsilon)$. Near a minimizing
-ratio $T_j$, let $2m_j$ be the order of the first nonzero derivative
-of $G$ there. Then
+\emph{actual} ratio is $O(\sqrt\epsilon)$. Moreover
 \[
- |\mathcal R-T_j|+
-  d_{\rm BL}(w^+,w_j^+)+d_{\rm BL}(w^-,w_j^-)
-                   \lesssim\epsilon^{1/(2m_j)}
+ |\mathcal R-T_g|+
+  d_{\rm BL}(w^+,w_g^+)+d_{\rm BL}(w^-,w_g^-)
+                   \lesssim\sqrt\epsilon .
 \]
-for a gap optimizer $w_j$ at $T_j$. This power is sharp for the
-displayed sum.
+This power is sharp even for the sum of the two distances alone.
 \end{enumerate}
 The estimates hold for any decomposition of the two prescribed
 masses. In the first and third assertions the aligned and concentration
@@ -3969,34 +4123,537 @@ theorem thus gives analyticity of this root. Along it
 \[
             (M+\rho)A_\rho'(T)=-E_z(T).
 \]
-This proves the first relation in \eqref{eq:gapcritical}. For the
-second use $\int (Ty^2-u^2)\dd\omega_{\rm half}=AM+B$.
-All minimizing ratios lie in a compact subset of the open interval.
-In fact any sequence approaching the least gap has a subsequence
-converging in measures on the relaxed ball. The proof of
-\eqref{eq:gapfun} keeps both reciprocal levels positive in the limit,
-and Theorem~\ref{th:cell} excludes the endpoints for every minimizer.
-The function $G$ cannot be constant on the open interval, since its
-limit at $T_{\rm at}$ is the strictly larger atomic gap.
-Thus the minimizing ratios are isolated and finite, with finite
-even orders as stated.
+Using $E_z=m_y$ and $Tm_y-m_u=AM+B$ in the notation of
+Lemma~\ref{lem:cellcross} gives
+\[
+ G'(T)=\frac{2q}{P}\frac{m_y-m_u}{M+\rho}.
+\]
+This proves the equivalences in \eqref{eq:gapcritical}.
+Every critical point has $(T-1)A_\rho'(T)=-A_\rho(T)$, so the
+lemma gives $G''(T)>0$ there. Two such strict minima would force
+an interior maximum between them. Theorem~\ref{th:cell} supplies
+an interior minimum and the equality classification, proving
+uniqueness and both monotonicity assertions. In particular the
+minimizing cell parameters are locally analytic in $a,\rho$ by the
+implicit function theorem, with one-sided restriction at $\rho=1$.
 
 For the last assertion use the actual-ratio first root and scale
 again by $\alpha$. The first levels are bounded by the gap bound
-and $\mathcal R\ge T_n>1$. The reference cells stay in a compact
-parameter set by the preceding argument. In Lemma~\ref{lem:celldeficit}
+and $\mathcal R\ge T_n>1$. By strict monotonicity on either side
+and the strictly larger endpoint values, all sufficiently small
+excesses place the ratio near $T_g$. The reference cells
+therefore stay in a compact parameter set. In Lemma~\ref{lem:celldeficit}
 we now have
 \[
  e=(M+\rho)P\frac{\mathcal G-G(\mathcal R)}{\mathcal R-1}
      \lesssim\epsilon.
 \]
 The same division as before gives the asserted bounds with this
-reference. Near $T_j$ one has
-$G(T)-G(T_j)\asymp |T-T_j|^{2m_j}$, and the first-root measures
+reference. Near $T_g$ one has
+$G(T)-G(T_g)\asymp |T-T_g|^2$, and the first-root measures
 vary locally Lipschitz continuously even in variation since the
 sites are fixed and the bounded density pieces and their moving
-ends vary smoothly. The estimate follows. The first-root measures
-themselves show sharpness by the ratio term.
+ends vary smoothly. The estimate follows. To see sharpness for the
+distances alone, use a nonzero smooth zero-integral perturbation
+inside a negative interval of $w_g$ as in the first assertion.
+Simplicity and minimality give at most quadratic gap excess, and
+the same Lipschitz test bounds the distance below to first order.
+\end{proof}
+
+\subsection{Mean constrained to a nonnegative interval}
+The preceding result also resolves minimization over the mass
+balance. For example, in Corollary~\ref{cor:cellcone} one need only
+compare two numbers, one from the grid and one from a signed cell.
+
+\begin{theorem}[Endpoint rule for a range of means]\label{th:meanends}
+Keep the indices of Theorem~\ref{th:cell} and let $r>0$.
+Let $F(v)$ denote the least relaxed gap at variation at most $r$
+and mean $v\in[0,r]$. For $v<r$ take the unique minimizing ratio
+in Theorem~\ref{th:cellstab} with $P=(r+v)/2$, $N=(r-v)/2$.
+At $v=r$ put $F(r)=4qa/(r\sinh(a/q))$. Then for
+$0\le u<v<w\le r$,
+\begin{equation}\label{eq:meanends}
+             F(v)>\min\{F(u),F(w)\}.
+\end{equation}
+Thus for any closed subinterval of $[0,r]$ with positive length
+the least gap is the smaller endpoint value. Only the corresponding
+endpoint measures minimize, with both allowed in a tie. The same
+infimum holds for smooth sign-changing densities of exact norm with
+mean strictly inside the interval. In particular, with the sign
+restriction alone the only candidates are the positive grid and
+the zero-mean gap optimizer.
+\end{theorem}
+
+\begin{proof}
+At $v=r$ there is no negative mass. Thus \eqref{eq:supportline} and
+$\mathcal B_T>0$ exclude $T<T_0$. The one-level bound then gives
+the grid value with the same equality proof as at $T_0$ in
+Corollary~\ref{cor:cellcone}. For $v<r$ apply Theorem~\ref{th:cell}.
+The function $F$ is continuous on $[0,r)$ by
+Theorem~\ref{th:cellstab}. It is continuous at $r$ by compactness
+as in \eqref{eq:gapfun}, using the atomic trial
+\eqref{eq:atomicratio} for the upper limit. Thus it suffices to
+exclude local minima in $0<v<r$. Recovery for interior means and
+passage to endpoints then give the smooth assertion.
+
+Vary $T$ and the cut independently near a hypothetical minimizer.
+The cell has mean $v=r(A-B)/(A+B)$ after division by $2q(A+B)/r$.
+By \eqref{eq:cellvariation} and $A_z>0$, stationarity in the cut
+of $(T-1)(A+B)$ forces $M=1$. For every $T\in(1,T_0)$ there is
+exactly one cell with $M=1$, analytic in $T$ since $M_z<0$.
+Along this family
+\begin{equation}\label{eq:conederiv}
+ \frac{\dd}{\dd T}\big\{(T-1)(A+B)\big\}
+       =A+B-(T-1)m_y=m_y-m_u .
+\end{equation}
+We prove that every zero gives a strict local maximum.
+
+\smallskip\noindent\emph{Coordinates on the family.}
+Retain $s,X,D,K,b$ from Lemma~\ref{lem:cellcross}, and write
+$x=X/D$, $j=1-b^2$, $l=\sqrt{1+j}$. Since
+$1+M=(K^2-1)b^2/(1-b^2)$, we have $Kb=l$. Put
+$R=x^2+2x/l+b^2$. Equation \eqref{eq:crossmatch} becomes
+\begin{equation}\label{eq:conecoords}
+ D^2=j/R,\qquad X=xD,\qquad s=(1-x^2)j/R,\qquad
+ \eta=2j(1-X^2)/b^2,\qquad
+ A/a=\frac{lx+b^2}{b(1+lx)} .
+\end{equation}
+For every $0<x<1$ there is a unique $0<b<1$ solving
+\[
+ aL=\operatorname{arctanh} b+
+ \int_0^1 \frac{x\dd v}
+ {\sqrt{1-x^2(1-v^2)}\sqrt{1+\eta/(1-X^2 v^2)}} .
+\]
+Indeed at fixed $x$, both $X^2$ and $\eta$ decrease strictly
+with $b$. For the latter use
+$(1-X^2)/b^2=(1+x^2+2x/(lb^2))/R$ and the strict increase of
+$lb^2$. Hence the right side increases strictly from zero to infinity.
+At fixed $b$ the quantity $X^2=jx^2/R$ increases in $x$, so
+$(1-X^2)/(1-X^2 v^2)$ is nonincreasing and the length increases
+strictly. Thus $b$ decreases and $l$ increases with $x$.
+The matching equation recovers a cell with $M=1$, necessarily
+$T<T_0$ by the strict length comparison with $\eta=0$.
+The resulting $T$ is continuous and injective by uniqueness of
+the cell at fixed $T$. It decreases from $T_0$ to $1$, as seen
+from \eqref{eq:conecoords} using $b\to\tanh(aL)$ as $x\downarrow0$.
+
+\smallskip\noindent\emph{The sign test.}
+Now $s u(L)^2=(D+lX)^2/j=l^2+jD^2$ by \eqref{eq:conecoords}.
+Since $M=1$, this implies $T(u(L)^2-y(L)^2)=j(1+D^2)$.
+Using $t=Xv$ in the central integral gives
+\begin{equation}\label{eq:coneint}
+ \frac{T(m_u-m_y)}{Aj(1+D^2)}
+ =1-\frac{\int_0^X(T+t^2)f(t)\dd t}{Aj(1+D^2)}
+ =1-\int_0^1 k(x,l,1-v^2)\dd v .
+\end{equation}
+Here the positive integrand, with $w=1-v^2$, is
+\[
+ k=\frac{2x(1+lx)}{l(lx+b^2)}
+ \frac{(1+U)(1-Cw)}
+ {(1+Uw)^{3/2}\sqrt{(1-x^2w)(1+Ub^2w/l^2)}},\qquad
+ U=\frac{X^2}{1-X^2},\quad C=\frac{X^2}{1+D^2}.
+\]
+The following two elementary polynomial inequalities are checked
+below. Writing $J=\log(k^2)$, they are
+\begin{align}
+ J_x&>0 &&(0<x<1),\nonumber\\
+ 5J_l-2w(1-w)J_w+6w-4&>0 &&(0<x<1/2),\label{eq:coneineq}
+\end{align}
+for $1<l<\sqrt2$, $0<w<1$. Multiply the second inequality by
+$k/2$. The terms other than $5k_l$ give exactly the derivative
+in $v$ of $v(1-v^2)k(x,l,1-v^2)$, which integrates to zero.
+Thus the integral in \eqref{eq:coneint} is strictly increasing
+in $x$, and for $x<1/2$ also in $l$. At $x=1/2$ it is at least
+its limiting value at $l=1$, namely $2\operatorname{arctanh}(1/2)>1$.
+All differentiations and limits here are on compact nonsingular
+parameter ranges, including $l=1$ when $x=1/2$.
+Consequently every zero in \eqref{eq:conederiv} occurs at $x<1/2$
+and the derivative changes from positive to negative as $T$ increases.
+This excludes a local minimum.
+
+\smallskip\noindent\emph{Integer verification of \eqref{eq:coneineq}.}
+For clarity we give the full coefficient test. Put $p=2-l^2$,
+$B_*=lp(1+x^2)+2x$, $C_*=l(1+x^2)+2x$, $N_*=(l^2-1)lx^2$.
+We have $U=N_*/B_*$ and $C=N_*/C_*$. Use the following list of
+factors $f_i$ and exponents $m_i$, so $k^2=4\prod_i f_i^{m_i}$.
+\[
+\begin{array}{c|ccccc}
+ f_i&x&1+lx&B_*+N_*&B_*&C_*-N_*w\\
+ m_i&2&2&2&2&2\\ \hline
+ f_i&lx+p&C_*&B_*+N_*w&l^2B_*+pN_*w&1-x^2w\\
+ m_i&-2&-2&-3&-1&-1
+\end{array}
+\]
+All factors are positive. For the first test take
+$(\mathcal D,e,n)=(\partial_x,0,1)$, for the second take
+$(5\partial_l-2w(1-w)\partial_w,6w-4,2)$. Form
+\[
+ P=e\prod_i f_i+\sum_i m_i(\mathcal D f_i)\prod_{j\ne i} f_j .
+\]
+The degrees in $(x,l,w)$ are $(15,21,4)$ and $(17,21,4)$,
+respectively. Substitute
+$x=X_1/(n(1+X_1))$, $l=(1+\sqrt2 X_2)/(1+X_2)$,
+$w=X_3/(1+X_3)$ and multiply by the three denominators raised to
+the corresponding degrees. In the first case all $1680$ nonzero
+coefficients are positive, in the second all $1820$ are positive.
+The computation in \texttt{numerics/cone.py} uses integer polynomial
+multiplication and binomial expansion. For each coefficient
+$u+v\sqrt2$ with opposite signs it compares $u^2$ and $2v^2$.
+This proves positivity throughout the stated open boxes.
+\end{proof}
+
+\subsection{The sharp transition in the nonnegative-mean problem}
+Write $\xi=a/q$, and use the notation of Theorem~\ref{th:meanends}.
+At fixed $\rho\in(0,1]$ compare with the positive grid at the
+\emph{same variation}, putting
+\[
+  \Phi_\rho(\xi)
+   =\frac{F(r(1-\rho)/(1+\rho))}{F(r)} .
+\]
+This quotient only depends on $\xi$ and $\rho$, by rescaling
+the cell.
+
+\begin{theorem}[One transition]\label{th:transition}
+For each $0<\rho\le1$ the function $\Phi_\rho$ has strictly negative
+derivative on $(0,\infty)$, with
+\[
+ \lim_{\xi\downarrow0}\Phi_\rho(\xi)=1+\rho,\qquad
+ \lim_{\xi\to\infty}\Phi_\rho(\xi)=(1+\rho)e^{-\rho}.
+\]
+There is a unique $\xi_\rho$ where $\Phi_\rho=1$. In particular
+for the nonnegative-mean problem with the indices of
+Theorem~\ref{th:cell}, the gap infimum at variation $r$ is
+\begin{equation}\label{eq:transition}
+ \frac{4qa}{r\sinh(a/q)}\min\{1,\Phi_1(a/q)\},\qquad
+      2.50492098941596<\xi_1<2.50492098941597.
+\end{equation}
+Below $\xi_1$ the grid is the only minimizing measure, above it
+the zero-mean cell is the only one, and at equality both minimize.
+Here uniqueness allows rotation on the circle. The gap range for
+smooth sign-changing weights of exact norm $r$ and nonnegative
+or strictly positive mean is the open ray above \eqref{eq:transition}.
+The periodic upper member $n=q+1$ has a strictly larger infimum
+for every $a>0$.
+\end{theorem}
+
+\begin{proof}
+Use the coordinate $ax$ on the half cell and write $H=aL=\xi/2$.
+Only in this proof, $A,B$ denote the masses divided by $a$, and
+$V$ the magnitude of the negative density divided by $a^2$.
+Thus the background is one, $A=u'(H)/u(H)$, $B=\int_0^H V=\rho A$,
+and $m_u,m_y$ use $A\delta_H-V\dd x$. Take the minimizing cell,
+so $m_u=m_y$. Set
+\[
+ s=T-1,\qquad D=u^2-y^2,\qquad
+ J=y'^2-u'^2+D=1+(1+\eta)/T .
+\]
+In these units $\Phi_\rho=(1+\rho)s A\sinh(2H)/2$.
+
+\smallskip\noindent\emph{Length derivative.}
+All parameters are differentiable by Theorem~\ref{th:cellstab}
+and rescaling. Use a dot for differentiation in $H$.
+Vary the two terminal logarithmic derivatives. With
+$U=u(H)$ and $Y=y(H)$ the equations give
+\begin{align*}
+ U^2\dot A&=(1-A^2)U^2+\int_0^H u^2\dd\dot\nu,\\
+ Y^2(T\dot A+A\dot T)&=(1-T^2A^2)Y^2+
+                  T\int_0^H y^2\dd\dot\nu+\dot T\int_0^H y^2 V\dd x ,
+\end{align*}
+where $\nu=V\dd x$. Indeed, at a fixed terminal point integrate
+$(u\dot u'-u'\dot u)'=u^2\dot\nu$ and the corresponding identity
+for $y$. The initial data give zero Wronskians. The free end
+moves at speed one, giving the first terms on the right.
+The measure derivative includes the cut atom as before.
+Subtract, using $Ty^2-u^2=-1$ on its support, to obtain
+\[
+ (M+\rho)\dot A+m_y\dot T=-J,\qquad
+ \frac{\dd}{\dd H}\log(sA)=-\frac{J}{A(M+\rho)},
+\]
+where the second equality uses $s m_y=A(M+\rho)$.
+
+\smallskip\noindent\emph{Comparison with the grid.}
+We have $D''-4D=-2J+2V$, $D'(0)=0$, $D'(H)=-2AM$.
+Multiplication by $\cosh(2x)$ and integration by parts yield
+\begin{align}
+ \frac J2\sinh(2H)-A(M+\rho)\cosh(2H)
+ =D(H)\sinh(2H)-2B\sinh^2 H
+                      +2\int_0^H V\sinh^2 x\dd x .\label{eq:gridphase}
+\end{align}
+On the negative interval $D=1+s y^2>1$ apart from the midpoint.
+Stationarity therefore gives
+$A D(H)=\int_0^H D V\dd x>B$. Testing the ground-state inequality
+on $\sinh x$ gives
+\[
+       A\sinh^2 H\le \sinh H\cosh H+\int_0^H V\sinh^2 x\dd x .
+\]
+Multiply this by $2B/A\le2$. The right side of \eqref{eq:gridphase}
+is strictly positive, so $J/(A(M+\rho))>2\coth(2H)$.
+This proves the strict derivative assertion.
+
+\smallskip\noindent\emph{The two limits.}
+At the critical cell $X^2<1/2$ by Lemma~\ref{lem:cellcross}.
+Consequently $\eta\le V\le4\eta$ on its support $[0,\ell]$ in
+the new coordinate. For $p=u'/u$ we have
+$\int_0^H p^2=H+B-A\le H$. At $x\ge H/2$,
+$p(x)=x+\int_0^x V-\int_0^x p^2\ge B/8-H$.
+It follows that $B\le8(H+\sqrt2)$, so $A$ stays bounded as
+$H\downarrow0$. As $H\to\infty$, $A\to1$. Indeed $A\ge\tanh H$
+by comparison. If $H-\ell\to\infty$ then $A\le\coth(H-\ell)\to1$.
+If $H-\ell$ stays bounded, then
+$\eta\ell\le B\le A\le\sqrt{1+2\eta}$ by the central terminal
+slope and free propagation. Hence $\eta\to0$ and again $A\to1$.
+These alternatives suffice along subsequences.
+
+Apply \eqref{eq:transferbound} to the optimizing measure
+normalized to variation one, whose first level is $2qa(1+\rho)A$.
+This gives
+\[
+    \Phi_\rho\ge(1+\rho)\exp\{-\rho A\tanh(a/2)\}.
+\]
+Take $q$ fixed in both limits. At zero the matching upper bound
+comes from the atomic trial, which gives
+$\Phi_\rho\le(1+\rho)\cosh^2 H(1-1/T_{\rm at})$.
+At infinity use the positive grid of total $P=r/(1+\rho)$ and
+constant negative density of magnitude $N=\rho P$. In the original
+coordinate its two levels are $(k_\pm^2-a^2)/N$ with
+\[
+ k_-^2-a^2=2q\rho k_-\tanh(k_-/(2q)),\qquad
+ k_+^2-a^2=2q\rho k_+\coth(k_+/(2q)).
+\]
+Reflection and the positive atom count give the indices as before.
+Putting $k_0=q\rho+\sqrt{a^2+q^2\rho^2}$ gives
+$k_\pm=k_0\pm2q\rho e^{-k_0/q}(1+o(1))$ by the bracketing
+argument of Remark~\ref{rem:largea} with the indicated coefficients.
+Thus the quotient for this trial tends to $(1+\rho)e^{-\rho}$.
+
+Since $(1+\rho)e^{-\rho}<1$, the crossing is unique.
+Theorem~\ref{th:meanends} now gives the classification, and
+Corollary~\ref{cor:cone} gives the open rays. For the periodic
+upper member, compact attainment of the relaxed infimum and equality
+with the lower one would require one of the listed measures to have
+$q+1$ positive levels. Each has only $q$ positive atoms.
+The numerical enclosure is verified below.
+\end{proof}
+
+\begin{corollary}[A lower bound on the mean]\label{cor:meanfloor}
+At variation $r$ impose $\int\dd w\ge v_0$ with $0\le v_0<r$.
+Use $\rho=(r-v_0)/(r+v_0)$. The same transition rule holds
+with $\Phi_\rho,\xi_\rho$ in place of $\Phi_1,\xi_1$ and the
+signed cell at mean $v_0$ in place of the zero-mean cell.
+The map $\rho\mapsto\xi_\rho$ is strictly decreasing and analytic
+on $(0,1]$, with a one-sided restriction at one. As $\rho\downarrow0$,
+\begin{equation}\label{eq:meanfloor}
+ \xi_\rho=\log(\Lambda/\rho)+O(\rho),\qquad
+ \Lambda=8d_* e^{2d_*},\qquad
+ e^{4d_*}(1+4d_*-8d_*^2)=1,\quad d_*>1/2 .
+\end{equation}
+In particular $\Lambda\simeq20.69460$. The logarithmic remainder
+$\xi_\rho+\log\rho$ extends analytically to zero.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{th:meanends} on $[v_0,r]$.
+For $0<\rho'<\rho$, at $\xi=\xi_\rho$ the mean for $\rho'$ is
+strictly between the two tied endpoints. Thus
+$\Phi_{\rho'}(\xi_\rho)>1$ and $\xi_{\rho'}>\xi_\rho$.
+Analyticity follows from Theorems~\ref{th:cellstab} and
+\ref{th:transition}. In the dimensionless variables of the latter
+proof, vary $\rho$ at fixed $H$. Equation \eqref{eq:cellvariation}
+and $s m_y=A(M+\rho)$ give
+\begin{equation}\label{eq:rhoderiv}
+ \partial_\rho\log\Phi_\rho
+  =\frac1{1+\rho}-\frac1{M+\rho}.
+\end{equation}
+
+For the asymptotic put $\delta=e^{-2H}$, $s=\delta\sigma$ and
+$\eta=\delta e$. In this proof $e$ denotes a parameter and we
+write $\exp$ for the exponential. Use the negative support length
+$d$ as a parameter on a fixed compact interval $0\le d\le1$.
+The central solutions can be written
+\[
+ u=\cosh\theta,\quad y=\sinh\theta/\sqrt T,\quad
+ \theta'=\sqrt{1+\eta/(1-s\sinh^2\theta)},\quad \theta(0)=0 .
+\]
+They are real analytic in these parameters near $\delta=0$ for
+bounded $\sigma,e$ by the analytic integral for the inverse function.
+After free continuation the terminal values and derivatives
+multiplied by $2\sqrt\delta$ are analytic too, with value one
+at $\delta=0$. Use the equations
+\[
+ \frac{y'(H)/y(H)-A}{\delta}=\sigma A,\qquad
+ M+B/A=\delta\sigma m_y/A,\qquad
+ M+1=\frac{e\exp(-2d)(1-\delta\exp(2d))^2}
+               {4(1-s\sinh^2\theta(d))}.
+\]
+The last identity is the free propagation formula, independent
+of terminal matching. The first quotient has a removable
+singularity. Indeed direct propagation gives $A=1-2\delta+
+O(\delta^2)$ and $y'(H)/y(H)=1+2\delta+O(\delta^2)$.
+The first two equations at zero reduce to
+\[
+        4=\sigma,\qquad e\exp(-2d)/4-1=\sigma/4 .
+\]
+Their Jacobian in $(\sigma,e)$ is invertible. Hence there is
+an analytic branch, uniformly on this compact $d$ interval,
+with $e=e_0(d)+O(\delta)$ and $e_0(d)=8\exp(2d)$.
+For $d>0$ and small positive $\delta$ these are matched cells
+with $\rho=B/A>0$ and $M+\rho>0$. The latter gives a first
+intersection and forces $B_0>\rho A_0$ by strict convexity,
+so $T<T_{\rm at}$. Theorem~\ref{th:cellstab} identifies the
+gap optimizer. At $d=0$ this is the positive grid, with
+$\rho=0$ and normalized gap one.
+
+We record the first corrections, retaining uniformity under
+differentiation in $d$. With $\lambda(d)=d e_0(d)$ one has
+\begin{align*}
+ \rho&=\delta\lambda(d)+O(\delta^2),\\
+ s&=4\delta+(8-4\lambda(d))\delta^2+O(\delta^3),\\
+ 4\delta u(H)^2
+   &=1+\delta\{2+\lambda(d)+e_0(d)(1-\exp(-2d))/2\}+O(\delta^2).
+\end{align*}
+For the first formula use $V=\delta e_0+O(\delta^2)$ on $[0,d]$.
+For the second, the differences of $A,TA$ from
+$\tanh H,\coth H$ are respectively
+\[
+ \int_0^d\frac{V u(x)\cosh x}{u(H)\cosh H}\dd x,\qquad
+ \int_0^d\frac{TV y(x)\sinh x}{y(H)\sinh H}\dd x
+\]
+by the Wronskians. Subtraction yields
+$sA=4\delta-4\delta^2\lambda(d)+O(\delta^3)$.
+The last formula follows by one substitution in
+$u(H)=\cosh H+\int_0^d\sinh(H-x)Vu(x)\dd x$.
+
+Since $m_u=m_y$, $u(H)^2-y(H)^2=\rho+O(\delta^2)$.
+Consequently $M=1+\delta e_0(d)(1/2-d)+O(\delta^2)$.
+Integrate \eqref{eq:rhoderiv} along the branch in $d$ to get
+\begin{align*}
+ \log\Phi_{\rho(\delta,d)}(2H)
+ &=\delta^2\int_0^d e_0(t)(1/2-t)\lambda'(t)\dd t+O(\delta^3)\\
+ &=4\delta^2\{\exp(4d)(1+4d-8d^2)-1\}+O(\delta^3).
+\end{align*}
+The logarithm extends analytically since $\delta\sinh(2H)$ does
+and the limiting normalized gap is one. The leading coefficient
+has a unique positive zero $d_*\in(1/2,1)$, simple by the integrand.
+Dividing by $\delta^2$ and using the implicit function theorem
+gives $d=d_*+O(\delta)$ analytically. On this curve
+$\rho=\Lambda\delta+O(\delta^2)$ has an analytic inverse.
+Uniqueness of the transition now proves \eqref{eq:meanfloor}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.78cm,y=3.5cm]
+\draw[->] (0,.73)--(6.35,.73) node[right] {$a/q$};
+\draw[->] (0,.73)--(0,2.12) node[above] {$\Phi_\rho$};
+\foreach \x in {1,2,3,4,5,6}{
+ \draw (\x,.73)--(\x,.706) node[below] {\small$\x$};
+}
+\foreach \y in {1,1.5,2}{
+ \draw (0,\y)--(-.05,\y) node[left] {\small$\y$};
+}
+\draw[gray] (0,1)--(6.12,1);
+\draw[gray,dotted] (2.5049,.73)--(2.5049,1) (3.4593,.73)--(3.4593,1);
+\draw[blue!65!black,very thick] plot[smooth] coordinates {
+ (0,2) (.125,1.881896) (.25,1.776575) (.375,1.682641)
+ (.50,1.598839) (.75,1.457251) (1,1.344168) (1.25,1.253513)
+ (1.5,1.180486) (1.75,1.121317) (2,1.073057) (2.25,1.033410)
+ (2.5049,1) (2.75,.973198) (3,.950158) (3.25,.930621)
+ (3.4593,.916471) (3.75,.899550) (4,.887083) (4.5,.866628)
+ (5,.850645) (5.5,.837881) (6,.827492)};
+\draw[red!65!black,thick,dashed] plot[smooth] coordinates {
+ (0,1.5) (.125,1.494223) (.25,1.477814) (.375,1.453110)
+ (.50,1.422959) (.75,1.356070) (1,1.290680) (1.25,1.232479)
+ (1.5,1.182913) (1.75,1.141613) (2,1.107559) (2.25,1.079596)
+ (2.5049,1.056233) (2.75,1.037753) (3,1.022149) (3.25,1.009192)
+ (3.4593,1) (3.75,.989264) (4,.981559) (4.5,.969357)
+ (5,.960257) (5.5,.953299) (6,.947855)};
+\fill[blue!65!black] (2.5049,1) circle (2.2pt);
+\fill[red!65!black] (3.4593,1) circle (2.2pt);
+\draw[blue!65!black,very thick] (3.38,1.86)--(4.05,1.86)
+ node[right,black] {\small$\rho=1$};
+\draw[red!65!black,thick,dashed] (3.38,1.67)--(4.05,1.67)
+ node[right,black] {\small$\rho=1/2$};
+\node[anchor=west] at (4.42,1.107) {\small positive grid};
+\end{tikzpicture}
+\caption{Computed gap at prescribed masses divided by the positive
+grid gap at the same variation. The dots mark the transitions
+at approximately $2.505$ and $3.459$. Below the horizontal line
+the respective signed cell gives a smaller gap than the grid.
+For $\rho=1$ the enclosure in \eqref{eq:transition} is independent
+of the plotted samples.}
+\label{fig:transition}
+\end{figure}
+
+\begin{corollary}[Certified values and transition]\label{cor:digit}
+In the setting of Corollary~\ref{cor:certified} one has
+\begin{align*}
+ 5.35350366047584905 &<\inf\mathcal R<5.35350366047584907,\\
+ 5.47026557610635550 &<T_g<5.47026557610635551,\\
+ 6.07082419037077851 &<\inf\mathcal G<6.07082419037077855 .
+\end{align*}
+\end{corollary}
+\begin{proof}[Interval proof of both enclosures]
+For \eqref{eq:transition} and the present corollary we use
+the unique crossing from Theorem~\ref{th:cellstab},
+independently of the 409-interval cover. We give the data for
+reproducing the strict tests in \texttt{numerics/certificate.py}.
+Use the normalization $a=1/2$ in the integrals and a variable
+target half length $\xi=a_{\rm original}/q$. Thus $2A$ is the
+dimensionless terminal slope of Theorem~\ref{th:transition}.
+In addition to the two series in Corollary~\ref{cor:certified},
+integrate $tU(t)/(1-t)$ with the mass prefactor divided by $T^2$.
+This gives $\int |W|y^2\dd x$ and hence $m_y$ by subtraction
+from $A y(\xi)^2$. The same coefficient bound $j+1$ applies.
+Use $48$ terms at $z<3/5$, otherwise $130$, and $24$ terms at
+$b<2/5$ for $\operatorname{arctanh}$, otherwise $240$.
+For $n$ terms the respective error bounds before prefactors are
+$z^{2n+1}/(1-z^2)$ and $b^{2n+1}/(1-b^2)$.
+
+For both sharp ratio tests take $z=0.57747555172663778241755$
+and brackets for $\eta$ of radius $10^{-20}$ about
+$5.42412560852164828744569$ and $5.42412560852164824713864$,
+respectively. As in Corollary~\ref{cor:certified}, the length
+residuals have opposite signs. At the lower ratio test
+$AM+B>(11/16)\max(0,M+\rho)$, at the upper $B-\rho A<0$.
+
+For the gap tests use the three pairs of rows below.
+The first pair uses $\xi=1/2$, $\rho=9/11$. The next pairs use
+$\rho=1$ with $\xi$ the left and right endpoints in
+\eqref{eq:transition}, respectively.
+\begingroup\small
+\[
+\begin{array}{ccc}
+ T & z_0 & \eta_0 \\ \hline
+ 5.47026557610635550 & .20762850298462995362285008 &46.43622480245844565654910084\\
+ 5.47026557610635551 & .20762850298462992355624090 &46.43622480245845927127525044\\
+ 1.15600306735696185 & .75844998942821328532387846 &1.86756413110964568799661711\\
+ 1.15600306735696187 & .75844998942821282443633734 &1.86756413110964864162464367\\
+ 1.15600306735696009 & .75844998942821487162054817 &1.86756413110963299777793233\\
+ 1.15600306735696011 & .75844998942821441073300705 &1.86756413110963595140595889
+\end{array}
+\]
+\endgroup
+Use radii $10^{-22}$ for $z$ and $10^{-18}$ for $\eta$.
+Over the whole cut bracket the length residual is positive at
+the lower $\eta$ and negative at the upper. For each cut endpoint
+separately bisect this $\eta$ bracket $28$ times, retaining the
+sign change. At the lower cut $B-\rho A>0$, at the upper
+$B-\rho A<0$. On the full box $M+\rho>0$, so the root is the first
+one. At each pair of ratios, $AM+B-(T-1)m_y$ is strictly negative
+then strictly positive on the respective boxes. All tests are
+below $T_{\rm at}$. For the last two pairs this uses
+$T_{\rm at}=\coth(\xi/2)$, enclosing $\tanh(\xi/2)$ by applying
+$\operatorname{arctanh}$ at radius $10^{-22}$ about
+$0.84897216078346387738326022$ and
+$0.84897216078346527361461130$, respectively.
+
+Thus each pair $T_-<T_+$ brackets the unique $T_g$.
+Since $A_\rho$ decreases, enclose $(T_g-1)A_\rho(T_g)$ between
+$(T_--1)A_\rho(T_+)$ and $(T_+-1)A_\rho(T_-)$.
+For the first pair multiply by $40/11$ to get the stated gap.
+For the other pairs multiply by $2\sinh\xi$, evaluated using
+$\tanh(\xi/2)$, to enclose $\Phi_1$. The resulting intervals
+lie strictly above and strictly below one, respectively.
 \end{proof}
 
 \subsection{Inverting the forward bounds at fixed mean}
@@ -5986,18 +6643,33 @@ For Theorem~\ref{th:cell}, \texttt{numerics/cells.py} solves the
 matching equation and uses an independent initial value solver on
 the negative interval for both eigenfunctions. Seven examples with
 $q=1,2$, $a=1/2,1,2$, $r=1$ and $s_0=0,0.1,0.5$ gave shooting
-residuals below $6\cdot10^{-14}$. The trial gap values from $112$
+residuals below $6\cdot10^{-14}$. The gap values from $112$
 and $164$ quadrature nodes agreed to within $10^{-8}$. At $a=1/2$,
-$q=1$ and zero mean the gap trial was $6.13645600$ at ratio
+$q=1$ and zero mean the computed gap was $6.13645600$ at ratio
 $3.97169611$, while the ratio threshold was $3.44337742$.
 These are numerical comparisons. For the global bounds at $s_0=0.1$
-see Corollary~\ref{cor:certified} and its separate interval calculation.
+see Corollaries~\ref{cor:certified} and \ref{cor:digit}.
 The first-root trials also satisfied the two relations in
-\eqref{eq:gapcritical} to relative error below $0.0005$.
+\eqref{eq:gapcritical} to relative error below $10^{-10}$.
 For the tangency at $a=1/2$, $q=1$ and $s_0=0.1$, the script adds
 $2^{-j}a^2\eta(2x/\ell-1)$ on the central part of the half cell,
 preserving its mass. Shooting both levels for $4\le j\le8$ gave
 successive orders between $1.997$ and $2.001$ for the ratio excess.
+At the zero-mean gap minimum the analogous gap orders were between
+$1.998$ and $2.001$.
+
+At $25$ cells with $M=1$, \texttt{numerics/cone.py} compares
+\eqref{eq:coneint} with direct integration of both weighted
+squares in Theorem~\ref{th:meanends}. The maximum absolute
+error was below $4\cdot10^{-12}$. For Theorem~\ref{th:transition},
+\texttt{numerics/cells.py} checks the logarithmic derivative of
+$\Phi_\rho$ against centered differences at $a/q=1/2,2,4,6$ and
+$\rho=1,1/2$. The errors were below $10^{-8}$. At small balance
+the matching calculation uses the free Wronskian
+$s A u(H)y(H)=K/\sqrt T$ in the dimensionless coordinate,
+where $K$ is the value at the cut. For $\rho=0.01$ halved three
+times, the observed orders of the remainder in \eqref{eq:meanfloor}
+and of the support-length error $|d-d_*|$ were within $0.005$ of one.
 
 The script \texttt{numerics/threshold\_cost.py} compares
 \eqref{eq:rise} and \eqref{eq:leading} for Theorems~\ref{th:rise}
@@ -6185,6 +6857,27 @@ checks strict convexity from strict support, the slope comparison,
 first-root and tangency tests and the two exclusion rules used in
 Corollary~\ref{cor:certified}. The half-cell construction, recovery
 of the measure and the rational interval program are outside Lean.
+
+For Theorem~\ref{th:cellstab} the namespace \texttt{Crossing}
+checks the strict free-stretch inequalities, the pointwise
+sum-of-squares bound and the integrated contradiction in
+\texttt{parameter\_growth} assuming the cut cancellation and
+the velocity estimate. It checks the last derivative comparison,
+the gap derivative identity, and the two monotonicity assertions
+from the positive second derivative at every critical point.
+The differentiations of moving cells, the bounds on their
+individual derivatives and the stability argument are analytic.
+
+For Theorems~\ref{th:meanends} and \ref{th:transition},
+\texttt{Phase} checks the endpoint implication assuming exclusion
+of local minima and the derivative of the correction in
+\eqref{eq:coneineq}. Theorem \texttt{multiplier} integrates the
+equation for $D$ under the indicated right derivative and boundary
+hypotheses. Theorems \texttt{compare}, \texttt{product\_sign} and
+\texttt{transition} give the strict comparison from the trial and
+contact inequalities, the negative derivative from the length
+variation, and the unique crossing from a bracket, respectively.
+The integer polynomial verification runs separately in Python.
 
 For Theorems~\ref{th:rates} and \ref{th:constant} the namespace
 \texttt{Threshold} gives both factorizations of the angular slack

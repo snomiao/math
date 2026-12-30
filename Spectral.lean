@@ -19,4 +19,6 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.Crossing
+import Spectral.Phase
 import Spectral.Threshold

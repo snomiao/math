@@ -28,7 +28,7 @@ class Ends:
                 pi/2 - atan((T-1)*self.right) + (self.n-1)*pi)
 
 
-def panels(bounds, order, midpoint=False):
+def panels(bounds, order, midpoint=False, graded=False):
     lo, hi = bounds
     inner = np.arange(1, int(2*hi/pi)+1)*(pi/2)
     cuts = np.r_[lo, inner[(inner > lo+1e-14) & (inner < hi-1e-14)], hi]
@@ -38,6 +38,10 @@ def panels(bounds, order, midpoint=False):
     else:
         t, weights = roots_legendre(order)
         x, w = (1+t)/2, weights/2
+        if graded:
+            # Resolve both endpoint layers as the threshold tends to one.
+            w *= 30*x*x*(1-x)**2
+            x = x**3*(10-15*x+6*x*x)
     d = np.diff(cuts)
     return (cuts[:-1, None]+d[:, None]*x).ravel(), (d[:, None]*w).ravel()
 
@@ -59,7 +63,7 @@ def coordinates(case, T, angles, weights, d):
 
 
 def envelope(case, T, order):
-    angles, weights = panels(case.angles(T), order)
+    angles, weights = panels(case.angles(T), order, graded=True)
 
     def integral(log_d):
         dx, energy, _ = coordinates(case, T, angles, weights, exp(log_d))
@@ -76,8 +80,21 @@ def envelope(case, T, order):
 
 
 def threshold(case, order=128):
-    T = brentq(lambda t: envelope(case, t, order)[0]-1,
-               1.0005, 1e4, xtol=2e-12)
+    # At large background the threshold can lie closer than 5e-4 to
+    # one. A fixed lower endpoint then misses the admissible branch.
+    def residual(t):
+        return envelope(case, t, order)[0]-1
+
+    lower, upper = 1.0005, 1e4
+    while residual(lower) < 0:
+        lower = 1+(lower-1)/4
+        if lower == 1:
+            raise ArithmeticError("threshold unresolved in double precision")
+    while residual(upper) > 0:
+        upper *= 4
+        if upper >= 1e12:
+            raise ArithmeticError("threshold bracket exceeds quadrature range")
+    T = brentq(residual, lower, upper, xtol=min(2e-12, (lower-1)*1e-9))
     return T, envelope(case, T, order)[1]
 
 

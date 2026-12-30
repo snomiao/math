@@ -90,5 +90,8 @@ if __name__ == "__main__":
     print("   a  q             Tn   ratio term    cost term  rel error")
     for a, q in [(.5, 1), (.5, 2), (1., 1), (2., 1)]:
         checks(a, q)
+    for a in [8., 10., 12.]:
+        t = threshold(Ends(a, 0., 0., 2), order=196)[0]
+        assert abs(limit(a, 1, t, order=416)[0]) < 2e-8
     for case in [Ends(.5, .4, .7, 2), Ends(.5, .4, .7, 3), Ends(.5, 0., .7, 2)]:
         print(f"{case}, variation cost coefficient {angular_cost(case):.8f}")
