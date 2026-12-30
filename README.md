@@ -428,6 +428,44 @@ measure problem by a weight with positive endpoint atoms. Every
 density lies strictly above it. The [proof guide](paper/contrast.md)
 summarizes this exception and the second-order comparison.
 
+### Unequal Robin coefficients at fixed variation
+
+Run `make robin` for a self-contained article on this problem.
+
+For the first and $n$th positive levels, $n\ge2$, fix
+$P=\int w_+\ge N=\int w_-$ with $P>0$. Both Robin coefficients
+may be any finite nonnegative numbers. The gap minimum, and
+the ratio minimum for $P>N$, admit a finite search. In the
+measure relaxation **every** optimizer has at most $15n+27$
+atoms and $8n+15$ analytic density intervals. The paper gives
+the ordinary differential equations on these intervals and
+a second variation proof that bounds the number of sites.
+For $N>0$ these minima are sharp infima for smooth sign-changing
+weights. At $P=N$ the separate ratio rule above applies.
+
+* At $N=0$ every optimizer has exactly one atom in each nodal
+  interval of the upper mode. For the ratio, the two extreme
+  atoms are at the boundary. One scalar zero gives the unique
+  measure, including all its interior positions and masses.
+* For small $\rho=N/P>0$, the ratio optimizer still has $n$
+  positive atoms. Its negative part has a density near the
+  midpoint of one or more **longest** gaps of the limiting
+  positive optimizer. If either Robin coefficient is nonzero
+  there are at most two such gaps and a tie can only involve
+  neighbors.
+* With one longest gap the ratio optimizer is unique. Requiring
+  at most $k$ negative atoms raises the minimum by
+  $C\rho^3 k^{-2}(1+O(\rho))$ with an explicit $C>0$. The
+  relative estimate holds uniformly over all $k\ge1$.
+
+For $a=1/2$, coefficients $3/5,4/5$ and $n=6$,
+[interval arithmetic](numerics/robin_sites.py) gives the positive
+endpoint ratio $66.940087977571076241726200133$ within
+$8\times10^{-28}$. The third gap is longest. The
+[continuous and discrete comparison](numerics/robin_signed.py)
+checks the predicted width $0.01829388\rho$ and leading loss
+$0.17155342\rho^3/k^2$ using direct transfer for the point masses.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1129,7 +1167,10 @@ sources and reproduction instructions. Both omit local metadata.
 The same build generates `build/edges.pdf` from the section on the
 two opposite edges, with its own introduction and bibliography.
 `build/edges.tar.gz` and `build/edges-with-code.tar.gz` package that
-shorter version for review. All four archives are rebuilt from source.
+shorter version for review. A second focused paper on positive
+levels under unequal Robin conditions is in `build/robin.pdf`.
+Its sources are `build/robin.tar.gz` and `build/robin-with-code.tar.gz`.
+All six archives are rebuilt from source.
 The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
 weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
@@ -1154,6 +1195,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [weight jumps and the large-budget transition](numerics/floor.py),
 [the second-order comparison](numerics/contrast.py),
 [near-full-mean expansions](numerics/near.py),
+[the unequal Robin ratio and grid](numerics/robin_sites.py),
+[the first negative interval and the cost of point masses](numerics/robin_signed.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1185,6 +1228,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 
 | File | Formal scope |
 | --- | --- |
+| [RobinSites](Spectral/RobinSites.lean) | Dimension bound from the form tests, isolated atom inequalities, site count, common residual and sign at a longest midpoint |
+| [Quantile](Spectral/Quantile.lean) | Sharp step error bounds given quantile slope bounds, cubic excess identity and leading loss coefficient |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

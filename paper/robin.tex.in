@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfauthor={},pdftitle={Sharp principal ratios and gaps of signed Robin strings}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\la}{\lambda}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\title{Sharp principal ratios and gaps\\of signed Robin strings}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $-u''+a^2u=\lambda wu$ on a unit interval we
+minimize the gap and ratio between positive levels
+$1$ and $n$ with the positive and negative masses
+of $w$ prescribed. The two finite Robin coefficients
+are independently nonnegative. At positive mean, and
+also at zero mean for the gap, every minimizing measure
+consists of atoms and analytic density intervals with
+a total count bounded linearly in $n$. We give the
+finite search and the equations on the intervals.
+With only positive mass we find exactly $n$ atoms and
+a unique ratio optimizer determined by a scalar zero.
+As the negative mass $\rho$ increases from zero at
+positive mass one, negative density first appears near
+the midpoints of the longest gaps in this configuration.
+When the longest gap is unique, the minimizing ratio
+increases by $C\rho^3/k^2$ to leading order if the
+negative support is limited to $k$ points. We give
+the coefficient and a relative error uniform in $k$.
+\end{abstract}
+
+\section{The problem}
+Let $a>0$, $b_0,b_1\ge0$ and $n\ge2$. On the real
+Sobolev space $H^1(0,1)$ set
+\[
+ \E(f)=\int_0^1 (f'^2+a^2f^2)\dd x+
+                  b_0 f(0)^2+b_1 f(1)^2 .
+\]
+For a finite real Borel measure $w$ on $[0,1]$ we
+consider the eigenvalue equation
+\begin{equation}\label{eq:string}
+ \E(f,g)=\lambda\int fg\dd w\qquad(g\in H^1).
+\end{equation}
+With a density these are the Robin conditions
+$f'(0)=b_0 f(0)$ and $f'(1)=-b_1 f(1)$. Endpoint
+atoms contribute to the right side of the boundary
+equations. We order the positive levels from $1$,
+and assume the levels in question are present.
+We seek sharp lower bounds for
+\[
+        \lambda_n-\lambda_1,\qquad
+        \lambda_n/\lambda_1
+\]
+at masses $P=\int w_+$ and $N=\int w_-$ with $P\ge N$,
+$P>0$. For the ratio we require $P>N$. This amounts
+to fixing both the variation $P+N$ and the mean $P-N$.
+The results below give the infima for smooth signed
+densities when $N>0$ and describe the minimizers in
+the measure relaxation. The ratio at zero mean is a
+separate threshold problem.
+
+The choice $a=1/2$ occurs for the Camassa--Holm equation
+with $w=-m$ in the convention of \cite{cmz}.
+The Dirichlet ratio problem and positive eigenvalue
+minimizations in \cite{cmratio,cmz23,cmz} motivate a
+forward problem at prescribed masses. The gap in
+\cite{qz} compares the periodic levels nearest zero
+on opposite sides. Here both indices are positive,
+and the ground state has no zero, including at the ends.
+The additive problem in \cite{la} also compares two
+levels, with a different role for the coefficient.
+See \cite{llnp} for one-level optimization with
+indefinite weights and Robin conditions.
+
+\section{Spectral facts and variations}
+The form on the right in \eqref{eq:string} without
+$\lambda$ defines a compact self-adjoint operator in
+the energy inner product, by the compact embedding into
+continuous functions. Its positive eigenvalues in
+decreasing order are $\rho_j=1/\lambda_j$, with the
+list padded by zeros when necessary. Convergence of
+measures against continuous tests with bounded variations
+implies operator norm convergence, by uniformity on
+the compact closure of products of energy unit vectors.
+Thus the $\rho_j$ are continuous.
+
+An eigenfunction is continuous with derivative of
+bounded variation, by the distributional equation.
+The value and the derivative on either side of a
+point determine the solution, using the jump
+$-\lambda f(x) w\{x\}$. Indeed variation of constants
+uses the kernel $\sinh(a(x-z))/a$ for $z<x$. On
+short intervals the integral operator has norm less
+than one on continuous functions by the factor $x-z$,
+and similarly going left. The separated conditions
+therefore give simple levels, no endpoint zeros and
+only simple interior zeros. Accumulating zeros would
+give zero derivative at their limit and are impossible.
+
+The form
+$D_\lambda(f)=\E(f)-\lambda\int f^2\dd w$ has negative
+index $n-1$ and nullity one at $\lambda=\lambda_n$.
+If an eigenfunction $u$ has $m$ zeros, restricting it to
+its nodal intervals and extending by zero gives an
+$(m+1)$-dimensional subspace on which $D_\lambda=0$.
+Conversely on the subspace of tests vanishing at its
+zeros the form is nonnegative. For tests $f$ supported
+away from the zeros, testing with $f^2/u$ gives
+\[
+                   D_\lambda(f)=\int (f'-u'f/u)^2 .
+\]
+Use density by cutoff near the prescribed zero traces.
+These two comparisons give $m=n-1$. In particular
+one can choose $u>0$ for the first level.
+
+\begin{theorem}[Relaxation and recovery]\label{th:forward}
+Allow $w=\mu-\nu$ with $\mu,\nu$ nonnegative measures
+of masses $P,N$, respectively. This is exactly the
+constraint of mean $P-N$ and variation at most $P+N$.
+Both minima in the stated ranges are achieved in this
+class. If $N>0$ they are the corresponding infima for
+smooth sign-changing densities at exact masses.
+\end{theorem}
+\begin{proof}
+Padding the two Jordan parts equally proves the first
+assertion. For existence the only issue is preventing
+the disappearance of levels on passage to weak limits.
+There are competitors with $n$ positive levels, for
+example $n$ positive atoms and a negative atom of the
+required mass at another site, by independent evaluation
+at these points. For the ratio the constant test bounds
+$\rho_1$ away from zero at positive mean. Thus a bounded
+ratio keeps $\rho_n$ away from zero.
+
+For the gap we show a uniform separation of the ratio
+from one. For $\alpha=\lambda_1$ test the first
+equation for $u>0$ on $1/u$ and put $p=u'/u$. Then
+\[
+ \int p^2=a^2+b_0+b_1-\alpha(P-N)\le C=a^2+b_0+b_1.
+\]
+Hence $\max u/\min u\le e^{\sqrt C}$. For a mode $v$
+at $\lambda_n$, $v/u$ has a zero. Integration from
+that zero gives
+$\norm v_\infty\le e^{\sqrt C}\norm{v'-pv}_2$ and
+$\norm{v'}_2\le\norm{v'-pv}_2+\sqrt C\norm v_\infty$.
+Consequently for a constant $K$ independent of $w$,
+\[
+ \E(v)\le K \int (v'-pv)^2
+             =K(1-\alpha/\lambda_n)\E(v).
+\]
+A bounded gap therefore bounds $\lambda_n$ above.
+Compactness of the two positive mass classes and
+continuity of the reciprocal levels now give minimizers.
+
+To recover a measure, partition the interval into fine
+cells. Place the two masses of each cell on two disjoint
+smooth nonnegative bumps of integral one in its interior.
+The resulting signed densities have the two exact masses
+and converge weakly to $w$. Continuity proves the assertion.
+\end{proof}
+
+\paragraph{Variation formulas.}
+For a level $t$ with mode $u$ of unit energy, write
+$t(\epsilon)$ for its continuation under $w+\epsilon\zeta$
+for a signed measure $\zeta$. The simple eigenvalue
+expansion (see also \cite{kato}) gives
+\begin{equation}\label{eq:mat}
+           t'(0)=-t^2\int u^2\dd\zeta.
+\end{equation}
+When this derivative is zero the quadratic coefficient is
+\begin{equation}\label{eq:second}
+ -t^2\int u\chi\dd\zeta,\qquad
+          D_t(\chi,f)=t\int uf\dd\zeta .
+\end{equation}
+Indeed, normalize the perturbed mode to have energy
+pairing one with $u$, solve on the complement by
+bounded inversion, and test on $u$. The first mode
+derivative for vanishing level derivative is $\chi$,
+and expansion to the next order gives \eqref{eq:second}.
+This proof also gives a uniform quadratic remainder in
+the first variation near an isolated simple level with
+a uniform spectral separation, for variations bounded
+in total variation.
+
+For displacements by the map $x\mapsto x+\epsilon h(x)$
+with $h$ smooth and supported in the interior, pull
+tests back. The weight form is fixed and only the
+energy varies, with derivative
+\begin{equation}\label{eq:frontjump}
+              \int (a^2 f^2-f'^2)h'.
+\end{equation}
+The two factors in the transformed form are
+$(1+\epsilon h')^{-1}$ and $1+\epsilon h'$, giving
+differentiability in form norm. For a unit energy mode,
+the derivative of its level is $t$ times the displayed
+variation at the mode.
+
+We record also a local consequence of the mode equations.
+For modes $u,v$ of the scaled problem with weight $W$
+at levels $1,T$, put $F=v^2-u^2$, $H=Tv^2-u^2$.
+On an open interval where $F$ is constant, two
+distributional derivatives give
+\begin{equation}\label{eq:flux}
+ H\dd W=R\dd x,\qquad R=v'^2-u'^2+a^2F.
+\end{equation}
+Where $H\ne0$ this yields locally bounded density
+$W=R/H$ and then smoothness by the differential equations.
+There $R'=-WH'$ since $F'=0$, hence
+\begin{equation}\label{eq:constantflux}
+                   (RH)'=0 .
+\end{equation}
+
+% INCLUDED BODY
+
+\section{Verification}
+For $a=1/2$, $b_0=3/5$, $b_1=4/5$ and $n=6$,
+the positive endpoint ratio of Theorem~\ref{th:robinpure}
+differs from
+\[
+             66.940087977571076241726200133
+\]
+by less than $8\cdot10^{-28}$. The interval calculation
+in \texttt{robin\_sites.py} solves the tridiagonal
+system in \eqref{eq:robinlengths} for the affine
+functions of $K$. It brackets $K$ by length, then
+checks the residual sign at both bounding ratios by
+ball arithmetic. Simplicity and uniqueness proved above
+justify the enclosure.
+For the same data, the third gap is longest.
+The length coefficient in \eqref{eq:robinsmall} is
+approximately $0.01829388$, and the coefficient of
+$\rho^3/k^2$ in \eqref{eq:robink} is about $0.17155342$.
+The numerical test \texttt{robin\_signed.py} solves the
+continuous equations with moving sites. It compares
+their ratio against shooting at the same positive sites
+with the negative part moved to the $k$ equal-mass
+mid-quantiles. These trials have the same leading
+loss by the slope bounds in the proof of
+Theorem~\ref{th:robink}, since the error on each
+step is bounded above by integrating the squared
+distance from the middle times the squared upper
+slope. At $\rho=0.005,0.0025,0.00125$ the observed
+loss divided by its leading term is within $0.014$
+of one for all $k=1,2,4,8$. This comparison is
+a numerical diagnostic.
+
+% INCLUDED FORMAL SCOPE
+
+\small
+\begin{thebibliography}{99}
+% INCLUDED REFERENCES
+\end{thebibliography}
+\end{document}

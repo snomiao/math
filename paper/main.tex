@@ -40,6 +40,13 @@ exponent $7/3-1/p$, except at the second level with two positive
 Robin coefficients. We compute the leading constants, including
 both members of each periodic and higher antiperiodic pair.
 
+For finite Robin coefficients the principal minima at
+fixed variation reduce to at most $15n+27$ atoms and
+$8n+15$ analytic density intervals, with the separate
+zero-mean ratio rule. In the limit of vanishing negative
+mass the least ratio determines a unique positive grid.
+The negative density first appears in its longest gaps.
+
 For Neumann and lower periodic and antiperiodic indices
 a short interval determines the principal minima. At fixed
 positive and negative masses with nonnegative mean the gap
@@ -6932,6 +6939,8 @@ Mean in an interval &
 Corollaries~\ref{cor:meanwindow} and \ref{cor:cone} cover
 positive intervals and the nonnegative half-line.\\
 Principal minima at $p=1$ &
+Theorems~\ref{th:robinfinite}--\ref{th:robink} give
+a finite search for Robin ends and the limit near full mean.
 Theorems~\ref{th:cell}, \ref{th:meanends}, \ref{th:transition},
 \ref{th:apends} and \ref{th:aptransition} give the cell and
 the change of optimal mean.\\
@@ -8009,6 +8018,861 @@ the full ranges above $1$ and $0$ at every positive cost, by case 1
 of Theorem~\ref{th:forward}. The coincidence criterion is unchanged.
 
 \section{Principal gaps and ratios at fixed variation}\label{sec:mass}
+We begin with a parameter bound independent of the
+desired precision, complementing the grid estimate
+of Proposition~\ref{prop:forwardgrid}. For the ratio
+at zero mean use the separate threshold in
+Theorem~\ref{th:groundratio}, with the measure exception
+of Theorem~\ref{th:open}. For Neumann ends the allocation
+in Theorem~\ref{th:robinsmall} is equal over all gaps
+by Theorem~\ref{th:cell}.
+
+\subsection{A finite description for arbitrary Robin coefficients}
+\label{sec:robinfinite}
+
+On the unit interval let $0\le b_0,b_1<\infty$, $n\ge2$
+and consider the ratio and gap between the first and
+$n$th positive levels. We give a finite parameter search
+for their lower bounds at total variation. The number
+of parameters has a bound linear in $n$ independently
+of $a$, the two coefficients and the masses.
+The numerical constants in the count are convenient
+upper bounds.
+
+\begin{theorem}[Atoms and intervals at the lower bound]
+\label{th:robinfinite}
+Prescribe positive and negative masses $P\ge N\ge0$ with
+$P>0$. Use the measure relaxation at this mean and
+variation. For the gap, and for the ratio when $P>N$,
+the minimum exists and every minimizer uses the full
+variation. At $N=0$ this is the positive measure problem.
+Every minimizer has at least one atom. It consists of
+at most $15n+27$ atoms and at most $8n+15$ disjoint
+intervals of analytic density, with zero weight elsewhere.
+An endpoint atom may meet a density interval.
+
+Here are the density equations. Divide the levels by
+$\lambda_1$ by using the measure $W=\lambda_1 w$, and put
+$T=\lambda_n/\lambda_1$. For each interval take a real
+constant $k\ne0$ and a solution of
+\begin{equation}\label{eq:robinfinite}
+ \begin{aligned}
+   D(\theta)&=1-(T-1)\sinh^2\theta>0,\qquad
+           W=k/D(\theta)^2,\\
+   \theta'^2&=a^2-k/D(\theta),\qquad
+   \theta''=-(T-1)W\sinh\theta\cosh\theta .
+ \end{aligned}
+\end{equation}
+The strict inequality holds up to the ends of the interval.
+\end{theorem}
+
+In particular one can take lengths, the constants and
+initial data in \eqref{eq:robinfinite}, the atomic sites
+and masses, and two scalar levels. Impose the two total
+masses, the Robin matching conditions at levels $1,T$
+and the respective zero counts $0,n-1$. A mass $m$ in
+$W$ changes the derivative at level $t$ by $-tm$ times
+the value. Include endpoint masses in the inward derivative
+$b_i-tm$ times the trace. Between the listed pieces
+the transfer is free. The minimum over these data is
+exact, since every resulting candidate satisfying the
+constraints is a competitor. Extra solutions of the
+necessary conditions below need not be classified. The
+same procedure allows an interval of nonnegative means
+by varying $P-N$ at fixed $P+N$. For the ratio at zero
+mean one needs a separate argument. At fixed $N>0$
+the same bounds are sharp infima over smooth sign-changing
+weights by Theorem~\ref{th:forward}. To approach the pure
+positive endpoint through an interval of means, move
+a vanishing fraction of the positive mass to a new site
+with reversed sign before smooth approximation.
+
+\subsubsection*{Stationarity and a bound on the number of sites}
+Existence for $N>0$ follows from Theorem~\ref{th:forward}.
+At $N=0$ compactness gives existence directly. Indeed
+for a positive measure of mass $P$, $\rho_1$ is bounded
+below by the constant test, and a sequence of bounded
+gap or ratio thus keeps $\rho_n$ bounded away from zero.
+
+At a minimum work with $W$ as in the theorem, so the
+two levels are $1,T$. Set $c=1$ for the gap and $c=T$
+for the ratio. At fixed masses for $W$ we have a
+minimum of $\lambda_n-c\lambda_1$. Choose real modes
+$u>0,v$ at $1,T$ with $\E(u)=c$ and $\E(v)=T^2$. Thus
+\[
+   -u''+a^2u=Wu,\qquad -v''+a^2v=T Wv .
+\]
+They are continuous with derivatives of bounded
+variation. Define
+\[
+ F=v^2-u^2,\quad H=T v^2-u^2,\quad
+ j=u v'-u'v,\quad M=\max F,\quad m=\min F .
+\]
+
+By simplicity, the first variation in a measure direction
+$\zeta$ is $-\int F\dd\zeta$, as in \eqref{eq:mat}.
+Consequently the positive support lies in $\{F=M\}$
+and the negative support in $\{F=m\}$, by relocating
+either mass at will in the relaxed problem.
+At any node of $v$ we have $F<0$. Also $\int F\dd W=T-c$.
+These facts give $m<0$ and $M>m$, since a constant $F$
+is impossible for the gap at nonnegative mean or the
+ratio at positive mean. Thus in any representation with
+the two prescribed masses the two supports are disjoint,
+which also proves saturation.
+
+At an interior atom of mass $\mu$ the two traces satisfy
+\begin{equation}\label{eq:robinsite}
+ F'_+=-F'_-=-\mu H,\qquad
+               j_+-j_-=-(T-1)\mu uv .
+\end{equation}
+Indeed push $W$ forward by $x\mapsto x+\epsilon\rho(x)$
+with $\rho$ smooth and supported in the interior. Pulling
+tests back as in the proof of \eqref{eq:frontjump} gives
+constancy almost everywhere of
+\[
+         (v'^2-a^2 v^2)/T-(u'^2-a^2u^2).
+\]
+The jump of this expression is
+$-\mu(F'_++F'_-)/2$. Combining with the derivative jumps
+gives \eqref{eq:robinsite}. In particular $H\ge0$ at
+every interior atom of either sign by the direction of
+the corner. The identity for $j$ holds also as
+$\dd j=-(T-1)uv\dd W$.
+
+Write $D_t(f)=\E(f)-t\int f^2\dd W$ and use the polarized
+forms
+\[
+             A=D_1,\qquad B=D_T/T .
+\]
+Then $A$ is nonnegative with kernel spanned by $u$,
+and $B$ has negative index $n-1$ and kernel spanned
+by $v$. For every $\zeta$ with bounded density relative
+to $|W|$ preserving both sign masses to first order
+and satisfying $\int u^2\dd\zeta=0$, also
+$\int v^2\dd\zeta=0$ by the support conditions.
+Choose the solutions
+\[
+ A(f_\zeta,\cdot)=u\zeta,\qquad B(g_\zeta,\cdot)=v\zeta
+\]
+orthogonal in energy to the respective kernels. At a minimum
+we must have
+\begin{equation}\label{eq:robinsecond}
+                    B(g_\zeta)\le A(f_\zeta).
+\end{equation}
+Indeed both signs of a small perturbation are allowed,
+and elimination in \eqref{eq:second} applies verbatim
+to bounded measure forms. With the stated normalizations
+the quadratic coefficient is $A(f_\zeta)-B(g_\zeta)$.
+
+This holds for \emph{any} signed $\zeta$ supported on
+$\operatorname{supp}|W|$ with the three vanishing moments
+(two masses and $u^2$). To see this, approximate weakly
+with bounded variation by bounded densities against $|W|$.
+One can first discretize on the support and replace each atom
+by normalized restrictions to small neighborhoods. The
+two sign sets are separated, so all three moments converge.
+Their image on bounded densities is a closed linear subspace
+of $\mathbb R^3$. Subtract vanishing multiples of fixed
+densities mapping to a basis to eliminate all errors.
+The right sides in the form equations converge in dual
+norm by compact embedding into continuous functions.
+Inversion on the two complements proves the claim.
+
+An interval of continuous nonvanishing density cannot
+meet $\{H>0\}$. Otherwise restrict to arbitrarily small
+intervals $I=[l,r]$ about a point of strict positivity,
+with $u,|v|$ bounded below. Take a nonzero smooth
+$\zeta$ there with compact support and all three moments
+zero. For $s=u,v$ put $I_s(x)=\int_l^x s^2\dd\zeta$.
+We have
+\[
+ A(f_\zeta)=\int_I I_u^2/u^2,\qquad
+ B(g_\zeta)=T\int_I I_v^2/v^2 .
+\]
+Indeed multiply $u,v$ by primitives with derivatives
+$-I_u/u^2,-T I_v/v^2$ on $I$ and zero outside. The
+equations follow by integration by parts, even if $v$
+has zeros elsewhere. The kernel components do not affect
+these energies. But
+\[
+ I_v=(v/u)^2 I_u-\int_l^x ((v/u)^2)' I_u
+          =(v/u)^2 I_u+O_{L^2}(|I|\norm{I_u}_2).
+\]
+Thus the difference $B(g_\zeta)-A(f_\zeta)$ has leading
+term $\int_I H I_u^2/u^4$ and error
+$O(|I|\norm{I_u}_2^2)$, a contradiction.
+
+Call an interior point $i$ of the interval an isolated
+site if it is isolated in $\operatorname{supp}|W|$.
+Let $\mu_i$ be its signed mass. For each of its two
+incident free arcs take the energy of the free solution
+with trace one at $i$ and zero at the next support point.
+If there is no next point, impose instead the Robin
+condition at the physical end and include its boundary cost.
+For length $d$ these energies are respectively
+$a\coth(ad)$ and $a(b+a\tanh(ad))/(a+b\tanh(ad))$,
+where $b$ is the coefficient at that end. Denote the sum
+by $C_i$. In particular $C_i-\mu_i\ge0$ by testing $A$.
+Write subscripts for point values. At most $2(n+1)$
+isolated sites can satisfy
+\begin{equation}\label{eq:sitecount}
+ v_i\ne0,\qquad
+ \Delta_i=\frac{C_i-\mu_i}{u_i^2}
+                  -\frac{C_i/T-\mu_i}{v_i^2}
+       =\frac{H_i C_i/T-\mu_i F_i}{u_i^2v_i^2}>0 .
+\end{equation}
+
+In fact from $2n+3$ such sites in order choose every
+other one, beginning with the first, to have $n+2$ with
+disjoint open incident arcs. With free coefficients $z_i$,
+make $f,g$ from the preceding free solutions with traces
+$z_i/u_i,z_i/v_i$ respectively, extending by zero elsewhere.
+Then $A(f,\cdot)=u\zeta$ for a signed atomic measure on
+these sites and their neighbors, since $u>0$. In particular
+$\int u^2\dd\zeta=A(f,u)=0$. Impose the two sign-mass
+conditions on $\zeta$. Now $f_\zeta=f$ modulo $u$ and
+$uf=vg$ on the support of $\zeta$, so
+$B(g_\zeta,g)=A(f)$. Impose at most $n-1$ more linear
+conditions by requiring $g_\zeta-g$ to be energy-orthogonal
+to the negative space of $B$. A nonzero choice remains.
+It gives
+\[
+ 0\le B(g_\zeta-g)\le B(g)-A(f)=-\sum_i\Delta_i z_i^2<0
+\]
+by \eqref{eq:robinsecond}. This proves the bound. Every
+positive isolated site satisfies \eqref{eq:sitecount}.
+Indeed $H_i\ge0$ implies $v_i\ne0$, and for $F_i\ge0$ use
+$C_i\ge\mu_i$ and $H_i/T-F_i=(1-1/T)u_i^2>0$.
+For $F_i<0$ the sign is immediate.
+
+\subsubsection*{From the support to a finite list}
+Group the support from left to right into maximal
+consecutive blocks of one sign and take each closed
+convex hull. There are finitely many since opposite
+supports have positive separation when both are present.
+A nonsingleton block either consists of finitely many
+atoms or has $F$ constant on the entire hull. Indeed
+each interior free gap of the block has equal end values
+of $F$ and $F'''=4a^2F'$ in the gap.
+
+If $F$ varies on it, the two inward slopes are equal
+and nonzero. At an interior end of the gap this requires
+an atom and, by \eqref{eq:robinsite}, a nonzero slope
+of opposite sign on the other side. Such a point
+is isolated in the support, since $F$ takes just one
+value on the nearby support. Hence the gap continues
+on that side through successive sites until reaching the
+end of the block, with the same absolute slope at every
+step. There cannot be infinitely many steps because
+$F''$ is uniformly bounded on free arcs and $F'$ has
+to reverse sign on each gap. An end at the physical
+boundary already ends the block. This proves the alternative.
+
+On a nonsingleton hull with $F$ constant, apply
+\eqref{eq:flux}--\eqref{eq:constantflux} on the interior to obtain
+\[
+  H\dd W=R\dd x,\qquad R=v'^2-u'^2+a^2F,\qquad
+  RH=\text{constant on each component of }\{H\ne0\}.
+\]
+If $H$ never vanishes on the closed hull, either the
+interior is free or $W$ has a smooth nonzero density
+throughout. In the latter case $H<0$ by
+\eqref{eq:robinsecond} and its local consequence.
+Then $F=-h<0$ and we can write
+$u=\sqrt h\cosh\theta$, $v=\sqrt h\sinh\theta$.
+Since $H=-h D(\theta)$, substitution gives
+\eqref{eq:robinfinite} and hence analyticity.
+No atom at such an end is possible except at a physical
+boundary by \eqref{eq:robinsite}.
+
+If $H$ vanishes somewhere on the closed hull then
+$F=-h<0$ again. All the constants $RH$ vanish by
+boundedness of $R$, and the interior measure is supported
+on $\{H=0\}$.
+The same hyperbolic parametrization gives
+$R=h(\theta'^2-a^2)=0$ almost everywhere on this hull,
+including the zero set by the measure identity. Thus
+$j=h\theta'$ takes just the values $\pm ah$ almost
+everywhere. It is monotone inside each nodal interval
+of $v$ in the block by \eqref{eq:robinsite}. This
+allows at most one jump per nodal interval and no
+continuous variation. The measure in the interior is
+therefore finite atomic since $uv\ne0$ on $\{H=0\}$.
+This completes the description of each block. There
+must be an atom. With one sign only, $M\ge0$ by
+$\int F\dd W=T-c$ and so a density block is impossible.
+With both signs, if there were no atoms, a free arc
+joining consecutive blocks would have zero slopes
+of $F$ at both ends and unequal end values, impossible.
+
+Let $B_+,B_-$ count the two kinds of blocks and let
+$S_+$ count the positive isolated sites in the interior.
+Between any two successive positive blocks, at least
+one of the two facing ends must be an isolated atom.
+Indeed, otherwise both are density ends with $H<0$.
+On the span between them $W\le0$ in the interior.
+For $r=v/u$ we have
+\[
+             (u^2r')'=-(T-1)u^2r W .
+\]
+Testing above the larger endpoint modulus and below
+its negative gives $|r|\le\max_{\rm ends}|r|<1/\sqrt T$.
+Consequently the first negative contact cannot be an
+atom. Again a free arc would connect unequal values
+of $F$ with zero slopes at both ends. Each isolated
+interior atom accounts for at most two such separations,
+and each physical end for at most one. Thus
+\[
+ B_+\le2S_++3,\qquad B_-\le2S_++4,\qquad
+             B_++B_-\le 8n+15 .
+\]
+
+It remains to bound the atoms inside a negative atomic
+block. Write $h=-m>0$. On a free gap of length $d$ in
+this block use indices $l,r$ for the two ends and put
+$G=u_lu_r-v_lv_r\ge h$ by $u^2-v^2=h$ there. The
+left inward derivative of $F$ divided by two is
+\[
+  b=h a\coth(ad)-aG/\sinh(ad),\qquad 0\le b<ah,
+\]
+by the minimum property and $G\ge h$. The Wronskian is
+$a(u_lv_r-v_lu_r)/\sinh(ad)$, so
+\begin{equation}\label{eq:sitebridge}
+  j^2=a^2h^2-2bh\,a\coth(ad)+b^2\le a^2h^2 .
+\end{equation}
+At any site other than the first or last in the block
+we have the same $b=|\mu_i|H_i/2$ from both sides.
+For $H_i=0$, $j$ jumps between opposite signs by
+\eqref{eq:robinsite} and \eqref{eq:sitebridge}.
+For $H_i>0$, either the signs are strictly opposite
+or the site satisfies \eqref{eq:sitecount}. In fact put
+\[
+ \chi=(T-1)|u_i v_i|/H_i,\qquad
+ \bar j=(j_++j_-)/2 .
+\]
+When the signs are not strictly opposite, the jump
+has modulus $2b\chi$, whence $|\bar j|\ge b\chi$ and
+$|\bar j|+b\chi\le ah$. Adding the two instances of
+\eqref{eq:sitebridge} gives
+\[
+ bh C_i=a^2h^2+b^2-\bar j^2-b^2\chi^2
+          \ge b^2(1+2\chi^2)>2 b^2 T h^2/H_i^2 ,
+\]
+since $\chi^2=1+(T+1)h/H_i+T h^2/H_i^2$. This gives
+$H_i C_i/T>|\mu_i|h$ as required.
+Strict sign switches occur at most $n-1+B_-$ times
+in total, by monotonicity of $j$ in each negative
+block cut at the $n-1$ nodes of $v$. The total number
+of atoms is at most
+\[
+     2(n+1)+2+2B_-+(n-1+B_-)\le15n+27 ,
+\]
+allowing both physical ends separately. This proves
+Theorem~\ref{th:robinfinite}.
+
+\subsection{The positive endpoint with unequal Robin coefficients}
+\label{sec:robinpure}
+The endpoint $N=0$ also controls the limit of signed
+optimization as $N\downarrow0$. We can reduce the
+parameter count further there.
+
+\begin{theorem}[The positive endpoint]\label{th:robinpure}
+For the two minima in Theorem~\ref{th:robinfinite} with
+$N=0$, every optimizer consists of exactly $n$ positive
+atoms, one per nodal interval of the upper mode.
+For the ratio the outer sites are $0,1$ and the minimizer
+is unique. The following scalar prescription determines
+it, including when one or both Robin coefficients vanish.
+
+Use $n-1$ spacings $l_j$, $1\le j\le n-1$, and put
+\[
+ C_j=a\coth(a l_j),\qquad C_0=b_0,\qquad C_n=b_1,
+ \qquad D_i=C_{i-1}+C_i,\qquad R_i=D_i/d_i ,
+\]
+where $d_i=1$ at $i=1,n$ and $2$ otherwise.
+Given $0<z<1$ solve for $C_j>a$ and a common scalar $K$
+by
+\begin{equation}\label{eq:robinlengths}
+ 2C_j-z(R_j+R_{j+1})=K,\qquad
+ \sum_{j=1}^{n-1}\operatorname{arctanh}(a/C_j)=a .
+\end{equation}
+Then the minimum ratio is $(1+\sqrt z)/(1-\sqrt z)$
+at the unique zero in $(0,1)$ of
+\begin{equation}\label{eq:robinres}
+             C_j^2-a^2-zR_jR_{j+1}
+\end{equation}
+for \emph{any} $j$. This zero is simple.
+The masses are $PD_i/\sum_k D_k$.
+\end{theorem}
+
+\begin{proof}
+Use $u,v,F,M,H,j$ as in Theorem~\ref{th:robinfinite},
+writing the Wronskian without an index. The support is
+finite atomic since $M=(T-c)/(\lambda_1 P)\ge0$ rules
+out a density. At all sites $v_i^2=u_i^2+M>0$.
+On a free arc the solution is a linear combination
+of $\cosh$ and $\sinh$ and has at most one zero.
+There is no zero between an extreme site and a physical
+end, by the free Robin condition. Hence there must be
+$n-1$ gaps across which $v$ changes sign.
+
+On any gap of length $l$ with left and right values
+indexed by $i,k$ put $C=a\coth(al)$, $S=a/\sinh(al)$.
+As in \eqref{eq:sitebridge}, minus half the inward
+derivative of $F$ at either end is
+\[
+      b=MC-S(v_i v_k-u_i u_k).
+\]
+It is common to all gaps by \eqref{eq:robinsite}.
+At equal signs $v_i v_k-u_i u_k\ge M$, giving
+$b\le M(C-S)\le aM$. At opposite signs
+$v_i v_k-u_i u_k<0$, giving $b>aM$. Thus every gap
+changes sign. This proves the atom count.
+
+For the ratio, $M=0$ makes $F$ zero on any exterior
+tail, by proportionality. Then \eqref{eq:robinsite}
+and $H_i>0$ exclude an interior extreme site. After a
+global choice of sign $v_i=(-1)^{i-1}u_i$. With
+$S_j=\sqrt{C_j^2-a^2}$ and $m_i$ the scaled mass in $W$,
+the derivative jumps give
+\[
+ (D_i-m_i)u_i=S_{i-1}u_{i-1}+S_i u_{i+1}
+                 =(Tm_i-D_i)u_i ,
+\]
+omitting absent terms.
+Put $\delta=(T-1)/(T+1)$, $z=\delta^2$.
+Then $m_i=(1-\delta)D_i$ and
+$S_j u_j u_{j+1}=b/2$ on every gap, so
+$R_i u_i^2=b/(2\delta)$. Squaring yields precisely
+the vanishing of \eqref{eq:robinres} for every gap.
+Subtract at neighboring gaps and use
+$C_j+C_{j+1}=2R_{j+1}$ to get \eqref{eq:robinlengths}.
+
+For given $z$, the first system in \eqref{eq:robinlengths}
+is linear in the internal $C_j$ for fixed $K$. Its matrix
+is twice the identity minus $z$ times a nonnegative
+matrix with row sums at most two. The geometric series
+for the inverse gives strictly positive diagonal and
+nonnegative entries. Thus each $C_j$ is affine strictly
+increasing in $K$. Above the point where the smallest
+equals $a$, the sum in \eqref{eq:robinlengths} decreases
+strictly from infinity to zero with nonzero derivative.
+This gives a unique real analytic solution in $z$,
+including the case $n=2$. The same subtraction shows
+that the residual $f$ in \eqref{eq:robinres} is independent
+of $j$ along this solution.
+
+A zero exists by the minimization just proved. At
+\emph{every} zero differentiate $f$ and sum over the
+gaps after division by $S_j^2=zR_jR_{j+1}$. This gives
+\[
+ f'\sum_j S_j^{-2}
+    =\sum_j \frac{2C_j C_j'}{S_j^2}
+        -\sum_i d_i\frac{R_i'}{R_i}-\frac{n-1}{z}
+    =K\sum_j\frac{C_j'}{S_j^2}-\frac{n-1}{z}
+    =-\frac{n-1}{z}.
+\]
+Indeed the coefficient of $C_j'$ in the subtracted
+vertex sum is $1/R_j+1/R_{j+1}$, and the length sum
+is fixed. The strictly negative derivative at every
+zero proves uniqueness. The mass formula follows by
+undoing the common scaling.
+\end{proof}
+
+For either observable the least value at $(P,N)$
+converges to the one at $(P,0)$ as $N\downarrow0$.
+To see this, add a negative atom off the positive sites
+for the upper limit. For the lower limit take a weak
+limit of optimizers. It is positive of mass $P$, so
+$\rho_1$ stays away from zero. Hence boundedness of
+either observable keeps $\rho_n$ away from zero too.
+For the ratio this also proves convergence of the
+positive parts to the unique measure of
+Theorem~\ref{th:robinpure}.
+
+\subsection{Where the first negative mass goes}
+\label{sec:robinsmall}
+Fix the positive mass at one and the negative mass
+at $\rho>0$, using the homogeneity of the ratio.
+For the pure ratio optimizer from Theorem~\ref{th:robinpure}
+denote the levels by $\alpha_*,\alpha_* T_*$.
+Use the modes and the functions $F,H$ of
+Theorem~\ref{th:robinfinite} at $c=T_*$ and denote
+them by stars. In particular
+$\E(u_*)=T_*$ and $\E(v_*)=T_*^2$. In each longest
+gap take the midpoint $y_j$ and put
+\begin{equation}\label{eq:robinsmall}
+     m_*=F_*(y_j),\qquad R_*=\tfrac12 F_*''(y_j),
+      \qquad H_j=H_*(y_j),\qquad
+      d_j^*=-\alpha_* H_j/R_* .
+\end{equation}
+The first two values are independent of the chosen
+longest gap. We use $s_j$ for the negative mass assigned
+to this gap.
+
+\begin{theorem}[Small negative mass]\label{th:robinsmall}
+For each fixed $a,b_0,b_1,n$ and all sufficiently small
+$\rho>0$, all ratio minimizers have $n$ positive atoms,
+including both ends. The negative part lies in the
+longest gaps of the \emph{pure} optimizer, at most two
+neighboring gaps if $b_0+b_1>0$. In each such gap with
+$s_j>0$ there is just one closed density interval at
+distance $O(\rho)$ from $y_j$. Its length and density
+of the negative part, uniformly up to the ends, are
+\[
+       s_j d_j^*(1+O(\rho)),\qquad
+               (1+O(\rho))/d_j^* ,
+                   \qquad d_j^*>0 .
+\]
+More precisely there is one analytic family in the
+variables $s_j$ near the origin, specified in the proof.
+Its ratio is
+\begin{equation}\label{eq:robinsmallT}
+     T(s)=T_*+\alpha_* m_*\rho+O(\rho^2),\qquad
+               \rho=\sum s_j,\qquad m_*<0 .
+\end{equation}
+The sharp ratio is its minimum over these nonnegative
+allocations. If the longest gap is unique, the optimizing
+measure is unique, with analytic parameters in $\rho$
+down to zero. For a tie and $b_0+b_1>0$ only a scalar
+minimization on $[0,\rho]$ is needed.
+\end{theorem}
+
+There is a quantitative distinction between intervals
+and point masses even arbitrarily close to the pure
+problem. Denote the minimum by $T_\infty(\rho)$ and by
+$T_k(\rho)$ the minimum if the negative part is restricted
+to at most $k$ atoms, with the positive part still arbitrary.
+
+\begin{theorem}[Loss from a finite negative support]\label{th:robink}
+Suppose there is a unique longest gap, with data
+$H_j,d_j^*$ as in \eqref{eq:robinsmall}. Then
+\begin{equation}\label{eq:robink}
+  T_k(\rho)-T_\infty(\rho)
+     =\frac{\alpha_*^3 H_j^2}{12R_*}
+                    \frac{\rho^3}{k^2}(1+O(\rho)).
+\end{equation}
+The relative error is uniform for \emph{all} integers
+$k\ge1$. Moreover $T_{k+1}(\rho)<T_k(\rho)$ throughout
+this range for sufficiently small $\rho$.
+\end{theorem}
+
+\subsubsection*{Location and nondegeneracy at the pure ratio}
+Write $b>0$ for the common slope parameter in the proof
+of Theorem~\ref{th:robinpure}. On a gap of length $l$
+and midpoint $y$, free propagation gives
+\begin{equation}\label{eq:robinprof}
+ F_*(x)=-\frac{b}{a\sinh(al)}
+         \big\{\cosh(al)-\cosh(2a(x-y))\big\}.
+\end{equation}
+At the stated midpoints, and only there, $F_*$ attains
+its minimum. Its value and curvature give
+\[
+       m_*=-b\tanh(al/2)/a,\qquad R_*=2ab/\sinh(al)>0 .
+\] At such a gap $j$ both $R_j,R_{j+1}$ of
+Theorem~\ref{th:robinpure} are at least $C_j>S_j$,
+since $C_j$ is smallest. The addition formulas at
+the midpoint give
+\[
+ \begin{split}
+ H_j<0
+   &\iff \delta\frac{u_{*,j}^2+u_{*,j+1}^2}
+                        {2u_{*,j}u_{*,j+1}}<1\\
+   &\iff \frac{S_j}{2}\left(\frac1{R_j}+
+                               \frac1{R_{j+1}}\right)<1 .
+ \end{split}
+\]
+Here $\delta=(T_*-1)/(T_*+1)$ and the last inequality
+holds strictly. To count ties, subtract
+$K/(2(1-z))$ from every internal $C_j$ in
+\eqref{eq:robinlengths}. The resulting system has
+nonnegative right side, with contributions $z b_0,z b_1$
+at the extremes. The inverse is entrywise positive by
+the geometric series, since the neighboring entries
+connect all indices. When $b_0+b_1>0$ the differences
+$C_j-K/(2(1-z))$ are strictly positive.
+At internal indices $1<j<n-1$ the equation implies
+\[
+ C_{j-1}-2C_j+C_{j+1}
+     =\frac{4(1-z)}z\left(C_j-\frac{K}{2(1-z)}\right)>0.
+\]
+Hence only two adjacent gaps can tie for longest.
+
+Let $p$ denote the $n-1$ independent positive masses
+and the $n-2$ interior positions with exterior sites fixed
+at $0,1$. Denote the pure solution by $p_*$.
+The Hessian of the ratio in $p$ is positive definite there.
+Indeed this ratio is analytic locally by free transfers
+and simplicity. In this argument and below a simple
+level is a simple root of the terminal boundary equation.
+Differentiating the Wronskian in the level gives the
+crossing integral, equal to the energy of the mode divided
+by its positive level. With the running normalizations of
+Theorem~\ref{th:robinfinite}, the variation of the ratio
+in physical measure is $-\alpha\int F\dd\zeta$ where
+$\alpha=\lambda_1$. Moving an atom gives $-\alpha$
+times its physical mass times the average of $F'_\pm$,
+by the same change of variables as in
+\eqref{eq:robinsite}. Thus stationarity in $p$ is exactly
+equality of the $F_i$ and opposite one-sided derivatives
+at the interior sites.
+
+In a null direction of the Hessian these equations hold
+to first order. Here and below this means the residuals
+are $O(t^2)$ along the line with that direction and
+parameter $t$. Since $\int F\dd W=0$ identically, the
+$F_i$ vanish to first order. Also $T'=0$ by minimality.
+Consequently $v_i=(-1)^{i-1}u_i$ and all the quantities
+$S_j u_j u_{j+1}$ are equal across gaps to first order,
+the latter by comparing slopes. The jump equations
+then give $R_i u_i^2=b/(2\delta)$ to first order,
+allowing $b$ to vary.
+
+All operations leading to \eqref{eq:robinlengths}
+therefore hold to first order. Its linearization at
+fixed $z$ is invertible, by the nonzero derivative
+of the length sum in $K$. Thus all spacings have zero
+derivative. So do the normalized masses by the formula
+in Theorem~\ref{th:robinpure}. This proves the assertion
+since the Hessian is nonnegative.
+
+\subsubsection*{Localization uniform in the number of atoms}
+Allow a decomposition into positive measures of masses
+$1,\rho$ even for the restricted problem. The class
+with at most $k$ negative sites is weakly compact.
+For all small $\rho$ the first reciprocal level stays
+uniformly positive by the constant test. A trial using
+one negative atom in a longest gap has bounded ratio,
+giving existence of a minimum and a uniform lower bound
+on the $n$th reciprocal level at minimizers.
+For every sequence $\rho\downarrow0$ and any choices
+of $k$, including $\infty$, the positive parts converge
+weakly to the pure optimizer by Theorem~\ref{th:robinpure}
+and the same trial. Form norm convergence, simplicity
+and compact embedding give uniform convergence of the
+normalized $u,v$, with signs fixed.
+
+Every positive support point maximizes $F$, hence
+lies close to a pure positive site. Every such site
+has positive mass nearby. Negative support points
+must be close to the longest midpoints. This follows
+from first variation in the unrestricted case. For a
+negative atom of mass $t$ at $x$, moving the entire
+atom to $y$ gives
+\[
+              F(x)\le F(y)+O(t).
+\]
+Indeed the second-order remainder of the ratio is
+uniformly $O(t^2)$ by isolation of the two simple
+levels in operator norm. Since $t\le\rho$ this proves
+the assertion also for the restricted problems. In
+particular there is no cancellation.
+There is exactly one positive atom near each pure site.
+To see this, approach the cluster from an adjacent
+free region of length bounded below. The slope of $F$
+at the first contact from the free side tends in
+modulus to $2b$ by \eqref{eq:robinprof}, using free
+transfer from two fixed interior points. If the
+contact is interior it must be an atom, since in the
+absence of an atom the derivative would exist and
+vanish. Its other slope is opposite by stationarity
+under displacement, so the contact is isolated. A
+further contact in the same cluster would require a
+shrinking free gap with equal end values, bounded
+second derivative and a slope bounded away from zero.
+This is impossible. At an exterior cluster a free
+tail up to the boundary would also be impossible.
+There $u,v$ are proportional, and $F$ at the contact
+tends to zero with bounded exterior logarithmic
+derivatives. This proves the claim, including the
+two fixed boundary atoms.
+
+\begin{proof}[Proof of Theorem~\ref{th:robinsmall}]
+Near the selected midpoints $H<0$ and
+\[
+              R=v'^2-u'^2+a^2F>0
+\]
+uniformly for small $\rho$, shrinking the neighborhoods
+if necessary. In fact derivatives there converge to
+those of the pure modes by propagation from a free arc
+and the vanishing total negative mass. Interior negative
+atoms are excluded for the unrestricted problem by
+\eqref{eq:robinsite}. Each occupied neighborhood thus
+carries one density interval by Theorem~\ref{th:robinfinite}
+and its block description. On it $F'=0$ and the physical
+weight has density $R/(\alpha H)$.
+
+Take the left edge $x_j$ of each interval as an unknown
+and impose $F'(x_j)=0$. For an unoccupied gap choose
+the nearby free critical point, which exists uniquely
+by strict curvature. In fractional negative mass
+$t\in[0,1]$ integrate
+\begin{equation}\label{eq:robinsignode}
+ \dot x=-\alpha s_j H/R,\qquad
+ \dot f=g\dot x,\qquad
+ \dot g=a^2 f\dot x+\lambda s_j f ,
+\end{equation}
+using $(f,g)=(u,u'),(v,v')$ at
+$\lambda=\alpha,\alpha T$, respectively.
+This preserves $F'=0$ since its derivative is
+$2R\dot x+2\alpha s_jH$. Use free propagation elsewhere
+and the positive jumps as before. Determine both levels
+and the two positive left amplitudes by the two terminal
+conditions and the two energy normalizations. The initial
+conditions include the first atom. Impose the stationarity
+equations in $p$ above. These are all the equations.
+
+This is an analytic system near zero allocation.
+The flow \eqref{eq:robinsignode} is the identity on
+the mode data at zero mass. Thus the levels and amplitudes
+can be eliminated first by simplicity and normalization.
+At zero allocation the reduced equations of stationarity
+in $p$ are independent of the $x_j$ and have nonsingular
+derivative by the Hessian assertion. Finally the equations
+for $x_j$ have diagonal derivative $2R_*$ there.
+The implicit function theorem gives one family.
+All sufficiently small nonnegative allocations yield
+actual measures with the indicated levels by continuity
+and isolation. Every optimizer is in this family by
+localization, including the left edge condition.
+Integration of \eqref{eq:robinsignode} gives the asserted
+length and density uniformly, and analyticity gives
+$x_j=y_j+O(\rho)$.
+
+The first derivative of $T$ in $s_j$ at the origin
+equals $\alpha_* F_*(y_j)$ by the measure variation,
+since variation of $p$ contributes zero and the
+normalized negative mass converges to the midpoint
+atom. This proves \eqref{eq:robinsmallT}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:robink}]
+Write $y$ for the unique midpoint and $Q$ for the
+increasing quantile of the negative part divided by
+$\rho$, using the convention that $Q$ pushes Lebesgue
+measure on $(0,1)$ to this probability. We give the
+estimates on the ratio $J(p,\rho,Q)$ that ensure
+uniformity even for unbounded $k$.
+
+Let $U(x)$ denote the free transfer matrix on the state
+$(f,f')$ over length $x$, and let $E_{21}$ have a single
+one in position $(2,1)$ with all other entries zero.
+Between fixed points $l,r$ enclosing the negative
+support in the selected gap, replace free transfer
+at a level $\lambda$ by
+\begin{equation}\label{eq:robinord}
+ U(r)A(1)U(-l),\qquad
+ \dot A(t)=\rho\lambda\,U(-Q(t))E_{21}U(Q(t))A(t),
+                      \qquad A(0)=I .
+\end{equation}
+For step quantiles this is just the derivative jump,
+since $E_{21}^2=0$. For general quantiles take ordered
+step approximations converging almost everywhere.
+The coefficient converges in $L^1$. Physical transfer
+converges by weak convergence with bounded total
+variation, as follows also by the integral equation
+for $f$ with continuous kernel
+$\sinh(a(x-z)_+)/a$ and the terminal derivative formula.
+Thus \eqref{eq:robinord} applies also to the continuous
+optimizer.
+
+This formula extends $J$ analytically to bounded
+quantiles near $y$ without the order constraint, with
+expansion
+\begin{equation}\label{eq:robinexpq}
+ J=J_0(p)+\rho\alpha(p)\int_0^1 F_p(Q(t))\dd t
+                        +\rho^2 L(p,\rho,Q).
+\end{equation}
+Here $J_0,\alpha(p),F_p$ are the pure quantities.
+The remainder and its first two $p$ derivatives
+are bounded. Its first and second derivatives in
+$Q$ on bounded increments $h$ satisfy
+\[
+ |D_Q L[h]|+|D_pD_Q L[h]|\le C\norm h_1,\qquad
+                  |D_Q^2 L[h,h]|\le C\norm h_2^2.
+\]
+For details, expand \eqref{eq:robinord} by successive
+integration over ordered simplices. The matrix and
+its first two position derivatives are bounded on a
+fixed small complex neighborhood. Differentiating a
+product once inserts one $|h|$ in the bound, twice
+inserts $|h|^2$ or two $|h|$ factors. Summing over the
+positions of these factors gives symmetric majorants,
+so the order-$j$ bounds before multiplication by $\rho^j$
+are at most $C^{j+1}(1+j)^2/j!$ times the stated norms.
+This proves the bounds for transfers, also after
+finitely many level derivatives by decreasing the
+neighborhood. Multiplication by the exterior matrices
+and solving simple level equations preserve the bounds
+by the chain rule, using $\norm h_1^2\le\norm h_2^2$.
+Taylor expansion in $\rho$ with these same bounds
+gives the assertion. At first order the transfer
+integrates single insertions, so the coefficient is
+the measure derivative also for unordered inputs.
+
+All minimizers, including the restricted ones, now
+satisfy
+\begin{equation}\label{eq:robinestimate}
+               |p-p_*|+\norm{Q-y}_\infty=O(\rho).
+\end{equation}
+For $p$ use stationarity in \eqref{eq:robinexpq} and
+the positive definite pure Hessian. For a step quantile
+vary one distinct position, taking $h$ to be the
+indicator of its step. The first derivative bound
+allows division by the length of this step, however
+small, and yields $F_p'(Q)=O(\rho)$ there. Strict
+curvature gives \eqref{eq:robinestimate}. For the
+unrestricted case this was proved above.
+
+Let $(p_\infty,Q_\infty)$ be the unrestricted optimizer.
+Its first variation vanishes in all bounded quantile
+directions. In fact $Q_\infty'$ is bounded below by
+a positive number at each fixed $\rho$, so both signs
+of small Lipschitz perturbations are allowed. Use
+$L^1$ density and the derivative bound.
+Along a segment satisfying \eqref{eq:robinestimate}
+the $p$ Hessian is uniformly positive definite,
+the mixed term is $O(\rho)|\xi|\norm h_2$ on increments
+$(\xi,h)$ and
+\[
+          D_Q^2 J[h,h]=
+          2\rho(\alpha_* R_*+O(\rho))\norm h_2^2 .
+\]
+Completing a square in $|\xi|$ absorbs the mixed term
+at cost $O(\rho^2)\norm h_2^2$. Taylor's formula about
+the unrestricted optimizer therefore gives
+\begin{equation}\label{eq:robinqcost}
+ J-T_\infty\ge
+   c|p-p_\infty|^2+
+      \rho(\alpha_*R_*-C\rho)\norm{Q-Q_\infty}_2^2
+\end{equation}
+for some $c>0$. With $p=p_\infty$ the reverse
+bound holds with $+C\rho$ in place of $-C\rho$.
+
+By \eqref{eq:robinsignode},
+$Q_\infty'=\rho d_j^*(1+O(\rho))$ uniformly.
+On a step of length $h$ the least squared error by
+a constant is therefore
+$\rho^2(d_j^*)^2 h^3(1+O(\rho))/12$.
+Indeed the best constant is the average and the
+error is the double integral of squared differences
+divided by $2h$. The sum of the cubes of at most
+$k$ step lengths totaling one is at least $1/k^2$,
+with equality for equal lengths. Such step averages
+are ordered and satisfy \eqref{eq:robinestimate}.
+Use them for the upper bound and an actual restricted
+optimizer for the lower bound in \eqref{eq:robinqcost}.
+This proves \eqref{eq:robink}.
+
+Finally at any negative atom of mass $t$ in a restricted
+solution, $F'_+-F'_-=2\alpha t H<0$. Thus $F$ is
+strictly smaller at some nearby point. Transferring
+a sufficiently small fraction of that atom there
+strictly improves the ratio by its first variation
+and adds only one site.
+\end{proof}
+
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
 in \eqref{eq:cone} explicitly. In particular this covers every
@@ -25424,6 +26288,18 @@ two energy bounds and the integral budget of the test.
 The compactness and profile arguments are analytic.
 The enclosures in Corollaries~\ref{cor:edgelayerdigits}
 and~\ref{cor:edgeentropydigits} use ball arithmetic.
+
+For Theorems~\ref{th:robinfinite}--\ref{th:robinsmall},
+\texttt{RobinSites} proves the dimension bound from the
+form tests and the diagonal identity, the two site
+inequalities, the count given the block and sign bounds,
+the common residual identity and the midpoint sign test.
+For Theorem~\ref{th:robink}, \texttt{Quantile} proves
+the lower bound for any step lengths and constants,
+a matching upper bound for equal lengths under the
+opposite slope bound, and the coefficient identity.
+The variational equations, support description and
+the transfer estimates are proved in the text.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

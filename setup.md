@@ -85,6 +85,8 @@ c++ -std=c++17 -O3 -Wall -Wextra numerics/floor.cpp -o build/floor
 build/floor
 .venv/bin/python numerics/contrast.py
 .venv/bin/python numerics/near.py
+.venv/bin/python numerics/robin_sites.py
+.venv/bin/python numerics/robin_signed.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -149,6 +151,8 @@ from the repository root with the same virtual environment.
 | `floor.cpp` | Integer interval proof of the two-site inequality above a positive weight floor |
 | `contrast.py` | Reduced matrices against the full perturbed Fourier spectra |
 | `near.py` | Near-constant expansions and direct transfer or Fourier calculations |
+| `robin_sites.py` | Positive Robin ratio, unequal spacings, 20 direct eigenvalue checks, 240 comparisons and one rigorous six-site enclosure |
+| `robin_signed.py` | Signed Robin contact equations at three indices, with 45-digit shooting for mid-quantile atomic trials |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -229,6 +233,17 @@ places the Lean, Python and C++ sources in the
 After extraction, follow `anc/README.txt` to run the checks independently.
 The build verifies file contents and archive metadata. Submission and
 author metadata remain separate.
+
+For the forward Robin problem run `make robin`. This combines
+`paper/robin.tex.in` with the proofs in `paper/main.tex` and builds
+`build/robin.pdf`. With TeX Live use `mkdir -p build`,
+`.venv/bin/python tools/pack.py --robin` and
+`latexmk -pdf -halt-on-error -outdir=build build/robin.tex`.
+The corresponding archives from `make source` are `build/robin.tar.gz`
+and `build/robin-with-code.tar.gz`. Run `robin_sites.py` for the
+320-bit six-site enclosure. The diagnostic `robin_signed.py` combines
+a floating point contact solution with a higher precision transfer
+for nearby atoms to limit cancellation.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

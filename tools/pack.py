@@ -72,6 +72,17 @@ def pack(name, files):
     print(f"Verified build/{name} ({len(files)} source files)")
 
 
+def bibliography(text, keys):
+    refs = []
+    for cite in keys:
+        key = r"\bibitem{" + cite + "}"
+        if text.count(key) != 1:
+            raise ValueError(f"Expected one reference named {cite}")
+        item = text.split(key)[1].split(r"\bibitem{")[0].split(r"\end{thebibliography}")[0]
+        refs.append(key + item.rstrip())
+    return "\n".join(refs)
+
+
 def edge_article(master):
     """A shorter reading of the opposite-edge section of the same work."""
     text = master.decode("utf-8")
@@ -82,27 +93,49 @@ def edge_article(master):
     section = text.split(begin)[1].split(end)[0].strip()
     section = section[section.index(r"\subsection{"):]
     section = section.replace(r"\subsection{", r"\section{")
-    refs = []
-    for cite in ("cmz", "zz", "qz", "la", "llnp", "mpv", "fv"):
-        key = r"\bibitem{" + cite + "}"
-        item = text.split(key)[1].split(r"\bibitem{")[0]
-        refs.append(key + item.rstrip())
+    refs = bibliography(text, ("cmz", "zz", "qz", "la", "llnp", "mpv", "fv"))
     template = read("paper/edges.tex.in").decode("utf-8")
     article = template.replace("% INCLUDED BODY", section)
-    article = article.replace("% INCLUDED REFERENCES", "\n".join(refs))
+    article = article.replace("% INCLUDED REFERENCES", refs)
+    return article.encode("utf-8")
+
+
+def robin_article(master):
+    """Keep the forward Robin theorems and proof scope in sync."""
+    text = master.decode("utf-8")
+    begin = r"\subsection{A finite description for arbitrary Robin coefficients}"
+    end = r"\subsection{A closed formula for the Neumann and periodic gaps}"
+    start = r"For Theorems~\ref{th:robinfinite}--\ref{th:robinsmall},"
+    if any(text.count(key) != 1 for key in (begin, end, start)):
+        raise ValueError("Expected unique Robin source boundaries")
+    section = text[text.index(begin):text.index(end)].strip()
+    section = section.replace(r"\subsection{", r"\section{")
+    section = section.replace(r"\subsubsection*{", r"\subsection*{")
+    scope = text[text.index(start):].split("\n\n")[0]
+    template = read("paper/robin.tex.in").decode("utf-8")
+    refs = bibliography(text, ("cmratio", "cmz23", "cmz", "kato", "la", "llnp", "qz"))
+    article = template.replace("% INCLUDED BODY", section)
+    article = article.replace("% INCLUDED FORMAL SCOPE", scope)
+    article = article.replace("% INCLUDED REFERENCES", refs)
     return article.encode("utf-8")
 
 
 if __name__ == "__main__":
     tex = {"main.tex": read("paper/main.tex")}
     edges = {"main.tex": edge_article(tex["main.tex"])}
+    robin = {"main.tex": robin_article(tex["main.tex"])}
     if sys.argv[1:] == ["--edges"]:
         Path("build/edges.tex").write_bytes(edges["main.tex"])
         sys.exit(0)
+    if sys.argv[1:] == ["--robin"]:
+        Path("build/robin.tex").write_bytes(robin["main.tex"])
+        sys.exit(0)
     if sys.argv[1:]:
-        sys.exit("Usage: python tools/pack.py [--edges]")
+        sys.exit("Usage: python tools/pack.py [--edges|--robin]")
     ancillary = code()
     pack("arxiv.tar.gz", tex)
     pack("arxiv-with-code.tar.gz", tex | ancillary)
     pack("edges.tar.gz", edges)
     pack("edges-with-code.tar.gz", edges | ancillary)
+    pack("robin.tar.gz", robin)
+    pack("robin-with-code.tar.gz", robin | ancillary)

@@ -2,8 +2,8 @@ PYTHON ?= .venv/bin/python
 TECTONIC ?= tectonic
 TEXFLAGS ?=
 
-.PHONY: check proof audit audit-all numerical floor-check paper edges source
-check: audit audit-all numerical paper edges source
+.PHONY: check proof audit audit-all numerical floor-check paper edges robin source
+check: audit audit-all numerical paper edges robin source
 
 proof:
 	lake build
@@ -52,6 +52,8 @@ numerical: floor-check
 	$(PYTHON) numerics/floor.py
 	$(PYTHON) numerics/contrast.py
 	$(PYTHON) numerics/near.py
+	$(PYTHON) numerics/robin_sites.py
+	$(PYTHON) numerics/robin_signed.py
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
 	$(PYTHON) numerics/half.py
@@ -94,6 +96,12 @@ edges:
 	$(PYTHON) tools/pack.py --edges
 	$(TECTONIC) $(TEXFLAGS) --keep-logs --outdir build build/edges.tex
 	! grep -E 'Undefined|undefined references|Overfull|Missing character|^!' build/edges.log
+
+robin:
+	mkdir -p build
+	$(PYTHON) tools/pack.py --robin
+	$(TECTONIC) $(TEXFLAGS) --keep-logs --outdir build build/robin.tex
+	! grep -E 'Undefined|undefined references|Overfull|Missing character|^!' build/robin.log
 
 source:
 	mkdir -p build
