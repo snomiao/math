@@ -44,6 +44,9 @@ For Neumann and lower periodic and antiperiodic indices
 a short interval determines the principal minima. At fixed
 positive and negative masses with nonnegative mean the gap
 minimizer is unique up to symmetry, with sharp stability.
+Allowing an interval of nonnegative means selects an endpoint.
+The transition between the grid and a signed measure depends
+on the ground phase, with a quadratic correction at zero phase.
 For Neumann and lower periodic indices under a sup norm cap, the gap-minimizing
 nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
 $q$ counts passages between peaks. Near maximal mean the sharp
@@ -135,6 +138,9 @@ accounts for the rotation of the double ground space. At
 prescribed sign masses Corollary~\ref{cor:twistedmeasure}
 and Theorems~\ref{th:apunique} and \ref{th:apstab} give
 four equations, uniqueness and quantitative stability.
+Theorems~\ref{th:apends} and \ref{th:aptransition} determine
+the optimal mean under a lower bound and compare the transitions
+at different antiperiodic indices.
 The perturbations and endpoint tests in Theorems~\ref{th:open},
 \ref{th:holder} and \ref{th:upperholder} distinguish exact smooth
 attainment from approximation of a relaxed extremum.
@@ -2442,9 +2448,9 @@ Mean in an interval &
 Corollaries~\ref{cor:meanwindow} and \ref{cor:cone} cover
 positive intervals and the nonnegative half-line.\\
 Principal minima at $p=1$ &
-Theorems~\ref{th:cell}, \ref{th:meanends} and
-\ref{th:transition} give the short interval, endpoint rule
-and change of optimal mean.\\
+Theorems~\ref{th:cell}, \ref{th:meanends}, \ref{th:transition},
+\ref{th:apends} and \ref{th:aptransition} give the cell and
+the change of optimal mean.\\
 Principal minima at $p>1$ &
 Theorem~\ref{th:half} gives the reduction and
 Theorem~\ref{th:capphase} treats the gap at the sup norm.\\
@@ -6931,6 +6937,601 @@ since the first remains double by symmetry and the target
 is simple. Hence the excess is at most quadratic. The bounded
 Lipschitz lower bound using the fixed positive sites in the
 proof of Theorem~\ref{th:cellstab} applies without change.
+\end{proof}
+
+\subsection{An interval of means with antiperiodic conditions}
+\label{sec:apinterval}
+
+The sign restriction on the mean leads to a choice between a
+positive grid and a signed weight. Its resolution needs a second
+variation, since the first variation alone allows a continuum
+of candidates as the background changes.
+
+\begin{theorem}[The antiperiodic endpoint rule]\label{th:apends}
+Let $q\ge3$ be odd, $\phi=\pi/(2q)$, $c=\cos^2\phi$ and
+$H=a/(2q)$. For $0\le v_0\le r$ write $G(v_0)$ for the least
+relaxed value of $\la_q-\la_1$ at mean $v_0$ and variation
+at most $r>0$. For $v_0<r$ use the gap root of
+\eqref{eq:apfour} with $\rho=(r-v_0)/(r+v_0)$. At the positive
+endpoint the unique minimizing measure up to translation is
+the equidistant grid of $q$ masses $r/q$, with
+\begin{equation}\label{eq:apgrid}
+    G(r)=\frac{4qa c}{r\sinh(2H)},\qquad
+    T_0=\frac{1}{1-c+c\tanh^2 H}.
+\end{equation}
+This grid also uniquely minimizes the ratio at that endpoint,
+with value $T_0$. The function $G$ is continuous, analytic
+on $[0,r)$ and satisfies
+\[
+       G(v_0)>\min\{G(u_0),G(w_0)\}
+               \quad(0\le u_0<v_0<w_0\le r).
+\]
+Every critical point in $(0,r)$ is a nondegenerate maximum.
+The least ratio is strictly increasing with $v_0$, starting at
+the unattained threshold $T_q$. Thus on any nontrivial closed
+subinterval of $[0,r]$ one takes the smaller endpoint gap and
+the left endpoint ratio. The same infima hold for smooth
+sign-changing densities of exact norm $r$ with mean strictly
+inside the prescribed interval.
+\end{theorem}
+
+We work in the dimensionless coordinates of \eqref{eq:apcrossvars},
+writing $H$ for the terminal coordinate. In particular, $A,B$
+are divided by $a$ as in the proof of Theorem~\ref{th:apunique}.
+For any nonnegative bounded density $V$ supported in $[0,l]$,
+$l<H$, let $C,S$ be the fundamental solutions of
+$z''=(1+V)z$ with initial columns $(1,0)$ and $(0,1)$.
+Put $C_H=C(H)$, $S_H=S(H)$, and
+\[
+ D_V(t)=\min_{h(0)=0,\ h(H)=1}
+              \int_0^H(h'^2+h^2+tVh^2)\dd x\qquad (t\ge0).
+\]
+The minimizer is the normalized Dirichlet solution. At first
+level one the ground solution with initial column $(1,i\nu)$
+is $Z=C+i\nu S$. The prescribed terminal argument and the
+Wronskian give
+\begin{equation}\label{eq:apmaps}
+ \mu=C_H/S_H,\quad \nu=\mu\tan\phi,\quad W=|Z(H)|^2=C_H^2/c,
+ \qquad A=\Re\frac{Z'(H)}{Z(H)}=D_V(1)-\frac{c}{C_H S_H}.
+\end{equation}
+Here and below $u=|Z|$. The terminal atom $A$ in
+$\omega=A\delta_H-V\dd x$ makes the first level one by
+reflection. The target satisfies $D_V(T)=TA$ and is the
+unique positive root by concavity, $D_V(0)>0$ and boundedness
+of $D_V$ by a trial supported beyond $l$. In the original
+scale at variation $r$ the gap is
+\begin{equation}\label{eq:apcost}
+                 \frac{2qa}{r}(T-1)(A+B),
+                 \qquad B=\int_0^H V\dd x.
+\end{equation}
+These facts also hold with a negative mass added at zero,
+using the right derivative there and including its magnitude
+in $B$. The target has a zero at that point.
+
+\begin{proof}[Proof of Theorem~\ref{th:apends}]
+\emph{The positive endpoint and the ratio.}
+For $V=0$ one has $\nu=\tan\phi\coth H$, $TA=\coth H$,
+$A=c\tanh H+(1-c)\coth H$. In the comparison with the grid
+use $T=T_0$ and
+\[
+ u^2=1+(1+\nu^2)\sinh^2 x,\qquad
+ y=\sqrt{1+\nu^2}\sinh x,\qquad
+ Ty^2-u^2=-1+\sinh^2 x/\sinh^2 H .
+\]
+In particular $y'^2-u'^2=(1+\nu^2)\cosh^2 x/u^2>
+u^2(k-k(H))^2$ for $k=\nu/u^2$. Thus \eqref{eq:apcomparison}
+applies, with the linear functional nonpositive on every
+positive measure. The ratio comparison and rigidity from
+Corollary~\ref{cor:twistedmeasure} give the grid assertion.
+Also $\la_q\ge 2qa\coth H/r$ by the unconstrained one-level
+bound, obtained by applying the Dirichlet point evaluation
+bound on the $q$ nodal intervals. Indeed on length $d$ that
+bound costs at least $2a\coth(ad/2)$ in level times positive
+mass. Sum and use convexity. Consequently
+$\la_q-\la_1\ge \la_q(1-1/T_0)$, giving \eqref{eq:apgrid}.
+
+For $0<v_0<r$ the ratio minimizer uses the full variation.
+Scaling a measure at a larger mean down to $v_0$ gives strict
+slack, proving strict increase. At zero use
+Theorem~\ref{th:forward}. The ratio value is continuous at
+positive means by compactness and recovery, for example by
+varying the two masses of the minimizing measure separately.
+At zero perturb any fixed near-minimizer this way before
+passing to the limit. The same argument works for the gap,
+using $T_q>1$ to bound the first level along bounded-gap
+sequences. At $r$ use the grid with small negative masses
+at the midpoints for the upper limits. Smooth recovery at
+interior means follows from Theorem~\ref{th:forward}.
+
+\smallskip\noindent\emph{The free parameter.}
+For $0<\rho\le1$ the minimizing parameters are analytic in
+$\rho,H$. Indeed Lemma~\ref{lem:apangle} first solves the
+matching conditions with $A$ given, and
+Lemma~\ref{lem:apcross} then gives a simple zero of $m_u-m_y$.
+This also gives a local analytic extension at $\rho=1$.
+Use $s=T-1$, $Y=y(H)$, and $M=TY^2-W$.
+The Wronskians \eqref{eq:apwronsk} allow $B$ to vary freely
+at fixed $H$, giving
+\[
+     m_y\dd T=-M\dd A-\dd B,\qquad
+     s m_y=A(M+\rho)
+\]
+on the minimizing family. The second identity uses $m_u=m_y$.
+It follows that
+\begin{equation}\label{eq:apmean}
+  \partial_\rho\log\big(s(A+B)\big)
+        =\frac1{1+\rho}-\frac1{M+\rho}.
+\end{equation}
+Thus $M=1$ at any interior critical point.
+
+\smallskip\noindent\emph{A trial at a zero.}
+We prove strict negative curvature whenever $M=1$. The
+sufficient inequality is
+\begin{equation}\label{eq:aptrace}
+                 T(A+B)<\mu(1+1/W)^2 .
+\end{equation}
+To see this add a negative mass of magnitude $h>0$ at zero.
+The real initial column becomes $(1,h)$ and the imaginary
+initial slope becomes $(\mu+h)\tan\phi$. Replace $C$ by
+$C+hS$ in \eqref{eq:apmaps} to obtain the new terminal mass
+\[
+                A_h=A+\frac{h}{W(1+h/\mu)}.
+\]
+Indeed reflection gives the required full jump $2h$ at the
+zero, while the argument still advances through $\phi$.
+Testing the target with $y/Y$ gives the upper bound
+\[
+      T_h\le\widehat T_h=\frac{T}{1+(A_h-A)Y^2/m_y}.
+\]
+Put $p_0=1+1/W$ and $D_h=m_y T(1+h/\mu)+p_0h$.
+Because $TY^2=W+1$ and $s m_y=A+B$, the exact change in
+the trial cost is
+\begin{align}
+ &(\widehat T_h-1)(A_h+B+h)-s(A+B) \nonumber\\
+ &\hspace{20mm}=
+ \frac{h^2}{D_h}\left(\frac{T(A+B)}{\mu}
+              -p_0\frac{p_0+h/\mu}{1+h/\mu}\right).
+                                           \label{eq:apstep}
+\end{align}
+By \eqref{eq:aptrace} this is bounded above by a strictly
+negative multiple of $h^2$ for small $h>0$. The mass ratio
+$(B+h)/A_h$ has derivative $(1-\rho/W)/A>0$ at zero since
+$W>1$. The new measure, after normalization as in
+\eqref{eq:apcost}, is admissible at that ratio. Thus the
+second derivative of the optimal gap in $\rho$ is strictly
+negative, and the same holds in the mean. This excludes
+an interior minimum on every subinterval, proving the
+theorem subject to \eqref{eq:aptrace}.
+
+\smallskip\noindent\emph{Geometry at $M=1$.}
+Keep $b=\tanh(H-l)$, $v=X^2$, $x=\chi=X/\sqrt{s+X^2}$,
+$k=bK(X)$, $n=b\nu$ from Lemma~\ref{lem:apcross}. Use
+\[
+ j=1-b^2,\quad \theta=1-x^2,\quad f=k+x,\quad
+ \delta=jx/f,\quad m=b\mu,\quad
+ D_*=(1+kx)^2+\theta^2n^2 .
+\]
+Here $x$ is a scalar coordinate, and we use $z$ as spatial
+variable below. The free transfer gives
+$M+1=\gamma\sinh^2(H-l)/(1-v)$. Hence
+\begin{equation}\label{eq:apcritical}
+   \gamma b^2=2j(1-v),\quad k^2=1+j+\theta n^2,\quad
+   D_*=f^2-\theta j,\quad W=D_*/(\theta j).
+\end{equation}
+By \eqref{eq:apgeom} and its proof $k>1$, $0<v<x/f<1/2$.
+In \eqref{eq:apgmatch} the matching equations become
+\[
+        TAb=1-\delta,\qquad
+        (1-Ab)W=(1+kx)/\theta,\qquad
+        sAbW=1+\delta ,
+\]
+the third by subtraction. Since $T(A+B)=Ts m_y\le
+s A(W+1)$, it suffices for \eqref{eq:aptrace} that
+\begin{equation}\label{eq:apmgoal}
+                m>1,\qquad m-1>\delta-1/W.
+\end{equation}
+
+\smallskip\noindent\emph{Bounding the cut.}
+On $[0,l]$ the coefficient $b^2(1+V)$ lies between
+$1+j(1-2v)$ and $1+j(1+v)/(1-v)$. The logarithmic
+derivative $-bR'/R$ of \eqref{eq:apdirichlet} is one at the
+cut. Backward comparison with constant coefficients gives
+\[
+     1<m,\qquad m^2\le1+j(1+v)/(1-v)\le(1+j)(1+x)
+\]
+since $v/(1-v)<x/k$ and $j<1$. As $n^2=m^2\tan^2\phi
+\le m^2/3$, this implies
+\begin{equation}\label{eq:apkscale}
+ k^2\le(1+j)\{1+(1-x^2)(1+x)/3\}\le\tfrac32(1+j).
+\end{equation}
+In particular $k<7/4$.
+
+We claim $x<14/25$. For the upper estimate of the mass
+use $(T+\overline{t^2})B=A(sW-1)$, by $s m_y=A+B$.
+For the lower estimate use \eqref{eq:apcrossvars} and
+\[
+ \frac{U(X)^2-U(Xz)^2}{U(X)^2}\ge
+            \frac{(1+j)x^2}{k^2}(1-z^2),\qquad 0\le z\le1.
+\]
+This follows by bounding $1+\gamma/(1-X^2z^2)$ above
+by $1+\gamma/(1-v)$ in the subtracted term. Integrating
+$1/U(Xz)$ with $(1-r)^{-1/2}\ge1+r/2$ and using $V\ge\gamma$
+gives
+\begin{equation}\label{eq:apcutineq}
+ \frac{2x}{k}(1-v)(1+\theta v/x^2)
+       \left(1+\frac{(1+j)x^2}{3k^2}\right)
+ \ \le\ \frac{T B b}{j}
+ \ \le\ \frac{1+kx}{D_*}+\frac{x}{f}.
+\end{equation}
+Here $T=1+\theta v/x^2$. Suppose $x\ge14/25$.
+Then $k\le5/3$ by \eqref{eq:apkscale}, since
+$(1-x^2)(1+x)$ is decreasing in this range.
+The left side of \eqref{eq:apcutineq}, with $x,k,j$ fixed,
+is concave in $v$ on $[0,x/f]$. At $v=x/f$ it is at
+least $2(1+kx)/f^2$, strictly greater than
+$1/(1+kx)+x/f$. After clearing denominators the difference
+has numerator $(1-x^2)(2-k^2+kx)>0$.
+At $v=0$ use
+\[
+ \frac{2x}{k}(1+2x^2/9)>
+ \frac{x}{f}+
+ \begin{cases}
+  1/(1+kx),& k\le7/5,\\
+  (1+kx)/(f^2-\theta),&k\ge7/5 .
+ \end{cases}
+\]
+For a direct polynomial check put $x=14/25+r_1$ and
+$k=7/(5(1+r_2))$ or $k=7/5+r_2$ respectively. Multiply the
+difference by $k f$ times the indicated denominator and, in
+the first case, by $(1+r_2)^2$. In the two cases all $17$ and
+$22$ nonzero polynomial coefficients, including the constants,
+are positive. Both endpoint comparisons contradict
+\eqref{eq:apcutineq} since $D_*\ge(1+kx)^2$ and
+$D_*\ge f^2-\theta$. This proves the claim.
+
+\smallskip\noindent\emph{Lower bound on the slope.}
+We have $l/b\ge x/k$ since $U$ increases. With
+$Q=1+j(1-2v)$, compare $-bR'/R$ backwards over this length
+with the constant coefficient $Q$. This yields
+\[
+ m-1\ge\frac{Q-1}{1+\sqrt Q\coth(\sqrt Q\,x/k)}
+       \ge\frac{j x(1-2v)}{f+k x^2/3} .
+\]
+The last step uses $Q\le k^2$ and
+$z\coth z\le1+z^2/3$, obtained by expanding after
+multiplication by $\sinh z$. Finally,
+\[
+ \frac{x(1-2v)}{f+kx^2/3}>\frac{x}{f}-\frac{\theta}{f^2}.
+\]
+Indeed, insert $v\le x/f$ and clear the denominators. The
+remaining inequality $x^2(6+kx)f<(1-x^2)(3f+kx^2)$
+holds for $0<x\le14/25$, $0<k\le7/4$. Substituting
+$x=14/(25(1+r_1))$, $k=7/(4(1+r_2))$, the right side
+minus the left times $(1+r_1)^4(1+r_2)^2$ has only positive
+nonzero coefficients and a positive constant term.
+As $D_*\le f^2$, this proves \eqref{eq:apmgoal} and finishes
+the second variation.
+\end{proof}
+
+\subsection{Transition, angular dependence and the periodic limit}
+
+Write $\xi=a/q=2H$ and, with the same $q,c$ as above,
+\[
+ \Phi_{q,\rho}(\xi)=\frac{G(r(1-\rho)/(1+\rho))}{G(r)}
+            =\frac{(1+\rho)s A\sinh(2H)}{2c},
+              \qquad 0<\rho\le1.
+\]
+In this notation the zero-angle comparison is $\Phi_\rho$
+of Theorem~\ref{th:transition}.
+
+\begin{theorem}[One switch for each antiperiodic index]
+\label{th:aptransition}
+For every odd $q\ge3$ and $0<\rho\le1$ one has
+\[
+ \partial_\xi\Phi_{q,\rho}<0,\qquad
+ \lim_{\xi\downarrow0}\Phi_{q,\rho}>1,\qquad
+ \lim_{\xi\to\infty}\Phi_{q,\rho}=(1+\rho)\exp(-\rho).
+\]
+The unique solution $\xi_{q,\rho}$ of $\Phi_{q,\rho}=1$
+decreases strictly and analytically with $\rho$.
+For smooth sign-changing densities of variation $r$ and
+mean at least $r(1-\rho)/(1+\rho)$, the range of the gap
+is the open ray above
+\begin{equation}\label{eq:aptransition}
+          \frac{4qa\cos^2(\pi/(2q))}{r\sinh(a/q)}
+              \min\{1,\Phi_{q,\rho}(a/q)\}.
+\end{equation}
+The range is unchanged with a strict mean inequality.
+Below the switch the only relaxed minimizers are positive
+grids. Above it only the cell at the least allowed mean
+minimizes. Both minimize at equality, always up to translation.
+The upper member $q+1$ has a strictly larger gap infimum.
+In particular the grid wins for every such $q$ and every mean
+floor at $a=1/2$.
+
+At fixed $\xi,\rho$ the normalized gaps increase strictly
+with odd $q$ to $\Phi_\rho(\xi)$. The transition points
+increase strictly to the zero-angle switch $\xi_\rho$, with
+\begin{equation}\label{eq:aplimit}
+ \xi_\rho-\xi_{q,\rho}
+  =\frac{\pi^2}{4q^2}
+     \frac{\mu/(s m_y)-1}{-\partial_\xi\log\Phi_\rho(\xi_\rho)}
+            +O_\rho(q^{-4}).
+\end{equation}
+The numerator is strictly positive. Evaluate the cell
+parameters in units of background one at the zero-angle
+switch, with $u(0)=1$. In particular, at nonnegative mean
+\[
+      2.2415680833293501<\xi_{3,1}<2.2415680833293502 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Length derivative.}
+With $Z$ the complex ground solution put
+\[
+  D=u^2-y^2,\qquad J=y'^2-|Z'|^2+D .
+\]
+Then $J$ is constant since $(Ty^2-u^2)'=0$ on the support
+of $V$. As in the proof of Theorem~\ref{th:transition},
+use a dot for the derivative in $H$ at fixed $\rho$. The
+real Wronskian with the conjugate ground solution gives
+\[
+ W\dot A=(1-A^2-\nu^2/W^2)W+\int_0^H u^2\dd\dot\omega_-.
+\]
+Here $\omega_-=V\dd x$ and its derivative includes the
+moving cut.
+To check the angular term differentiate $Z(H)=\sqrt W e^{i\phi}$
+and $Z'(H)=(A+i\nu/W)Z(H)$ with moving endpoint, then
+subtract the two spatial derivatives to obtain the variations
+at fixed coordinate. In the real Wronskian the squared modulus
+of the terminal logarithmic derivative is $A^2+\nu^2/W^2$.
+The target identity is unchanged. Thus
+\[
+ \partial_H\log(s A)=-J/(A(M+\rho)),\qquad
+ D''-4D=-2J+2V,\quad D'(0)=0,\quad D'(H)=-2AM .
+\]
+Consequently \eqref{eq:gridphase} still holds. Its proof of
+strict positivity on the right uses $D=1+s y^2$ on the
+support of $V$, $m_u=m_y$, and the ground test on $\sinh x$.
+For this test the angular term in \eqref{eq:twistedhalf}
+is zero. This gives $J/(A(M+\rho))>2\coth(2H)$ as required.
+
+\smallskip\noindent\emph{Comparison of angles.}
+Freeze a nonzero negative density $V$ of a minimizing cell
+and its positive mass $A$. For the moment vary $c$ alone.
+The target level $\beta$ of the fixed measure is independent
+of $c$. Its first level $\lambda$ is the unique positive
+solution of
+\begin{equation}\label{eq:apanglevar}
+      \lambda A=D_V(\lambda)-c/(C_H S_H),
+\end{equation}
+where now $C,S$ use $\lambda V$. Indeed the right side
+is the minimum of
+$\int(|z'|^2+(1+\lambda V)|z|^2)$ with $z(H)=e^{i\phi}$
+and $z(0)$ real. The minimizer is $\sqrt c\, C/C_H+
+i\sqrt{1-c}\,S/S_H$. The minimum is positive at zero,
+concave and bounded above. The crossing is simple, and
+$\lambda<\beta$ since $c>0$. Put
+$u^2=C^2+(1-c)\mu^2 S^2/c$ and $W=C_H^2/c$. Then
+\[
+  -c\,\lambda'(c)=\frac{\mu}{A W-\int V u^2}.
+\]
+This follows by differentiating \eqref{eq:apanglevar}
+using the minimizer just given. The denominator is positive
+by simplicity and direction of the crossing.
+Moreover
+\begin{align}
+ \mu
+ &=W\{(\beta-\lambda)A-D_V(\beta)+D_V(\lambda)\}\nonumber\\
+ &\ge(\beta-\lambda)\left(AW-
+             W\int_0^H V(S/S_H)^2\dd x\right)
+   >(\beta-\lambda)\left(AW-\int_0^H V u^2\dd x\right).
+                                             \label{eq:apangleineq}
+\end{align}
+Use the trial $S/S_H$ in $D_V(\beta)$ and
+$C^2>C_H^2 S^2/S_H^2$ before $H$ by the Wronskian.
+Thus $(\beta-\lambda)/c$ is strictly increasing in $c$.
+This argument only needs variational minima on an interval.
+At the angles in the theorem, reflection gives the required
+indices on the circle. The normalized trial cost is
+$(A+B)(\beta-\lambda)\sinh(2H)/(2c)$, independent of the
+number of copies except through $c$. Using the optimizer at
+the larger $c$ as a trial at the smaller proves strict ordering,
+also when the larger $c$ is one and we use Theorem~\ref{th:cell}.
+
+\smallskip\noindent\emph{Limit of the angles.}
+The stationary cell depends analytically on $1-c$ near zero.
+In \eqref{eq:apcrossvars} use $\nu^2$ as an unknown, with
+equation $\nu^2=\mu^2(1-c)/c$. All other equations may be
+written in this variable by \eqref{eq:apmaps} and the real
+integrals. They are analytic since $X<1$ and $s>0$.
+For a tangent at $c=1$ with $A$ fixed, $\delta(\nu^2)=0$
+and $\delta T=0$ by \eqref{eq:apwronsk}. If $\delta\gamma>0$
+then $\delta V>0$ at fixed interior coordinates by the
+strictly increasing speed at fixed $t$. This contradicts
+$\int_0^l(X^2-t^2)\delta V\dd x=0$ as in the proof of
+Lemma~\ref{lem:apangle}. Reversing the tangent shows
+$\delta\gamma=0$, and $\delta B=0$ then fixes $X$. Finally
+the remaining equation $m_u=m_y$ has a simple crossing by
+Lemma~\ref{lem:cellcross}, since $\dd T/\dd A=-s/A$ there.
+The implicit function theorem gives the asserted branch,
+also varying $H$ locally. At the discrete angles tending to
+zero these roots give the global minima by
+Theorem~\ref{th:apunique}.
+
+At fixed $H,\rho$ the first Wronskian now acquires the term
+$-\mu\dd c/c$ on the right in the formula for $W\dd A$,
+by \eqref{eq:apanglevar}. Thus
+\[
+ m_y\dd T=-(M+\rho)\dd A+\mu\dd c/c,\qquad
+ c\,\partial_c\log(sA/c)=\mu/(s m_y)-1 .
+\]
+At $c=1$ this is positive by \eqref{eq:apangleineq} with
+$\lambda=1$, $\beta=T$, $m_y=m_u$. This proves convergence
+of the normalized gaps and, by the implicit function theorem
+at the zero-angle crossing, \eqref{eq:aplimit} once existence
+of the transitions is shown.
+
+\smallskip\noindent\emph{Large background.}
+At a minimizing cell $\lambda=1$ we have $sA\ge c/(C_H S_H)$
+since $D_V(T)\ge D_V(1)$. The two Volterra equations give
+\begin{equation}\label{eq:aptwo}
+ \frac{C_H S_H}{\cosh H\sinh H}
+ \le \exp\left(\int_0^H
+       \frac{\cosh(2H)-\cosh(2x)}{\sinh(2H)}V(x)\dd x\right)
+ \le\exp(B\tanh H).
+\end{equation}
+Indeed for $F=\cosh$ or $\sinh$ the normalized integral
+kernel $\sinh(t-x)F(x)/F(t)$ is increasing for $x<t\le H$.
+Bound each by its value at $H$ and apply the integral
+Gronwall inequality, then add the exponents.
+Thus $\Phi_{q,\rho}\ge(1+\rho)\exp(-\rho A\tanh H)$.
+
+We have $A\to1$ as $H\to\infty$. The lower bound is
+$\tanh H$ by the ground minimization in
+\eqref{eq:apanglevar} at $\lambda=1$. If $H-l\to\infty$,
+use $A<D_V(1)\le\coth(H-l)$. If $l\to\infty$, then
+$\gamma l\le B\le A$ and $V\le4\gamma$ by \eqref{eq:apgeom}.
+Hence
+$A\le\sqrt{1+4\gamma}\coth(H\sqrt{1+4\gamma})$,
+forcing boundedness of $A$ and then $\gamma\to0$.
+These cases suffice on subsequences. The matching upper
+limit follows from $\Phi_{q,\rho}<\Phi_\rho$ and
+Theorem~\ref{th:transition}.
+
+\smallskip\noindent\emph{Small background and the switch.}
+It suffices to show $\Phi_{q,1}(\xi)>1$ for
+$\xi\le1/(2q)$ by Theorem~\ref{th:apends}. From
+$TA=D_V(T)\ge\coth H$ and Theorem~\ref{th:groundratio},
+\[
+  \Phi_{q,1}\ge 2\cosh^2 H\, (1-1/T_q)/c .
+\]
+Use $r_1$ for the $r$ in \eqref{eq:xy} with $n=q$.
+Cauchy--Schwarz between the two integrals gives
+\[
+ \xi\ge2\int_0^{\pi/2}\frac{\sqrt{t(1-t)}}{r_1+t}\dd\phi
+       =\log(1+1/r_1),\qquad r_1>11/2 .
+\]
+The last inequality uses $\xi\le1/6<\log(13/11)$.
+Set $z=c/(2-c)$. In \eqref{eq:L} the square root factors
+outside and inside the integral give the lower bound
+\[
+ \Phi(z)\ge\sqrt{\frac{r_1-z}{r_1+1}}\,
+     2\int_0^{\pi/2}\frac{1-t}{1+z-t}\dd\phi
+ =\pi\sqrt{\frac{r_1-z}{r_1+1}}\left(1-\sqrt{\frac z{1+z}}\right).
+\]
+For $q=3$ use $z=3/5$, for $q\ge5$ use $z<1$.
+In both cases this is strictly greater than $\pi/q$.
+Thus $T_q>1+z$ by the decreasing angle, proving the claim.
+The limit at zero exists and is finite by comparison with
+$\Phi_\rho$.
+
+The strict length derivative now gives exactly one switch.
+Analyticity follows from the same derivative, and
+Theorem~\ref{th:apends} gives strict decrease of the switch
+with $\rho$ as in Corollary~\ref{cor:meanfloor}.
+The endpoint rule proves the classification, and
+Theorem~\ref{th:forward} gives all larger gaps at interior
+means by approaching a winning endpoint. Equality requires
+positive atoms. For the upper member a tie at a relaxed
+minimum would force the lower member to be repeated, while
+every listed measure has only $q$ positive atoms.
+The numerical bounds are certified below.
+\end{proof}
+
+\begin{corollary}[Small negative fraction]\label{cor:apfloor}
+With $c=\cos^2(\pi/(2q))$ the switch at a high floor on
+the mean satisfies
+\begin{equation}\label{eq:apsmallbalance}
+ \xi_{q,\rho}=\log(\Lambda_c/\rho)+O(\rho),\qquad
+ \Lambda_c=8d_c\exp(2d_c),
+\end{equation}
+where $d_c$ is the unique positive root of
+\[
+       \exp(4d)(1+4d-8d^2)-1=8(1-c)d\exp(2d).
+\]
+The remainder is analytic at $\rho=0$. The estimate is
+uniform over the odd indices.
+\end{corollary}
+
+\begin{proof}
+Set $\delta=\exp(-2H)$, $s=\delta\sigma$, $\gamma=\delta e$.
+As in Corollary~\ref{cor:meanfloor} prescribe the cut
+coordinate $d=l\in[0,1]$. Use
+\[
+ y(0)=0,\quad Ty'(0)^2=1+\nu^2+\gamma,\qquad
+ y''=(1+TV)y,\quad V=\gamma/(1-sTy^2)^2
+\]
+on $[0,d]$ and free continuation. Determine $\nu$ by
+$\nu=\mu\tan\phi$. These equations are analytic near
+$\delta=0$ for bounded parameters near the limiting solutions.
+Indeed the interior equations have analytic coefficients
+there and the terminal values of $C,S,y$ and their derivatives
+times $2\sqrt\delta$ are analytic by free propagation. At
+zero these scaled values are $1,1,\sqrt{1+\nu^2}$ respectively,
+also for the derivatives. Thus $\mu=1$ at zero independently
+of $\nu$, giving a nonsingular angular equation.
+
+Use the target match $(y'(H)/Y-A)/\delta=\sigma A$
+and the gap equation $M+B/A=\delta\sigma m_y/A$.
+Independently of the target match,
+\[
+    M+1=\frac{e\exp(-2d)(1-\delta\exp(2d))^2}
+                   {4(1-sTy(d)^2)} .
+\]
+Since $V=O(\delta)$ on the bounded interval,
+$A=1-2(2c-1)\delta+O(\delta^2)$ and
+$y'(H)/Y=1+2\delta+O(\delta^2)$ by free transfer.
+The divided equation has a removable singularity. At zero
+the system for $(\sigma,e)$ becomes
+\[
+        \sigma=4c,\qquad e\exp(-2d)/4-1=\sigma/(4c).
+\]
+The implicit function theorem gives an analytic branch with
+$e=e_0(d)+O(\delta)$, $e_0(d)=8\exp(2d)$, uniformly on
+$0\le d\le1$ and $0\le\phi\le\pi/6$. For $d>0$ this
+gives the minimizing root by Theorem~\ref{th:apunique};
+at $d=0$ the normalized gap is one.
+
+Write $\lambda_0(d)=d e_0(d)$. Then $\rho=B/A=
+\delta\lambda_0(d)+O(\delta^2)$ and
+\[
+ \begin{split}
+ s&=4c\delta\{1+(4c-2-\lambda_0(d))\delta\}+O(\delta^3),\\
+ 4\delta cW
+   &=1+\delta\{2+\lambda_0(d)+e_0(d)(1-\exp(-2d))/2\}
+                                                     +O(\delta^2).
+ \end{split}
+\]
+Indeed $sA=c/(C_H S_H)+D_V(T)-D_V(1)$ by
+\eqref{eq:apmaps}. The difference of the two minima is
+$O(\delta^3)$ by testing with $S/S_H$, which is
+$O(\sqrt\delta)$ on the support of $V$. A single Volterra
+iteration for $C_H$ and $S_H$ gives
+\[
+ 2\sqrt\delta\,(C_H,S_H)=(1+\delta,1-\delta)+
+ \delta e_0(d)\int_0^d e^{-x}(\cosh x,\sinh x)\dd x+O(\delta^2),
+\]
+which proves both expansions. Stationarity implies
+$W-Y^2=\rho+O(\delta^2)$. Consequently
+\[
+ M=1+\delta\{e_0(d)(1/2-d)-4(1-c)\}+O(\delta^2).
+\]
+Integrate \eqref{eq:apmean} in $d$ as in
+Corollary~\ref{cor:meanfloor}. This gives
+\[
+ \log\Phi_{q,\rho(\delta,d)}(2H)=4\delta^2
+ \{\exp(4d)(1+4d-8d^2)-1-(1-c)\lambda_0(d)\}+O(\delta^3).
+\]
+The derivative of the brace has the sign of
+$e_0(d)(1/2-d)-4(1-c)$ since $\lambda_0'>0$. This sign
+changes once from positive to negative and the brace is
+negative at $d=1$. Its positive zero is simple. All expansions
+are analytic with differentiable remainders, so division by
+$\delta^2$, implicit solution in $d$, and inversion in $\rho$
+give \eqref{eq:apsmallbalance}. Uniformity follows by
+compactness of the angle interval.
 \end{proof}
 
 \subsection{Switches at the sup norm}\label{sec:halfcap}
@@ -18631,6 +19232,70 @@ with the half-interval predictions to relative error below
 $5\cdot10^{-8}$. As with the Neumann profiles this checks
 the equations, leaving the outer minimization separate.
 
+For Theorem~\ref{th:aptransition}, the following entries are
+\emph{strict lower endpoints}. Adding $10^{-16}$ to each
+entry gives a strict upper endpoint for $\xi_{q,\rho}$.
+\[
+\begin{array}{c|ccc}
+ q&\rho=1&\rho=1/2&\rho=1/10\\ \midrule
+ 3&2.2415680833293501&3.2274876436345777&5.0596318494513306\\
+ 5&2.4137753934819919&3.3782839197011056&5.2002747549946953\\
+ 7&2.4588848493240122&3.4183000366795361&5.2378001700426652\\
+ 9&2.4771849554707771&3.4345899514652132&5.2530990134971664
+\end{array}
+\]
+The certificate in \texttt{numerics/switches.py} uses
+$(s,\nu,\gamma,X,H)$ as in \eqref{eq:apcrossvars}.
+Form five residuals $F$ from the
+gap system \eqref{eq:apfour} and $(1+\rho)s A\sinh(2H)=2c$.
+For the angular condition use the imaginary part of the
+terminal column rotated by $-\phi$, checking both angle
+increments in $(0,\pi/2)$. At each of the supplied rational
+centers $p$ take the closed cube $K$ of radius $r_0=10^{-18}$.
+Let $C$ be the rational inverse of the midpoint matrix of
+the interval enclosure of $F'(p)$. The test verifies for each
+row
+\[
+ |(CF(p))_i|+r_0\sum_j
+       \sup_{K}|(I-CF')_{ij}|<10^{-4}r_0 .
+\]
+Thus $x\mapsto x-CF(x)$ is a contraction into the cube,
+giving a root. The analytic results identify that root
+globally. Projecting $K$ onto $2H$ proves the enclosures.
+
+For the quadratures put $t=Xz$, $w=2z^2-1$, $P=1-t^2$,
+$R=s+t^2$, $Q=R(P+\gamma)+s\nu^2 P$. The inverse speed
+$F_0=\sqrt{P/Q}$ has coefficients given by
+$2PQ F_0'=(P'Q-PQ')F_0$ in $w$. Integrate $F_0$, $F_0/R$,
+$F_0/P^2$ and $z^2 F_0/P^2$ using
+$\int_0^1 w^n\dd z=I_n$, $I_0=1$,
+$(2n+1)I_n=1-2n I_{n-1}$. On $|w|\le2$ the script
+checks by the triangle inequality that the three polynomials
+have modulus between $10^{-3}$ and $100$, with all parameter
+partials bounded by $100$. Thus the first three functions
+and their partials are bounded by $10^{15}$ there.
+The degree-$160$ Taylor tails on $[-1,1]$ are bounded
+by $10^{15}2^{-160}<10^{-31}$, also after multiplication
+by $z^2$. The elementary functions use Taylor bounds and
+the arctangent formula for $\pi$ with arguments $1/5,1/239$.
+All interval operations round outward in units of $10^{-31}$.
+
+The independent computation in
+\texttt{numerics/angular\_limits.py} integrates in $\sqrt T\,y$
+using $36$ Gauss nodes and $45$ decimal digits of working
+precision. It recovers the twelve switches within $10^{-20}$
+of the proposed centers in $2H$. At $\rho=1,1/2,1/10$ the
+predicted coefficients of $q^{-2}$ in \eqref{eq:aplimit}
+are approximately $2.23288328$, $1.99527513$ and $1.87705314$.
+For $q=31,63,127,255$ the relative errors of the scaled
+differences decreased at each step and were below $10^{-5}$
+at the last index. In \eqref{eq:apsmallbalance} we find
+$\Lambda_c$ approximately $16.71004821,19.19658360,20.22439947$
+for $q=3,5,9$ respectively. In three successive halvings
+of $\rho$ from $10^{-3}$ the errors in both the logarithmic
+formula and the limiting cut decreased by factors between
+$1.95$ and $2.05$. These last tests are numerical.
+
 For Theorems~\ref{th:capratio} and \ref{th:pole},
 \texttt{numerics/cap\_branch.py} checks the endpoint calculation
 \eqref{eq:crend} against \eqref{eq:leading} and
@@ -19356,6 +20021,18 @@ comparison given the indicated estimates. Construction of
 the half interval, identification on the full domain,
 differentiation of the moving boundary and stability are
 analytic.
+
+For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
+two polynomial sign tests and proves $x<14/25$ from the
+matching and integrated mass bounds. The namespace
+\texttt{SwitchTrace} proves the last comparison in
+\eqref{eq:apmgoal} from the lower bound on the Dirichlet slope.
+In \texttt{MeanSwitch}, the theorem \texttt{interior\_improvement}
+combines these estimates with \eqref{eq:apstep} to give an
+interval of strictly improving trial masses. Its inputs include
+the mass, trace and matching estimates on the critical cell.
+The construction of the trial, the differential comparisons
+giving these inputs and the spectral interpretation are on paper.
 
 For Theorems~\ref{th:halfcap} and \ref{th:capfree}, namespace
 \texttt{Step} checks the flux identity, the comparison given

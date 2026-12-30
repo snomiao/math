@@ -81,6 +81,8 @@ build/floor
 .venv/bin/python numerics/half.py
 .venv/bin/python numerics/twisted.py
 .venv/bin/python numerics/angular.py
+.venv/bin/python numerics/switches.py
+.venv/bin/python numerics/angular_limits.py
 .venv/bin/python numerics/caps.py
 .venv/bin/python numerics/cap_phase.py
 .venv/bin/python numerics/cap_ratio.py
@@ -132,6 +134,8 @@ from the repository root with the same virtual environment.
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
 | `twisted.py` | 138 antiperiodic measures, direct transfer, curvature at 48 gap minima and approach to four ratio thresholds |
 | `angular.py` | 40 antiperiodic density profiles, corrected derivative inequality and independent Fourier spectra for $p=2,4/3$ |
+| `switches.py` | Rational interval enclosures for 12 antiperiodic changes of optimal mean, including all five residuals and their partial derivatives |
+| `angular_limits.py` | Independent quadrature of the switches and tests of the large-index shift and small-negative-mass asymptotic |
 | `caps.py` | Rational bounds for the sup-norm switch, optimizing mean and least gap |
 | `cap_phase.py` | Contact exclusion at every fixed nonnegative mean for $a/q\le1$, the global transition and coalescence of stationary steps |
 | `cap_ratio.py` | Exact interval signs and derivatives for the small-background ratio in two coordinate systems |

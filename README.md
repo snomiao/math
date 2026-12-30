@@ -347,6 +347,50 @@ constant and leaves the ratio unchanged. The [density checks](numerics/angular.p
 compare the half-interval equations at $p=2,4/3$ with both
 ground entries and entry $q$ in the full Fourier problem.
 
+### Antiperiodic gaps with a range of means
+
+At fixed variation $r$, with odd $q\ge3$, the smallest gap
+$\lambda_q-\lambda_1$ over any nonnegative interval of means
+comes from one of its endpoints. Every interior mean gives a
+strictly larger infimum. The least ratio comes from the smallest
+allowed mean.
+
+In particular, suppose $\int w\ge v_0$ where $0\le v_0<r$.
+Write $\rho=(r-v_0)/(r+v_0)$. As $a/q$ increases the optimizer
+switches exactly once. Below the switch it is the positive grid
+of $q$ equal masses and the exact gap infimum is
+
+$$
+\frac{4qa\cos^2(\pi/(2q))}{r\sinh(a/q)}.
+$$
+
+Above the switch the winning measure is the signed cell of
+mean $v_0$. At equality both win. For smooth sign-changing
+densities every larger gap is attained at exact norm and the
+infimum is strict, also when the mean must exceed $v_0$.
+At $a=1/2$ the grid wins for every odd $q\ge3$.
+
+Each entry below is a strict lower bound on the switch in $a/q$.
+Add $10^{-16}$ for a strict upper bound.
+The [rational certificate](numerics/switches.py) checks the
+five equations and their derivatives on a box around each root.
+
+| $q$ | Nonnegative mean | $v_0=r/3$ | $v_0=9r/11$ |
+| ---: | ---: | ---: | ---: |
+| 3 | 2.2415680833293501 | 3.2274876436345777 | 5.0596318494513306 |
+| 5 | 2.4137753934819919 | 3.3782839197011056 | 5.2002747549946953 |
+| 7 | 2.4588848493240122 | 3.4183000366795361 | 5.2378001700426652 |
+| 9 | 2.4771849554707771 | 3.4345899514652132 | 5.2530990134971664 |
+
+At a fixed mean floor the switches increase to the periodic
+switch. The leading difference at nonnegative mean is about
+$2.23288328/q^2$. As $\rho$ decreases to zero at fixed $q$ the
+switch is $\log(\Lambda_c/\rho)+O(\rho)$, with
+$c=\cos^2(\pi/(2q))$ and $\Lambda_c$ given by a scalar equation.
+For $q=3$ it is about $16.71004821$.
+[Independent quadrature](numerics/angular_limits.py) tests
+both asymptotics and the twelve switches.
+
 ### Other exponents for Neumann and periodic conditions
 
 For $1<p\le\infty$ the same Neumann and lower periodic indices
@@ -917,6 +961,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
 | [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |
+| [SwitchCut](Spectral/SwitchCut.lean), [SwitchTrace](Spectral/SwitchTrace.lean) and [MeanSwitch](Spectral/MeanSwitch.lean) | Antiperiodic cut and trace inequalities, exact trial cost and strict improvement for small negative atoms given the integrated cell bounds |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
 | [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |

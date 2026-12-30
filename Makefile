@@ -48,6 +48,8 @@ numerical: floor-check
 	$(PYTHON) numerics/half.py
 	$(PYTHON) numerics/twisted.py
 	$(PYTHON) numerics/angular.py
+	$(PYTHON) numerics/switches.py
+	$(PYTHON) numerics/angular_limits.py
 	$(PYTHON) numerics/caps.py
 	$(PYTHON) numerics/cap_phase.py
 	$(PYTHON) numerics/cap_ratio.py
