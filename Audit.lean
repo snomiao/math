@@ -145,6 +145,15 @@ import Spectral
 #print axioms Spectral.Crossing.gap_deriv
 #print axioms Spectral.Crossing.no_return
 #print axioms Spectral.Crossing.unimodal
+#print axioms Spectral.GridMotion.free_transfer
+#print axioms Spectral.GridMotion.margin
+#print axioms Spectral.GridMotion.drift
+#print axioms Spectral.GridMotion.height_limit
+#print axioms Spectral.GridMotion.height_bound
+#print axioms Spectral.GridMotion.gaussian
+#print axioms Spectral.GridMotion.mass
+#print axioms Spectral.GridMotion.reduced_curvature
+#print axioms Spectral.GridMotion.slope
 #print axioms Spectral.Phase.interior_cut
 #print axioms Spectral.Phase.endpoints
 #print axioms Spectral.Phase.corrected_deriv

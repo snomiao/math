@@ -100,6 +100,8 @@ build/floor
 .venv/bin/python numerics/robin_edge.py
 .venv/bin/python numerics/robin_release_cert.py
 .venv/bin/python numerics/robin_width.py
+.venv/bin/python numerics/grid_motion_cert.py
+.venv/bin/python numerics/grid_motion.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -179,6 +181,8 @@ from the repository root with the same virtual environment.
 | `robin_edge.py` | Negative endpoint positions, slopes, entropy losses and the two gap corrections at four exponents |
 | `robin_release_cert.py` | Certify the ceiling at release of the right atom, curvature jump, width and center coefficients |
 | `robin_width.py` | Five changes of support, two exponents for each and simultaneous width and curvature checks |
+| `grid_motion_cert.py` | Certify three transition points and coefficients through order 3/2 as the exponent decreases to one |
+| `grid_motion.py` | Test the exponentially small negative mass, solve for ties and check their asymptotic coefficients |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -334,6 +338,17 @@ interval and 1e-6 and 1e-7 for release. The latter uses a refined
 mesh at the ends of the contact interval. The assertions check
 floating point convergence. The proof for the release point
 uses the separate interval script `robin_release_cert.py`.
+
+For the Neumann and periodic transition near exponent one,
+`grid_motion.py` integrates a positive peak up to two logarithmic
+cutoffs. It uses free propagation between the retained pieces and
+reports the logarithm of the negative mass even when the mass
+itself would underflow. It then computes equal gaps for three mean
+floors at increments 1e-5 and 1e-7. For the correction of order 3/2
+it uses the exponent derivative at the limiting transition, with
+increments down to 1e-12. Both steps are numerical checks.
+`grid_motion_cert.py` encloses the limiting coefficients separately
+with ball arithmetic and a four-variable contraction test.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

@@ -794,6 +794,53 @@ For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
 | Ratio at the gap minimum | 5.47026557610635550 | 5.47026557610635551 |
 | Infimum of $\lambda_2-\lambda_1$ | 6.07082419037077851 | 6.07082419037077855 |
 
+### Two sign-changing minimizers at a change of optimal mean
+
+Use the same Neumann and periodic indices and put $\xi=a/q$.
+Fix a lower bound $\mu R$ on the mean, with $0\le\mu<1$ and
+$\lVert w\rVert_p=R$. Let $p=1+\epsilon$. On every bounded
+range of positive $\xi$ containing the transition in its interior,
+for all sufficiently small $\epsilon>0$ there is a unique switch.
+This includes arbitrarily small positive backgrounds. It is uniform
+for $\mu$ in compact subsets of $[0,1)$.
+
+* Below the switch, the minimizing mean tends to $R$. The density
+  is **sign-changing**. With $D=\xi\coth\xi$ and
+  $T_0=\coth^2(\xi/2)$ its negative mass satisfies
+
+$$
+\frac1R\int w_-\sim
+\frac{4D\sqrt\pi}{\xi\sqrt{T_0^2-1}}
+e^{-3T_0/(1+T_0)}\epsilon^{-1/2}T_0^{-1/\epsilon}.
+$$
+
+* Above the switch, the minimizing mean equals $\mu R$ and the
+  negative mass tends to $(1-\mu)R/2$.
+* At the switch exactly two densities minimize, up to rotation
+  on the circle. Each has one simple crossing of the multiplier
+  threshold on the open half interval. Smooth sign-changing
+  densities have the same sharp bound, with attainment exactly
+  for odd integral $1/\epsilon$.
+
+The switch decreases with $p$. At $\mu=0$ its position is
+
+$$
+2.504920989415963514\ldots
+-4.19513826\ldots\,\epsilon\log(1/\epsilon)
+-5.67823539\ldots\,\epsilon
+-3.27375685\ldots\,\epsilon^{3/2}+o(\epsilon^{3/2}).
+$$
+
+The [interval proof](numerics/grid_motion_cert.py) encloses
+the coefficients for $\mu=0,1/3,9/11$.
+The [density calculation](numerics/grid_motion.py) solves for
+equal gaps, uses logarithms for the negative mass and checks
+the smallest correction using an exponent derivative.
+[GridMotion](Spectral/GridMotion.lean) verifies the cell
+inequality, curvature test and Gaussian integral given the
+profile estimates. The manuscript proves these estimates.
+
+
 ### Antiperiodic lower levels
 
 Let $q\ge3$ be odd. For the **first and $q$th positive levels**
@@ -1464,6 +1511,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [changes in the support](numerics/robin_width.py) and [the boundary release](numerics/robin_release_cert.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
+[changes of optimal mean near exponent one](numerics/grid_motion.py) and [three certified expansions](numerics/grid_motion_cert.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [antiperiodic measures](numerics/twisted.py) and [density profiles](numerics/angular.py),
 [the sup-norm optimum](numerics/caps.py),
@@ -1561,6 +1609,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Peaks](Spectral/Peaks.lean) | Two-peak cost, scalar cutoff, both branches given the transfer and energy bounds, negative mass estimate and cell energy comparison |
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
+| [GridMotion](Spectral/GridMotion.lean) | Critical cell margin, reduced curvature, sign and derivative of the transition expansion, Gaussian mass limit under quadratic bounds |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
 | [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |

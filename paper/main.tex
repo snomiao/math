@@ -224,6 +224,10 @@ forms along one scalar curve. Its deficit controls both measures
 in Theorem~\ref{th:cellstab}. Theorems~\ref{th:meanends}
 and \ref{th:transition} classify the optimizers when the mean
 varies and locate the change from the grid to a signed cell.
+At exponents just above one the two possible minimizers
+both change sign. Theorem~\ref{th:gridmotion} gives the
+three leading terms of the change in transition point and
+the exponentially small negative mass near the grid.
 Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
@@ -16929,6 +16933,548 @@ positive atom count instead. The compactness required for attainment
 is supplied by Theorem~\ref{th:forward} and Corollary~\ref{cor:cone}.
 \end{proof}
 
+\subsection{The optimal mean just above exponent one}\label{sec:gridmotion}
+
+We now minimize the gap over the mean itself. Two different
+concentration patterns compete. The continuation of the positive
+grid acquires a negative part, exponentially small in $1/(p-1)$.
+The other weight keeps negative mass of order one. This gives a
+transition between two \emph{sign-changing} densities.
+
+Use the indices of Corollary~\ref{cor:halfscale}. Set
+$\xi=a/q$, normalize the norm budget to one and use the first two
+Neumann levels on $[-1/2,1/2]$ at background $\xi$. Thus means are
+in units of $r$, and all gaps below are to be multiplied by $q^2/r$.
+Write $\epsilon=p-1$, $L=\log(1/\epsilon)$ and
+\[
+ d=\xi\tanh(\xi/2),\quad b=\xi\coth(\xi/2),\quad
+ D=(d+b)/2=\xi\coth\xi,\quad T_0=b/d.
+\]
+Define
+\[
+ G_0=2(b-d)=4\xi/\sinh\xi,\qquad S_0=\log(4D)-2 .
+\]
+For a prescribed normalized mean $\mu\in[0,1)$ write
+$\rho=(1-\mu)/(1+\mu)$. Use $M,S,B$ from the optimal measure
+for this balance, taking $P=1,N=\rho$ on the interval of length one,
+with \eqref{eq:layerentropy} and \eqref{eq:edgeschord}. Set
+\begin{equation}\label{eq:gridk}
+           k=\frac{1+M}{2(M+\rho)},\qquad
+           d_\rho=-\Phi_\rho'(\xi_\rho)>0 .
+\end{equation}
+Here $M,S,B,k$ are functions of $\xi,\rho$. The number $I$ is
+given in \eqref{eq:edgeI}.
+
+\begin{theorem}[A free mean and a lower bound on it]\label{th:gridmotion}
+Fix $0\le\mu_0<1$. Take a finite
+$X>\max_{0\le\mu\le\mu_0}\xi_\rho$. The following hold for
+all sufficiently small $\epsilon>0$, uniformly for $0\le\mu\le\mu_0$
+and $0<\xi\le X$.
+\begin{enumerate}
+\item Under $\int w\ge\mu$, $\norm w_p\le1$, the sharp gap is
+\begin{equation}\label{eq:gridchoice}
+ \begin{cases}
+   G_{\rm e}(p,\xi)& \xi<\xi_\rho(p),\\
+   G_{\rm c}(p,\xi,\rho)& \xi>\xi_\rho(p).
+ \end{cases}
+\end{equation}
+At $\xi_\rho(p)$ the two values agree. There is exactly one
+minimizing density off the transition, and exactly two on it,
+up to rotation in the periodic case. All have norm one and
+change sign once on the open half interval. The first has
+mean $\mu_{\rm e}>\mu$ independent of $\mu$. The second
+has mean $\mu$.
+\item The branch at the endpoints satisfies
+\begin{align}
+ \mu_{\rm e}&=\epsilon^{\epsilon/p}
+                \{1-\epsilon S_0+O(\epsilon^2)\},\nonumber\\
+ G_{\rm e}&=G_0\epsilon^{-\epsilon/p}
+                \{1+\epsilon(1+S_0)+O(\epsilon^2)\},\label{eq:gridexp}\\
+ \int(w_{\rm e})_-&\sim
+ \frac{4D\sqrt\pi}{\xi\sqrt{T_0^2-1}}
+ \exp\left(-\frac{3T_0}{1+T_0}\right)
+                  \epsilon^{-1/2} T_0^{-1/\epsilon}.
+                                               \label{eq:gridnegative}
+\end{align}
+The rescaled quantities in braces extend with any prescribed
+finite number of continuous derivatives in $\epsilon,\xi^2$
+to $\epsilon=0$, including at $\xi=0$, after reducing the
+bound on $\epsilon$ if needed.
+\item For each $\xi_0>0$, on $[\xi_0,X]$ the fixed-mean minimum
+$G_{\rm c}$ is unique for all sufficiently small $\epsilon$
+(the bound may also depend on $\xi_0$) and
+\begin{equation}\label{eq:gridcell}
+ \frac{G_{\rm c}}{G_0\Phi_\rho(\xi)}
+ =1+k\epsilon(L+1+S)-\tfrac23 k I B\epsilon^{3/2}
+                                           +o(\epsilon^{3/2}),
+ \qquad 0<k<1 .
+\end{equation}
+For any closed interval of allowed means within $[0,\mu_0]$
+only its endpoints can minimize the gap. Both minimize precisely
+when their values agree.
+\item The transition is $C^1$ for $p>1$ in this range and
+strictly decreasing in both $p$ and $\rho$. With $k,S,B,S_0$
+evaluated at $\xi_\rho$,
+\begin{equation}\label{eq:gridmove}
+ \xi_\rho(p)=\xi_\rho+u\epsilon L+v\epsilon+w\epsilon^{3/2}
+                      +o(\epsilon^{3/2}),\qquad
+ \begin{aligned}
+ u&=(k-1)/d_\rho,\\
+ v&=(k(1+S)-1-S_0)/d_\rho,\\
+ w&=-2k I B/(3d_\rho).
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+The same infima hold for smooth sign-changing densities of
+exact norm. They are attained in this class exactly when
+$1/\epsilon$ is an odd integer. With a strict lower bound
+$\int w>\mu$ in the first assertion the infimum is unchanged
+and only the first branch can attain it.
+\end{theorem}
+
+\begin{proof}
+\emph{Means separated from one.}
+Throughout this part take $\xi$ in a compact subinterval of
+$(0,\infty)$. At fixed $\mu$ the measure has just two positive
+sites, both at Neumann ends, and one nontrivial negative interval.
+It is strict in the sense of Theorem~\ref{th:robinunique}.
+Indeed $m_i c_i>0$ at both ends by \eqref{eq:layerphi}
+and $b_j=0$ there. By Theorem~\ref{th:cellstab} the gap
+has strictly positive second derivative in the ratio.
+Scaling a weight of norm $1+\rho$ and mean $1-\rho$ by
+$1/(1+\rho)$ gives the unit problem and multiplies the gap
+by $1+\rho$. Theorems~\ref{th:robinunique} and~\ref{th:robinedge}
+therefore give uniqueness, convergence in $C^2$ in $\rho,\xi$
+and \eqref{eq:gridcell}. Here the local optimizer is global
+by compactness, uniqueness of the measure optimizer and recovery,
+as in the proof of Corollary~\ref{cor:layergap}. The same argument
+applies to convergent sequences of the data. By \eqref{eq:reglaw}
+the single zero on a half interval persists. In fact the limiting
+threshold lies strictly between $-1$ and $M$ and is crossed with
+strictly positive derivative in the free interval. There the
+modes converge in $C^1$. Uniform convergence excludes all other
+zeros.
+
+We verify the strict upper bound on $k$. At the critical cell
+use $s,D,X,K,b$ of \eqref{eq:crossmatch} temporarily, and set
+$l=Kb>1$, $j=1-b^2$. Then
+\[
+ (X+lD)^2-j(T+X^2)
+       =(l^2-1)D^2+XD(l-b^2/l)>0.
+\]
+Thus $s y(L_{\rm cell})^2=(X+lD)^2/(jT)>1+X^2/T$ at the
+end of the half cell. By \eqref{eq:gapcritical} and the density
+average in \eqref{eq:crossmass},
+\begin{equation}\label{eq:gridmargin}
+       M+\rho=s m_y/A
+           =s y(L_{\rm cell})^2-\rho\overline{t^2}/T>1 .
+\end{equation}
+In particular $M>0$ and $0<k<1$.
+
+We need a strict derivative test also for a one-sided minimum
+at the prescribed mean. On the measure branch any stationary
+point of the optimal gap in $\rho$ has $M=1$ by
+\eqref{eq:rhoderiv}. We claim that its second derivative
+in $\rho$ is strictly negative, including at $\rho=1$ if
+stationary. Before optimizing in $T$, the objective is
+$2(T-1)(A+B)$ in the units of \eqref{eq:conederiv}.
+Both partial derivatives vanish. On the analytic curve $M=1$
+its second derivative in $T$ is strictly negative by
+\eqref{eq:conederiv}--\eqref{eq:coneineq}. Indeed the integral
+in \eqref{eq:coneint} has strictly positive derivative along
+$x\mapsto (x,l(x))$ at its crossing. The decreasing function
+$T(x)$ and its inverse are analytic there, by \eqref{eq:conecoords}
+and $x=z/\sqrt T$ with $M_z<0$. The cut gives local coordinates
+with $\rho$ since $\partial_z(B/A)=-(M+\rho)A_z/A<0$ by
+\eqref{eq:cellvariation}. Thus the Hessian in $T,\rho$ has a
+negative direction and its $TT$ entry is strictly positive. The
+second derivative after minimization in $T$, the determinant
+divided by that entry, is strictly negative as claimed. This
+uses analytic continuation of the cell equations at $\rho=1$,
+with the derivative then taken from the allowed side.
+
+Consequently on compact subsets separated from mean one all
+stationary points in $\rho$ remain strict local maxima for small
+$\epsilon$ by $C^2$ convergence. This proves the endpoint
+assertion. Moreover, whenever $\Phi_\rho(\xi)\le1$ the derivative
+$\partial_\rho\Phi_\rho(\xi)$ is \emph{strictly negative}. Indeed
+by Theorem~\ref{th:meanends} all intervening values, at smaller
+positive balances, are strictly larger, and stationarity is
+excluded by the second derivative test. This sign persists on
+a neighborhood of that set for the density minimum.
+
+\smallskip\noindent\emph{Which other limits are possible?}
+Each minimum with a lower bound on the mean exists by
+compactness and Corollary~\ref{cor:halfscale}. Its norm is one
+by dilation. As $\epsilon\downarrow0$ at positive limiting
+$\xi$, compactness and recovery as above give only the two
+possible measure limits of Corollary~\ref{cor:meanfloor}.
+For the grid one can use equal positive masses spread on two
+intervals of length $\epsilon$ and normalized in $L^p$.
+If the limit is the signed cell, the strict derivative just
+proved forces the actual mean to equal its lower bound.
+
+When $\xi\to0$ as well, the same positive trial has upper
+level tending to $4$, by the Dirichlet--Neumann quotient on
+$[0,1/2]$ with the linear test and $\norm y_\infty^2\le
+\frac12\int y'^2$. Conversely \eqref{eq:bridge} and
+\eqref{eq:localbridge}, with $\norm{u'/u}_2\le\xi$ by
+\eqref{eq:logbudget}, give $\Delta P\ge4(1-\xi/\sqrt{12})^2$
+for the gap $\Delta$ and positive mass $P$. Hence $P\to1$,
+the mean tends to one, and the ground level is at most
+$\xi^2/\int w$ and tends to zero. The upper level tends to
+$4$. On a half interval normalize its increasing mode to end
+value one. Then $\int y'^2\ge2$, with convergence to equality
+by its equation and $P\to1$. Thus $y\to 2x$ uniformly and
+$\int_0^{1/2}wy^2\to1/2$. This forces convergence to the grid.
+The normalized ground mode tends uniformly to one. Its equation
+integrated over the interval shows that the ground level divided
+by $\xi^2$ tends to one. This deals with simultaneous limits at
+the small-background end.
+
+\smallskip\noindent\emph{The stationary solution near the grid.}
+Write $l=1/2$, $\delta=\xi^2$. We work inward from $l$ on
+the half interval $[0,l]$. The limiting modes are
+\[
+ U_0(x)=\cosh(\xi x)/\cosh(\xi l),\qquad
+ U_1(x)=\sinh(\xi x)/\sinh(\xi l),
+\]
+with limits $1,2x$ at $\delta=0$. Their terminal derivatives
+are $d,b$ and the grid levels are $2d,2b$.
+The lower bound on the mean is slack near this limit. Normalize
+the modes so that $u(l)=1$, $y(l)=j>0$ and
+$\int w(y^2-u^2)=0$. Thus $j\to1$ by mode and measure
+convergence. At positive limiting background use the simple
+grid levels and compactness of the modes in $C^0$.
+As in Corollary~\ref{cor:halfcritical} we may test towards
+every member of the whole norm ball. With $\tau$ the ratio
+of the lower to the upper level, this gives
+\begin{equation}\label{eq:gridstat}
+  F=\frac{y^2-\tau u^2}{j^2-\tau},\qquad
+  f=\frac D\epsilon\operatorname{sgn}(F)|F|^{1/\epsilon},
+  \qquad w=C f,\qquad
+  C=(\epsilon/D)^{\epsilon/p}
+                 \left(\int |f||F|\right)^{-1/p}.
+\end{equation}
+Here and below the normalization integrals use the whole
+interval. $F$ converges uniformly to
+$F_0=(U_1^2-\tau_0 U_0^2)/(1-\tau_0)$, $\tau_0=1/T_0$.
+This function increases from $-\tau_0$ to one and
+$|F_0|<1$ away from the positive endpoint. These statements
+hold also at $\delta=0$.
+
+We verify that $C\to1$ for \emph{every} such sequence of
+optimizers. The dual norm of $F$ tends to one by uniform
+convergence and continuity, so by equality in the dual
+bound $w$ is exponentially small off any fixed endpoint
+neighborhood. In a shrinking neighborhood carrying mass
+tending to $1/2$, with $\epsilon w\to0$ at its inner edge,
+use accumulated inward mass $s=\int_x^l w$ as coordinate.
+One may shrink the neighborhood by a diagonal choice.
+As in \eqref{eq:layerhp}, integrating the mode equations gives
+uniformly
+\[
+ \frac{\dd(\epsilon w)}{\dd s}
+       =-\frac{F'(x)}{F(x)}
+       =-2\frac{2b-\tau_0\,2d}{1-\tau_0}\,s+o(1)
+       =-8Ds+o(1).
+\]
+Integration back to $s=0$ gives $\epsilon w(l)=D+o(1)$,
+as required.
+
+Use $\delta A,B$ for the levels against $f$, so that
+$\tau=\delta A/B$. The unknowns are $A,B,j$. Write
+$P,Q$ for the two inward derivatives, the first divided
+by $\delta$. Set $t=(l-x)/\epsilon$ and $h=\log F/\epsilon$
+on an initial positive stretch. Dots for now mean $t$ derivatives.
+Starting from $u=1,y=j,P=Q=h=0$ we have
+\begin{align}
+ \dot u&=\epsilon\delta P,& \dot y&=\epsilon Q,
+ &\dot P&=(\epsilon-A D e^h)u,\nonumber\\
+ \dot Q&=(\epsilon\delta-B D e^h)y,
+ &\dot h&=\frac{2(yQ-\tau\delta uP)}{y^2-\tau u^2}.
+                                              \label{eq:gridflow}
+\end{align}
+At $\epsilon=0$ the mode values are constant. With
+$c=(B j^2-\tau\delta A)/(j^2-\tau)$ the accumulated mass is
+\begin{equation}\label{eq:gridprofile}
+   m'=D e^h,\qquad h'=-2c m,\qquad
+   m(t)=\sqrt{D/c}\tanh(\sqrt{Dc}\,t).
+\end{equation}
+In the limit the transfer to zero is therefore free
+propagation after an endpoint jump of mass $m_\infty=\sqrt{D/c}$.
+The three equations $P(0)=y(0)=0$ in the space coordinate
+and $\int f(y^2-u^2)=0$ reduce, up to nonzero factors, to
+\[
+       A m_\infty=d/\delta,\qquad
+       B m_\infty=b,\qquad j^2=1 .
+\]
+At the root $c=4D$, $m_\infty=1/2$. The Jacobian is
+invertible. The ratio of the first two products determines
+$A/B$, and at fixed ratio and $j$ each product is homogeneous
+of degree $1/2$. Here $d/\delta$ has the regular value $1/2$
+at zero.
+
+\smallskip\noindent\emph{Regularity of the shooting equations.}
+We justify the limiting transfer and implicit differentiation,
+including the singular end $\epsilon=0$. Fix a small physical
+distance $r_0$ from the endpoint. Uniformly near the limiting
+root, up to $t=r_0/\epsilon$ one has
+\[
+    F\ge1/2,\qquad |Z|\le C_1,\qquad h\le C_1-c_1t,
+    \qquad Z=(u,y,P,Q),\qquad c_1>0 .
+\]
+Indeed choose a fixed large $t_1$ in \eqref{eq:gridprofile}.
+The right side for $\dot h$ is then bounded above by a
+strictly negative constant throughout a fixed neighborhood
+of the limiting terminal state. Up to $t_1$ use continuous
+dependence. Beyond it the possible change in $Z$ while in
+this neighborhood is at most $C_2(r_0+e^{h(t_1)})$, by
+integrating the first four equations. Taking $t_1$ large
+and $r_0$ small closes the continuation argument.
+
+All derivatives of any given finite order in $\epsilon,\delta,A,B,j$
+at fixed $t$ are bounded by polynomials in $1+t$. In detail,
+after lower orders are bounded, denote a derivative of $Z,h$
+by $R,H$ respectively and put $R^*(t)=\sup_{s\le t}|R(s)|$.
+Direct differentiation gives
+\begin{align*}
+ |H(t)|&\le C_3(1+t)^m+C_3 t R^*(t),\\
+ R^*(t)&\le C_3(1+t)^m+
+ C_3\int_0^t\{\epsilon+(1+s)e^{-c_1s}\} R^*(s)\dd s
+\end{align*}
+for some $C_3,m$, increased as needed. The second inequality
+uses the factor $e^h$ in every term involving $H$.
+The integral of the coefficient is bounded, proving the
+induction. Time derivatives satisfy the same type of bounds
+by the equations.
+
+To evaluate the data at $r_0$, write
+$\dot Z=\epsilon C_0 Z+D e^h C_1' Z$ with constant matrices,
+and integrate the equation for $e^{-\epsilon t C_0}Z$.
+The integrand and all the indicated derivatives have
+exponential tails, with a smaller rate if needed. Moving
+the upper limit $r_0/\epsilon$ adds only exponentially
+small terms, also after differentiation. The same applies
+to the moment equation, $\int f$ and $\int |f||F|$ on
+this stretch, using the mass element $D e^h\dd t$.
+Thus these data extend in every fixed $C^j$ class to
+$\epsilon=0$ by dominated convergence and the fundamental
+theorem of calculus. On the remaining fixed interval use
+the space coordinate. The free limiting trajectory has
+$|F|\le1-\eta$ for some $\eta>0$, also for nearby data.
+There $\epsilon^{-1}\operatorname{sgn}(F)|F|^{1/\epsilon}$
+and its derivatives of any fixed order in $F,\epsilon$ are
+exponentially small once $\epsilon$ is sufficiently small.
+Ordinary continuous dependence and differentiation therefore
+give the asserted regularity up to the midpoint.
+
+The implicit function theorem now yields a unique nearby
+solution. One can use a one-sided $C^j$ extension by a finite
+linear combination of reflections with coefficients matching
+derivatives through order $j$. The limiting modes retain the
+required positivity and nodal count by the equations near the
+node and uniform convergence elsewhere. Normalizing by
+\eqref{eq:gridstat} gives an admissible weight, with mean
+tending to one, for every $\xi$ under consideration. A finite
+cover of $0\le\delta\le X^2$ suffices. The rescaled mean
+$\epsilon^{-\epsilon/p}\mu_{\rm e}$ and rescaled gap
+$\epsilon^{\epsilon/p}G_{\rm e}$ have the claimed regularity,
+since the latter gap before rescaling is $(B-\delta A)/C$.
+
+\smallskip\noindent\emph{Coefficients at the endpoint.}
+Let $\sigma=\int f_+$ and let $Z$ now be a random variable
+with density $2D\operatorname{sech}^2(2Dt)$, $t\ge0$.
+By \eqref{eq:gridprofile} this is the limiting law of
+$t=(l-x)/\epsilon$ under the normalized positive half mass.
+The tail estimates give convergence of all moments. With
+$Z'$ an independent copy, integration of the survival functions
+gives
+\[
+ m_1=\mathbb E Z=\frac{\log2}{2D},\qquad
+ m_2=\mathbb E\max(Z,Z')=\frac1{2D}.
+\]
+Also
+\[
+ \int |f||F|=\sigma+
+     \epsilon\int_0^1\log(1-t^2)\dd t+O(\epsilon^2)
+             =\sigma+\epsilon(2\log2-2)+O(\epsilon^2)
+\]
+by \eqref{eq:gridflow}--\eqref{eq:gridprofile}, using
+$t=\tanh(2D\,\cdot)$ in the limiting expectation of $h$.
+Since $\sigma=1+O(\epsilon)$, \eqref{eq:gridstat} proves
+the mean expansion.
+
+Put $d_0=d,d_1=b$, $\lambda_0^f=\delta A,\lambda_1^f=B$
+in this computation only. Denote the modes with the same
+midpoint data as $U_i$ by $Y_i$. At $x=l-\epsilon t$,
+\begin{equation}\label{eq:gridmax}
+  Y_i(x)=1-\epsilon d_i\,\mathbb E\max(t,Z)+o(\epsilon)
+\end{equation}
+for fixed $t$. Indeed the free solution is
+$1-\epsilon d_i t+O(\epsilon^2 t^2)$ there, and the integral
+subtracted in variation of constants is
+\[
+ \lambda_i^f\int_0^x
+       \frac{\sinh(\xi(x-z))}{\xi} f(z)Y_i(z)\dd z
+       =\epsilon d_i\,\mathbb E(Z-t)_++o(\epsilon).
+\]
+The bounds by $C_4\epsilon(1+t)$ for the deviations from one
+also justify averaging these expansions. The Wronskian identity
+\[
+       \lambda_i^f\int_0^l f U_i Y_i=d_i Y_i(l)
+\]
+therefore gives
+\[
+ \lambda_i^f\,\sigma/2=d_i(1+\epsilon d_i m_2+o(\epsilon)),
+ \qquad
+ R^2:=\frac{\int fY_0^2}{\int fY_1^2}
+        =1+2\epsilon(b-d)m_2+o(\epsilon).
+\]
+The first formula uses the average $m_1+m_2$ for the
+product, with $m_1$ canceled by the terminal value.
+Subtract and divide by $C\sigma$ to obtain the second
+line of \eqref{eq:gridexp}, since $(b+d)m_2=1$.
+The regularity proved above gives the stated remainders.
+
+\smallskip\noindent\emph{The small negative part.}
+In the last normalization, with $T=1/\tau$,
+\[
+ -F(0)=\frac{U_0(0)^2}{T R^2 Y_1(l)^2-Y_0(l)^2}.
+\]
+By \eqref{eq:gridmax} and the level expansions,
+\begin{equation}\label{eq:gridcenter}
+ \frac{-F(0)}{\tau_0}
+   =1+\epsilon\left(2\log2-\frac{3T_0}{1+T_0}\right)
+                                      +O(\epsilon^2).
+\end{equation}
+Indeed the first correction to the denominator divided by
+$T_0-1$ is $3T_0 d m_2-2(b+d)m_1$. The formula is uniform
+down to $\delta=0$ after cancellation of the common $\delta$
+in $\tau$ and $\tau_0$.
+
+Away from a small fixed neighborhood of $l$ the convergence of
+$F$ to $F_0$ is in $C^2$ in space. Here $F_0'(0)=0$ and
+$F_0''$ has a strictly positive lower bound, also at
+$\delta=0$. This proves the simple zero assertion for all
+$\xi>0$, since $F(0)<0$ and the omitted neighborhood
+has $F>0$. Set
+\[
+ \ell_\epsilon=\frac{\sqrt\epsilon}{\xi\sqrt{T_0^2-1}} .
+\]
+At $x=\ell_\epsilon t$,
+\[
+ \frac{1}{\epsilon}
+ \left(\frac{F(x)}{F(0)}-1\right)\longrightarrow -t^2,
+ \qquad
+ \left(\frac{(-F(x))_+}{-F(0)}\right)^{1/\epsilon}
+                  \le e^{-c_2 t^2}
+\]
+with a fixed $c_2>0$, extending the last expression by
+zero outside the full interval. Indeed
+$F_0''(0)/2=\tau_0\xi^2(T_0^2-1)$, bounded above and
+away from zero on the whole parameter range, and $F'(0)=0$.
+Together with \eqref{eq:gridcenter}, dominated convergence
+in \eqref{eq:gridstat} proves \eqref{eq:gridnegative}.
+
+\smallskip\noindent\emph{Comparing the two gaps.}
+All limiting minimizers have now been accounted for, and both
+candidates are feasible near a crossing. On each compact
+subinterval away from zero the quotient $G_{\rm c}/G_{\rm e}$
+tends to $\Phi_\rho$ in $C^1$ in $\rho,\xi$. Thus there is
+exactly one crossing near $\xi_\rho$ by Theorem~\ref{th:transition},
+and its derivative in $\rho$ is negative by the strict sign test
+above. Compactness and the small-background argument exclude
+further changes on $(0,X]$. The displacement is $O(\epsilon L)$.
+Expanding \eqref{eq:gridcell} and \eqref{eq:gridexp} at the
+limiting crossing gives \eqref{eq:gridmove}, since the coefficients
+are smooth there and $\epsilon^2 L^2=o(\epsilon^{3/2})$.
+For the derivative in $p$, \eqref{eq:edgeder} and the regularity
+in \eqref{eq:gridexp} give
+\begin{equation}\label{eq:gridslope}
+  \partial_p\log(G_{\rm c}/G_{\rm e})
+   =(k-1)L+kS-S_0-k I B\sqrt\epsilon+o(\sqrt\epsilon).
+\end{equation}
+At the crossing the right side is strictly negative, proving
+the asserted direction of motion.
+
+The smooth infima follow from Theorem~\ref{th:forward}, taking
+nearby means if needed. For an optimizer the signed power
+of a function with a simple zero cannot be smooth unless
+$1/\epsilon$ is an odd integer. For odd integers the differential
+equations are smooth, including across a reflected end by
+uniqueness of the initial value problem. This proves the
+attainment statements.
+\end{proof}
+
+\begin{proposition}[Enclosures for three mean thresholds]\label{prop:gridcert}
+For each indicated $\rho$ the entries are strict lower endpoints
+of enclosures for $\xi_\rho,u,v,w$ in \eqref{eq:gridmove}.
+Widths are $10^{-18}$ for $\xi_\rho$ and $10^{-10}$ for the
+other columns.
+\begingroup\small
+\[
+\begin{array}{ccrrr}
+ \rho&\xi_\rho&u&v&w\\ \midrule
+ 1&2.504920989415963514&-4.1951382620&-5.6782353953&-3.2737568547\\
+ 1/2&3.459339069888275150&-7.5542314219&-15.8146961954&-8.9548969410\\
+ 1/10&5.276367054828419342&-34.6835698479&-133.9370185556&-86.6725144677
+\end{array}
+\]
+\endgroup
+\end{proposition}
+\begin{proof}
+We give the interval verification in \texttt{numerics/grid\_motion\_cert.py}.
+Use the unit background of Theorem~\ref{th:transition}. The four
+unknowns are $T,M,\eta,x$ where $x=\sinh\theta$ at the right cut.
+Continue freely to the peak with $F=M$ and let $U,V$ be
+$u,\sqrt T y$ there, $P$ the derivative of $u$ before the jump.
+Set
+\[
+ D_x=1-(T-1)x^2,\quad k_x=\sqrt{1+\eta/D_x},\quad
+ A=\frac{k_x}{(T-1)UV}.
+\]
+The Wronskian after free continuation is $k_x$ in the
+$u,\sqrt T y$ normalization. Solve
+\[
+ VP=\frac{k_x}{T-1},\qquad B=\rho A,\qquad
+ A(M+\rho)=(T-1)m_y,\qquad
+ (T-1)A(1+\rho)\sinh(\xi)=2,
+\]
+where $B$ here is the half-cell negative mass and $\xi$ is
+twice the resulting length. These conditions impose both
+jumps, the balance, stationarity and equality with the grid.
+The program checks positivity, the cut domain and
+$M+\rho>0$, and tests $T<T_{\rm at}$ by \eqref{eq:atomicratio}.
+Theorems~\ref{th:cellstab} and~\ref{th:transition} identify
+the solution.
+
+Use the centers obtained by two Newton steps from the decimal
+seeds in the script, with radii $10^{-22}(1,80,50,50)$.
+For the inverse $Y$ of the midpoint Jacobian and residual
+$F$ at the center, the program checks
+\[
+ \max_i\frac{|(YF)_i|+\sum_j |(\mathrm{Id}-YJ)_{ij}|r_j}{r_i}
+             <1/4
+\]
+with $r_i$ the radii and $J$ enclosing the Jacobian throughout
+the box. This gives a contraction into the box and excludes
+singularity of $Y$. The integral enclosures and first derivatives
+use \texttt{robin\_chain\_cert.py}, converting its half background
+to one. A mean-value bound encloses the length. For the
+coefficient calculations the physical first level at positive
+mass one is $2\xi A$ and the physical negative density is
+$\xi\eta/(2A D_x^2)$ with the running value of $x$.
+The sum of the two peak integrals in \eqref{eq:layerentropy}
+is $\log(c_i/\beta)-2$ by $m_i=1/2$ and $L_i=m_i c_i$.
+Use the enclosure of \eqref{eq:edgeI} and the length derivative
+\[
+ d_\rho=\frac{1+(1+\eta)/T}{2A(M+\rho)}-\coth\xi
+\]
+from Theorem~\ref{th:transition}. Substitution with interval
+arithmetic gives the displayed bounds.
+\end{proof}
+
 \subsection{The lower antiperiodic member}\label{sec:twistedhalf}
 
 Let $q=n\ge3$ be odd, with antiperiodic conditions. The
@@ -32138,6 +32684,23 @@ the gap derivative identity, and the two monotonicity assertions
 from the positive second derivative at every critical point.
 The differentiations of moving cells, the bounds on their
 individual derivatives and the stability argument are analytic.
+
+For Theorem~\ref{th:gridmotion}, \texttt{GridMotion} checks
+the free transfer inequality, the margin in \eqref{eq:gridmargin},
+the curvature after minimization, the negative sign of the leading
+shift and the derivative identity for its coefficients. The theorems
+\texttt{height\_limit}, \texttt{gaussian} and \texttt{mass}
+give the exponential prefactor and Gaussian integral from
+the midpoint expansion, the pointwise quadratic limit
+and the corresponding bound. The mode estimates and
+implicit equations supplying these hypotheses are on paper.
+\texttt{numerics/grid\_motion.py} uses two truncations of
+\eqref{eq:gridflow} and computes the negative mass on a
+logarithmic scale. It also solves for equal values and
+checks the third coefficient by \eqref{eq:gridslope}
+at the limiting crossing in all three rows of
+Proposition~\ref{prop:gridcert}. These floating point checks
+are separate from the interval proof.
 
 For Theorems~\ref{th:half} and \ref{th:halfsys}, namespace
 \texttt{Half} checks the cancellation and the projected
