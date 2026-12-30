@@ -37,6 +37,10 @@ and any higher Neumann level, and for lower periodic levels relative
 to the first, we reduce the two-mass minima at nonnegative mean to a
 strictly convex graph and a scalar search. An integral comparison
 determines the positive atoms and the intervening negative density.
+We compute the leading growth of the least norm near the open
+ratio threshold. For finite Robin ends its power is $7/3-1/p$,
+changing to $2-1/p$ at the second level when both coefficients
+are strictly positive.
 When only the sign of the mean is fixed we evaluate a family of gap
 minima and prove stability. For two finite Robin ends and nonnegative
 mean the least gap from the first level admits a smooth signed
@@ -99,15 +103,35 @@ The distinction between the two equations matters because a change of
 scale of $w$ rescales every eigenvalue, whereas a constant shift of $q$
 translates the spectrum.
 
-Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
-\ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
-\ref{th:range}, \ref{th:gaprange}, \ref{th:groundratio},
-\ref{th:forward}, \ref{th:open}, \ref{th:holder}, Corollary~\ref{cor:cone}
-and Theorems \ref{th:peaks}, \ref{th:peakstab}, \ref{th:cell}, \ref{th:near},
-\ref{th:nearcoupled}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
-Section~\ref{sec:dual} gives a common variational framework and
-Section~\ref{sec:pairp} treats the coupled shooting and quadrature
-problems. We use $+\infty$ for the infimum over an empty class.
+The mechanism behind the forward bounds depends on the ends and
+on which positive levels are selected. With two Dirichlet ends one
+can prescribe any ratio above one at any two positive sign masses
+(Theorem~\ref{th:range}). With two Neumann ends, even changing the
+sizes of both masses at nonnegative mean leaves a strict threshold
+$T_n>1$ for ratios to the first level (Theorem~\ref{th:groundratio}).
+Theorem~\ref{th:forward} gives the complete range table.
+The perturbations and endpoint tests in Theorems~\ref{th:open},
+\ref{th:holder} and \ref{th:upperholder} distinguish exact smooth
+attainment from approximation of a relaxed extremum.
+
+For example, take $a=1/2$ and the first two Neumann levels.
+At variation one with mean free to be nonnegative, the gap infimum
+is $2/\sinh(1/2)$ by Theorem~\ref{th:peaks}. Fixing the mean
+at $1/10$ raises it to between $6.0708$ and $6.07083$ by
+Corollary~\ref{cor:certified}. The common tool for the prescribed
+masses in Theorem~\ref{th:cell} is a comparison of two quadratic
+forms along one scalar curve. Its deficit controls both measures
+in Theorem~\ref{th:cellstab}. Near the open ratio threshold a
+short interval dominates the cost. Theorems~\ref{th:rise},
+\ref{th:rates} and \ref{th:constant} quantify this effect.
+
+For the single-level problem see Theorem~\ref{th:periodic},
+Corollaries~\ref{cor:robinone} and \ref{cor:partition}, and
+Theorems~\ref{th:coupled} and \ref{th:upper}. Section~\ref{sec:add}
+treats the additive problem. Section~\ref{sec:dual} gives a common
+variational framework and Section~\ref{sec:pairp} treats the coupled
+shooting and quadrature problems. We use $+\infty$ for the infimum
+over an empty class.
 
 \subsection{Forms and counting}
 Write $H$ for the real $H^1$ form domain. We impose either separated
@@ -2761,6 +2785,78 @@ $|w(x)|/|x-x_0|^\nu$ has a finite strictly positive limit.
 This proves sharpness.
 \end{proof}
 
+\begin{theorem}[Regularity at an upper endpoint]\label{th:upperholder}
+Suppose a compact maximizer in case 4 of Theorem~\ref{th:forward}
+has distinct levels and changes sign, with $1<p<\infty$.
+The conclusions of Theorem~\ref{th:holder} on simple zeros,
+the sharp H\"older exponent and smoothness hold with
+$Z=Y-X+\gamma$ in either of the following situations.
+\begin{enumerate}
+ \item The upper profile $Y$ in \eqref{eq:feedback} has rank one.
+ \item The lower profile $X$ is the square of a solution without
+       interior zeros, positive also at any finite Robin ends.
+\end{enumerate}
+In particular this covers all separated problems and all periodic
+comparisons with $m=1$, including a repeated upper level.
+\end{theorem}
+\begin{proof}
+Only $p>2$ needs proof. Set $K=-\gamma$, $F=Y-X$, $Z=F-K$.
+Now $w=-c_0\operatorname{sgn}(Z)|Z|^\nu$ with $c_0>0$.
+By normalization,
+\[
+ K s_0=\int Fw+c_0\int |F-K|^{1+\nu}
+      =\beta-c\alpha+c_0\int |F-K|^{1+\nu}>0.
+\]
+Thus $K>0$. Assuming there is no simple zero, take the same trimmed
+nonpositive interval $I$ as in Theorem~\ref{th:holder}. Then $F\ge K$
+on $I$ and $F>K$ somewhere. A physical Dirichlet end cannot occur.
+At every interior end of $I$ we have
+\begin{equation}\label{eq:uppercontact}
+ F=K,\qquad F'=F''=w=0,\qquad K_Y-K_X=-a^2K .
+\end{equation}
+
+In case 1 write $Y=v^2$ with $v>0$ on $I$, and
+$X=|U|^2$ with the coefficients absorbed in a vector of solutions.
+Orient $I$ with an interior end on the right.
+At each interior end,
+\[
+ (v'+av)^2=|U'+aU|^2,\qquad
+ v^2 v'^2=(U\cdot U')^2\le(v^2-K)(v'^2+a^2K).
+\]
+It follows that $|v'|<av$. Hence $v'+av=|U'+aU|$ there.
+At a left Robin end one has instead $v'+av>|U'+aU|$ since
+$v>|U|$. On the interval,
+\[
+ \big(e^{-ax}(v'+av)\big)'=-\beta w e^{-ax}v,\qquad
+ \big(e^{-ax}(U'+aU)\big)'=-\alpha w e^{-ax}U .
+\]
+The first derivative dominates the norm of the second and is
+strictly larger where $w<0$. Integration and the triangle inequality
+give strict inequality at the right end, a contradiction.
+
+In case 2 take $X=u^2$ with $u>0$ on $I$ and put $v=\sqrt Y$.
+These choices are available on any lift of the interval. Then
+\[
+ v''=(a^2-\beta w)v+(K_Y-v'^2)/v,\qquad K_Y-v'^2\ge0.
+\]
+Thus $D=vu'-uv'$ satisfies
+$D'=(\beta-\alpha)wuv-u(K_Y-v'^2)/v\le0$.
+For $L=F(K_X-K_Y)+(F')^2/4$ the identities
+\eqref{eq:LA}--\eqref{eq:Wconv} give
+\[
+ L'=2(\beta-\alpha)wuvD,\qquad
+ 2FF''-(F')^2=4(a^2F^2-wH_*F-L).
+\]
+The maximum of $L$ occurs at an end since $L$ is nonincreasing
+where $D\ge0$ and nondecreasing where $D\le0$, in that order.
+Its values there are $a^2K^2$ at interior ends by
+\eqref{eq:uppercontact} and zero at Robin ends.
+Since $H_*=\beta F+(\beta-\alpha)X>0$, we deduce $F''\ge0$.
+The endpoint comparison in Theorem~\ref{th:holder} gives
+$F\le K$, another contradiction. The simple zero gives the stated
+regularity as before.
+\end{proof}
+
 \subsection{When only the sign of the mean is prescribed}
 Let $K^+_r$ consist of the same relaxed weights as $K_r$, now with
 $\int\dd w\ge0$ in place of equality. Fix $r>0$.
@@ -3518,6 +3614,391 @@ all interval evaluations. The program checks each covering step
 individually and stops only after passing the lower ratio bound.
 \end{proof}
 
+\subsection{Exact norm growth at the open ratio threshold}
+Here $p=1$ and the conditions and indices are those of
+Theorem~\ref{th:cell}. Recall $T_0=C^2$. At each $1<T<T_0$ put
+\[
+ D_T(A)=A-\mathcal B_T(A),\qquad
+ D_\infty(T)=\lim_{A\to\infty}D_T(A).
+\]
+Use $k,u,y$ from the half cell with the cut taken all the way to
+$v=1$. In this limit write $\eta_\infty(T)$ for the unique positive
+parameter with $x(1)=L$ in \eqref{eq:celltime}. There is no free
+stretch in these integrals. Define
+\begin{equation}\label{eq:riseconst}
+ E(T)=\frac1T\int_0^L(y'^2+a^2y^2)\dd x,\qquad
+ c(T)=\frac{a^4\eta_\infty(T)^2}{T^3},\qquad
+ H_0=\frac{4c(T_n)^{1/4}}{3E(T_n)} .
+\end{equation}
+
+\begin{theorem}[Cost of approaching the threshold]\label{th:rise}
+For $s_0>0$ and $T_n<T<T_0$ the least relaxed variation for
+$\int\dd w=s_0$ and $\la_n/\la_1=T$ is
+\begin{equation}\label{eq:risecost}
+ r_*(T)=s_0\frac{2-\mu(T)}{\mu(T)},\qquad
+ \mu(T)=\max_{A\ge A_0(T)}\frac{D_T(A)}{A}.
+\end{equation}
+The maximum is at a unique interior point $A_*(T)$ and
+$\mu'(T)>0$. For $T\ge T_0$ one has $r_*(T)=s_0$.
+The exact smooth signed costs in both cases form $(r_*(T),\infty)$.
+As $T\downarrow T_n$,
+\begin{equation}\label{eq:rise}
+ A_*(T)\sim(c(T_n)/\mu(T))^{1/4},\quad
+ T-T_n\sim H_0\mu(T)^{3/4},\quad
+ r_*(T)\sim 2s_0 H_0^{4/3}(T-T_n)^{-4/3}.
+\end{equation}
+Equivalently, at positive masses with $P-N=o(P)$ the sharp
+ratio exceeds $T_n$ by an amount asymptotic to
+$H_0((P-N)/P)^{3/4}$.
+\end{theorem}
+
+\begin{proof}
+We first establish
+\begin{equation}\label{eq:Drise}
+ D_\infty(T)=a^2 L-\int_0^L (u'/u)^2\dd x,\qquad
+ D_\infty'(T)=E(T)>0,\qquad D_\infty(T_n)=0.
+\end{equation}
+All limits below are locally uniform in $1<T<T_0$.
+At finite cut $z$, integration of $(u'/u)'$ gives
+$A-B=a^2L-\int_0^L (u'/u)^2\dd x$. To control the limit set
+$v=\sin\theta$ and $h=1-z^2$. Then
+$k(v)\cos\theta=\sqrt{\cos^2\theta+\eta(1-v^2/T)}$ is smooth
+and positive up to $\pi/2$ for $\eta>0$. The two integrands
+$(u'/u)^2\dd x$ and $(y'^2+a^2y^2)\dd x$ are bounded in this
+coordinate, since $\dd x/\dd\theta$ vanishes quadratically.
+The matching equation gives $b=O(h^{3/2})$, so the free stretch
+contributes $O(\sqrt h)$ to both integrals by propagation of the
+cut data of size $O(h^{-1/2})$. The limiting length is strictly
+decreasing from $\operatorname{arctanh}(1/\sqrt T)/a$ to zero
+as $\eta$ runs from zero to infinity. Thus $\eta\to\eta_\infty$.
+The implicit function theorem applies up to this limit in the
+coordinate $\sqrt h$. Indeed multiplying the quadratic by
+$\cos\theta$ at the cut makes the coefficient of $b$ smooth
+and strictly positive at the limit, and the limiting integral has
+strictly negative derivative in $\eta$.
+In particular $\partial_T A=O(h^{-1/2})$ at fixed $z$.
+
+On a finite half cell use the signed measure
+$\omega=A\delta_L+W\dd x$ and put
+$E_z(T)=\int y^2\dd\omega=\int_0^L(y'^2+a^2y^2)\dd x/T$.
+Along any differentiable change of $T,z$ the two weak equations give
+\[
+    \int u^2\dd\dot\omega=0,\qquad
+    T\int y^2\dd\dot\omega=-\dot T E_z(T).
+\]
+For this calculation the left conditions are Neumann and Dirichlet,
+respectively. Differentiate the energy identities and cancel the
+terms in $\dot u,\dot y$ using the weak equations. The solutions
+are differentiable in $H^1$ since the two smooth pieces agree to
+first order at their moving cut. The derivative of the measure
+against a continuous test includes the cut atom
+$W(\ell-)\dot\ell\,\delta_\ell$ by the interval differentiation rule.
+In particular $Ty^2-u^2=-1$ on the entire negative support and at
+that atom, so subtraction gives
+\begin{equation}\label{eq:cellvariation}
+      M\dot A+\dot B=-\dot T E_z(T).
+\end{equation}
+Free propagation in \eqref{eq:cellAB} gives the exact cancellation
+\[
+ 1+M=\frac{(k(z)^2-1)b^2}{1-b^2}.
+\]
+Hence $1+M=O(h^2)$. At fixed $z$,
+$\partial_T(A-B)=(1+M)\partial_T A+E_z(T)\to E(T)$.
+Uniform convergence on compact subintervals proves the derivative
+in \eqref{eq:Drise}. Since $D_T$ is strictly increasing, a positive
+limit is equivalent to a positive-mean cell. Such a cell is
+impossible at $T_n$ by Theorem~\ref{th:forward}. At every
+$T_n<T<T_0$ a positive-mean competitor exists by
+Theorem~\ref{th:groundratio}, and the supporting comparison gives
+$D_T(A')\ge A'-B'>0$. This proves \eqref{eq:Drise}.
+
+For these latter $T$ the quotient $D_T(A)/A$ is positive somewhere,
+tends to zero at infinity and increases immediately to the right of
+$A_0$. Its maximum is unique by strict concavity of $D_T$. At the
+maximizer,
+\begin{equation}\label{eq:risecontact}
+   \mu(T)=1+M,\qquad D_T(A_*)=\mu(T) A_* .
+\end{equation}
+Every competitor of ratio at most $T$ satisfies
+$s_0/P=(A'-B')/A'\le\mu(T)$, and rescaling the maximizing cell
+gives equality at ratio $T$. This proves \eqref{eq:risecost}.
+The maximizing cut is continuous by uniqueness, since the quotient
+extends continuously to both endpoints in $z$. Comparing the values
+at the two maximizing cuts for $T$ and $T+\epsilon$ bounds the
+difference quotient between the two partial difference quotients
+at fixed cuts. By \eqref{eq:cellvariation} and \eqref{eq:risecontact}
+this gives $\mu'(T)=E_z(T)/A_*>0$. For $T\ge T_0$ and any $r>s_0$
+the sharp ratio is less than $T_{\rm at}<T_0$ and the upper
+endpoint is infinite. Theorem~\ref{th:forward} and
+Corollary~\ref{cor:budget} give all the smooth cost assertions.
+
+Finally \eqref{eq:cellmatch} implies
+\[
+    A^2 h\longrightarrow a^2\eta_\infty(T)(T-1)/T^2,\qquad
+    k(z)b/h\longrightarrow\sqrt T/(T-1).
+\]
+Consequently $A^4D_T'(A)=A^4(1+M)\to c(T)$, so integration on the
+ray from $A$ to infinity gives
+\[
+ D_\infty(T)-D_T(A)\sim c(T)/(3A^3).
+\]
+The same local uniformity holds here by monotonicity of $A$ in $z$.
+At $T_n$ every finite $A$ has $D_{T_n}(A)<0$ by
+\eqref{eq:Drise}, forcing $A_*(T)\to\infty$ as $T\downarrow T_n$.
+Using \eqref{eq:risecontact} gives
+$D_\infty(T)\sim 4c(T_n)^{1/4}\mu(T)^{3/4}/3$.
+Now \eqref{eq:Drise} and \eqref{eq:risecost} prove \eqref{eq:rise}.
+For the last assertion use the tangency in Theorem~\ref{th:cell}
+and $\mu=1-N/P$.
+\end{proof}
+
+\subsection{Stability at two fixed masses}
+We give estimates on the measures themselves. Write
+$\norm{\sigma}_{-1}$ for the dual of the ordinary $H^1$ norm,
+with periodic tests on the circle, and use the bounded Lipschitz
+distance
+\[
+ d_{\rm BL}(\mu,\nu)=
+   \sup_{\norm f_\infty+\operatorname{Lip}f\le1}
+             \left|\int f\dd(\mu-\nu)\right|
+\]
+for the unaligned measures. In this subsection compare positive
+and negative parts separately, adding their distances. A scaled cell
+will mean the measure of Theorem~\ref{th:cell} with first level one
+unless a division by the first level is specified.
+
+\begin{lemma}[Deficit of the integral comparison]\label{lem:celldeficit}
+Take $(T,z)$ in a compact subset of $1<T<T_0,\ 0<z<1$ and write
+$\omega$ for its scaled cell. Let $\widetilde w=\widetilde\mu-
+\widetilde\nu$ have first level one and ratio $R$, with uniformly
+bounded masses $2qA',2qB'$. Define
+\[
+ e=2q\big((A'-A)M+B'-B\big)
+        +(R-T)\int h^2\dd\widetilde w ,
+\]
+where $h$ is the rescaled upper eigenfunction in the proof of
+\eqref{eq:calibrate}. Then $e\ge0$. For small $e$ there is a
+nondecreasing piecewise affine map $\psi$ of the interval or a
+degree-one map of the circle, with a suitable rotation of the
+reference cell in the latter case, such that
+\begin{align}
+ \norm{\psi-\mathrm{id}}_\infty+
+ \norm{\psi_\#\widetilde\mu-\omega^+}_{-1}
+ +\norm{\psi_\#\widetilde\nu-\omega^-}_{-1}
+ &\lesssim\sqrt e,\label{eq:align}\\
+ \int\operatorname{dist}(x,Z_h)\dd\widetilde\mu+
+ \int\operatorname{dist}(x,\supp\omega^-)^2\dd\widetilde\nu
+ &\lesssim e.\label{eq:spread}
+\end{align}
+Here $Z_h$ consists of the selected peaks of $|h|$, mapped to the
+positive sites by $\psi$. In particular each unaligned bounded
+Lipschitz distance is $O(\sqrt e)$. The decomposition need not be
+minimal.
+\end{lemma}
+
+\begin{proof}
+Set $V(t)=J+a^2(t^2-g(t)^2)$ and introduce a new height
+\[
+ R_0(t)=\int_0^t \sqrt{(1-g'(s)^2)/V(s)}\dd s,\quad
+ f=R_0(h),\quad j=g(h),\quad F(t)=Tt^2-g(t)^2 .
+\]
+By \eqref{eq:cellcurve}, $R_0(Y)=L$ and the comparison solution
+has slope one in the new height on each ascending passage.
+Both $V$ and $1-g'^2$ are bounded above and away from zero.
+The maps $g,R_0,R_0^{-1}$ have Lipschitz first derivatives on
+their respective domains by the piecewise smooth construction.
+All these bounds are uniform on the given parameter compactum.
+
+Write $I_i=[x_i,x_{i+1}]$ for the $q$ intervals between consecutive
+selected peaks and $I_{\rm ext}$ for the two exterior intervals in
+the Neumann case, empty on the circle. Let $\sigma_i=\pm1$ be the
+sign of the increment of $f$ on $I_i$. Then
+\begin{align}
+ e={}&\int(M-F(h))\dd\widetilde\mu
+       +\int(1+F(h))\dd\widetilde\nu+Q_1(j)\nonumber\\
+    &+\sum_i\int_{I_i}V(h)(f'-\sigma_i)^2\dd x
+       +\int_{I_{\rm ext}}V(h)(1+f'^2)\dd x.\label{eq:cellidentity}
+\end{align}
+Indeed $\E(h)=R\int h^2\dd\widetilde w$ by testing each nodal
+piece. The energy difference plus $J$ integrates $V(h)(1+f'^2)$,
+and $\int_{I_i}V(h)\sigma_i f'=2\int_0^Y D(t)\dd t$ by the chain
+rule, even with reversals. Subtract the equality for the comparison
+cell. This gives \eqref{eq:cellidentity}, with $Q_1$ taken at
+$\widetilde w$. Every term is nonnegative.
+
+In particular $|I_{\rm ext}|\lesssim e$ and
+$||I_i|-1/q|\lesssim\sqrt e$ by integration and Cauchy--Schwarz.
+Map $I_i$ affinely onto the corresponding grid interval and collapse
+the exterior pieces onto the ends. On the circle align the first
+peak by rotation. Then $\norm{\psi-\mathrm{id}}_\infty\lesssim\sqrt e$
+and $\psi'=1+O(\sqrt e)$ off the exterior pieces. Write $f_*$ for
+the alternating piecewise linear height of the reference cell,
+matching signs at the peaks, and $j_*=g(R_0^{-1}(f_*))$.
+Comparison of derivatives in \eqref{eq:cellidentity}, and equality
+of values at the peaks, give
+\[
+ \norm{f-f_*\circ\psi}_{H^1}
+  +\norm{j-j_*\circ\psi}_{H^1}\lesssim\sqrt e .
+\]
+The second estimate uses the Lipschitz first derivatives and the
+uniform slope bound for $f_*\circ\psi$.
+
+Use $p_j=j'/j$, $p_*=j_*'/j_*$. Since $j$ is uniformly positive,
+$\norm{p_j-(p_*\circ\psi)\psi'}_2\lesssim\sqrt e$.
+For $\varphi\in H^1$ set $\phi=\varphi\circ\psi$. Then
+$\norm{\phi/j}_{H^1}\lesssim\norm\varphi_{H^1}$. Cauchy--Schwarz
+in $Q_1$ gives $|Q_1(j,\phi/j)|\lesssim\sqrt e\norm\varphi_{H^1}$.
+Expanding this form yields
+\[
+ \int\phi\dd\widetilde w
+ =\int\{p_j\phi'+(a^2-p_j^2)\phi\}\dd x
+                          +O(\sqrt e\norm\varphi_{H^1}).
+\]
+Replace $p_j$ by $(p_*\circ\psi)\psi'$ at this same cost using
+Cauchy--Schwarz. Changing variables on each $I_i$ and using the
+slope and exterior length estimates replaces the integral by
+$\int\varphi\dd\omega$ with the same error, by the equation for $j_*$.
+To separate signs take a smooth cutoff equal to one near the positive
+sites and zero near the negative support. These compact sets have
+uniformly positive separation. On the support of the cutoff the
+second mass integrand in \eqref{eq:cellidentity} is bounded below
+by a positive constant in the pulled-back coordinates. On the
+support of one minus the cutoff the first is bounded below, by
+uniform closeness of the heights. Hence the two unwanted masses
+are $O(e)$. Testing with the cutoff times $\varphi$ and with its
+complement proves \eqref{eq:align}.
+
+Finally $M-F(h)\gtrsim L-|f|$ by strict increase on the free
+stretch and the positive derivative at its peak. For $x\in I_i$
+choose the incident peak with the sign of $f(x)$, at distance $d_x$.
+Integration from that peak gives
+$d_x\le L-|f(x)|+C\sqrt{e d_x}$ and hence
+$d_x\lesssim L-|f(x)|+e$. On $I_{\rm ext}$ use its length.
+Also $1+F(h)$ controls the squared distance of $f$ from $[-\ell,\ell]$
+by the strictly positive second derivative on the free side of
+the cut. The reference height has unit slope on each half cell,
+and $\norm{f-f_*}_\infty\lesssim\sqrt e$. These estimates give
+\eqref{eq:spread}. For the bounded Lipschitz estimates use
+\eqref{eq:align} and the uniform displacement of $\psi$.
+\end{proof}
+
+\begin{theorem}[Rigidity and rates at fixed masses]\label{th:cellstab}
+Fix $P\ge N>0$ in Theorem~\ref{th:cell}. All distances below allow
+rotation on the circle.
+\begin{enumerate}
+\item If $P>N$, the bounded Lipschitz distance of the two parts
+to the ratio optimizer is $O(\sqrt{\mathcal R-\inf\mathcal R})$.
+The exponent is sharp.
+\item On $\inf\mathcal R<T<T_{\rm at}$ the least gap at ratio $T$,
+\[
+             G(T)=2q(T-1)A_\rho(T)/P ,
+\]
+is real analytic. There are finitely many minimizing ratios.
+Writing $E_z$ as in the proof of Theorem~\ref{th:rise}, each satisfies
+\begin{equation}\label{eq:gapcritical}
+  (M+\rho)A=(T-1)E_z(T),\qquad
+             \int u^2\dd\omega_{\rm half}=\int y^2\dd\omega_{\rm half},
+\end{equation}
+where $\omega_{\rm half}=A\delta_L+W\dd x$ is the half cell.
+\item If $\mathcal G-\inf\mathcal G=\epsilon$ is small, the
+bounded Lipschitz distance to the first-root cell at the
+\emph{actual} ratio is $O(\sqrt\epsilon)$. Near a minimizing
+ratio $T_j$, let $2m_j$ be the order of the first nonzero derivative
+of $G$ there. Then
+\[
+ |\mathcal R-T_j|+
+  d_{\rm BL}(w^+,w_j^+)+d_{\rm BL}(w^-,w_j^-)
+                   \lesssim\epsilon^{1/(2m_j)}
+\]
+for a gap optimizer $w_j$ at $T_j$. This power is sharp for the
+displayed sum.
+\end{enumerate}
+The estimates hold for any decomposition of the two prescribed
+masses. In the first and third assertions the aligned and concentration
+estimates \eqref{eq:align}--\eqref{eq:spread} hold with $e$ replaced
+by the respective excess, using the ratio optimizer and the
+actual-ratio cell, respectively, as references.
+\end{theorem}
+
+\begin{proof}
+For the first assertion scale the competitor by its first level
+$\alpha$ and apply Lemma~\ref{lem:celldeficit} at the tangency.
+There $M=-\rho$ and $B=\rho A$, so only the second term in $e$
+remains. It is bounded by $C(\mathcal R-\inf\mathcal R)$ because
+$\alpha s_0\le a^2$. The one-level bound keeps $\alpha$ away from
+zero. Testing \eqref{eq:align} on the constant gives the same
+square-root control on the difference of first levels, so division
+restores the original masses.
+
+To see sharpness take a nonzero smooth zero-integral perturbation
+supported strictly inside one negative interval. Small multiples
+of either sign preserve both masses. Both levels are simple, as
+shown in Theorem~\ref{th:cell}. Their ratio is analytic in the
+perturbation parameter and has a minimum at zero, so the excess is
+at most quadratic. The bounded Lipschitz distance is bounded below
+by a positive multiple of the absolute parameter by testing the
+negative part. On the circle rotations cannot improve its order.
+Indeed testing the positive part by distance to the sites controls
+the absolute rotation modulo grid translations. A rotation of
+smaller order cannot cancel the first-order change in the negative
+part by the triangle inequality.
+
+We next prove a strict differential version of the graph comparison.
+All cell parameters are real analytic in $(T,z)$ by the strict
+negative length derivative in $\eta$ and the integral formulas
+away from the limiting cuts. At fixed $T$, \eqref{eq:cellvariation}
+gives $B_z=-M A_z$, with subscripts here denoting differentiation.
+For a competing cell at $z+t$ the deficit relative to the one at $z$
+is therefore
+\[
+      2q\int_z^{z+t}(M(z)-M(v))A_v(v)\dd v
+                    =-q M_z A_z t^2+o(t^2).
+\]
+If $M_z A_z=0$ then Lemma~\ref{lem:celldeficit} makes the variation
+of the cell against every fixed Lipschitz test $o(|t|)$. Here choose
+the same grid for both cells, so no rotation is used. This is
+impossible. If $\eta_z\ne0$, the derivative of the density at the
+midpoint is $-a^2\eta_z\ne0$, detected by a test near the midpoint.
+If $\eta_z=0$ then $\ell_z=x'(z)>0$ and the cut derivative has a
+nonzero atom. Thus $A_z>0$ and $M_z<0$ by their monotonicity.
+
+On the indicated open interval every first root exists by the
+comparison with a strictly smaller ratio. It has $M+\rho>0$,
+since tangency would give the minimum ratio. The implicit function
+theorem thus gives analyticity of this root. Along it
+\[
+            (M+\rho)A_\rho'(T)=-E_z(T).
+\]
+This proves the first relation in \eqref{eq:gapcritical}. For the
+second use $\int (Ty^2-u^2)\dd\omega_{\rm half}=AM+B$.
+All minimizing ratios lie in a compact subset of the open interval.
+In fact any sequence approaching the least gap has a subsequence
+converging in measures on the relaxed ball. The proof of
+\eqref{eq:gapfun} keeps both reciprocal levels positive in the limit,
+and Theorem~\ref{th:cell} excludes the endpoints for every minimizer.
+The function $G$ cannot be constant on the open interval, since its
+limit at $T_{\rm at}$ is the strictly larger atomic gap.
+Thus the minimizing ratios are isolated and finite, with finite
+even orders as stated.
+
+For the last assertion use the actual-ratio first root and scale
+again by $\alpha$. The first levels are bounded by the gap bound
+and $\mathcal R\ge T_n>1$. The reference cells stay in a compact
+parameter set by the preceding argument. In Lemma~\ref{lem:celldeficit}
+we now have
+\[
+ e=(M+\rho)P\frac{\mathcal G-G(\mathcal R)}{\mathcal R-1}
+     \lesssim\epsilon.
+\]
+The same division as before gives the asserted bounds with this
+reference. Near $T_j$ one has
+$G(T)-G(T_j)\asymp |T-T_j|^{2m_j}$, and the first-root measures
+vary locally Lipschitz continuously even in variation since the
+sites are fixed and the bounded density pieces and their moving
+ends vary smoothly. The estimate follows. The first-root measures
+themselves show sharpness by the ratio term.
+\end{proof}
+
 \subsection{Inverting the forward bounds at fixed mean}
 
 \begin{corollary}[Exact cost above the relaxed minimum]\label{cor:budget}
@@ -3574,6 +4055,561 @@ it is strictly interior by the two comparisons. Thus refinement with
 vanishing optimization errors resolves every trial budget other than
 $r_*$ itself. When a reciprocal is used, zero corresponds to an
 unbounded upper endpoint.
+
+\subsection{Growth rates for all exponents and finite Robin ends}
+For this subsection $e$ is the norm exponent and $p$ is the
+logarithmic derivative in \eqref{eq:ground}. We use
+$1/\infty=0$. Two positive Robin coefficients remove a singularity
+when the target has just one interior zero. This changes the rate.
+
+\begin{theorem}[The norm exponent at the ratio threshold]\label{th:rates}
+Fix $s_0>0$, $1\le e\le\infty$ and let $r_{*,e}(T)$ be the infimum
+of $\norm w_e$ at mean $s_0$ and $\la_n/\la_1=T$ over smooth
+sign-changing densities. For all finite Robin ends with $n\ge2$,
+and for periodic conditions with even $n\ge2$,
+\begin{equation}\label{eq:rates}
+ \frac{r_{*,e}(T)}{s_0}\asymp (T-T_n)^{-\kappa_e},
+ \qquad
+ \kappa_e=
+ \begin{cases}
+  2-1/e &\text{Robin},\quad n=2,\ b_0 b_1>0,\\
+  7/3-1/e &\text{otherwise},
+ \end{cases}
+ \qquad T\downarrow T_n .
+\end{equation}
+The constants are independent of $s_0$. Equivalently at exact cost
+$r$, the sharp lower ratio differs from $T_n$ by an amount comparable
+to $(s_0/r)^{1/\kappa_e}$ as $s_0/r\downarrow0$.
+\end{theorem}
+\begin{proof}
+Let $T_*=T_n$ and fix a maximizing $d$ in \eqref{eq:env}
+at $T_*$. In the periodic case use the Neumann threshold with
+$n+1$ as the interval index. In either case
+\begin{equation}\label{eq:dstrict}
+                 d<T_*/a^2=B(T_*)/A(T_*).
+\end{equation}
+Otherwise the top eigenvector would have $dp_*^2\le1$ off the
+axes as in the proof of \eqref{eq:twoeq}. This contradicts
+$\int p_*^2=C\ge a^2>1/d$. Here and below $C=a^2+b_0+b_1$
+on an interval and $C=a^2$ on the circle.
+
+\smallskip\noindent\emph{A lower bound on a short interval.}
+Write $\epsilon=T-T_*>0$ and $W=\alpha w$ with $\alpha=\la_1(w)$.
+Use the actual angle in \eqref{eq:uv} at $T$. Set
+\[
+ S=1+dp^2-\frac{F(\theta,p)}{H_d(\theta)}\ge0 ,
+\]
+with $F,H_d$ evaluated at $T$. By \eqref{eq:angbound},
+\begin{equation}\label{eq:angularslack}
+           \int S+d\alpha s_0\le C_1\epsilon .
+\end{equation}
+Indeed the left side is $1+dC$ minus the angular integral at $T$.
+That integral is locally Lipschitz in $T$ by the matrix formula,
+the positive lower bound for $H_d$ and the smooth endpoints.
+On the circle use the advance $n\pi$. Thus $\alpha\lesssim\epsilon/s_0$.
+
+Call $\theta_c=\pi/2\bmod\pi$ a pole. Except in the first row
+of \eqref{eq:rates} the angle passes an interior pole or starts
+or ends at a pole with Neumann data. Near a pole put
+$t=\theta-\theta_c$ and $X=\cos^2\theta+A\sin^2\theta$.
+By \eqref{eq:dstrict}, $H_d-X$ is bounded below by a positive
+constant there. The determinant identity gives
+\begin{equation}\label{eq:slackfactor}
+ S=\frac{H_d-X}{H_d}(1-gp)^2,\qquad
+ g=\frac{T\sin\theta\cos\theta}{H_d-X}.
+\end{equation}
+Here $|g|\asymp |t|$ and $g$ has sign $-t$ off the pole. Moreover
+$F\asymp 1+p^2$ uniformly for small $|t|$, since the quadratic
+at the pole is $A+Bp^2$. Crossings of this angular neighborhood
+are strictly increasing.
+
+Take $h=K\epsilon^{1/3}$ for a sufficiently large fixed $K$.
+On the passage $J$ through $|t|\le 2h$, using just the available
+half at a Neumann end, we have
+\begin{equation}\label{eq:short}
+ \int_J(1+p^2)\lesssim h,\qquad
+ |J|\lesssim\int_J(S+h^2p^2)\lesssim\epsilon+h^3 .
+\end{equation}
+The first estimate integrates the angular speed and the second
+uses \eqref{eq:slackfactor}. On each available band
+$h\le |t|\le2h$, we have $\int p^2\gtrsim h$ since the angular
+advance there is $h$ and the time is $O(h^3)$.
+The part with $gp\le0$ contributes at most
+$C_2\epsilon/h^2$ by \eqref{eq:slackfactor}. Take $K$ large enough
+to make this less than half the lower bound. Thus each band contains
+a point with $|p|\gtrsim 1/h$ and sign $-t$. At an interior pole
+use these two points, and at a terminal pole use $p=0$ at the
+Neumann end for the missing point. The interval between them
+has a drop in $p$ of at least $c/h$. Integrating
+$W=a^2-p'-p^2$ and using \eqref{eq:short} gives
+\[
+      \int_J |W|\gtrsim\epsilon^{-1/3},\qquad
+      \norm W_e\gtrsim\epsilon^{-4/3+1/e}.
+\]
+
+In the first row of \eqref{eq:rates}, $\theta(0)$ is strictly between
+$\pi/2$ and $\pi$ and $p(0)=b_0>0$. In a fixed neighborhood of
+that angle \eqref{eq:slackfactor} holds with $g$ strictly negative
+and bounded away from zero. Until the first zero of $p$ or departure
+from the neighborhood we have $S\gtrsim1+p^2$. Hence the time,
+the integral of $p^2$ and the absolute angular displacement are all
+$O(\epsilon)$, using $|F|\lesssim1+p^2$. Neither departure nor
+reaching the far endpoint is possible. Thus the fixed drop $b_0$
+occurs on a length $O(\epsilon)$, giving
+$\norm W_e\gtrsim\epsilon^{-1+1/e}$. Division by the bound for
+$\alpha$ proves both lower estimates.
+
+\smallskip\noindent\emph{Matching upper bounds.}
+Start on the interval with the limiting control $p_*$ and angle
+$\theta_*$ in \eqref{eq:twoeq}. On the circle use the Neumann
+construction for index $n+1$, returning to the periodic conditions
+below. Off the finitely many spatial pole locations $x_i$ the
+control is smooth up to each nonpolar endpoint. Indeed the top
+matrix eigenvalue is simple by \eqref{eq:dstrict}, and away from
+the poles the maximizing direction has finite slope. Near a pole
+\eqref{eq:slackfactor} gives $p_*=1/g$ and
+$\theta_*'=F\asymp|\theta_*-\theta_c|^{-2}$. Thus
+\[
+ |\theta_*-\theta_c|\asymp |x-x_i|^{1/3},\quad
+ |p_*|\asymp |x-x_i|^{-1/3},\quad
+ |p_*'|\lesssim |x-x_i|^{-4/3}.
+\]
+
+For small $\delta>0$, replace $p_*$ on $|x-x_i|\le\delta$
+by a continuous piecewise linear function matching the outer trace
+or traces and taking value zero at any Neumann end. Preserve
+$\int p_*^2$ separately on every such interval, with bounds
+$O(\delta^{-1/3})$ on the replacement and $O(\delta^{-4/3})$
+on its slopes. To do this, rescale space by $\delta$ and heights
+by $\delta^{1/3}$. The desired squared integral is then bounded
+above and away from zero, and the prescribed heights are bounded.
+Use narrow ramps to zero costing less than half the desired integral
+and a disjoint triangle of adjustable height for the remainder.
+At a nonpolar boundary use linear interpolation on a length $\delta$
+to the required Robin trace. This changes the squared integral by
+$O(\delta)$. Finally, on a fixed interior set away from all changes,
+multiply by $1+c_\delta\chi$ for a smooth nonnegative bump with
+$\int\chi p_*^2>0$. Choose $c_\delta=O(\delta)$ so the resulting
+$p_\delta$ satisfies
+\[
+ \int p_\delta^2=C-\delta,\qquad
+ W_\delta=a^2-p_\delta'-p_\delta^2,\qquad
+ \int W_\delta=\delta,\qquad
+ \norm{W_\delta}_e\lesssim\delta^{1-\kappa_e}.
+\]
+The last bound follows by integrating the displayed derivative
+estimate outside the short intervals and using the ramp bounds
+inside. In the absence of poles only the boundary ramps have
+unbounded slopes. The ground state is $\exp(\int_0^x p_\delta)$,
+so $\la_1(W_\delta)=1$.
+
+We verify that the target level moves only $O(\delta)$.
+At $T_*$ the terminal angle for $p_\delta$ differs from the original
+one by $O(\delta)$. On unchanged pieces this follows by propagation
+of the incoming error with integrable Lipschitz bound $C_3(1+p_*^2)$.
+On the bump and nonpolar boundary pieces the $L^1$ change of the
+angular field, uniformly in angle, is $O(\delta)$. On each pole
+interval both angles stay within $O(\delta^{1/3})$ of the pole, by
+the incoming estimate and the integral bound for $1+p^2$. For each
+of the two controls, the angular increment there equals
+\[
+                      B(T_*)\int p^2+O(\delta).
+\]
+Indeed the coefficient of $p^2$ has error $O(\delta^{2/3})$ and
+the cross term integrates to $O(\delta^{1/3}\int |p|)=O(\delta)$.
+The large terms agree by the local squared-integral constraints.
+Induction over the finitely many pieces gives the terminal estimate.
+Also $p_\delta\to p_*$ in $L^2$. The terminal angles converge in
+$C^1$ in the spectral parameter near $T_*$, since the coefficients
+of \eqref{eq:uv} and their parameter derivatives converge in
+$L^1$ uniformly there. Apply the integral equation to the state
+and its parameter derivative, and use nonvanishing of the limiting
+state. The strictly positive crossing derivative proved after
+\eqref{eq:uv} now gives a crossing of the same index within
+$O(\delta)$ of $T_*$.
+
+For periodic conditions the Neumann control is odd under
+$x\mapsto1-x$, by reflection of the optimal direction and the time
+density in \eqref{eq:twoeq}. Make the replacements with this same
+symmetry, using odd triangles in a symmetric pole interval if needed.
+Thus the ground state is periodic and $W_\delta$ is reflection
+symmetric. The Neumann solution with $n$ interior zeros is even
+under reflection, by simplicity and the equal signs at its ends.
+It is periodic, and its zero count gives a periodic level at index
+$n$ or $n+1$. This suffices for the upper bound on $\la_n$.
+
+Scale the density by $s_0/\delta$. With $\delta$ a sufficiently
+small fixed multiple of $T-T_*$ this gives ratio strictly below
+$T$ at cost at most $C_4s_0\delta^{-\kappa_e}$. For a strict upper
+comparison use any fixed smooth weight with a larger ratio at
+unit mean and scale by $s_0$. Theorem~\ref{th:forward} now gives
+a smooth signed realization at exact cost within the asserted
+bound. Inverting the two estimates using Corollary~\ref{cor:budget}
+proves the last assertion.
+\end{proof}
+
+\subsection{Leading constants from the short intervals}
+The power bounds have limits after rescaling. We give formulas which
+require only profiles on a line or half-line, independent of the number
+of levels. In particular at $e=1$ the constant is explicit for
+\emph{all} finite Robin coefficients.
+
+Keep $d,T_*$ from the preceding proof, and use $A,B$ at $T_*$.
+Let $I(T)$ be the angular integral in \eqref{eq:env}, without the
+factor $1/(1+dC)$ and with $d$ fixed. In the periodic case take any
+interval of angular length $n\pi$. Write
+\[
+ \Lambda=-I'(T_*),\quad
+ c=1-dA/B,\quad k=T_*/(B/d-A),\quad \xi=\kappa_e-1.
+\]
+These first three constants are positive. Indeed \eqref{eq:dstrict}
+ensures a simple top matrix eigenvalue at every angle. Off the axes
+the maximizing direction gives strictly positive $T$ derivative
+of $H_d$ and the angular interval can only shrink. The exact slack
+identity at a crossing is
+\begin{equation}\label{eq:slackexact}
+ d\alpha s_0+\int S=1+dC-I(T)
+              =\Lambda(T-T_*)+O((T-T_*)^2).
+\end{equation}
+
+In the presence of poles we use one copy of the real line per
+interior pole and a half-line per Neumann end. Thus the interval
+has $n-2$ full lines and the circle $n$ full lines. On a copy $J$
+take a real locally absolutely continuous $P$ and set
+\begin{equation}\label{eq:bl}
+ Z(X)=B\int_0^X P^2,\qquad
+ S_J(P)=c\int_J (1+k Z P)^2\dd X,\qquad
+ D_J(P)=\norm{P'}_{L^e(J)} .
+\end{equation}
+Require $P(0)=0$ on a half-line. Use finite $S_J,D_J$.
+For $e=1$ allow locally bounded variation and take total variation
+as $D_J$, counting the jump from zero at a half-line boundary.
+Reflection changes $(X,Z,P)$ to $(-X,-Z,-P)$.
+Put
+\begin{equation}\label{eq:Kbl}
+ R_J=\inf_P D_J(P) S_J(P)^\xi,\qquad
+ K_e=\left(\sum_J R_J^{3/4}\right)^{4/3}.
+\end{equation}
+Here $\xi=4/3-1/e$. Both integrals have simple scaling under
+$P(X)\mapsto l^{-1/3}P(X/l)$, with $S_J$ multiplied by $l$ and
+$D_J$ by $l^{-\xi}$. The admissible class is nonempty. For example
+start at zero with $P=-X$ on the right, extending after the first
+point with $kZ X=1$ by $P=-1/(kZ)$ and $Z'=BP^2$. Reflect to
+the left as needed. Neither factor can vanish for an admissible
+profile. In particular $S_J=0$ would require the unbounded solution
+$Z^3=3BX/k^2$ with $P=-1/(kZ)$ at zero.
+
+If there are no poles, use the two Robin endpoints instead.
+At their angles $\theta_i$ let $p_i$ be the maximizing slope and
+define
+\[
+ c_i=d-\frac{B\sin^2\theta_i}{H_d(\theta_i)}>0,\qquad
+ z_0=b_0-p_0>0,\qquad z_1=b_1+p_1>0 .
+\]
+Now $\xi=1-1/e$. Set
+\begin{equation}\label{eq:Kreg}
+ K_e=\begin{cases}
+ 2(z_0+z_1),&e=1,\\
+ \displaystyle\sum_{i=0}^1\frac{c_i^\xi z_i^{1+2\xi}}{1+2\xi},& e>1 .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Leading threshold cost]\label{th:constant}
+Under the hypotheses of Theorem~\ref{th:rates},
+\begin{equation}\label{eq:leading}
+ \lim_{T\downarrow T_*}(T-T_*)^{1+\xi}\frac{r_{*,e}(T)}{s_0}
+ = \frac{d K_e(1+\xi)^{1+\xi}}{\Lambda^{1+\xi}\xi^\xi},
+\end{equation}
+where $0^0=1$. In the polar case with $e=1$,
+\begin{equation}\label{eq:blTV}
+ R_{\rm half}=2\left(\frac{c}{3Bk}\right)^{1/3},\qquad
+ R_{\rm full}=2^{4/3}R_{\rm half}.
+\end{equation}
+In particular, if $j$ counts half-lines with each full line counted
+twice, $K_1=j^{4/3}R_{\rm half}$. For the Neumann interval and lower
+periodic indices this gives a second expression for $2H_0^{4/3}$
+in \eqref{eq:rise}.
+\end{theorem}
+
+\begin{proof}
+Write $\epsilon=T-T_*$, and use sequences of smooth weights with
+bounded rescaled cost, which suffice by Theorem~\ref{th:rates}.
+The estimates in its proof and \eqref{eq:slackexact} imply
+\[
+ 0<c_1\le\alpha s_0/\epsilon\le c_2,\qquad
+   \epsilon^\xi\norm W_e=O(1).
+\]
+Pass to a subsequence with $\alpha s_0/\epsilon\to b>0$ and
+with the rescaled cost tending to its lower limit.
+
+\smallskip\noindent\emph{Limits at a pole.}
+At a pole passage $x_i$ take $X=(x-x_i)/\epsilon$ and set
+\[
+ P_\epsilon(X)=\epsilon^{1/3}p(x),\qquad
+ Z_\epsilon(X)=\epsilon^{-1/3}(\theta(x)-\theta_c).
+\]
+Distinct passages stay separated, including from nonpolar endpoints.
+Indeed, near a pole, \eqref{eq:slackfactor} gives
+$t^2 F\le C_5(1+S)$ for $t=\theta-\theta_c$. Thus reaching a fixed
+small angular distance costs a length bounded below, by integration
+from the pole. Choose the circle cut away from the passages.
+On every fixed compact $X$ interval we likewise have
+$|Z_\epsilon|^3\lesssim 1+|X|$ and
+$\int P_\epsilon^2=O(1)$ by $F\gtrsim p^2$. The identity
+\begin{equation}\label{eq:stretch}
+ P_\epsilon'=a^2\epsilon^{4/3}
+       -\epsilon^{2/3}P_\epsilon^2-\epsilon^{4/3}W(x)
+\end{equation}
+first gives a local variation bound and thus a local uniform bound
+on $P_\epsilon$. Now the first two terms tend to zero locally in
+every $L^e$. On compact intervals extract a subsequence converging
+in $L^2$ and almost everywhere by compactness in bounded variation
+and the uniform bound. For $e>1$ convergence is also uniform there
+by the derivative bound. Use a diagonal subsequence for all intervals
+and poles. At $e=1$ extend by zero across a Neumann end before taking
+the variation lower limit. Thus
+\[
+  \liminf \epsilon^\xi\norm W_e\ge
+     \norm{(D_J(P))_J}_{\ell^e}.
+\]
+This uses lower semicontinuity first on disjoint bounded windows,
+then exhaustion, with a maximum for $e=\infty$.
+
+Since $Z_\epsilon'=\epsilon^{2/3}F$, the angle equation yields
+$Z_\epsilon\to Z$ locally uniformly with $Z$ as in \eqref{eq:bl}.
+In \eqref{eq:slackfactor}, $g=-k t+O(t^3+\epsilon|t|)$ and
+$(H_d-X)/H_d\to c$, where $X$ in that fraction denotes the matrix
+entry from \eqref{eq:slackfactor}. Hence \eqref{eq:slackexact}
+gives
+\[
+                   db+\sum_J S_J(P)\le\Lambda.
+\]
+This proves the lower comparison with the profile problem.
+
+\smallskip\noindent\emph{Recovery at the poles.}
+It suffices to use locally absolutely continuous profiles which
+satisfy $P=-1/(kZ)$ on both tails, or the one available tail.
+Indeed $(Z^3)'=3B(ZP)^2$ and $1+kZP\in L^2$ give
+$Z^3\sim3BX/k^2$ on each tail by Cauchy--Schwarz. Cut far out at
+continuity points where $1+kZP$ tends to zero. At $e=1$ first
+approximate on the retained compact interval by polygonal
+interpolation with the required boundary values. This converges
+almost everywhere along meshes tending to zero, with variation
+at most the original total including any boundary jump. Boundedness
+gives convergence of $Z$ and of the finite-interval slack. At each
+new end, continue the residual $1+kZP$ linearly to zero over unit
+length and then keep it zero. This uniquely extends $Z$ by the
+equation for $Z^3$ and $P$ by the residual. The added slack tends
+to zero. The added derivative norm does too, since on the unit
+piece $|P'|\lesssim |1+kZP|_{\rm initial}/|Z|+|Z|^{-4}$ and on
+the remaining tail $|P'|=O(|X|^{-4/3})$.
+
+Fix such profiles and $b>0$ with $db+\sum S_J<\Lambda$. Use the
+critical trajectory $(p_*,\theta_*)$ on the interval. On the circle
+start at angle zero and end at $n\pi$, using the corresponding
+periodic control in \eqref{eq:twoeq}. Cut each profile at finite
+ends in its exact tails, writing $Z_-,Z_+$ for the two end values,
+one zero for a half-line. Put $\eta=\epsilon^{1/3}$. Replace the
+part of the critical trajectory between angles
+$\theta_c+\eta Z_-$ and $\theta_c+\eta Z_+$ by the chosen profile
+with $p=\eta^{-1}P(X)$ and $\dd x=\epsilon\dd X$. Here the angle
+labels specify the two cuts on the \emph{old} trajectory. The angle
+on the new one will be obtained by solving the equation.
+At each join the desired scaled trace of $P$ differs from its
+chosen value by $O(\eta^2)$ by expansion of $1/g$. Match it with
+a linear correction of size $O(\eta^2)$ on a fixed end strip
+of the profile, leaving any Neumann value unchanged.
+Both old and new lengths are $O(\epsilon)$, and both integrals of
+$p^2$ are
+\[
+             \eta(Z_+-Z_-)/B+O(\epsilon).
+\]
+For the old integral use $p_*^2/F=1/B+O(t^2)$ and for the new
+one use $Z'=BP^2$. At nonpolar Robin ends join the required traces
+by linear ramps of length $\epsilon^{7/6}$. These have negligible
+slack and scaled derivative norm since
+$\xi-\tfrac76(1-1/e)>0$.
+
+Translate and uniformly dilate the retained outer pieces by a length
+factor $1+O(\epsilon)$ to give total length one. On the interval
+adjust $p$ by a fixed smooth bump times $O(\epsilon)$ as in
+Theorem~\ref{th:rates} to give $\int p^2=C-b\epsilon$.
+On the circle additionally impose $\int p=0$. Before adjustment
+the error in this last constraint is $O(\eta^2)$ by the local
+length and squared-integral estimates. Use two bumps supported
+away from the cuts with independent moments against $1,p_*$.
+They exist since $p_*$ is nonconstant there. The implicit function
+theorem gives corrections of size $O(\eta^2)$ in both coefficients.
+These controls are absolutely continuous. Their weights
+$W=a^2-p'-p^2$ have ground level one and mean $b\epsilon$.
+
+We detail the two limiting calculations for these controls.
+First,
+\begin{equation}\label{eq:recovercost}
+       \epsilon^\xi\norm W_e\longrightarrow
+                        \norm{(D_J(P))_J}_{\ell^e}.
+\end{equation}
+On each inserted piece this follows from \eqref{eq:stretch}.
+On a retained outer piece near a cut use the angular variable
+$z=t/\eta$. There $\eta p_*\to -1/(kz)$ and
+$\dd(x/\epsilon)/\dd z\to k^2 z^2/B$ on compact sets bounded
+away from $z=0$, with convergence of the scaled first derivative
+by the smooth expansion of $g/t$ at zero. The rescaled potential
+$\epsilon^{4/3}W$ is bounded by $C_6 |z|^{-4}$ in a fixed small
+angular neighborhood, since $p_*'=O(t^{-4})$.
+The scaled length density is bounded by $C_6 z^2$ there.
+Dominated convergence, or uniform tail smallness for the sup norm,
+gives precisely the missing profile tails in \eqref{eq:recovercost}.
+The dilations do not change these limits and the remaining outer
+pieces contribute zero in the limit.
+
+Second, on the interval use the target crossing of \eqref{eq:uv}.
+On the circle use the Dirichlet crossing with angles $0,n\pi$.
+The limiting state at that crossing exists by the periodic construction
+after \eqref{eq:twoeq}. The derivative with respect to the spectral
+parameter is strictly positive by the same integral identity, with
+zero boundary terms at Dirichlet ends. Denote the new crossing by
+$T_\epsilon$. Then $T_\epsilon-T_*=O(\eta^2)$ initially.
+Indeed the error propagation in Theorem~\ref{th:rates} works with
+outer errors $O(\eta^2)$ because of the two bumps. On each inserted
+piece the angles stay within $O(\eta)$ of the pole and the leading
+angular increments agree to $O(\epsilon)$. The ordered outer
+pieces are compared in the original coordinates, with an extra
+factor $1+O(\epsilon)$ in the angular field. The new controls tend
+to $p_*$ in $L^2$ by the small local energies and convergence off
+the poles, so crossing derivatives converge as before.
+
+At the new crossing the angular error on every outer piece is
+$O(\eta^2)$. The corresponding slack there has integral
+$O(\eta^4)=o(\epsilon)$. Indeed at the critical data the nonnegative
+smooth slack vanishes together with its first derivatives in
+$T,\theta,p$. Its second derivatives are bounded by $C_7(1+p^2)$
+by the uniform simplicity in \eqref{eq:dstrict}. On each inserted
+piece the incoming angular error is $o(\eta)$, so the rescaled angle
+converges uniformly to the prescribed $Z$ by the scaled equation.
+The integrated slack there divided by $\epsilon$ tends to $S_J$,
+the tails having zero slack. Thus \eqref{eq:slackexact} improves
+the crossing estimate to
+\[
+ \frac{T_\epsilon-T_*}{\epsilon}\longrightarrow
+                \frac{db+\sum_J S_J}{\Lambda}<1 .
+\]
+For the circle the Dirichlet solution with $n$ nodal intervals
+provides $n$ nonpositive directions on the circle, so the required
+periodic ratio is at most $T_\epsilon$. Scaling by
+$s_0/(b\epsilon)$ and using a fixed strict upper comparison as in
+Theorem~\ref{th:rates} now gives the upper limit
+$\norm{(D_J)_J}_{\ell^e}/b$. More explicitly one may use any
+scaled cost strictly above this value for small $\epsilon$, by the
+interior assertion in Theorem~\ref{th:forward}.
+
+\smallskip\noindent\emph{Two strictly positive Robin ends without a pole.}
+The actual angles stay in a fixed compact subinterval of
+$(\pi/2,3\pi/2)$. Indeed $F>0$ near the two bounding poles and
+the initial and terminal angles stay away from them. On this compact
+interval the slack factors as
+\[
+ S=\big(d-B(T)\sin^2\theta/H_d(\theta)\big)
+                   \big(p-p_{\rm opt}(T,\theta)\big)^2 ,
+\]
+where $p_{\rm opt}$ is the maximizing slope. Its coefficient is
+bounded below by a positive constant and the slope is smooth.
+Therefore $p-p_{\rm opt}(T,\theta)$ has $L^2$ norm $O(\sqrt\epsilon)$.
+Substitution in the quadratic angular field incurs $L^1$ error
+$O(\sqrt\epsilon)$ since $\norm p_2$ is bounded. Gronwall's inequality
+now gives uniform convergence of the angles to $\theta_*$ and
+strong $L^2$ convergence of the controls to $p_*$.
+
+For $e>1$, use inward distance divided by $\epsilon$ as the variable
+$X$ near each end, with profile $P_i$ the limit of $p-p_i$.
+The trace moduli are $z_i$. To justify compactness, the integral
+of $p^2$ on each bounded rescaled interval is bounded in the new
+variable by the slack factorization. The equation for the rescaled
+derivative is $\pm\epsilon(a^2-p^2-W)$, giving local bounded
+variation first and then local $W^{1,e}$ bounds as in
+\eqref{eq:stretch}. Thus the same argument yields
+\[
+ db+\sum_i S_i\le\Lambda,\qquad
+ \liminf\epsilon^\xi\norm W_e\ge\norm{(D_i)}_{\ell^e},\qquad
+ S_i=c_i\int_0^\infty P_i^2,\quad D_i=\norm{P_i'}_e .
+\]
+The individual best products are
+\begin{equation}\label{eq:tracerate}
+        \inf D_i S_i^\xi = c_i^\xi z_i^{1+2\xi}/(1+2\xi).
+\end{equation}
+In fact integrate the derivative of $|P_i|^{1+2\xi}/(1+2\xi)$
+up to a sequence tending to infinity with $P_i\to0$, and apply
+H\"older. Equality is obtained with constant sign and modulus $v$
+decreasing from $z_i$ by $v'=-v^{2/e}$ until zero, then staying
+zero, using $v'=-1$ for the sup norm. These profiles can be cut
+off at finite distance with arbitrarily small error by joining to
+zero over unit length. For recovery add the compactly terminated
+profiles with the correct trace signs to $p_*$ in the scaled
+variables. Adjust the squared integral by an $O(\epsilon)$ bump
+away from the ends. This gives the claimed scaled derivative norms.
+The angular field changes by $O(\epsilon)$ in $L^1$ uniformly in
+angle, so the crossing moves by $O(\epsilon)$. The slack on the
+short pieces divided by $\epsilon$ tends to $\sum S_i$, and outside
+it is $O(\epsilon^2)$ in the original units. This proves the same
+upper comparison.
+
+At $e=1$ the unscaled measures $W\dd x$ have bounded variation.
+The strong convergence of $p$ identifies their weak star limit
+by \eqref{eq:ground} and integration by parts. It is the measure
+in the exception of Theorem~\ref{th:open}, with positive atoms
+$z_0,z_1$, negative interior and mean zero. Its variation is
+$2(z_0+z_1)$. Conversely interpolate the endpoint traces linearly
+over lengths $\epsilon^2$ and adjust the squared integral by an
+$O(\epsilon)$ bump. The variation converges to that of the limiting
+measure, since the ramps contribute precisely the two jumps in the
+limit. The total slack is $O(\epsilon^2)$, so any $db<\Lambda$
+gives the desired strict comparison for small $\epsilon$.
+
+\smallskip\noindent\emph{Allocation of the slack.}
+When $\xi>0$, let $s$ denote total profile slack and write $R_i$
+for the individual infima in \eqref{eq:Kbl} or \eqref{eq:tracerate}.
+At fixed $s$ the infimum of the combined derivative norm is
+\[
+   K_e s^{-\xi},\qquad
+   K_e=\left(\sum_i R_i^{1/(\xi+1/e)}\right)^{\xi+1/e}.
+\]
+Indeed put $S_i$ proportional to $R_i^{1/(\xi+1/e)}$.
+Differentiation of $\sum R_i^e S_i^{-e\xi}$ gives this minimum
+for finite $e$, and equalize $R_i S_i^{-\xi}$ for $e=\infty$.
+Dilation gives every positive allocation, also for the half-line
+profiles in \eqref{eq:tracerate} by rescaling their arguments alone.
+One may first use positive trial products and then pass to their
+infima. The lower and recovery bounds thus give the infimum of
+$K_e s^{-\xi}/b$ with $db+s\le\Lambda$, since strict inequalities
+approximate equality. The minimizing value is
+$s=\xi\Lambda/(1+\xi)$. This gives \eqref{eq:leading}, including
+the zero-slack limit just proved for $\xi=0$. The positive lower
+bound in Theorem~\ref{th:rates} ensures positivity of the combined
+constant.
+
+\smallskip\noindent\emph{Evaluation in variation.}
+For finite variation, $P$ tends to zero at infinite ends since a
+nonzero limit would give infinite slack. On the right half-line
+put $M=\sup|P|$ using essential values. Then $D_J\ge2M$ and
+\[
+ S_J\ge\frac cB\int_0^\infty (1/M-kz)_+^2\dd z
+      =\frac{c}{3BkM^3}.
+\]
+Use $Z'=BP^2$, $Z(\infty)=\infty$ and
+$|1+kZP|\ge |P|(1/M-kZ)_+$. Equality holds by taking $P=-M$
+until $Z=1/(kM)$ and $P=-1/(kZ)$ afterwards.
+
+On a full line let $M_+,M_-$ be the positive essential suprema
+of $P,-P$, both positive by finite slack on the two tails, and put
+$u=1/M_+$, $v=1/M_-$. Then $D_J\ge2(M_++M_-)$.
+For $P\ne0$ the squared error after division by $P^2$ is at
+least the squared distance of $-kZ$ from
+$(-\infty,-v]\cup[u,\infty)$. Integrating that distance in $Z$
+gives $S_J\ge c(u+v)^3/(12Bk)$. The same lower bound on the
+integrand before division holds also where $P=0$, with a zero
+right side. Since $(M_++M_-)(u+v)\ge4$ and two reflected
+half-line profiles give equality, this proves \eqref{eq:blTV}.
+\end{proof}
 
 \subsection{Sharp expansions as the mean approaches the norm}
 The compact formulas give four finite extrema for $s_0>0$ and $p>1$.
@@ -4956,6 +5992,36 @@ $q=1$ and zero mean the gap trial was $6.13645600$ at ratio
 $3.97169611$, while the ratio threshold was $3.44337742$.
 These are numerical comparisons. For the global bounds at $s_0=0.1$
 see Corollary~\ref{cor:certified} and its separate interval calculation.
+The first-root trials also satisfied the two relations in
+\eqref{eq:gapcritical} to relative error below $0.0005$.
+For the tangency at $a=1/2$, $q=1$ and $s_0=0.1$, the script adds
+$2^{-j}a^2\eta(2x/\ell-1)$ on the central part of the half cell,
+preserving its mass. Shooting both levels for $4\le j\le8$ gave
+successive orders between $1.997$ and $2.001$ for the ratio excess.
+
+The script \texttt{numerics/threshold\_cost.py} compares
+\eqref{eq:rise} and \eqref{eq:leading} for Theorems~\ref{th:rise}
+and \ref{th:constant} with $e=1$ on the Neumann interval. It computes
+the limiting integral after $v=\sin\theta$ and, independently, a
+fourth-order difference of the angular integral at fixed $d$.
+For $(a,q)=(1/2,1),(1/2,2),(1,1),(2,1)$ the two cost constants
+agreed to relative error below $10^{-8}$. The first two were
+$18.0639022$ and $103.5876604$. At $\mu=10^{-8}$ the three
+equivalents in \eqref{eq:rise} gave relative errors below $0.0004$.
+For $a=1/2$, $(b_0,b_1)=(0.4,0.7)$ the angular expressions for the
+leading variation constant were $5.0255503$ at index two and
+$4.9624738$ at index three, with different powers of the excess.
+
+For Theorem~\ref{th:rates}, \texttt{numerics/rates.py} performs
+the short-interval repairs in angle coordinates and propagates
+the original second-order equation on the resulting weights.
+At $a=1/2$ it uses the preceding two Robin examples and index two
+with $(b_0,b_1)=(0,0),(0,0.7)$. The target solutions had the
+required zero counts. For each case, at $e=1,2,4,\infty$ the
+exponents fitted from the last two of the four trials with
+$\delta=10^{-3},10^{-4},10^{-5},10^{-6}$ differed from
+\eqref{eq:rates} by less than $0.006$. The trials test the powers,
+without optimizing the profiles in \eqref{eq:Kbl}.
 
 For Theorems~\ref{th:near} and \ref{th:nearcoupled},
 \texttt{numerics/near.py} tests the first two Neumann levels at
@@ -5089,6 +6155,16 @@ alternatives for $W$, \texttt{width\_ceiling} proves $W=K$ on
 the interval. The selection of the interval and the deduction
 of these tests from the optimizing weight are proved above.
 
+The namespace \texttt{Contrast.Upper} treats Theorem~\ref{th:upperholder}.
+It proves the sign at a flat contact,
+the integrating-factor comparison after scalar projection,
+the radial Wronskian inequality and the endpoint maximum test
+with an antitone comparison function. Theorem
+\texttt{radial\_ceiling} combines this test with the width
+identity under the stated differential and boundary hypotheses.
+The projection and choice of the nonpositive interval remain
+analytic.
+
 For Theorems~\ref{th:peaks} and \ref{th:peakstab}, namespace
 \texttt{Peaks} checks the two-peak inequality, the small-level
 factor, the aggregation of \eqref{eq:localbridge}, the cutoff using
@@ -5109,6 +6185,17 @@ checks strict convexity from strict support, the slope comparison,
 first-root and tangency tests and the two exclusion rules used in
 Corollary~\ref{cor:certified}. The half-cell construction, recovery
 of the measure and the rational interval program are outside Lean.
+
+For Theorems~\ref{th:rates} and \ref{th:constant} the namespace
+\texttt{Threshold} gives both factorizations of the angular slack
+and the pointwise estimates on a pole passage. The distance estimate
+in the variation calculation and its integration on a linear branch
+are checked in \texttt{distance} and \texttt{branch}. Theorems
+\texttt{two\_sides} and \texttt{allocate} give the cubed
+full-line bound from the variation and slack estimates and the
+optimal allocation in this case. The limiting arguments, profile
+recovery and nonintegral powers in the other allocations are
+outside these formal statements.
 
 The construction and relaxation of the controls,
 the higher coupled and nodal arguments, atomic

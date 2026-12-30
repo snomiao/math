@@ -108,6 +108,12 @@ import Spectral
 #print axioms Spectral.Contrast.comparison_deriv
 #print axioms Spectral.Contrast.barrier_bound
 #print axioms Spectral.Contrast.width_ceiling
+#print axioms Spectral.Contrast.Upper.contact
+#print axioms Spectral.Contrast.Upper.shifted_deriv
+#print axioms Spectral.Contrast.Upper.shifted_strict
+#print axioms Spectral.Contrast.Upper.radial_turn
+#print axioms Spectral.Contrast.Upper.turning_bound
+#print axioms Spectral.Contrast.Upper.radial_ceiling
 #print axioms Spectral.Peaks.between_peaks
 #print axioms Spectral.Peaks.transfer_factor
 #print axioms Spectral.Peaks.scalar_cut
@@ -128,3 +134,11 @@ import Spectral
 #print axioms Spectral.Calibration.tangent
 #print axioms Spectral.Calibration.exclude
 #print axioms Spectral.Calibration.gap_interval
+#print axioms Spectral.Threshold.pole_factor
+#print axioms Spectral.Threshold.regular_factor
+#print axioms Spectral.Threshold.passage_length
+#print axioms Spectral.Threshold.wrong_sign
+#print axioms Spectral.Threshold.distance
+#print axioms Spectral.Threshold.branch
+#print axioms Spectral.Threshold.two_sides
+#print axioms Spectral.Threshold.allocate

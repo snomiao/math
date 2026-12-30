@@ -34,6 +34,8 @@ numerical:
 	$(PYTHON) numerics/near.py
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
+	$(PYTHON) numerics/threshold_cost.py
+	$(PYTHON) numerics/rates.py
 	$(PYTHON) numerics/certificate.py
 
 paper:

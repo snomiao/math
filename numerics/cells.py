@@ -198,6 +198,54 @@ def tangent_tests(a, q, rho):
     return c.T, c.cut, 2*q*c.A/positive
 
 
+def displaced_ratio(c, eps):
+    """Perturb the interior of the central density with fixed total mass."""
+    a, q, T, eta = c.a, c.q, c.T, c.eta
+
+    def system(x, s):
+        # Each perturbed trial level solves its own linearized equation
+        # in the independent spectral variable.
+        v, u, p, y, r, du, dp, dy, dr = s
+        f = (1-v*v/T)/(1-v*v)
+        w = -a*a*eta*f*f+eps*a*a*eta*(2*x/c.length-1)
+        speed = a*sqrt(T)*sqrt(1+eta*f)*(1-v*v/T)
+        return [speed, p, (a*a-lam*w)*u, r, (a*a-mu*w)*y,
+                dp, (a*a-lam*w)*du-w*u, dr, (a*a-mu*w)*dy-w*y]
+
+    d = 1/(2*q)-c.length
+    h, k = cosh(a*d), sinh(a*d)
+
+    def mismatch(x, p, dx, dp, level):
+        y, r = h*x+k*p/a, a*k*x+h*p
+        dy, dr = h*dx+k*dp/a, a*k*dx+h*dp
+        return r-level*c.A*y, dr-c.A*(level*dy+y)
+
+    lam, mu = 1., T
+    for _ in range(7):
+        init = (0., 1., 0., 0., 1., 0., 0., 0., 0.)
+        sol = solve_ivp(system, (0., c.length), init, method="DOP853", rtol=3e-13,
+                        atol=3e-14, max_step=c.length/24)
+        assert sol.success
+        _, u, p, y, r, du, dp, dy, dr = sol.y[:, -1]
+        f, df = mismatch(u, p, du, dp, lam)
+        g, dg = mismatch(y, r, dy, dr, mu)
+        if max(abs(f), abs(g)) < 8e-14:
+            assert min(sol.y[1]) > 0 and min(sol.y[3][1:]) > 0
+            assert min(u, y, h*u+k*p/a, h*y+k*r/a) > 0
+            return mu/lam
+        lam -= f/df
+        mu -= g/dg
+    raise AssertionError("two-level perturbation did not converge")
+
+
+def stability_tests():
+    c = tangent(.5, 1, 9/11)
+    excess = np.array([displaced_ratio(c, 2.**(-j))-c.T for j in range(4, 9)])
+    assert np.min(excess) > 0
+    orders = np.log2(excess[:-1]/excess[1:])
+    assert np.max(abs(orders-2)) < .003
+    print("Ratio excess orders under fixed masses", np.round(orders, 6))
+
 def full_tests():
     cases = [(.5, 1, 0.), (.5, 1, .1), (.5, 1, .5),
              (.5, 2, 0.), (.5, 2, .1), (1., 1, .1), (2., 1, .5)]
@@ -212,6 +260,8 @@ def full_tests():
         assert c.M > -rho and threshold < c.T < atomic(a, q, rho)[0]
         e, u, v = shooting(c)
         assert abs(u/v-1) < .0005
+        # Derivative of the least gap along the first-root branch.
+        assert abs((c.M+rho)*c.A/((c.T-1)*v)-1) < .0005
         if mean:
             ratio, _, alpha = tangent_tests(a, q, rho)
             assert abs(threshold-ratio) < 1e-9 and alpha*(ratio-1) > g
@@ -220,4 +270,5 @@ def full_tests():
 
 
 if __name__ == "__main__":
+    stability_tests()
     full_tests()

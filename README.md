@@ -100,6 +100,28 @@ for each admissible ratio. For either coupled sign, a ratio of one or
 a gap of zero occurs precisely within a pair, at every norm strictly
 above the absolute mean.
 
+### How much norm is needed near the ratio threshold?
+
+Fix a positive mean $s_0$ and take $T=\lambda_n/\lambda_1$ just
+above $T_n$. For $1\le p\le\infty$ the infimum of the smooth
+signed costs satisfies
+
+$$
+r_{*,p}(T)\sim s_0 L_p(T-T_n)^{-\kappa_p}.
+$$
+
+| Ends and index | $\kappa_p$ |
+| --- | --- |
+| Two strictly positive finite Robin coefficients, $n=2$ | $2-1/p$ |
+| All other finite Robin cases, including Neumann | $7/3-1/p$ |
+| Periodic, even $n\ge2$ | $7/3-1/p$ |
+
+The leading constant $L_p$ is explicit at $p=1$ and in the first row.
+In the other cases the paper characterizes it through profiles on
+a line or half-line. For $a=1/2$ at the first Neumann pair,
+$L_1\simeq18.0639022$. The result gives the rate of approach to
+the sharp forward ratio at small positive mean as well.
+
 ## Forward bounds at an exact norm and mean
 
 Our forward problem compares **two positive levels**. In the notation
@@ -174,6 +196,13 @@ ratio strictly above the ratio infimum. A geometric grid in $T-1$
 gives two-sided relative error bounds. The same graph handles
 the case where only the nonnegative sign of the mean is imposed.
 
+The comparison gives quantitative stability. At positive mean, if the
+ratio exceeds its sharp lower bound by $\epsilon$, the bounded Lipschitz
+distance of the two sign measures from the optimizer is
+$O(\sqrt{\epsilon})$, with sharp exponent. There are only finitely
+many ratios that minimize the gap. The manuscript gives a stationarity
+test and a stability estimate at each, without assuming uniqueness.
+
 For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
 [a rational interval certificate](numerics/certificate.py) gives
 
@@ -190,7 +219,9 @@ For two finite Robin ends, including Neumann, a continuous signed
 weight attains this positive minimum exactly when $1<p<\infty$.
 Smooth attainment occurs exactly at $p=1+1/(2j+1)$ for integers
 $j\ge0$. For $p>2$ the best Hölder exponent at a sign-changing
-minimum is $1/(p-1)$. In the original convention $\int m\ge0$
+minimum is $1/(p-1)$. The same exponent holds at sign-changing maxima
+under separated conditions and for periodic comparisons with $m=1$,
+including a double upper level. In the original convention $\int m\ge0$
 means $\int w\le0$. Allowing negative means of $w$ instead gives
 every ratio above one and every positive gap at any positive norm.
 
@@ -255,7 +286,9 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the second-order comparison](numerics/contrast.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
-[the two-mass construction](numerics/cells.py)
+[the two-mass construction](numerics/cells.py),
+[the two formulas for the threshold cost](numerics/threshold_cost.py),
+[short-interval profiles at four norm exponents](numerics/rates.py)
 and [global enclosures for one example](numerics/certificate.py).
 
 ## What Lean checks
@@ -294,8 +327,10 @@ and [global enclosures for one example](numerics/certificate.py).
 | [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
 | [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
 | [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |
+| [UpperRegularity](Spectral/UpperRegularity.lean) | Sign at a flat contact, projected integrating-factor comparison and the radial bound when the lower solution has no zeros |
 | [Peaks](Spectral/Peaks.lean) | Two-peak cost, scalar cutoff, both branches given the transfer and energy bounds, negative mass estimate and cell energy comparison |
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
+| [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |
@@ -305,8 +340,9 @@ specified list of declarations. [AuditAll.lean](AuditAll.lean) checks
 dependencies across every imported project declaration, and the build
 verifies that all project modules were included. The full measure equality classification,
 higher coupled and nodal theory, atomic splitting asymptotics, construction of the wells, analytic
-perturbation arguments and general duality results remain on paper. The shooting tests are
-floating-point checks of candidates, with no claim of interval certification.
+perturbation arguments, norm asymptotics and general duality results
+remain on paper. The shooting tests use floating point. The rational
+certificate is a separate Python check outside Lean.
 
 The software is licensed under Apache-2.0. The manuscript is separate from
 the software license. Bibliographic links refer to the original publications.
