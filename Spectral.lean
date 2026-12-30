@@ -19,6 +19,9 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.ContactCurvature
+import Spectral.PositiveUpper
+import Spectral.HighMean
 import Spectral.Shape
 import Spectral.FullMean
 import Spectral.CapRatio

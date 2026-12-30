@@ -399,6 +399,75 @@ deficits. Share differences of size $\sqrt\delta$ contribute at
 the same cubic order. The paper proves the lower bound and
 constructs smooth signed weights realizing each limiting cost.
 
+### Sharp upper bounds at every positive mean
+
+For $m=1$, $n>1$ and $1<p\le\infty$, every relaxed maximizer
+at $0<s_0<r$ is uniformly positive under periodic or Neumann
+conditions, or Robin conditions with $0\le b_0,b_1\le a$.
+Smooth strictly positive and smooth sign-changing weights give
+the same sharp upper bounds at the prescribed mean and exact norm.
+No continuous sign-changing weight attains them.
+
+At $p=\infty$ take Neumann index $n=q+1$ for any $q\ge1$, or
+the **upper** periodic index $n=q+1$ for even $q\ge2$. Use
+$V=w/r$, $s=s_0/r$, $A=\lambda_1(V)$ and $B=\lambda_n(V)$.
+The gap for $w$ is $(B-A)/r$ and the ratio is $B/A$.
+
+* For each objective, the Neumann maximizer is unique up to
+  reflection. On a single interval at one endpoint $V$ decreases
+  strictly from a value below $a^2/B$. It jumps to one and
+  stays there. Four scalar equations determine the unique solution.
+* The periodic maximizer is unique up to rotation. Cutting at
+  the selected site and its antipode gives the Neumann problem
+  with $a/2$ and index $q/2+1$. The ratio is unchanged and the
+  periodic gap is four times the reduced gap.
+* Both upper bounds increase strictly with $r$ at fixed $s_0$.
+  For a target above the constant-weight value, inverting the
+  corresponding equation gives the infimal sup norm. Every
+  larger exact norm works for smooth sign-changing weights.
+
+For example, for $a=1/2$, $q=1$ and $r=1$, the
+[numerical solver](numerics/upper.py) gives the following
+Neumann suprema rounded to six decimal places.
+
+| Mean | Gap | Ratio |
+| --- | ---: | ---: |
+| $0.1$ | $989.359959$ | $422.860294$ |
+| $0.5$ | $39.736736$ | $82.080408$ |
+| $0.9$ | $12.212640$ | $45.001796$ |
+
+As $s\downarrow0$, put $T=q\pi$, $P=a\tanh a$ and
+$v=\sinh(a)/\sqrt{1+\cosh^2(a)}$. On the Neumann interval,
+
+$$
+\begin{aligned}
+\max(B-A)&=\frac{T^2}{s^2}+\frac{2a^2-P}{s}+O(1),\\
+\max(B/A)&=\frac{T^2}{Ps}+1+\frac{\operatorname{arctanh}v}{v}
+                       -\frac{2T^2}{3}+O(s).
+\end{aligned}
+$$
+
+In both cases the correction detects the small positive density
+on the long interval where $V<1$. Near maximal mean write
+$\delta=1-s$.
+
+Put $B_0=a^2+q^2\pi^2$. In the normalized weight $V=w/r$ the
+deficit $1-V$ is supported on an interval of length
+$b=\delta/h+O(\delta^2)$, with
+
+| Objective | Leading deficit height $h$ |
+| --- | --- |
+| Gap | $2B_0q^2\pi^2/(2B_0^2-a^4)$ |
+| Ratio | $2q^2\pi^2/(2B_0-a^2)$ |
+
+The weight decreases from the selected point and jumps up to
+one at the edge. It is strictly positive. Thus the sharp upper
+values for smooth signed weights are approached by approximation.
+On the Neumann interval even the best constant deficit adjacent
+to one endpoint loses a strictly positive multiple of $b^7$ to
+leading order. The paper gives the coefficient and a stability
+bound for all competitors.
+
 ### Attainment and asymptotics
 
 For every fixed $1<p<\infty$ write $z=(a/(2q))^2$ and normalize
@@ -597,6 +666,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the expansion on the two saturated pieces](numerics/cap_series.py),
 [independent shooting and threshold constants](numerics/cap_branch.py),
 [high-mean transitions and asymmetric competitors](numerics/full_mean.py),
+[the positive-mean maximizing branch and its curvature](numerics/upper.py),
+[high-mean maxima and the best constant interval](numerics/high_max.py),
 [nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
@@ -656,6 +727,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |
 | [FullMean](Spectral/FullMean.lean) | Unique switch under monotonicity, transition integrals, quadratic and fifth-order factors, ratio Hessian and stability given the derivative estimates |
 | [Shape](Spectral/Shape.lean) | Pairwise distance in mass coordinates, sharp quantile bound, almost-everywhere uniqueness, common shift and centering of cumulative sums |
+| [PositiveUpper](Spectral/PositiveUpper.lean) | Integrated Riccati barrier, positivity test, conserved energy derivative, common turning height and strict gain from the residual at two minima |
+| [ContactCurvature](Spectral/ContactCurvature.lean) | Free slope bounds, contact square completions and integrated estimates for the strict second variation given the spectral and primitive identities |
+| [HighMean](Spectral/HighMean.lean) | Selection by the squared primitive of an arbitrary probability measure, contact geometry, first integral and optimal correction to the length of a constant interval |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |

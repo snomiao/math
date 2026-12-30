@@ -51,6 +51,14 @@ Near maximal mean, two shape changes in the minimizing weight
 produce jumps in the second and fifth derivatives of the sharp
 values with respect to the background parameter.
 
+At every positive mean and $p>1$, the sharp upper bounds
+from the first level under Neumann or periodic conditions
+are approached by sign-changing densities and attained in
+the relaxation only by strictly positive weights. Under a
+sup norm cap every Neumann maximizer, and each periodic
+maximizer for the upper member of a pair, is unique up to
+symmetry. Four scalar equations determine the sharp values.
+
 We also determine the variation cost at prescribed mean for the
 least positive periodic Camassa--Holm eigenvalue and the gap
 across zero. For attractive Neumann potentials with a mass budget,
@@ -167,6 +175,22 @@ transitions for both objectives. Theorem~\ref{th:capregular}
 gives the orders of contact of the three branches.
 Theorems~\ref{th:fullstab} and \ref{th:fullcubic} quantify the
 cost of asymmetric mass transfers and changes of shape.
+At the upper bounds Theorem~\ref{th:positiveupper} proves
+strict positivity under Neumann, periodic and a range of Robin
+conditions. For every positive mean below the sup norm cap
+and every higher Neumann index, Theorem~\ref{th:globalupper}
+places the deficit from the cap on a single endpoint interval.
+A second variation rules out multiple contacts. A different
+curvature estimate proves global uniqueness for the four
+equations of Corollary~\ref{cor:globalshoot} in
+Theorem~\ref{th:globalunique}. This also treats the upper
+periodic indices. Theorem~\ref{th:globalzero} and
+Corollary~\ref{cor:globalinverse} give the small-mean
+asymptotics and the inverse cost above the constant value.
+Theorems~\ref{th:capupper}, \ref{th:highstable} and
+\ref{th:highseven} quantify selection, stability and the
+improvement over the best constant endpoint interval near
+maximal mean.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -3158,6 +3182,137 @@ Since $H_*=\beta F+(\beta-\alpha)X>0$, we deduce $F''\ge0$.
 The endpoint comparison in Theorem~\ref{th:holder} gives
 $F\le K$, another contradiction. The simple zero gives the stated
 regularity as before.
+\end{proof}
+
+\subsection{When a signed competitor cannot improve the upper bound}
+\label{sec:positiveupper}
+
+For the first positive level the upper endpoint has a sign
+property at every positive mean. It applies also to the lower
+member of a periodic double level, for which a scalar sensitivity
+may be unavailable.
+
+\begin{theorem}[Positive maximizing weights]\label{th:positiveupper}
+Let $m=1$, $n>1$, $0<s_0<r$ and $1<p\le\infty$.
+Take periodic conditions or finite Robin conditions with
+$0\le b_0,b_1\le a$, including Neumann. For each of the two
+observables in Theorem~\ref{th:forward}, every maximizer on
+$K_r$ has norm $r$ and satisfies
+\[
+                         w\ge c_*>0\quad\text{almost everywhere}.
+\]
+Here $c_*$ can be chosen uniformly over the maximizers at fixed
+data. Consequently the sharp upper bound over smooth sign-changing
+weights equals the supremum over smooth strictly positive weights
+of the same mean and exact norm. No continuous sign-changing
+weight attains this bound. For $p<\infty$ the positive maximum
+is attained by a smooth weight.
+\end{theorem}
+
+\begin{proof}
+Write $\alpha=\la_1$, $\beta=\la_n$ and take $c=1$ for the gap,
+$c=\beta/\alpha$ for the ratio. The first level is simple with
+a strictly positive mode. Indeed an extremal test for $\rho_1$
+can be replaced by its absolute value and a nonnegative solution
+cannot have a zero by initial value uniqueness and the boundary
+conditions. Two independent first modes would give a first mode
+with a zero. Thus $\beta>\alpha$. Slack in the norm would
+contradict Theorem~\ref{th:open}.
+
+Use the maximizing separation in Proposition~\ref{prop:endpoint},
+also valid for the $L^\infty$ ball by the same segment argument.
+With the coefficients of \eqref{eq:obstruction} absorbed in the
+modes, put
+\[
+ X=u^2,\qquad Y=\sum_i y_i^2,\qquad F=Y-X,\qquad
+ H_*=\beta Y-\alpha X,\qquad u>0 .
+\]
+Thus $\int wF=\beta-c\alpha\ge0$, and $w$ minimizes
+$\int wF$ on the ball with prescribed mean. If $F$ is constant,
+the rigidity proof following \eqref{eq:constantflux} already
+gives smooth strict positivity. Otherwise at finite $p$ use
+\eqref{eq:feedback} with the minus sign. At infinity,
+$w\in-r\operatorname{Sign}(F-K)$ for some $K$, by the linear
+optimization with one integral constraint. In both cases
+\[
+ Ks_0=\beta-c\alpha+\int w(K-F)>0
+\]
+where $K=-\gamma$ at finite $p$. For the sup norm the last
+integral is $r\int|K-F|$.
+
+Put $h=\operatorname{ess\,inf} w$, $M=\max(0,-h)$.
+This is finite by Proposition~\ref{prop:endpoint} or the cap.
+For $P=u'/u$ one has
+\begin{equation}\label{eq:positiveupperp}
+ P'=a^2-\alpha w-P^2,\qquad |P|\le\sqrt{a^2+\alpha M}.
+\end{equation}
+Indeed the derivative is strictly negative almost everywhere
+above the positive barrier. The left Robin value is at most
+$a$, and on the circle a periodic function cannot decrease
+strictly throughout a component above the barrier. Apply the
+same comparison from the right to $-P$ in reversed coordinates.
+
+There exists a point $x$ with $F(x)=\max F$ such that
+\begin{equation}\label{eq:positiveupperpoint}
+ F'(x)=0,\qquad
+ K_Y(x)-K_X(x)+a^2 F(x)\le h H_*(x) .
+\end{equation}
+For the use of this assertion when $h\le0$, $\max F\ge K>0$
+by the graph. When $h>0$, the weighted integral of $F$ gives
+$\max F>0$ unless $F$ is constant. At finite $p$ any maximum
+is a minimum of $w$, and \eqref{eq:positiveupperpoint} follows
+from $F''\le0$ and the equations. A positive maximum at a
+Robin end requires zero coefficient by the sign of its inward
+derivative, so the one-sided test applies as well.
+At infinity if $\max F>K$ use the same argument on the open
+arc with $w=-r$. Otherwise $\max F=K$, since $s_0<r$, and
+$w=r$ off the maximum set. There $h<r$ forces a sequence
+on the maximum set with $w\to h$ at points where the equations
+hold and $F'=F''=0$. Such points have full measure in the set,
+by absolute continuity of $F'$ and differentiation on a level
+set. Take a limit point and use continuity of all mode data.
+For a constant $F$ the same conclusion holds at a minimum
+of the smooth representative.
+
+Now $Y K_Y\ge (Y'/2)^2=(X'/2)^2=X K_X$ at this point.
+If $h\le0$, multiplying \eqref{eq:positiveupperpoint} by $Y$
+and using \eqref{eq:positiveupperp} gives the contradiction
+\begin{align*}
+ 0&\ge a^2F Y-P^2 X F+M H_*Y\\
+  &\ge (a^2+\alpha M)F^2+M(\beta-\alpha)Y^2>0 .
+\end{align*}
+This proves strict positivity. With $M=0$ the same calculation
+gives the quantitative test
+\begin{equation}\label{eq:positiveupperh}
+                 h H_*Y\ge a^2 F^2\qquad\text{at }x.
+\end{equation}
+At finite $p$ positivity removes the singularity of the feedback
+function and the equations give smoothness.
+
+To prove uniformity, suppose a sequence of maximizers has
+$h\to0$. Pass to a weak limit as in Theorem~\ref{th:forward}.
+It is a maximizer and so is bounded below by a positive number.
+The mode data converge along a subsequence in $C^1$ by the
+bounded levels and the $L^p$ bounds on the second derivatives.
+This also applies to the scaled modes at a multiple level,
+padding with zero modes when necessary. By
+\eqref{eq:positiveupperh} the limiting $F$ has maximum zero.
+Its integral against the limit weight is nonnegative, so $F=0$
+everywhere. Then $H_*=(\beta-\alpha)X$ is bounded below by
+a positive number and $K_Y-K_X=w H_*$ almost everywhere
+by the equations. By continuity the left side is uniformly
+positive. This contradicts \eqref{eq:positiveupperpoint}
+along the sequence.
+
+At infinity smooth the positive maximizer by periodic convolution,
+using even reflection at the ends on an interval. Its mean
+is preserved, its positive lower bound persists and its maximum
+tends to $r$ by convergence at Lebesgue points. Multiply the
+difference from $s_0$ by $(r-s_0)/(\max w_{\rm smooth}-s_0)$
+to restore the norm. The factor tends to one, so positivity
+persists. Theorem~\ref{th:forward} now gives the same upper
+bound for each class, and positivity of all maximizers excludes
+signed continuous attainment.
 \end{proof}
 
 \subsection{When only the sign of the mean is prescribed}
@@ -9397,6 +9552,1143 @@ atoms. A second diagonal choice makes the spectral errors
 $o(\delta^3)$ and preserves the stated limits.
 \end{proof}
 
+\subsection{One contact at every positive mean for the sup norm}
+\label{sec:globalupper}
+
+The upper bounds for the first level admit a short system of
+equations at every positive mean. Here the relevant periodic
+index is the upper member of a pair. Use Neumann conditions
+with $q\ge1$, or periodic conditions with even $q\ge2$,
+and take $n=q+1$ in both cases. Normalize by
+\[
+ z=a^2,\quad V=w/r,\quad |V|\le1,\quad \int V=1-\delta,
+ \qquad 0<\delta=1-s_0/r<1 .
+\]
+Write $A=\la_1(V)$, $B=\la_n(V)$, $G=B-A$, $R=B/A$.
+Thus $G=r\mathcal G$, $R=\mathcal R$. In this subsection and
+the next two $z$ is the background on the whole interval.
+
+\begin{theorem}[One interval at the upper bound]\label{th:globalupper}
+For every $a>0$ and $0<\delta<1$, every relaxed maximizer of
+$G$ or $R$ has exactly one interval on which $V<1$. On the
+Neumann interval it is adjacent to an endpoint. On the circle
+$V$ is even about its midpoint. If the selected endpoint or
+midpoint is placed at zero, $V$ is analytic on the contact,
+strictly decreasing with distance from zero there and satisfies
+\[
+                         0<V<z/B<1 .
+\]
+It jumps to one at the free boundary. Both levels are simple.
+The maximizing sets on the circle and the Neumann interval
+correspond by reflection and dilation, with the Neumann
+parameters $a/2$ and $q/2+1$ for the periodic parameters
+$a$ and $q+1$. The circle has the same maximum ratio and
+four times the maximum gap of the reduced problem.
+The upper values are unattained suprema for smooth or continuous
+sign-changing weights, and also for continuous positive weights
+at the indicated norm and mean.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{th:positiveupper} gives strict positivity.
+Both $A>z$ and $B>A$, since $V\le1$ differs from one on a set
+of positive length and the first mode is strictly positive.
+Normalize the ground mode $u>0$ and a higher mode $y$ by
+$\int V u^2=\int V y^2=1$. Put
+\[
+ c=1\ \text{for }G,\qquad c=B/A\ \text{for }R,\qquad
+ \kappa=cA/B,\qquad F=y^2-\kappa u^2 .
+\]
+Every normalized higher mode gives the maximizing first
+variation. In the double periodic case the right derivative
+of the upper member is the \emph{largest} eigenvalue of the
+first variation matrix. It must make the derivative of the
+objective nonpositive, and this holds also for every Rayleigh
+quotient of the matrix. Thus $V$ minimizes $\int F V$ among
+the weights with this cap and mean for every such $y$.
+The profile $F$ is nonconstant since $y$ has zeros and
+$\int V F=1-\kappa\ge0$. The maximizing graph and strict
+positivity give
+\begin{equation}\label{eq:globaluppergraph}
+ d=\max F>0,\qquad V=1\quad\text{off }\{F=d\}.
+\end{equation}
+Indeed an open set above the threshold would require $V=-1$.
+If $B$ were double, choose a density point of $\{V<1\}$
+and then a normalized higher mode zero there. Its continuous
+$F$ would have to equal $d$ there, a contradiction.
+
+\smallskip\noindent\emph{Finitely many contacts.}
+In each nodal interval of $y$ the maximum set is connected.
+Otherwise take a complementary gap with both ends in the set
+and choose the sign $y>0$ there. The derivative of
+$u^2(y/u)'$ is $-(B-A)Vuy<0$, so $y/u$ stays above
+$\sqrt\kappa$ and $F>0$ throughout the gap. At an interior
+minimum, $yy'=\kappa uu'$ and $V=1$ give
+\[
+ F''/2=-(B-z)F-\kappa(B-A)u^2-\kappa F u'^2/y^2<0 .
+\]
+This proves the assertion. Isolated contact points can be
+included in the free arcs, since all density specifications
+are up to null sets. There are finitely many nondegenerate
+contact intervals, at least one because $\delta>0$.
+On each put $D=B y^2-\kappa A u^2=Bd+\kappa(B-A)u^2$.
+Twice differentiating the constant profile there gives
+\begin{equation}\label{eq:globalcontact}
+ V D=y'^2-\kappa u'^2+zd=d(z-\kappa u'^2/y^2).
+\end{equation}
+This makes the modes and density analytic up to each end
+from within the contact by the ordinary differential equations.
+It gives $V<z/B$, hence $u''>0$ on contacts. On free arcs
+$V=1$ and $u''<0$.
+
+\smallskip\noindent\emph{All contacts contain equal ground minima.}
+The quantity
+\[
+ E=\frac{y'^2+(B-z)y^2}{B}
+    -\kappa\frac{u'^2+(A-z)u^2}{A}
+\]
+is constant on the entire domain since $E'=(1-V)F'=0$.
+Let $u_0$ be the minimum of $u$. It occurs on a contact,
+with $u'=0$, since $u$ is strictly concave on free arcs
+and the physical endpoints are Neumann. Evaluating $E$
+there and on any contact gives
+\begin{equation}\label{eq:globalturn}
+ u'^2=z(B-A)(u^2-u_0^2)
+           \frac{d+\kappa u^2}{Bd+\kappa(B-A)u^2}.
+\end{equation}
+The right side increases strictly with $u\ge u_0$ since both
+the first variable factor and the quotient increase.
+On a free arc between two contacts the quantity
+$u'^2+(A-z)u^2$ is constant. Its endpoint values and
+\eqref{eq:globalturn} force equal values of $u$ there.
+Thus $u'$ is positive at the start and negative at the end
+of that free arc. A free arc from a physical endpoint to
+a contact starts with zero slope and reaches it with negative
+slope, and the reversed assertion holds at the other end.
+It follows that every contact contains a unique point with
+$u'=0$, in its interior unless it includes a physical endpoint.
+At each such point $u=u_0$, $y^2=d+\kappa u_0^2$ and $y'=0$.
+
+\smallskip\noindent\emph{A strict second variation between minima.}
+Suppose two contacts exist, and choose successive minima
+$x_0,x_1$. Write $J=(x_0,x_1)$, making a cut outside this
+arc on the circle. For $L=A,B$ define a signed measure by
+\begin{equation}\label{eq:globalshift}
+ h_L=\big(\mathbf1_J(V-z/L)\big)',\qquad
+ \int v\dd h_L=-\int_J(V-z/L)v'\dd x .
+\end{equation}
+At a physical endpoint this convention includes the boundary
+atom. These are finite measures of mean zero supported on
+the closures of the nondegenerate contacts, including the
+interface jumps. In particular
+\begin{equation}\label{eq:globaldiff}
+ h_B-h_A=z(1/A-1/B)(\delta_{x_0}-\delta_{x_1}).
+\end{equation}
+Let $f_A=u$, $f_B=y$, $w_L=\mathbf1_J f_L'$ and
+$Q_L(v)=\int(v'^2+zv^2-L Vv^2)$. The derivatives vanish at
+both cuts so $w_L$ belongs to the form domain. By
+\eqref{eq:globalshift} and the mode equations,
+\begin{equation}\label{eq:globalweak}
+              Q_L(w_L,v)=L\int f_L v\dd h_L .
+\end{equation}
+Indeed the right side equals $\int_J (f_L'' v'+
+(z-LV) f_L'v)\dd x$. Testing against $f_L$ shows
+$\int f_L^2\dd h_L=0$. Both moments still vanish with
+the common variation $h=h_B$ by \eqref{eq:globaldiff} and
+$u(x_0)=u(x_1)$.
+
+For $V+\epsilon h$ write $v_L$ for the derivative of the
+mode, modulo its own span. The first level derivatives vanish,
+and the second derivative of $L$ is $-2Q_L(v_L)$ with
+$Q_L(v_L,v)=L\int f_L v\dd h$, by \eqref{eq:fcsecond} with
+the sign of the perturbation reversed. Hence we may take
+$v_B=w_B$. Also
+\[
+ Q_A(v_A,w_A)=Q_A(w_A),\qquad
+ Q_A(v_A)=Q_A(w_A)+Q_A(v_A-w_A)>Q_A(w_A).
+\]
+For the equality use $w_A=0$ at both cuts. Strictness follows
+since the ground form is nonnegative with kernel spanned by
+$u$, whereas the pairing of $v_A-w_A$ is the nonzero functional
+$A\int uv\dd(h_B-h_A)$. The boundary evaluations at these two
+distinct points are independent. Finally
+\[
+ Q_B(w_B)=B\int y w_B\dd h
+       =B\kappa\int u w_A\dd h=c Q_A(w_A),
+\]
+since $yy'=\kappa uu'$ on the closed contacts, including their
+interfaces. This gives a strictly positive second derivative
+of $B-cA$, and for the ratio the second derivative of $B/A$
+is this quantity divided by $A$.
+
+The strict gain has an explicit value. For a subarc $I$ let
+$\mathcal L_I=\int_I u^{-2}\dd x$. Put $\mathcal L=\mathcal L_J$
+on the interval and
+$\mathcal L=(\mathcal L_J^{-1}+\mathcal L_{J^c}^{-1})^{-1}$
+on the circle. Then
+\begin{equation}\label{eq:globalgain}
+ \left.\frac{\dd^2}{\dd\epsilon^2}(B-cA)(V+\epsilon h)
+                   \right|_{\epsilon=0}
+       =2c z^2(1-A/B)^2u_0^4\mathcal L .
+\end{equation}
+Indeed with $v_A-w_A=u\psi$ and test $u\chi$ the ground
+form becomes $\int u^2\psi'\chi'$, and the right side is
+$z(1-A/B)u_0^2(\chi(x_0)-\chi(x_1))$. The least energy
+for a unit difference of endpoint values on $J$ is
+$1/\mathcal L_J$ by Cauchy--Schwarz, with equality for
+$\psi'$ proportional to $u^{-2}$. On the circle the
+complementary arc contributes $1/\mathcal L_{J^c}$, and on
+the interval the function can be extended constantly on
+each complementary piece. Scaling this minimum gives
+\eqref{eq:globalgain}.
+
+To use this variation under the cap, approximate the positive
+and negative parts of $h$ separately by smooth bumps inside
+the nondegenerate contacts, preserving their respective masses.
+For instance, partition each closed contact into intervals of
+mesh tending to zero and move the mass of each part to a
+bump within that interval and the contact interior. The
+approximations have uniformly bounded variation, so the
+perturbation operators converge in norm. For each approximant
+both signs of sufficiently small $\epsilon$ are admissible
+because $0<V<z/B<1$ on the supports. Its first variation of
+the objective vanishes exactly by \eqref{eq:globaluppergraph}
+and its zero mean. The second variations converge by simple
+spectral projection, or by the bounded inverses on the two
+complements in \eqref{eq:globalweak}. A positive second
+variation contradicts maximality. This rules out two contacts.
+
+\smallskip\noindent\emph{The location of the contact.}
+On the interval suppose the unique minimum point is interior.
+Cut there and interchange the two pieces by translation,
+so the former endpoints meet and the minimum becomes the two
+new endpoints. For each mode independently multiply the two
+restrictions by nonzero constants to match their values at
+the join. This is possible because the former endpoints were
+Neumann, and the two slopes there are already zero. Both new
+endpoints are also Neumann. The new ground mode can be made
+positive and the number of higher zeros is unchanged, since
+neither the cut nor the join is a zero. Thus the levels are
+still $A,B$ by oscillation. The cap and mean are unchanged.
+This produces a maximizer with two contacts, a contradiction.
+So the contact is adjacent to one endpoint.
+
+On each contact differentiation of \eqref{eq:globalcontact}
+gives $(VD)'=-VD'$ and hence $VD^2$ constant. Thus the
+density decreases strictly as $u$ increases from its minimum.
+On the circle the contact is symmetric about this minimum
+by the autonomous equation and the equal endpoint values
+proved above. The free complement is constant. Both modes
+are even by uniqueness at the minimum and periodicity makes
+them even also about the opposite point. Restrict to this half
+circle and dilate to length one. By the zero count this gives
+Neumann indices $1,q/2+1$, background $z/4$ and levels
+$A/4,B/4$. Conversely, any reduced Neumann maximizing profile
+gives by reflection a periodic competitor with the same mean,
+ground level four times the reduced ground level, and a mode
+with $q$ zeros at four times the reduced higher level.
+The upper index is at least this high, so the two bounds
+coincide with the stated scaling and each construction preserves
+maximality. Approximation follows from Theorems~\ref{th:forward}
+and \ref{th:positiveupper}. Every maximizing profile has a
+jump, proving nonattainment in the continuous classes.
+\end{proof}
+
+\begin{corollary}[Four scalar equations for the upper bounds]
+\label{cor:globalshoot}
+On the Neumann interval set $k=\sqrt{A-z}$, $J=\sqrt{B-z}$
+and retain $\kappa$ from the proof. Solve for
+\[
+                    z<A<B,\qquad 0<g<1,\qquad \eta>0 .
+\]
+In a contact coordinate $0\le\xi\le\eta$ put
+\begin{equation}\label{eq:globalquad}
+ \begin{aligned}
+ U&=\cosh\xi,& M&=\sqrt{1+g\sinh^2\xi},&
+ D_1&=B(1-g)+g(B-A)U^2,\\
+ \frac{\dd x}{\dd \xi}&=\frac{\sqrt{D_1}}{\sqrt{z(B-A)}\,M},
+ &V&=\frac{z(1-g)(B-gA)}{D_1^2},& x(0)&=0 .
+ \end{aligned}
+\end{equation}
+Require $b=x(\eta)<1$. On $[b,1]$ use $V=1$ and continue
+$U,M$ by the constant-coefficient equations at $A,B$,
+respectively. With primes denoting spatial derivatives at $b$,
+the four equations are
+\begin{align}
+ k(1-b)&=\arctan\frac{U'}{kU},&
+ J(1-b)&=q\pi+\arctan\frac{M'}{JM},\label{eq:globalphases}\\
+ \delta&=\int_0^b(1-V)\dd x,&
+ g\int_0^1 V U^2\dd x&=\kappa\int_0^1 V M^2\dd x .
+                                                   \label{eq:globalmom}
+\end{align}
+The sharp upper bound is the largest value of $B-A$ or $B/A$
+among solutions of the respective system. In fact each system
+has just one solution by Theorem~\ref{th:globalunique} below.
+\end{corollary}
+
+\begin{proof}
+At a maximizing endpoint set $U=u/u(0)$, $M=y/y(0)$,
+$g=\kappa u(0)^2/y(0)^2<1$. The constant contact and
+\eqref{eq:globalturn} give $M^2=1+g(U^2-1)$ and the
+coordinate in \eqref{eq:globalquad}. The density follows
+from $VD^2$ at zero. The two Neumann conditions, with
+the required zero counts, give \eqref{eq:globalphases}
+since the modes start the free arc positive and increasing.
+The normalization gives the second equation of
+\eqref{eq:globalmom}. Conversely \eqref{eq:globalquad}
+gives two Neumann initial data with zero slopes. Differentiating
+$U'^2=z(B-A)(U^2-1)M^2/D_1$ and the identity for $M^2$
+recovers the two differential equations on the contact.
+Its density is positive and at most its value
+$z(1-g)/(B-gA)<z/B$ at zero. The phases give zero and
+$q$ zeros respectively. Thus every solution is feasible
+and some solution attains the upper bound.
+\end{proof}
+
+\subsection{Uniqueness at every positive mean}\label{sec:uniupper}
+
+A local calculation on the contact suffices to distinguish
+all solutions of the system. In particular there is no need
+to compare different roots of the four equations.
+
+\begin{theorem}[Unique maximizing branch]\label{th:globalunique}
+For every $a>0$, $q\ge1$ and $0<\delta<1$,
+\eqref{eq:globalquad}--\eqref{eq:globalmom} have just one
+solution in the indicated range for each objective. Its
+Jacobian in $(A,B,g,\eta)$ is nonsingular. The parameters,
+contact length and sharp values are real analytic in
+$(a,\delta)$, including extension to $\delta=0$ at fixed $q$.
+Thus each upper bound of Theorem~\ref{th:globalupper} has
+exactly two maximizers on the interval, exchanged by reflection,
+and one up to rotation on the circle. In either geometry,
+for $X=G,R$,
+\begin{equation}\label{eq:globalslope}
+            \frac{\partial X_{\max}}{\partial\delta}
+           =\begin{cases}B d,&X=G,\\ (B/A)d,&X=R,\end{cases}
+           \qquad d=\max(y^2-\kappa u^2)>0
+\end{equation}
+in the whole-domain normalization.
+\end{theorem}
+
+We first establish the sign needed for the implicit function
+argument. All variations in the following lemma are linear
+variations of the weight in the space of measures. The
+second derivative need only be evaluated for simple Neumann
+levels. No cap on the perturbed measures is needed.
+
+\begin{lemma}[Curvature on the contact]\label{lem:globalcurve}
+At any solution of the four equations, let $h$ be a nonzero
+finite signed measure of total mass zero supported on $[0,b]$,
+and take $c=1$ or $c=B/A$ according to the system, held fixed
+at this solution. Then
+\[
+              (B-cA)''[h,h]<0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use $u,y$ normalized as before and set
+\[
+ t=A/B,\quad X=u^2,\quad Y=y^2,\quad
+ p=u'/u,\quad \rho=y'/y,\quad
+ \theta=\kappa X/Y,\quad w=p-\rho .
+\]
+Here $X$ denotes the ground square only within this proof.
+On the closed contact $Y=d+\kappa X$, $d>0$, so
+$\rho=\theta p$, $0<\theta<1$ and $\theta'=2w\theta$.
+One has $p,w>0$ on $(0,b]$ since $V<z/B$. Subscript $b$
+denotes the trace from this interval. We need the identities
+\begin{equation}\label{eq:globalric}
+ \begin{aligned}
+ w'&=(B-A)V-(p+\rho)w,\\
+ \frac{w^2}{(B-A)V}
+ &=\frac{(1-t\theta)(\theta-g)}{\theta(1-tg)},&
+ 1-\frac{w^2}{(B-A)V}
+ &=t\theta+\frac{g(1-t\theta)^2}{\theta(1-tg)}>t\theta .
+ \end{aligned}
+\end{equation}
+The first follows by subtraction. For the second use
+$\theta=gU^2/M^2$ in \eqref{eq:globalquad} and
+$w=(1-\theta)U'/U$, with spatial derivative.
+In particular $w$ vanishes simply at zero.
+
+\smallskip\noindent\emph{The free interval.}
+Put $\ell=1-b$ and write
+\[
+ P(E)=\sqrt{E-z}\tan(\ell\sqrt{E-z}),\qquad
+ P_A=P(A)=p_b,\quad P_B=P(B)=\rho_b=\theta_b p_b .
+\]
+Primes on $P$ mean derivatives in $E$, with $\ell$ fixed.
+We record three estimates, with $\Delta=P'_A-\kappa P'_B$,
+\begin{equation}\label{eq:globalP}
+ P''_B>0,\qquad
+ \Delta>\tfrac34(P'_A-\ell/2)>0,\qquad
+ p_bP''_A<2(P'_A-\ell/2)^2 .
+\end{equation}
+Indeed with $\nu^2=E-z$,
+\begin{equation}\label{eq:globalPder}
+ 2\nu^2 P'=P+\ell(\nu^2+P^2),\qquad
+ 2\nu^2 P''=\ell+(2\ell P-1)P'.
+\end{equation}
+Since $0<k\ell<\pi/2$ and $J\ell>\pi$, $p_b>k^2\ell$,
+$P'_A>\ell$ and
+\[
+ \frac{P'_B-\ell/2}{P'_A-\ell/2}
+   =\frac{k^2}{J^2}\frac{\rho_b(1+\ell\rho_b)}
+                             {p_b(1+\ell p_b)}<\frac14 .
+\]
+If $\ell\rho_b<1/2$, then $P'_B<\ell$ by the first
+formula of \eqref{eq:globalPder}, which proves the first
+estimate also in this case. For the last, multiply the proposed
+difference by $2k^2$. The result is
+$(3p_b-2\ell k^2)P'_A+k^2\ell^2-p_b\ell>0$.
+
+\smallskip\noindent\emph{Second derivatives.}
+For $E=A,B$ and $f=u,y$ respectively put
+\[
+ m_f=\int f^2\dd h,\qquad
+ \xi_f(x)=\frac{1}{f(x)^2}
+     \left(\int_{[0,x]}f^2\dd h-m_f\int_0^x V f^2\dd s\right)
+                                \quad(0\le x\le b).
+\]
+Then $m_u=m$, say, and $m_y=\kappa m$ by the contact
+identity and the mass constraint. We have
+\begin{equation}\label{eq:globalsecond}
+ \begin{split}
+ \xi_f(b)&=m_f P'_E,\qquad E'[h]=-E m_f,\\
+ \tfrac12 E''[h,h]&=E m_f^2-E^2\left(
+          \int_0^b \xi_f^2 f^2\dd x+\tfrac12 P''_E f(b)^2m_f^2\right).
+ \end{split}
+\end{equation}
+For the details, take a mode derivative $v$ as in
+\eqref{eq:fcsecond}, with the sign changed for $V+\epsilon h$.
+Integration of the Wronskian gives $(v/f)'=-E\xi_f$ almost
+everywhere on the contact, including the initial atom in
+the integration constant. On the free interval let
+$\Phi_E(x)=\cos(\sqrt{E-z}(1-x))/\cos(\ell\sqrt{E-z})$.
+There $f=f(b)\Phi_E$ and
+$v=v(b)\Phi_E-E m_f f(b)\partial_E\Phi_E$.
+Differentiating the free equation, or its boundary flux,
+gives $P'_E=\int_b^1\Phi_E^2$, proving the first identity
+in \eqref{eq:globalsecond} with the full atom at $b$.
+The ground transformation using $f$ on $[0,b]$ gives the
+integral term in $Q_E(v)$ and the boundary term $P_E v(b)^2$.
+On $[b,1]$ the term in $\Phi_E$ cancels that boundary term,
+the mixed term vanishes as $\partial_E\Phi_E(b)=0$, and
+$Q_E(\partial_E\Phi_E)$ on the free interval equals
+$\int_b^1\Phi_E\partial_E\Phi_E=P''_E/2$. This proves
+\eqref{eq:globalsecond} even though the higher mode has
+zeros on the free interval.
+
+\smallskip\noindent\emph{The contact integral.}
+All integrals without limits in the rest of the proof are on
+$[0,b]$ with respect to length. With $\zeta=\xi_y-\xi_u$
+put $K=X\zeta$. The common measure terms cancel and
+\begin{equation}\label{eq:globalK}
+ K(0)=0,\quad K(b)=-m X_b\Delta,\qquad
+ K'=2wX\xi_y+(1-\kappa)mVX .
+\end{equation}
+In particular $K$ is Lipschitz even for atomic $h$. Set
+\[
+ \mathcal I=\frac{\kappa(1-\kappa)}{B}m^2
+             +\int(Y\xi_y^2-\kappa t X\xi_u^2).
+\]
+We will prove, with $j=2$ for the gap when $t\le1/2$ and
+$j=1$ otherwise,
+\begin{equation}\label{eq:globalI}
+ \mathcal I\ge
+ \frac{\kappa t K(b)^2}{2w_bX_b}+
+             \int (Y-j\kappa t X)\xi_y^2 .
+\end{equation}
+In all cases $jt\le1$. First observe that
+\begin{equation}\label{eq:globalparts}
+ \int 2X\zeta\xi_y
+  =\frac{K(b)^2}{2w_bX_b}
+     +\int X\left(\frac{(B-A)V+w^2}{2w^2}\zeta^2
+                     -(1-\kappa)m V\frac{\zeta}{w}\right).
+\end{equation}
+This follows by integrating $KK'/(wX)$ by parts using
+\eqref{eq:globalric}. At zero $K=O(x)$, $w$ vanishes simply
+and the omitted boundary term is zero.
+For $j=1$, subtract $\int X\zeta^2$ in \eqref{eq:globalparts}
+to obtain $\int X(\xi_y^2-\xi_u^2)$.
+The remaining integral is bounded below by
+\[
+       -\frac{(1-\kappa)^2m^2}{2(B-A)t}\int V X/\theta
+       \ \ge\ -\frac{(1-\kappa)^2m^2}{2(B-A)t\kappa}
+\]
+by \eqref{eq:globalric}, completing the square and using
+$\int VY\le1$. After multiplication by $\kappa t$ this
+loss is zero for the ratio and at most
+$\kappa(1-\kappa)m^2/B$ for the gap since $t=\kappa>1/2$.
+
+For $j=2$ use $4/3$ times \eqref{eq:globalparts} and
+$-2\zeta\xi_y/3\ge-\zeta^2/9-\xi_y^2$. Thus in
+$\int X(\xi_y^2-\xi_u^2)$ we lose $\int X\xi_y^2$ while
+the coefficient of $X\zeta^2$ becomes
+\[
+ \frac{2(B-A)V}{3w^2}-\frac49\ \ge\
+                          \frac{2(B-A)V}{9w^2}.
+\]
+The mixed term now has factor $4/3$. Completing the square
+costs at most $2(1-\kappa)^2m^2\int VX/(B-A)$.
+After multiplication by $\kappa t$ this is at most
+$\kappa(1-\kappa)m^2/B$ since $2t\le1$. Dropping the extra
+third of the nonnegative boundary term gives \eqref{eq:globalI}.
+
+\smallskip\noindent\emph{Strict sign.}
+From \eqref{eq:globalK},
+$\left|\int 2wX\xi_y\right|\ge |m|X_b\Delta$.
+Since $Xp=uu'$ is increasing on the contact,
+\begin{equation}\label{eq:globalSchwarz}
+ \int\frac{4w^2X^2}{Y-j\kappa tX}
+   =\frac2\kappa\int Xp\,\frac{1-\theta}{1-jt\theta}\,\theta'
+   \le\frac{2X_b p_b\theta_b}{\kappa}.
+\end{equation}
+Cauchy--Schwarz in \eqref{eq:globalI} now gives
+\begin{align*}
+ \frac{(cA-B)''[h,h]}{2B^2}
+ &=\mathcal I+\tfrac12m^2
+             \big(\kappa^2 P''_B Y_b-\kappa t P''_A X_b\big)\\
+ &\ge\frac{\kappa t X_b m^2}{2p_b}
+     \left[\Delta^2
+       \left(\frac1{1-\theta_b}+\frac1{t\theta_b}\right)
+                       -p_bP''_A\right].
+\end{align*}
+The bracket is positive by \eqref{eq:globalP}, since the
+parenthesis is at least four and $4(3/4)^2>2$. If $m=0$,
+equality would require $\xi_y=0$ almost everywhere by
+\eqref{eq:globalI}. This forces $h$ to vanish on $[0,b)$
+by the primitive formula and then also at $b$ by zero mass.
+This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:globalunique}]
+The four equations are analytic on the given open domain.
+Consider a tangent vector in the kernel of their Jacobian
+at a solution with $a,\delta$ fixed, and vary the four unknowns
+linearly along it. The resulting density curve is differentiable
+in the norm of the associated forms on $H^1$. Its derivative
+is a measure $h$ supported on $[0,b]$, given by the derivative
+of the contact profile and the atom $(V(b-)-1)\dot b$
+at the moving end. Indeed averages over short intervals converge
+to evaluation uniformly on products of two $H^1$ unit balls.
+The mass equation gives $\int\dd h=0$.
+
+The derivatives of the trial levels and normalized modes are
+those of the spectral levels and modes in direction $h$.
+In detail, off the root one can still propagate the two
+solutions with zero initial slopes and divide by their positive
+weighted norms. The residuals of the terminal Neumann conditions
+are of second order by the two phase equations. Hence the
+weak equations have residuals of second order in the form
+dual. The initial value solutions are differentiable in $H^1$
+along this curve by the integral equations, or directly by
+piecewise differentiation since values and first spatial
+derivatives match at $b$. Simplicity and normalization give
+the assertion upon differentiation.
+
+Put $\mathcal F=B y^2-c A u^2$, keeping $c$ fixed at the
+base solution. Since $\mathcal F$ is constant on $[0,b]$,
+$(B-cA)'[h]=0$. For the ratio this also gives
+$(B/A)'[h]=0$, so replacing $c$ by the trial $B/A$ does
+not affect the derivative. The last equation of
+\eqref{eq:globalmom} holds to first order. Thus
+$\dot{\mathcal F}$ is constant on $[0,b)$ by the identity
+$M^2=1-g+gU^2$ and the two normalizations. Continuity extends
+this to $b$. Differentiating the spectral first variation
+against the \emph{fixed} measure $h$ gives
+\[
+       (B-cA)''[h,h]=-\int\dot{\mathcal F}\dd h=0 .
+\]
+Lemma~\ref{lem:globalcurve} forces $h=0$. Therefore
+$\dot A=\dot B=0$ and $\dot b=0$ by the nonzero jump.
+At zero $V(0)=z(1-g)/(B-gA)$ has nonzero derivative in $g$,
+so $\dot g=0$ by continuity of the contact derivative.
+Finally $x'(\eta)>0$ gives $\dot\eta=0$, proving invertibility.
+
+For continuation, the solutions above a compact subinterval of
+$0<\delta<1$ form a compact set. Indeed $0\le V\le1$ and
+every weak star limit has positive mean. Such a nonnegative
+density gives infinitely many positive levels, as is seen
+by disjoint tests around density points. Compactness of the
+forms then gives finite limiting levels with $z<A<B$ by
+simplicity and the strict upper bound on the mean. The phase
+condition keeps $b$ away from one, and $b\ge\delta$.
+The bounds on $\dd x/\dd\xi$ in \eqref{eq:globalquad},
+including $\dd x/\dd\xi\ge1/a$, now keep $\eta$ in a
+compact positive interval. The system extends continuously
+to $g=0,1$ there. The integral equation excludes zero.
+At $g=1$ the contact has $V=0$, $U=M$ and $p_b=\rho_b$.
+The free contributions to the two integrals in
+\eqref{eq:globalmom} are then $U_b^2P'_A$ and $U_b^2P'_B$,
+respectively. The first is strictly larger by
+\eqref{eq:globalPder}, contradicting $\kappa\le1$.
+This proves compactness.
+
+By local invertibility and this compactness the number of
+solutions is finite and locally constant in $\delta$. To
+evaluate it, let $\delta\to0$. Then $V\to1$ in $L^1$,
+$A\to z$, $B\to B_0=z+q^2\pi^2$ and
+$b\le\delta/(1-z/B)\to0$. Thus $\eta\to0$ and
+$g\to\kappa_0/2$ by the integral equation, with
+$\kappa_0=z/B_0$ or $1$. Replace the two phases near this
+point by the terminal derivatives of $U,M$, which are
+analytic also at $A=z$. At $\eta=0$ their derivatives in
+$A,B$ are diagonal and nonzero. The deficit equation has
+only a nonzero $\eta$ derivative among the four unknowns.
+The remaining equation has nonzero derivative in $g$.
+The implicit function theorem gives local uniqueness and
+analyticity. Existence from Corollary~\ref{cor:globalshoot}
+and continuation give exactly one solution throughout.
+Theorem~\ref{th:globalupper} transfers the conclusion to the
+circle. Finally the derivative of $V$ with respect to $\delta$
+is supported on the closed contact and has mass $-1$.
+The first variation gives \eqref{eq:globalslope}.
+\end{proof}
+
+\subsection{The upper bounds near zero mean and the inverse cost}
+\label{sec:lowupper}
+
+The same branch reaches the entire small-mean regime. Its
+leading terms agree with a weight supported on a short interval,
+but the next terms detect a positive density on the rest of
+the domain.
+
+\begin{theorem}[Upper bounds as the mean vanishes]\label{th:globalzero}
+Use the Neumann parameters of Theorem~\ref{th:globalupper},
+$s=s_0/r=1-\delta$, $z=a^2$, $T=q\pi$ and
+\[
+ P=a\tanh a,\quad C=\cosh a,\quad
+ v=\frac{\sinh a}{\sqrt{1+C^2}},\qquad
+ L_R=1+\frac{\operatorname{arctanh}v}{v}-\frac{2T^2}{3}.
+\]
+As $s\downarrow0$ the two sharp upper bounds satisfy
+\begin{equation}\label{eq:globalzero}
+ G_{\max}=\frac{T^2}{s^2}+\frac{2z-P}{s}+O(1),\qquad
+ R_{\max}=\frac{T^2}{Ps}+L_R+O(s).
+\end{equation}
+Both Laurent expansions converge in a punctured neighborhood
+of zero. Place the contact at the left endpoint. For the gap
+take $g_*=0$ and for the ratio take $g_*=1/(1+C^2)$. Uniformly
+on the contact $0\le x<b$,
+\begin{equation}\label{eq:globalW}
+ V(x)=s^2 W(x)+O(s^3),\qquad
+ W(x)=\frac{z(1-g_*)}{T^2(1+g_*\sinh^2(ax))^2},\qquad
+ 1-b=s-s^2\int_0^1 W+O(s^3).
+\end{equation}
+Compared with the weight $\mathbf1_{[1-s,1]}$, the respective
+gains are $2(z-P)/s+O(1)$ and
+$\operatorname{arctanh}(v)/v-1+O(s)$, both strictly positive
+for sufficiently small $s$. The periodic formulas follow by
+the scaling in Theorem~\ref{th:globalupper}.
+\end{theorem}
+
+\begin{proof}
+Use $\ell=1-b$ as a local parameter. Set $K=\ell k^2$,
+$H=\ell J$ and keep $g,\eta$ as the other two unknowns.
+The contact equations extend analytically to $\ell=0$ near
+$K=P$, $H=T$, $g=g_*$, $\eta=a$ by multiplying $A,B,D_1$
+by $\ell^2$ where needed. At zero the spatial coordinate is
+$x=\xi/a$, and $V$ has a factor $\ell^2$. With $p=U'/U$
+and $\rho=M'/M$ at the interface the phase equations become
+\[
+ p=K\frac{\tan\sqrt{\ell K}}{\sqrt{\ell K}},
+ \qquad H=T+\arctan(\ell\rho/H).
+\]
+Divide the last equation of \eqref{eq:globalmom} by $\ell$.
+This equation is analytic as well. On the free interval use
+the two solutions propagated from $b$ in the coordinate
+$(x-b)/\ell$. At zero they are $C$ and $M(a)\cos(T(x-b)/\ell)$
+in that coordinate, with $M(a)^2=1+g\sinh^2 a$. Thus at
+$\ell=0$ the equation $x(\eta)=1-\ell$ and the two phase
+equations determine successively $\eta=a$, $K=P$, $H=T$
+with nonzero diagonal derivatives. The remaining equation is
+\[
+ g C^2=\tfrac12\kappa_* (1+g\sinh^2a),\qquad
+ \kappa_*=\begin{cases}0,&G,\\1,&R.\end{cases}
+\]
+It determines $g_*$ simply. The resulting analytic solution
+has $0<g<1$ for small positive $\ell$ by the normalization
+and positivity of both integrals there. The choice of phases
+is correct by continuity. By Theorem~\ref{th:globalunique} this
+is the maximizing branch. The contact formula gives
+$V=\ell^2 W+O(\ell^3)$ and hence
+$s=\ell+\ell^2 I+O(\ell^3)$ with $I=\int_0^1W$, proving
+\eqref{eq:globalW} and analytic invertibility.
+
+For the correction terms put
+$D=\int_0^1 W(x)\cosh^2(ax)\dd x/C^2$.
+The first variation of $(U'/U)'=z-AV-(U'/U)^2$ about
+$a\tanh(ax)$ has integrating factor $\cosh^2(ax)$ and
+forcing $-P W$. Moving the endpoint from $1$ to $1-\ell$
+therefore gives
+\[
+ p=P-(z-P^2+PD)\ell+O(\ell^2),\qquad
+ \rho=\kappa_* P/2+O(\ell).
+\]
+Use the two phases and then replace $\ell$ by its expansion
+in $s$ to obtain
+\[
+ A=\frac P s+P(I-D)+\frac{2P^2}3+O(s),\qquad
+ B=\frac{T^2}{s^2}+\frac{2T^2 I+\kappa_* P}{s}+O(1).
+\]
+For the gap $T^2 I=z$. For the ratio,
+\[
+ \frac{T^2}{P}(I+D)
+  =\frac{z(1+C^2)}P\int_0^1\frac{\dd x}{C^2+\cosh^2(ax)}
+  =\frac{\operatorname{arctanh}v}{v},
+\]
+by the substitution $\tanh(ax)$. This proves
+\eqref{eq:globalzero}. For the indicator trial the contact
+part is replaced by the zero weight. Both incoming logarithmic
+slopes equal $a\tanh(a(1-s))$, and the same phase expansion
+uses $I=D=0$ and $\rho=P+O(s)$. This gives the two gains.
+\end{proof}
+
+\begin{corollary}[Least sup norm above the constant value]
+\label{cor:globalinverse}
+At fixed $s_0>0$ on the Neumann interval, prescribe a gap
+$H>T^2/s_0$ or a ratio $H>1+T^2/z$. Among smooth sign-changing
+weights of mean $s_0$ the infimal sup norm $r_H$ is the unique
+root $r>s_0$ of the respective equation
+\begin{equation}\label{eq:globalinverse}
+       G_{\max}(1-s_0/r)/r=H,\qquad R_{\max}(1-s_0/r)=H ,
+\end{equation}
+where the argument of each maximum is $\delta$.
+The cost is unattained and every exact norm above it is
+possible. It is real analytic in $H$, with
+\[
+ r_H=
+ \begin{cases}
+ s_0^2 H/T^2-s_0(2z-P)/T^2+O(H^{-1}),&\text{gap},\\
+ s_0P(H-L_R)/T^2+O(H^{-1}),&\text{ratio}.
+ \end{cases}
+\]
+For the upper periodic index use the reduced Neumann
+parameters and replace the gap target by $H/4$.
+\end{corollary}
+
+\begin{proof}
+Both left sides of \eqref{eq:globalinverse} have positive
+derivative. For the ratio use \eqref{eq:globalslope}.
+For the gap, $r^2$ times the derivative is
+$s B d-G=B\int V(d-F)>0$, since $F=y^2-(A/B)u^2$ is
+nonconstant and $V>0$. The limits at $s_0$ are the constant
+values and the limits at infinity are infinite by
+\eqref{eq:globalzero}. At every larger norm the constant
+weight still belongs to the relaxed ball, so the target is
+strictly intermediate and the exact smooth assertion follows
+from Theorem~\ref{th:forward}. Nonattainment follows from
+Theorem~\ref{th:globalupper}. Inversion of
+\eqref{eq:globalzero} gives the expansions.
+\end{proof}
+
+\subsection{Selection and stability near maximal mean}\label{sec:capupper}
+
+In the notation of Theorem~\ref{th:globalupper} set
+$T=q\pi$, $B_0=z+T^2$ and $X=G$ or $R$. Put
+\begin{equation}\label{eq:highconst}
+ \begin{array}{c|cc}
+ X & C & h\\ \hline
+ G & 2B_0^2-z^2 & 2B_0T^2/(2B_0^2-z^2)\\[2pt]
+ R & (B_0/z)(2B_0-z) & 2T^2/(2B_0-z)
+ \end{array}
+ \qquad 0<h<1 .
+\end{equation}
+
+\begin{theorem}[Maximizing profile at high mean]\label{th:capupper}
+For either objective at fixed $q$ the maximizing contact
+of Theorem~\ref{th:globalunique} has total length and density
+\[
+ b=\delta/h+O(\delta^2),\qquad V=1-h+O(\delta)
+                       \qquad(\delta\downarrow0).
+\]
+These estimates hold uniformly on compact positive $a$ intervals.
+Moreover, for any competitors within $o(\delta^2)$ of the maximum
+the deficit probabilities $(1-V)\dd x/\delta$ converge to a
+point mass at zero after suitable reflections or rotations.
+
+At the maximum place the selected point at zero, normalize by
+$\int V u^2=\int V y^2=1$ and use positive initial values.
+On the interval the contact equations are
+\begin{equation}\label{eq:highcontact}
+ \begin{aligned}
+ u''&=(z-AV)u,& y''&=(z-BV)y,\\
+ D&=B y^2-\kappa A u^2,&
+ V&=z\big(y(0)^2-\kappa u(0)^2\big)D(0)/D^2\quad(0\le x<b).
+ \end{aligned}
+\end{equation}
+On the circle the same equations hold on $|x|<b/2$.
+\end{theorem}
+
+\begin{proof}
+Use the fixed space $\mathcal H$ of Theorem~\ref{th:fullstab}
+for the higher periodic level. Its $q$th level $\widehat B$
+now satisfies $\widehat B\le B$, and the same rotation argument
+gives $X(V)=\max_\tau\widehat X(V_\tau)$. In particular we can
+maximize the restricted objective first. For each maximizer of
+the original problem rotate so that a higher eigenfunction lies
+in $\mathcal H$. It solves the unrestricted equation as well.
+There is no restriction on the Neumann interval.
+
+\smallskip\noindent\emph{A second-order selection among antinodes.}
+Write $V=1-\delta\mu$ with $\mu$ a probability density.
+At the constant the modes are $1$ and $f=\sqrt2\cos(Tx)$.
+The two simple levels in the fixed spaces have Taylor expansions
+in $\delta$ with uniform $O(\delta^3)$ errors after the quadratic
+terms, also for arbitrary probabilities in place of densities.
+Indeed the mass form is uniformly bounded on $H^1$, and the
+spectral projections and normalized vectors are analytic on
+a common operator neighborhood as in Theorem~\ref{th:near}.
+Weak convergence of probabilities gives operator norm convergence
+by relative compactness of the $H^1$ unit ball in the
+uniform topology. In particular all these coefficients
+are continuous in the weak topology.
+
+Write $D_\mu$ for the cumulative function
+$\mu([0,x])-x$ on the interval, and subtract its integral on
+the circle, using $[0,1)$ as periodic representatives.
+For the ground level \eqref{eq:fcsecond} gives
+\begin{equation}\label{eq:highA}
+ A=z+z\delta+\big(z-z^2\norm{D_\mu}_2^2\big)\delta^2+O(\delta^3).
+\end{equation}
+Indeed the orthogonal part of the mode derivative has derivative
+in space $zD_\mu$. For the higher level the linear coefficient
+is $B_0\int f^2\dd\mu$, at most $2B_0$. The endpoint trial
+$1-V=2\mathbf1_{[0,\delta/2]}$ attains that coefficient with
+error $O(\delta^2)$, and the same holds with a centered arc on
+the circle. All weak limits of maximizing probabilities must
+therefore be supported on the antinodes $j/q$.
+
+For any probability $\mu$ on those antinodes the orthogonal
+part of the higher mode derivative is
+\begin{equation}\label{eq:highmode}
+ v_f=\sqrt2 B_0\left(\frac{D_\mu(x)\sin(Tx)}{T}
+                         -\frac{\cos(Tx)}{2T^2}\right).
+\end{equation}
+In fact $\int D_\mu\sin(2Tx)=1/(2T)$ by integration by parts,
+using $\cos(2Tx)=1$ on the support, so $v_f$ is orthogonal
+to $f$. On the circle also $\int D_\mu\sin^2(Tx)=0$ by centering
+and integration against $\cos(2Tx)$. The equation in
+\eqref{eq:fcsecond} follows by differentiation between antinodes
+and a derivative jump $B_0 f(x)\mu\{x\}$ at each atom.
+At a Neumann endpoint the inward derivative is the same
+expression. Hence
+\[
+ Q_{B_0}(v_f)=-B_0\int f v_f\dd\mu=B_0^2/T^2.
+\]
+Thus the quadratic coefficient of $\widehat B$ is
+$4B_0-B_0^2/T^2$ for \emph{every} such probability.
+
+Consequently the second-order selection for either objective
+maximizes $\norm{D_\mu}_2^2$ among these probabilities. More
+explicitly, along a sequence with a given antinode limit we
+can discard the nonpositive loss in the linear coefficient of
+$\widehat B$ for an upper bound. The other quadratic terms
+depend only on the limit. The single-site trials above lose
+$O(\delta^3)$ at first order and thus realize the expansion
+for their limits. The comparison follows, even for a sequence
+within $o(\delta^2)$ of the maximum. For independent points
+$S,S'$ of law $\mu$,
+\begin{equation}\label{eq:highvariance}
+ \norm{D_\mu}_2^2=
+ \begin{cases}
+  \tfrac13-\mathbb E[S(1-S)]-\tfrac12\mathbb E|S-S'|,
+                               &\text{on the interval},\\[2pt]
+  \tfrac1{12}-\tfrac12\mathbb E\big[|S-S'|(1-|S-S'|)\big],
+                               &\text{on the circle}.
+ \end{cases}
+\end{equation}
+Indeed average the squared norms for a point mass and subtract
+half the expected squared norm of the difference for two points.
+The difference of their primitives is a signed indicator of the
+intervening interval, centered in the circular case. This proves
+concentration at a single endpoint on the interval and at a
+single antinode on the circle. After reflection or rotation by
+a multiple of $1/q$ we may take that point to be zero. Such
+rotations preserve $\mathcal H$.
+
+\smallskip\noindent\emph{Localization of the entire support.}
+At an optimizer use the two normalized modes and write
+$\varphi=\varphi_X$ as in Theorem~\ref{th:capstable}.
+By the first variation with the mean fixed,
+$1-V=2$ on $\varphi>\gamma$ and $1-V=0$ on
+$\varphi<\gamma$ for a threshold $\gamma$.
+The $C^1$ errors of the two modes relative to $1,f$ are
+$O(\delta)$ as in Theorem~\ref{th:fullstab}. The graph
+therefore confines $1-V$ to arbitrarily small neighborhoods
+of the antinodes. In fact it confines it to the neighborhood
+of zero alone. To see this, let $x_j=j/q$ be any other antinode
+on the domain. At these fixed points,
+\[
+ \frac{\varphi(0)-\varphi(x_j)}{\delta}\ \longrightarrow\
+  2C_0
+   \begin{cases}
+      x_j-x_j^2/2,&\text{on the interval},\\
+      x_j(1-x_j)/2,&\text{on the circle},
+   \end{cases}
+ \qquad C_0=
+ \begin{cases}z^2,&X=G,\\ B_0,&X=R.\end{cases}
+\]
+Indeed by \eqref{eq:highmode} the first-order changes of
+$y^2$ at the antinodes are identical, including the normalizing
+multiple of $f$. The differences for $u$ come from integrating
+$zD_\mu$ for the point mass at zero. These expansions hold in the
+uniform norm by $H^1$ convergence of the first variations of
+the modes as the probabilities approach a point mass. In a fixed
+small neighborhood of $x_j$ the maximum of $\varphi$ exceeds
+$\varphi(x_j)$ by at most $O(\delta^2)$, by quadratic decrease
+of the limiting profile and the $O(\delta)$ derivative error.
+On the other hand $\gamma\ge\varphi(0)-O(\delta^2)$, since
+an interval of length $\delta$ next to zero cannot be entirely
+above the threshold and the derivative there is $O(\delta)$.
+The asserted strict separation follows. In particular, away
+from any fixed neighborhood of zero,
+\begin{equation}\label{eq:highsep}
+                     \gamma-\varphi\ge c\,\delta,\qquad c>0 .
+\end{equation}
+
+\smallskip\noindent\emph{Size of the contact.}
+By Theorems~\ref{th:globalupper} and \ref{th:globalunique}
+we may now place the endpoint or center at zero. We have
+$b\le\delta/(1-z/B)=O(\delta)$ and the initial data converge
+to the constant-weight data with errors $O(\delta)$ by
+analyticity. Near zero put $s=1-V$. The mode equations give
+\begin{equation}\label{eq:highcurv}
+ \frac{\varphi''}{2}= C(s-h)+O(|x|+\delta).
+\end{equation}
+Here $|x|$ is distance from zero. Indeed the left side for
+the gap is $B(y'^2+(z-BV)y^2)-A(u'^2+(z-AV)u^2)$,
+with coefficients $R,R$ in place of $B,A$ for the ratio.
+Substitution at the limiting data gives \eqref{eq:highconst}.
+The profile is constant on the contact so $s=h+O(\delta)$,
+giving the length assertion by integration. By
+\eqref{eq:globalcontact}, on the contact one has
+\begin{equation}\label{eq:highflow}
+ V=\frac{y'^2-\kappa u'^2+z(y^2-\kappa u^2)}{B y^2-\kappa A u^2}.
+\end{equation}
+Constancy of $VD^2$ gives \eqref{eq:highcontact}.
+Analytic dependence near each positive $a$ gives the stated
+uniformity.
+\end{proof}
+
+\begin{theorem}[Stability of the maximum]\label{th:highstable}
+Take $V_*$ as in Theorem~\ref{th:capupper} with the selected
+point at zero. Use $L,N$ of Theorem~\ref{th:fullstab}, now
+formed at this maximizing weight, and let $X_*=X(V_*)$.
+Allow identity and reflection on the interval and all rotations
+on the circle. Then
+\begin{equation}\label{eq:highstable}
+ X_*-X(V)\asymp\min_\tau\{L(V_\tau)+N(V_\tau)^2\}.
+\end{equation}
+In a fixed orientation, if $V-V_*$ is supported within
+distance $l$ of zero, then
+\begin{equation}\label{eq:highsharp}
+ X_*-\widehat X(V)=L(V)+\{C+O(\sqrt{l+\delta})\}N(V)^2 ,
+\end{equation}
+with $C$ as in \eqref{eq:highconst}. The same uniformity
+conventions apply.
+\end{theorem}
+
+\begin{proof}
+At the centered maximizer $\widehat B=B$ by evenness of $y$.
+Set $g=V_*-V$, write $D_g$ for the primitive of $g$ with
+the centering convention of Theorem~\ref{th:fullstab}, and
+$N=\norm{D_g}_2$. On $V_t=V_*-t g$ the same fixed-space
+bounds give $|\ddot{\widehat X}|\le C_1N^2$ and the initial
+derivative is $-L$ by the maximizing sign graph. Thus
+\begin{equation}\label{eq:highrough}
+             |X_*-\widehat X(V)-L(V)|\le C_1 N^2 .
+\end{equation}
+Since $X(V)=\max_\tau\widehat X(V_\tau)$ this gives the
+upper bound.
+
+To refine the Hessian, take $\delta\le\sigma$ small with
+$M=\int_{|x|>\sigma}|g|$, using distance from zero.
+Outside this neighborhood the primitive has oscillation
+at most $M$. It is zero at the far end on the interval and
+on the circle its integral over the neighborhood is bounded by
+$\sqrt{2\sigma}N$. In either case
+\[
+ \sup_{|x|>\sigma}|D_g|+\norm{D_g}_1
+          \le C_2(\sqrt\sigma N+M)=:E .
+\]
+Use the mode derivatives in \eqref{eq:fcsecond} with $g$
+as the perturbation. We claim
+\[
+ |m_y|\le C_3 E,\qquad
+ Q_{\widehat B}(v_y)=2B_0^2N^2+O(NE+E^2).
+\]
+The first assertion follows by integration by parts. For the
+second, take a primitive $v_0$ of $\sqrt2 B_0D_g$, bounded
+by $C_4 E$ in uniform norm. On the circle remove its sine
+coefficient, then in either case subtract the multiple of
+$y$ giving $\int V_t y v_0=0$. These corrections cost $O(E)$
+in $H^1$. For tests in the resulting complement,
+\[
+ Q_{\widehat B}(v_y,v)=
+ \widehat B\int D_g(yv)'=
+ \sqrt2 B_0\int D_g v'+O(E\norm v_{H^1})
+ =Q_{\widehat B}(v_0,v)+O(E\norm v_{H^1}).
+\]
+Indeed $y=\sqrt2+O(\sigma)$ on $|x|\le\sigma$ and the
+primitive is small outside. The bounded inverse used in
+Theorem~\ref{th:fullstab} gives
+$\norm{v_y-v_0}_{H^1}\le C_5 E$, proving the claim.
+The ground estimates there are unchanged. Substitution yields
+\[
+ -\ddot{\widehat X}=2C N^2+O(\sqrt\sigma N^2+MN+M^2).
+\]
+This proves \eqref{eq:highsharp} with $\sigma=\max(l,\delta)$.
+
+For the lower bound in \eqref{eq:highstable}, a violating
+sequence as $\delta\downarrow0$ would have
+$X_*-X(V)=o(\delta^2)$ by \eqref{eq:highrough} in an
+orientation attaining $X(V)$, since $N\le4\delta$ in every
+orientation. More explicitly $L\le X_*-X(V)+O(\delta^2)$
+in that frame, while the loss is $o(L+N^2)$.
+By the second-order selection in Theorem~\ref{th:capupper}
+we can arrange that $(1-V)/\delta$ converges weakly to a
+point mass at zero, still attaining $X(V)$ in the restricted
+space. Choose $\sigma$ fixed and small. Now $M=o(\delta)$,
+and $L\ge c_\sigma\delta M$ by \eqref{eq:highsep}.
+The Hessian estimate gives
+$-\ddot{\widehat X}\ge C N^2-C_6 M^2$
+by absorbing the mixed term. Integration gives a contradiction
+since $M^2=o(\delta)M$. This proves the lower bound.
+\end{proof}
+
+\subsection{The best constant interval and its loss}
+\label{sec:flatmax}
+
+The circular case reduces to a Neumann interval for the optimum.
+We give the comparisons on the Neumann interval in the notation
+of Theorem~\ref{th:capupper}. For $\delta\le j\le2$ let $X[j]$
+denote the value at
+$V=1-j\mathbf1_{[0,\delta/j]}$. The deficit height $j$ need
+not reach the cap. The following formulas distinguish the
+best height, the length to the next order, and the remaining
+gain from allowing a varying density.
+
+\begin{corollary}[Cubic comparison]\label{cor:highcube}
+Put $t=T^2$, $U=4B_0-B_0^2/t$ and define
+\begin{align*}
+ A_j&=z+z\delta+(z-z^2/3)\delta^2+
+       (z-z^2+4z^3/45+2z^2/(3j))\delta^3,\\
+ B_j&=B_0+2B_0\delta+U\delta^2+
+ \left((2-B_0/t)U+\frac{B_0^3}{t^2}
+          -\frac{2B_0(j B_0-t)^2}{3t j^2}\right)\delta^3 .
+\end{align*}
+The sharp maxima are $B_h-A_h+O(\delta^4)$ and
+$B_h/A_h+O(\delta^4)$ with the respective $h$ in
+\eqref{eq:highconst}. For $j$ in a compact subinterval of $(0,2]$,
+\begin{equation}\label{eq:highcost}
+ X_*-X[j]=\frac{Ch}{3}\left(\frac1j-\frac1h\right)^2\delta^3+
+                                                    O(\delta^4).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For the constant interval the ground expansion is the
+logarithmic derivative calculation in Corollary~\ref{cor:capcubic},
+now with height $j$. For the higher eigenvalue $E$ set
+$k=\sqrt{E-z}$, $d=jE-k^2$. The initial interval of length
+$l=\delta/j$ gives terminal logarithmic derivative
+$d l-d^2 l^3/3+O(l^5)$, also for negative $d$.
+The remaining part gives $k\tan(k(1-l))$. Taking the arctangent
+near $k=T$ gives
+\[
+ k^2-Tk=E\delta-\frac{E(jE-k^2)^2}{3k^2j^2}\delta^3+O(\delta^5).
+\]
+For $E=B_0+w$ the left side is
+$w/2+w^2/(8t)-w^3/(16t^2)+O(w^4)$.
+This proves the expansion $E=B_j+O(\delta^4)$.
+The implicit level equations at zero length are simple and
+analytic locally in $j>0$, so these remainders may also be
+differentiated in $j$.
+
+For $j=h$ the weight differs from the maximizing profile by
+$O(\delta^2)$ in $L^1$ and only on $[0,O(\delta)]$. Thus
+$N^2=O(\delta^5)$. The part outside the contact has length
+$O(\delta^2)$, and $\gamma-\varphi$ grows at most quadratically
+from zero there by tangency and the bounded equations. Hence
+$L=O(\delta^6)$. By \eqref{eq:highrough},
+$X_*=X[h]+O(\delta^5)$. Subtracting the polynomials yields
+\eqref{eq:highcost}.
+\end{proof}
+
+\begin{theorem}[Improvement over every constant endpoint interval]
+\label{th:highseven}
+With $\kappa_0=z/B_0$ for the gap and $\kappa_0=1$ for the
+ratio, let
+\[
+ H=\frac{2(1-h)\kappa_0 T^2 z h}{2B_0-\kappa_0 z}>0 .
+\]
+For sufficiently small $\delta>0$ there is a unique best
+height $j_*$ on $[\delta,2]$. It is analytic in $\delta$ and
+tends to $h$. Its interval is slightly longer than the true
+contact. With $b$ the length of that contact,
+\begin{equation}\label{eq:highseven}
+ \frac{\delta}{j_*}=b+\frac{2H}{15h}b^3+O(b^4),\qquad
+ X_*-\max_{\delta\le j\le2}X[j]=
+           \frac{4C H^2}{1575} b^7+O(b^8).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:highcontact} and evenness at zero, on $[0,b]$
+the optimal deficit satisfies
+\[
+                 1-V_*(x)=1-V_*(0)+H x^2+O(b^3).
+\]
+Indeed $D=Bd+\kappa(B-A)u^2$ with $d=y^2-\kappa u^2$
+and $u''(0)\to zh$. This gives the displayed $H$.
+In particular the constant interval of the same length with
+height $\delta/b$ has $L=0$ and $N^2=O(b^7)$. A best interval
+exists by compactness and therefore loses at most $O(b^7)$.
+
+First no sequence of such heights can tend to zero. By the
+selection argument its lengths $l=\delta/j$ must tend to zero.
+If $l/b\to\infty$, on $[l/2,l]$ the switch test
+$\gamma-\varphi$ is bounded below by a positive multiple of
+$l^2$ by \eqref{eq:highcurv} with $s=0$ after $b$.
+Thus $L\ge c\delta l^2$. In \eqref{eq:highstable} the reflected
+orientation has $L\ge c'\delta^2$ by \eqref{eq:highsep}, so
+neither permits this small a loss. Equation \eqref{eq:highcost}
+now shows that all best heights converge to $h$.
+The derivative in $j$ of the loss divided by $\delta^3$ is
+analytic there, with simple zero at $(j,\delta)=(h,0)$.
+Implicit solution proves uniqueness and analyticity.
+
+In the selected orientation $N^2=O(b^7)$ by
+\eqref{eq:highstable}. On $[0,b/2]$ the cumulative difference
+is, up to sign, $(j-\delta/b)x+O(b^3)$ for a best height.
+Taking its $L^2$ norm gives $j-\delta/b=O(b^2)$, hence
+$l=b+\xi b^3$ with $\xi$ bounded. Conversely take any bounded
+$\xi$ and set $j=\delta/l$. Then
+\[
+ j=1-V_*(0)+(H/3-h\xi)b^2+O(b^3),\quad L=O(b^9).
+\]
+The second estimate follows from tangency at $b$. Integration
+on the overlap gives
+\[
+ N^2=b^7\int_0^1\left((H/3-h\xi)t-Ht^3/3\right)^2\dd t+O(b^8).
+\]
+The discrepancy on the interval of length $O(b^3)$ next to
+$b$ contributes $O(b^9)$ to $N^2$. By \eqref{eq:highsharp}
+the leading loss is $C$ times this integral times $b^7$.
+The integral equals
+\[
+                \frac{(2H/15-h\xi)^2}{3}+\frac{4H^2}{1575}.
+\]
+Hence every limit of the minimizing $\xi$ equals $2H/(15h)$.
+The bounded quotient $\xi=(\delta/j_*-b)/b^3$ has a removable
+analytic singularity at zero since $b$ has a simple zero.
+Analyticity of the loss improves its remainder to $O(b^8)$,
+as asserted.
+\end{proof}
+
 \section{Attractive additive potentials and positive weight floors}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
@@ -12341,6 +13633,100 @@ $1.7\cdot10^{-8}$ and $8\cdot10^{-6}$, respectively.
 All high-mean computations are floating point checks of the
 formulas. They give no certified radius of validity.
 
+The script \texttt{numerics/upper.py} solves the system of
+Corollary~\ref{cor:globalshoot} in logarithmic coordinates.
+It takes logarithms of $k$, $\sqrt{B-A}$, $g/(1-g)$ and $\eta$.
+It matches the two lengths from the phases, the total length,
+the smaller of the mass and deficit, and the ratio of the
+two normalizing integrals. It uses $128$ Gauss nodes in
+$\xi$ and checks with $196$. For both objectives at $20$
+means between $0.001$ and $0.999$ it tests
+\[
+\begin{split}
+ (a,q)\in\{&(0.1,1),(0.5,1),(1,2),(1.5,1),(2,1),(3,3),
+                   (4,3),\\
+           &(10,1),(16,1),(30,10),(50,5),(100,10),(100,1)\}.
+\end{split}
+\]
+In these $520$ systems the largest absolute scaled residual
+was below $2\cdot10^{-11}$. For example the numerical upper
+bounds at $a=1/2$, $q=1$ and unit cap are
+\[
+\begin{array}{c|rr|rr}
+ s&G_{\max}& b_G&R_{\max}& b_R\\ \hline
+ 0.1&989.359959&0.900227&422.860294&0.900119\\
+ 0.5&39.736736&0.503109&82.080408&0.501637\\
+ 0.9&12.212640&0.102020&45.001796&0.101036
+\end{array}
+\]
+For $a\le4$ the test of \eqref{eq:globalzero} and
+\eqref{eq:globalW} compares the second coefficients, endpoint
+densities on the contact and the integrated contact mass.
+The largest normalized error at $s=10^{-3}$ was below $0.0034$.
+In each test the error decreased by a factor greater than six
+at $s=10^{-4}$. To avoid cancellation the mass is integrated
+directly and also checked against $s+b-1$.
+
+For \eqref{eq:globalgain} the script compresses a Neumann cell
+and its reflection to the unit interval. On the circle it uses
+two copies of this pair. In each case it shifts only the first
+pair, inserting the atoms of \eqref{eq:globalshift} by derivative
+jumps at the cuts and interfaces. The two-jet of the transfer
+matrix and the first energy derivative give the spectral
+variations by implicit differentiation. In $16$ tests of the
+two geometries and two objectives at
+$(a,q,s)=(0.5,1,0.5),(1,2,0.3),(1.5,1,0.7),(2,1,0.4)$,
+the relative error in the strict gain was below $10^{-8}$.
+
+A separate integration in $x$ uses \eqref{eq:highflow}
+and compares \eqref{eq:globalsecond} with the twice varied
+Neumann condition for
+$h=\delta_0+(2x/b^2)\mathbf1_{[0,b]}\dd x-2\delta_b$.
+The $50$ tests use the preceding four $(a,q)$ pairs and
+$(3,3)$, both objectives and $s=0.1,0.3,0.5,0.7,0.9$.
+All curvatures in Lemma~\ref{lem:globalcurve} were negative.
+The discrepancies divided by one plus the absolute predicted
+second derivative were below $10^{-9}$. A five-point mean
+difference agreed with \eqref{eq:globalslope} to relative
+error below $10^{-9}$. These floating point comparisons
+test the formulas independently of the proof of uniqueness.
+
+For Theorem~\ref{th:capupper}, \texttt{numerics/high\_max.py}
+checks \eqref{eq:highA} and the second-order upper-level
+coefficient using transfer matrices for short saturated intervals
+distributed among antinodes. With $a=3$ and $q=3$ on the
+interval, $q=4$ on the circle, the errors in the quadratic
+coefficients divided by the corresponding constant-weight
+levels were below $2\cdot10^{-7}$ at $\delta=10^{-8}$.
+
+For the maximizing profiles the script integrates the contact
+using $\xi$ given by $u/u(0)=\cosh\xi$. With
+$g=\kappa u(0)^2/y(0)^2$, the first integral of
+\eqref{eq:highcontact} gives
+\[
+ \frac{y}{y(0)}=\sqrt{1+g\sinh^2\xi},\qquad
+ \left(\frac{\dd x}{\dd \xi}\right)^2=
+ \frac{B(1-g)+g(B-A)\cosh^2\xi}
+ {z(B-A)(1+g\sinh^2\xi)}.
+\]
+It solves for $A,B,g$ and the terminal $\xi$ divided by
+$\delta$. For comparison, the constant intervals of
+Theorem~\ref{th:highseven} use two scalar transfer equations and
+the stationarity test $\int_0^l\varphi=l\varphi(l)$.
+At $(a,q)=(1/2,1),(2,1),(4,2),(3,3),(10,1)$ for both
+objectives and $\delta=0.002$, $0.00008$, $10^{-7}$ we used
+$99$ decimal digits, rechecking the contact quadrature at $30$
+points after solving with $20$. Direct spatial integration
+using \eqref{eq:highflow} also checks the normalized modes
+and their periodic continuation. The maximum residual in the
+shooting, normalization, mean, contact and periodic tests was
+below $10^{-9}$. At $\delta=10^{-7}$ the largest relative errors
+in the two leading differences of \eqref{eq:highseven} were
+below $0.000010$ and $0.000022$, respectively. At $\delta=0.002$
+the latter error reached $0.313$ at $a=10$. These are comparisons
+of the local asymptotic formulas with numerical solutions of
+the matching equations.
+
 For Theorem~\ref{th:alladd}, \texttt{numerics/attractive.py}
 computes the ground wave number from the largest eigenvalue
 of the symmetrized Neumann Green matrix, and the upper one by
@@ -12642,6 +14028,41 @@ quantitative minimum, almost-everywhere uniqueness and energy
 of the minimizing quantile, and the common translation and
 centering formulas. The passage to mass coordinates, compactness,
 lower limit and recovery from the spectral problem remain analytic.
+
+For Theorems~\ref{th:positiveupper} and \ref{th:globalupper},
+\texttt{PositiveUpper} proves the barrier from the integrated
+Riccati inequality, and positivity and the quantitative lower
+test from the Gram and curvature inequalities at a maximum.
+It checks the derivative of the conserved quantity and
+\eqref{eq:globalturn} with its strict monotonicity.
+Theorem \texttt{shift\_gain} proves strict gain for a
+positive semidefinite ground form given the residual of the
+two evaluations, their separation and the higher pairing
+identity. The construction of the variation, approximation by
+smooth bumps, oscillation and the reflection step are analytic.
+
+For Lemma~\ref{lem:globalcurve}, \texttt{ContactCurvature}
+derives \eqref{eq:globalP} from \eqref{eq:globalPder} and
+the frequency and slope bounds. It checks the strict bound
+on the quotient in \eqref{eq:globalric}, both square
+completions, their integration in \texttt{integrated\_parts}
+and the weighted integral estimate in \texttt{integrated\_dual}.
+Theorems \texttt{endpoint\_margin}, \texttt{nontrivial} and
+\texttt{curvature} give strictness from the resulting bounds
+and nonzero primitive. Inputs include the primitive identities
+and boundary terms, the integrations by parts and the spectral
+derivative formulas. The Jacobian argument, continuation and
+the small-mean expansion are on paper.
+
+For Theorems~\ref{th:capupper}--\ref{th:highseven},
+\texttt{HighMean} proves the two identities in
+\eqref{eq:highvariance} for arbitrary probabilities, the
+support implications at equality, the contact interval test
+under the two curvature signs and the first integral given
+the differential equations and the two differentiated
+constraints. It checks the integral and minimization for
+the constant-interval correction. The spectral expansions,
+stability and estimates of the remainders are analytic.
 
 For Theorems~\ref{th:small} and \ref{th:signcurve}, the namespace
 \texttt{Small} checks the sign of the combined deficit in

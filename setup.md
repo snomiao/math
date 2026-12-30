@@ -82,6 +82,8 @@ build/floor
 .venv/bin/python numerics/cap_series.py
 .venv/bin/python numerics/cap_branch.py
 .venv/bin/python numerics/full_mean.py
+.venv/bin/python numerics/upper.py
+.venv/bin/python numerics/high_max.py
 .venv/bin/python numerics/pole.py
 .venv/bin/python numerics/small.py
 .venv/bin/python numerics/cone.py
@@ -121,6 +123,8 @@ from the repository root with the same virtual environment.
 | `cap_series.py` | Exact integration on the saturated intervals and reduction modulo the cubic in the ratio expansion |
 | `cap_branch.py` | Direct propagation on 60 profiles, two threshold formulas, the second correction and Neumann index scaling |
 | `full_mean.py` | Three transitions at high mean, the seventh-order gain and asymmetric mass and shape changes on the interval and circle |
+| `upper.py` | Neumann phase equations at positive mean, derivatives at moving boundaries, transfer tests with cut atoms and small-mean corrections |
+| `high_max.py` | Selection of one site, matched maximizing profiles, periodic reflection and comparison with the optimal constant endpoint interval |
 | `pole.py` | Finite-exponent half-line profiles at nine exponents, with two truncations and a check of the scaling identity |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
 | `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |
