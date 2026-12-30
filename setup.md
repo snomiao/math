@@ -72,6 +72,8 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/opposite_cert.py
 .venv/bin/python numerics/edge_front.py
 .venv/bin/python numerics/edge_front_cert.py
+.venv/bin/python numerics/edge_limits.py
+.venv/bin/python numerics/edge_budget_cert.py
 .venv/bin/python numerics/curvature.py
 .venv/bin/python numerics/attractive.py
 .venv/bin/python numerics/floor.py
@@ -133,6 +135,8 @@ from the repository root with the same virtual environment.
 | `opposite_cert.py` | Four 20-decimal enclosures of the sharp zero-mean ratio by ball quadrature and interval Jacobians |
 | `edge_front.py` | Joint range at fixed masses, 21 points for the figure, 140 propagation checks and 320 comparisons with signed atomic samples |
 | `edge_front_cert.py` | Six fixed-mass ratio thresholds in intervals of width $10^{-20}$ with a two-variable interval contraction |
+| `edge_limits.py` | Six profile integrals, trace equations at seven approach rates to antiperiodicity, and 36 scalar optimization checks |
+| `edge_budget_cert.py` | Rigorous bounds on both scaled optima near full mean, with Neumann conditions or any phase on the circle |
 | `curvature.py` | Exact integer certificate for the second mass derivative of the upper Neumann level |
 | `attractive.py` | Neumann ground matrices, phase jumps, finite differences and the small and large budget estimates |
 | `floor.py` | Two-coordinate curvature tests, Neumann gap and ratio searches, and the moving large-budget transition |
@@ -233,6 +237,11 @@ For the fixed-mass results use `edge_front.py` for the 21 rows of
 figure data and `edge_front_cert.py` for the six thresholds. The
 latter uses python-flint and checks a common contraction bound of
 one eighth for the six two-dimensional boxes.
+For nearly maximal mean, `edge_limits.py` uses numerical
+quadrature and independent transfer tests. Use `edge_budget_cert.py`
+for the 180-bit python-flint certificate at mean $1-10^{-6}$ and
+unit norm. It tests both the analytic lower bounds and explicit
+trial upper bounds at $p=2$ and $p=\infty$.
 
 ## Troubleshooting
 

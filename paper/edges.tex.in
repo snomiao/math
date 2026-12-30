@@ -34,8 +34,11 @@ smooth minimizer exists. For Neumann and periodic conditions we give the joint
 range of gap and ratio at prescribed positive and negative
 masses. At unequal masses the optimizer for the ratio
 changes from two atoms to an atom opposite an interval.
-We compute the transition and certify examples by interval
-arithmetic.
+For every $p$ we give direct gap and ratio bounds
+at a norm budget and an interval of prescribed means.
+Near maximal mean we compute the divergence rates,
+the limiting shape and a transition at the antiperiodic
+phase. We certify examples by interval arithmetic.
 \end{abstract}
 
 \section{Introduction}
@@ -75,6 +78,15 @@ of sites. The two opposite edges here have a different
 index convention from gaps and ratios within a single
 ordered spectrum, as in the Neumann problem of \cite{la}.
 
+For a mean close to the norm budget the quotient on
+the negative side is small. The rescaling of its eigenfunction
+is governed by a one-dimensional integral. With $p>1$ two
+copies of the profile are required on the circle, while one
+copy suffices at a single finite Robin end. The leading
+constant in the gap differs by a factor of four.
+At total variation an auxiliary problem on the complement
+of an interval determines the ratio.
+
 The comparison uses the complementary amplitudes
 $u$ and $\sqrt{1-cu^2}$ in two Rayleigh quotients. At
 the limiting pair the phase of the second amplitude
@@ -105,6 +117,20 @@ classification of minimizers are analytic arguments.
 The enclosures in
 Corollaries~\ref{cor:oppdigits} and~\ref{cor:frontdigits}
 use separate ball arithmetic programs.
+
+For Theorem~\ref{th:edgebudget}, \texttt{EdgeMinimax}
+proves the simultaneous choice of a weight from finite
+mixture bounds by separation and compactness, and its
+specializations to the two families of tests in
+\eqref{eq:edual}. \texttt{EdgeRate} proves the pointwise
+comparisons, the integrated estimate, the quadratic action
+bound and the scalar deficit controlling sharpness.
+\texttt{EdgePlace} checks the supporting inequality for
+the disc and the explicit maxima at $q=1$ or $H=0$.
+The spectral applications, compactness of the rescaled
+profiles and asymptotic expansions are analytic proofs.
+Corollary~\ref{cor:edgefull} uses a separate ball
+arithmetic program.
 
 \begin{thebibliography}{9}
 % INCLUDED REFERENCES

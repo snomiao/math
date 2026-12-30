@@ -196,6 +196,53 @@ one-dimensional quadrature. The paper gives the leading constants
 in the variation growth at both singular boundaries and the
 $3/4$ power law of $T_*-Q_L(1+h)$ at balance.
 
+## Sharp bounds with a norm budget and a range of means
+
+For any $1\le p\le\infty$, prescribe $\lVert w\rVert_p=R$
+and a closed interval $I$ of means meeting $(-R,R)$. Singletons
+are allowed. The paper gives the following sharp bounds, which
+are unchanged under a norm ceiling. They apply to arbitrary
+separated nonnegative Robin or Dirichlet ends and every phase
+on the circle.
+
+* The gap ranges from a positive minimum in the relaxed problem
+  to infinity. For $I=[0,R]$ the minimum equals the free-mean one.
+* For $I=[0,s_2]$ with $s_2>0$ the ratio ranges over
+  $(1/T_*,\infty)$. With a Dirichlet end take $1/T_*=0$.
+* For $I=[s_1,s_2]$ with $s_1>0$, the lower ratio comes from
+  $s_1$ and the upper bound is infinite. The lower ratio increases
+  strictly with $s_1$, except at $p=1$ with a Dirichlet end,
+  where every positive ratio occurs.
+
+The finite positive extrema in the first and third cases have
+the same attainment rules as the minimum cost of a pair above.
+The paper gives a direct optimization over the energy ball, a
+matrix approximation with explicit error bounds, and continuity
+in the budget and exponent.
+
+Write $z_p,t_p$ for the infima of the gap and ratio at mean
+$s=R(1-\epsilon)$ and $\lambda_0$ for the first unweighted
+eigenvalue. For fixed $p>1$ with conjugate exponent $q$,
+
+$$
+\lim_{\epsilon\downarrow0}\epsilon^2 R z_p
+=\lim_{\epsilon\downarrow0}\epsilon^2\lambda_0 t_p
+=8k^2\left(\int_0^1\sqrt{\frac{1-|1-2t^2|^q}{q}}\,dt\right)^2.
+$$
+
+Here $k=1$ with at least one finite Robin end and $k=2$ on a
+circle or with two Dirichlet ends. At $p=2$ the constant is
+$16k^2/9$. At $p=\infty$ it is $k^2\pi^2/4$. We give the limiting
+shape, the first correction and the transition near antiperiodicity.
+At $p=1$ the gap grows as $1/\epsilon$, and so does the lower
+ratio without Dirichlet ends. On a circle its leading constant
+changes formula at $\cosh a=2+\cos\gamma$.
+
+At $a=1/2$, $\epsilon=10^{-6}$ and $p=2,\infty$,
+[interval arithmetic](numerics/edge_budget_cert.py) bounds
+both normalized optima within three parts per million of the
+limits for Neumann ends and all phases.
+
 ## Dirichlet ratios and gaps
 
 For the sign-changing version of Remark 5.6, a strictly negative
@@ -1053,6 +1100,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [four certified zero-mean thresholds](numerics/opposite_cert.py),
 [joint gap and ratio boundaries at prescribed masses](numerics/edge_front.py),
 [six certified nonzero-mean thresholds](numerics/edge_front_cert.py),
+[limiting profiles and the antiperiodic transition](numerics/edge_limits.py),
+[finite-budget gap and ratio enclosures](numerics/edge_budget_cert.py),
 [the endpoint curvature certificate](numerics/curvature.py),
 [Neumann maximizing sites and transfer equations](numerics/attractive.py),
 [the positive-floor interval proof](numerics/floor.cpp),
@@ -1126,6 +1175,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [EdgeIndex](Spectral/EdgeIndex.lean) | Second variation on a plane from the comparison of dual costs, exclusion of two positive separated diagonal entries |
 | [EdgeCut](Spectral/EdgeCut.lean) | Flux jump, angular growth along free arcs, contact density, monotonicity factors and transition at a given balance |
 | [EdgeFront](Spectral/EdgeFront.lean) | Monotonicity from the optimal linear costs, mass slack, uniqueness of a threshold from the one-sided sign property, and convexity of the set of reciprocal levels |
+| [EdgeMinimax](Spectral/EdgeMinimax.lean) | Simultaneous linear inequalities on a compact convex set via separation, with applications to the gap and ratio tests |
+| [EdgeRate](Spectral/EdgeRate.lean) | Pointwise and integral estimates, action bound and sharpness deficit near the maximal mean |
+| [EdgePlace](Spectral/EdgePlace.lean) | Global supporting inequality for the phase correction and maxima at the two explicit limits |
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
 | [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |

@@ -42,6 +42,8 @@ numerical: floor-check
 	$(PYTHON) numerics/opposite_cert.py
 	$(PYTHON) numerics/edge_front.py
 	$(PYTHON) numerics/edge_front_cert.py
+	$(PYTHON) numerics/edge_limits.py
+	$(PYTHON) numerics/edge_budget_cert.py
 	$(PYTHON) numerics/curvature.py
 	$(PYTHON) numerics/attractive.py
 	$(PYTHON) numerics/floor.py

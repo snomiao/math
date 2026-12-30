@@ -139,6 +139,13 @@ optimizers change from two atoms to an atom opposite an
 interval. Theorem~\ref{th:frontnorm} gives the corresponding
 inverse cost and Corollary~\ref{cor:frontjoint} gives the
 joint range of gap and ratio.
+Theorem~\ref{th:edgebudget} gives the forward bounds with
+any $L^p$ budget and any closed interval of permitted means.
+Near maximal mean the two objectives diverge with exponent
+two for $p>1$ and exponent one at total variation, with
+a Dirichlet exception for the ratio. We give the limiting
+profiles, the first correction for $p>1$ and the transition
+as the phase approaches $\pi$.
 
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
@@ -3127,6 +3134,1160 @@ the jump tests was below $2\cdot10^{-12}$. It also checks
 both inequalities of \eqref{eq:frontjoint} on $160$
 signed atomic samples by diagonalizing their periodic Green
 matrices.
+
+\subsection{Sharp forward bounds at every norm exponent}
+\label{sec:edgebudget}
+
+Return to the unit interval, with arbitrary separated
+nonnegative Robin or Dirichlet ends, or a circle with
+arbitrary phase. We now give direct formulas for optimizing
+either objective at a norm budget. They use only energy
+trials and the support function of the norm ball cut by
+the mean constraint. In particular they allow the whole
+interval of nonnegative means. For $p=1$ we use the
+measure relaxation, and for $1<p\le\infty$ use $L^p$.
+Here $p$ again denotes the exponent.
+
+Fix $R>0$ and a closed interval $I\subset[-R,R]$
+meeting $(-R,R)$, allowing a singleton. Let $\mathcal W$
+denote the relaxed ball of radius $R$ with mean in $I$.
+For a continuous real function $b$ put
+\begin{equation}\label{eq:eh}
+ H(b)=\min_{\eta\in\R}\left\{\max_{s\in I}\eta s+
+                      R\norm{b-\eta}_{p'}\right\}.
+\end{equation}
+Use the supremum norm if $p'= \infty$. Let $\mathcal U$
+be the set of squared moduli of all form vectors of energy
+at most one, and $\mathcal K$ its closed convex hull in the
+uniform norm. Define
+\begin{align}
+ G&=\max_{f,g\in\mathcal U}
+      \min_{0\le t\le1} H\big(t^2 f-(1-t)^2g\big),
+                 \label{eq:eg}\\
+ B(d)&=\max_{g\in\mathcal U}\min_{f\in\mathcal K} H(-g-d f)
+                      \qquad(d\ge0). \label{eq:eb}
+\end{align}
+The functions $f,g$ in these formulas are already squared.
+
+\begin{theorem}[Gaps and absolute ratios at a norm budget]
+\label{th:edgebudget}
+The following open ranges are exact for smooth
+sign-changing weights with $\int w\in I$, $\norm w_p=R$,
+subject only to the endpoint rules below. The same ranges
+hold with $\norm w_p\le R$.
+\begin{enumerate}
+\item The gap $\alpha+\beta$ runs from $1/G>0$ to infinity.
+\item Suppose $I\subset(0,R]$. Except for $p=1$ with a
+Dirichlet end, $B$ has a unique positive zero $d_*$. The
+ratio $T=\beta/\alpha$ runs from $1/d_*$ to infinity.
+In the exception every positive ratio occurs.
+For $I\subset[-R,0)$ use $-I$ and take reciprocals.
+\item When $I=\{0\}$ the ratio range is
+$(1/T_*,T_*)$ without Dirichlet ends, and $(0,\infty)$
+otherwise. When $I$ contains both zero and a positive
+number but no negative number, the range is
+$(1/T_*,\infty)$ without Dirichlet ends, and $(0,\infty)$
+otherwise. For nonpositive means reflect the answer by
+reciprocation. If $I$ contains both signs, the range is
+$(0,\infty)$.
+\end{enumerate}
+The finite positive endpoints in parts 1 and 2 are attained
+in the relaxed class. For continuous densities they are
+attained exactly when $1<p<\infty$, and for smooth densities
+exactly when $1<p<\infty$ and $1/(p-1)$ is an odd integer.
+For integrable densities of the stated norm they are
+attained for all $p>1$. At $p=1$ every optimizer has an
+atom. Part 3 has strict bounds even in the relaxed class.
+If only a Dirichlet endpoint carries one of the signs of
+a measure, require explicitly that both reciprocal levels
+be positive.
+\end{theorem}
+
+\begin{proof}
+\emph{Dual identities.}
+Both $\mathcal U$ and $\mathcal K$ are compact, by the
+weak compactness of an energy ball, the uniform embedding
+and finite approximation of its convex hull by convex
+hulls of finite nets. The set $\mathcal W$ is weakly or
+weak star compact in the appropriate duality.
+In \eqref{eq:eh}, $H(b)=\max_{w\in\mathcal W} w(b)$
+where $w(b)=\int b\dd w$. Indeed the upper bound follows
+by subtracting a constant. For the reverse, on the full
+ball consider the maximum of $w(b)$ at a given value of
+$w(1)-s$, allowing $s\in I$. This is a finite concave
+function on its domain with zero interior to the domain.
+A supergradient $\eta$ there supplies the reverse bound
+by maximizing $w(b)-\eta(w(1)-s)$ on the full product.
+This also proves attainment in \eqref{eq:eh}.
+
+Write $X=X(w)$, $Y=X(-w)$. Smooth trials of the given
+mean with both signs exist strictly inside the ball.
+For example start with a constant of absolute value below
+$R$ and adjust it on a short interval with a smooth bump
+to cross zero, correcting its mean by a small constant.
+For $p=\infty$ choose the target value of the other sign
+strictly inside $(-R,R)$. Thus both levels can be positive.
+
+We have
+\begin{equation}\label{eq:edual}
+       G=\max_{w\in\mathcal W}\frac{XY}{X+Y},\qquad
+       B(d)=\max_{w\in\mathcal W}(Y-dX),
+\end{equation}
+using zero in the first formula when $X+Y=0$.
+We use a compactness argument for a family of continuous
+linear evaluations on $\mathcal W$. For a real $c$,
+suppose every convex combination of finitely many
+evaluations has maximum at least $c$. Then there is one
+weight at which all the evaluations are at least $c$.
+In fact if the closed conditions failed for a finite
+subfamily, separate its compact convex evaluation image
+from the orthant with all coordinates at least $c$.
+Taking the smaller values of the separating linear
+functional on the orthant requires all coefficients
+nonnegative. Normalizing their sum to one gives a forbidden
+convex combination. Compactness proves the assertion
+for the entire family.
+
+For the first identity in \eqref{eq:edual}, maximize the
+two Rayleigh quotients at any $w$. The support of each
+test $t^2 f-(1-t)^2g$ is then at least
+$t^2X+(1-t)^2Y\ge XY/(X+Y)$ with the same zero
+convention. Conversely take maximizing $f,g$ in
+\eqref{eq:eg} and consider any convex combination of
+these tests. It is $A f-Bg$ with $A,B$ the corresponding
+averages of $t^2,(1-t)^2$. Cauchy--Schwarz gives
+$\sqrt A+\sqrt B\ge1$. By homogeneity its support is
+at least $(\sqrt A+\sqrt B)^2G\ge G$, using the test
+at $\sqrt A/(\sqrt A+\sqrt B)$. The preceding compactness
+argument gives a single $w$ with $t^2X+(1-t)^2Y\ge G$
+for every $t$. Thus both levels are nonzero and taking
+$t=Y/(X+Y)$ proves the reverse bound.
+
+For the second identity fix $g$ and use the same argument
+with the evaluations at $-g-d f$, already a convex family
+as $f$ ranges over $\mathcal K$. The maximum of the
+minimum equals the minimum of the maxima. Now maximize
+in $g$ to obtain the formula for $B$.
+
+\smallskip\noindent\emph{The ranges.}
+The first identity proves the gap minimum. In the regular
+case of part 2, $X$ is bounded below by a positive constant
+throughout $\mathcal W$. Without Dirichlet ends use the
+constant modulus trial. For densities with a Dirichlet
+end use compactness and the fact that a density of strictly
+positive integral has a positive test supported in the
+interior. Thus $B$ is continuous, strictly decreasing,
+positive at zero and eventually negative. Its zero is
+the maximum of $Y/X$, proving the asserted ratio bound.
+The maximizers in both identities at the stated endpoints
+have two nonzero edges.
+
+Each optimizing weight exhausts the budget. Otherwise
+use the positive direction $d_+$ of Lemma~\ref{lem:oppblocks}
+to increase $X$ to first order with zero first derivative
+of $Y$, keeping the mean. This strictly improves the gap.
+For the lower ratio use $d_-$ to increase $Y$ instead.
+The estimates on the restricted matrices in the proof of
+Theorem~\ref{th:oppcost} justify these assertions at double
+levels. This also proves that at the optimizer's mean
+and pair the minimum cost must be $R$. The endpoint rules
+therefore follow from Theorem~\ref{th:oppcost}. The scaling
+by $\beta$ in that theorem multiplies the budget by $\beta$.
+
+To get every larger value interpolate a minimizer to the
+constant of its own mean. The mean has magnitude strictly
+less than $R$ by the two signs. The norm becomes strictly
+smaller than $R$ and at least one reciprocal level goes
+to zero at or before the end of the path. Thus the gap
+tends to infinity, or in part 2 the ratio tends to infinity
+since $X$ is bounded below. Stop at the required value and
+apply the exact smooth recovery at larger cost in
+Theorem~\ref{th:oppcost}.
+
+At a Dirichlet end and $p=1$, take smooth interior bumps
+of both signs with the prescribed ratio as in the free
+mean construction. Scale them down together and put the
+remaining required integral at the invisible end. For any
+mean in $I\cap(-R,R)$ this costs strictly less than $R$
+for a sufficiently small scaling, so smooth recovery gives
+the desired norm. In part 3 the necessary bounds were
+proved in Corollary~\ref{cor:oppgap}. Take a smooth trial
+at an admissible sign of the mean from that corollary
+or Corollary~\ref{cor:oppdir}. Scale it down so that its
+mean is in $I$ and its norm below $R$. Again use exact
+smooth recovery. This proves the theorem.
+\end{proof}
+
+In particular the sharp lower bound on the ratio for
+$I=[s_1,s_2]\subset(0,R]$ already comes from $s_1$.
+Indeed scaling down to $s_1$ preserves the ratio and
+is strictly inside the ball if the starting mean exceeds
+$s_1$. In the regular case this also gives strict increase
+of the lower bound as the prescribed mean increases at
+fixed $R$, by the same improving direction. A single
+nonnegative-mean restriction permits the entire interval
+in part 3 even at an exact norm. For $I=[0,R]$ the gap
+minimum is the free-mean minimum, by sign reversal.
+
+\subsection{Continuity in the budget and in the exponent}
+
+\begin{corollary}\label{cor:edgebudget}
+Fix a mean $0<s<R$. Denote the lower gap and lower ratio
+of Theorem~\ref{th:edgebudget} by $z_p(R,s),t_p(R,s)$.
+Then $z_p(R,s)$ decreases strictly and continuously from
+infinity to zero as $R$ goes from $s$ to infinity.
+The lower ratio is identically zero in the Dirichlet
+exception at $p=1$. Otherwise it decreases strictly
+and continuously from infinity to $1/T_*$, interpreted
+as zero at a Dirichlet end. Both bounds depend
+continuously and nondecreasingly on $p\in[1,\infty]$,
+including the two endpoint exponents. In addition,
+\[
+     \lim_{R\to\infty}R z_p(R,s)=z_p(1,0)
+\]
+where the right side denotes the gap minimum at unit
+budget and zero mean.
+\end{corollary}
+\begin{proof}
+Strictness follows by using an optimizer at the smaller
+budget and the improving directions in the proof above.
+For continuity from smaller budgets interpolate the
+optimizer toward its mean by a vanishing amount. For
+continuity from larger budgets use compactness and
+convergence of the two reciprocal levels. As $R\downarrow s$
+a weak limit has norm at most $s$ and mean $s$, hence
+is nonnegative. Thus $Y\to0$, while $X$ remains bounded
+below in the regular case. The limits for the ratio as
+$R\to\infty$ follow from the range with positive mean and
+scaling to the specified mean. For the gap use
+$Rz_p(R,s)=z_p(1,s/R)$. Compactness gives the lower limit
+at zero mean and a unit optimizer $w$ there gives the
+upper limit by testing $(1-s/R)w+s/R$.
+
+Monotonicity in $p$ follows from nesting. For $p_j\uparrow p$
+take weak star limits as measures. For every $1<q<p$ the
+limit has $q$-norm at most $R$ by weak compactness, hence
+also $p$-norm at most $R$ by passage to the limit. Use
+continuity of the reciprocal levels on bounded measure
+sets. For $p_j\downarrow p$ use smooth near-optimizers
+of norm strictly below $R$ at $p$. They are obtained by
+interpolating smooth trials from the theorem toward the
+mean by an arbitrarily small amount and remain feasible
+for $p_j$ sufficiently close. This includes the limiting
+value zero for the exceptional lower ratio.
+\end{proof}
+
+\subsection{Computing the bounds by finite energy matrices}
+\label{sec:edgeapprox}
+
+Here is a convergent finite prescription for
+\eqref{eq:eg}--\eqref{eq:eb}, including a priori truncation
+bounds. Divide the unit interval into $m$ cells of length
+$l=1/m$ and sample at their midpoints. Let $K_m$ be the
+matrix of the least energy of an extension of prescribed
+complex sample values $y$. On each segment of length $b$
+between prescribed traces $z_1,z_2$ the minimum is
+\[
+ a\coth(ab)(|z_1|^2+|z_2|^2)
+        -2a\operatorname{csch}(ab)\Re(\overline{z_1}z_2).
+\]
+This is integration by parts for the solution $u''=a^2u$.
+At the seam use $e^{i\gamma}y_1$ for the next value.
+For separated ends use the half-cell formula with trace
+zero at a Dirichlet end or minimize it plus $b_i|z|^2$
+over the free endpoint value $z$ at a Robin end. This
+gives a positive definite matrix.
+
+In \eqref{eq:eg}--\eqref{eq:eb} replace $\mathcal U,\mathcal K$
+by
+\begin{equation}\label{eq:edgegrid}
+ \big\{(|y_j|^2)_j:y^*K_m y\le1\big\},\qquad
+ \big\{\operatorname{diag}Z: Z\ge0,\quad
+                        \operatorname{tr}(K_m Z)\le1\big\}
+\end{equation}
+and use the dual norm on $m$ points each of mass $1/m$
+in \eqref{eq:eh}. Here $Z$ is Hermitian. Denote the resulting
+values by $G_m,B_m(d)$. With
+\[
+  e_m=2R(1+1/a)(l/2)^{1/2+1/p'}\qquad(p'\ge2)
+\]
+and $e_m=2R(1+1/a)l/2$ for $p'\le2$, we have
+\begin{equation}\label{eq:egridbound}
+   |G_m-G|\le e_m,\qquad |B_m(d)-B(d)|\le(1+d)e_m .
+\end{equation}
+
+\begin{proof}
+Sampling maps $\mathcal U$ onto the first set in
+\eqref{eq:edgegrid} by least-energy extension. The second
+set is its convex hull by the decomposition of
+$K_m^{1/2} Z K_m^{1/2}$ into orthogonal rank-one terms,
+including zero to make up total coefficient one.
+It is therefore precisely the image of $\mathcal K$.
+
+For an energy-unit trial $u$, $\norm u_\infty\le1+1/a$
+by integrating from a point where $|u|\le1/a$.
+The error from replacing $u$ by its midpoint values has
+uniform norm at most $\sqrt{l/2}$ and $L^2$ norm at most
+$l/2$. For the latter apply Cauchy--Schwarz on each
+half-cell with its own derivative energy and sum.
+Interpolation for $p'\ge2$ and norm monotonicity for
+$p'\le2$ now bound the error on $|u|^2$ by $e_m/R$
+in $L^{p'}$, uniformly pointwise at $p'=\infty$.
+The same holds on the closed convex hull. The dual norm
+formula \eqref{eq:eh} is $R$-Lipschitz in its argument
+in this norm. Apply the estimate before the two extrema,
+using $t^2+(1-t)^2\le1$. This proves \eqref{eq:egridbound}.
+\end{proof}
+
+If $X(w)\ge b>0$ on $\mathcal W$, then whenever
+$d_m\ge0$ and $|B_m(d_m)|\le\epsilon$, the true root
+satisfies
+\[
+             |d_m-d_*|\le\frac{\epsilon+(1+d_m)e_m}{b}.
+\]
+Indeed $B$ decreases at rate at least $b$ by \eqref{eq:edual}.
+Without Dirichlet ends use $b=\min I/C$ with the constant
+$C$ of the modulus-one trial and $\min I>0$. For $p>1$
+with a Dirichlet end, take a piecewise linear function
+$u$ equal to one outside thin endpoint layers and zero
+at both ends. Choose the layers so thin that
+$R\norm{1-u^2}_{p'}<\min I/2$. Then
+$b=\min I/(2E(u))$ suffices.
+
+One may also discretize the finite extrema with certified
+errors. For instance cover the unit ball of $K_m^{1/2}y$
+by a Euclidean $\epsilon$-net lying in that ball.
+Such a net follows by projecting a rectangular mesh onto
+the closed ball. The resulting squared sample values have
+uniform error at most $2(1+1/a)^2\epsilon$ by the same
+point evaluation estimate, applied also to differences.
+Convex combinations give the same error on the second set.
+The inner minimum in \eqref{eq:eb} over this finite convex
+hull is convex, or one can further use a simplex net.
+An $\epsilon$ error in the sum of the absolute coefficient
+differences costs at most $(1+1/a)^2\epsilon$ in the
+uniform norm. In \eqref{eq:eg} an $\epsilon$ error in $t$
+costs at most $2(1+1/a)^2\epsilon$. Multiply the argument
+errors by $R$ in \eqref{eq:eh}, with the corresponding
+scalar factors from \eqref{eq:eg} and \eqref{eq:eb}.
+The scalar minimum in \eqref{eq:eh} needs only the interval
+from the smallest to the largest entry of $b$ when
+$p'=1$ or $\infty$ and the mean is zero. For general
+data a safe interval is
+\[
+       |\eta|\le 2R\norm b_{p'}/(R-|s|),\qquad s\in I,\quad |s|<R ,
+\]
+by comparing with $\eta=0$. Its objective is $2R$-Lipschitz.
+These estimates give finite approximations to any prescribed
+precision, independently of the structure of near optimizers.
+
+\subsection{The negative level at nearly maximal positive mean}
+\label{sec:edgecollapse}
+
+For a single principal eigenvalue the one-dimensional
+optimal location of a favorable set for a two-valued
+weight and Robin conditions was determined in
+\cite{llnp}. Small favorable volumes for the corresponding
+Neumann and Dirichlet problems have been studied in
+\cite{mpv,fv}. Here the weight has an $L^p$ budget, its
+mean approaches the largest allowed value, and both
+reciprocal levels enter the objectives. The proof below
+also determines the shape of every sequence attaining
+the leading term. In particular it permits arbitrary
+phase, including a double unweighted ground level.
+
+The limit at the lower end of the budget has a simple
+leading constant, common to the two problems after scaling
+by a single eigenvalue. Use $1<p\le\infty$, $q=p'$,
+and write
+\[
+  \epsilon=1-s/R,\qquad
+  d_q(t)=\frac{1-|1-2t^2|^q}{q},\qquad
+  I_q=\int_0^1\sqrt{d_q(t)}\dd t,\qquad
+  \lambda_0=\min_{f\ne0}\frac{E(f)}{\int|f|^2\dd x}.
+\]
+Let $k=1$ on an interval with at least one finite Robin
+coefficient, including Neumann, and $k=2$ on a circle
+or with two Dirichlet ends.
+
+\begin{theorem}[Sharp divergence and limiting shape]\label{th:edgecollapse}
+For fixed $p$ and boundary data, as $\epsilon\downarrow0$,
+\begin{equation}\label{eq:edgecollapse}
+ \epsilon^2 R z_p(R,s)\longrightarrow 8k^2 I_q^2,\qquad
+ \epsilon^2 \lambda_0 t_p(R,s)\longrightarrow 8k^2 I_q^2.
+\end{equation}
+For example the common constant for $k=1$ is $16/9$
+at $p=2$ and $\pi^2/4$ at $p=\infty$.
+
+Let $w$ be any sequence of trials realizing either limit
+with the indicated mean and norm at most $R$. Let $u$ be
+the modulus of a negative-edge eigenfunction with maximum
+one and choose any peak. In length units
+\[
+               \tau=\epsilon/(2k I_q)
+\]
+there are $k$ sides extending to infinity from the peak.
+For $k=1$ the peak is within $o(\tau)$ of a finite Robin
+end. For $k=2$ with Dirichlet ends both endpoint distances
+divided by $\tau$ tend to infinity. On each of the $k$
+sides, writing $y$ for distance from the peak divided by
+$\tau$, the limiting amplitude $U$ and weight $W$ are
+\begin{equation}\label{eq:edgeprofile}
+   y=\int_{U(y)}^1\frac{\dd t}{\sqrt{d_q(t)}},\qquad
+   W(y)=\operatorname{sgn}(1-2U(y)^2)|1-2U(y)^2|^{q-1}.
+\end{equation}
+The modulus converges locally in $H^1$ and uniformly on
+compact intervals. The rescaled weights $w/R$ converge
+locally in $L^p$ for finite $p$, and in each finite $L^r$
+for $p=\infty$. In the latter case ignore the value of
+$W$ at the single switch.
+\end{theorem}
+
+\begin{proof}
+Normalize $R=1$ by division, writing $w$ for the normalized
+weight. For finite $p$ put
+$D(w)=|w|^p/p-w+1/q$, and for $p=\infty$ put $D(w)=1-w$
+on $[-1,1]$. In both cases
+\[
+    D\ge0,\qquad \int D(w)\dd x\le\epsilon,\qquad
+    -2w t^2\le D(w)-d_q(t)\quad(0\le t\le1).
+\]
+The last inequality is Young's inequality at $1-2t^2$,
+with equality at the weight in \eqref{eq:edgeprofile}
+when $t=U$. Uniformly on the admissible set,
+$\norm{w-1}_1\to0$. Indeed $D$ vanishes only at one,
+and away from any neighborhood of one it controls
+$|w-1|$ by a constant factor. Thus $X(w)\to1/\lambda_0$.
+
+Use the modulus $u$ from the theorem for $Y=X(-w)>0$.
+Since $\int u^2\dd x\le\norm{w-1}_1$, its minimum $m$
+tends to zero. There are at least $k$ disjoint traversals
+between heights $m$ and one, counting on the circle the
+two arcs from a peak to a minimum, and for two Dirichlet
+ends the two sides to the endpoints. Set
+\[
+   A=\int |u'|^2\dd x,\qquad B=\int d_q(u)\dd x,\qquad
+   I(m)=\int_m^1\sqrt{d_q(t)}\dd t.
+\]
+Then
+\begin{equation}\label{eq:edgesqueeze}
+  kI(m)\le\int |u'|\sqrt{d_q(u)}\dd x\le\sqrt{AB},
+  \qquad Y\le\frac{\epsilon-B}{2A}
+      \le\frac{(\epsilon-B)B}{2k^2I(m)^2}
+      \le\frac{\epsilon^2}{8k^2I(m)^2}.
+\end{equation}
+The first inequality uses the chain rule, and the estimate
+of $Y$ drops the phase and all nonnegative potential and
+endpoint terms. Here $A,B>0$ for small $\epsilon$ since
+$u$ is nonconstant.
+
+\smallskip\noindent\emph{A matching trial.}
+The integral defining $U$ is finite at one and divergent
+at zero, with $U'=-\sqrt{d_q(U)}$. Thus $U$ decays
+exponentially, and $1-W=O(U^2)$ at infinity. Directly,
+\begin{equation}\label{eq:edgeaction}
+ \int_0^\infty U'^2\dd y=I_q,\qquad
+ -\int_0^\infty WU^2\dd y=I_q/2,\qquad
+ \int_0^\infty D(W)\dd y=2I_q.
+\end{equation}
+For the middle identity integrate
+$t\,d_q'(t)/(4\sqrt{d_q(t)})$ from zero to one,
+using $d_q'(t)=4t\operatorname{sgn}(1-2t^2)
+|1-2t^2|^{q-1}$ almost everywhere. The last equality
+uses equality in Young's inequality.
+
+Insert $k$ copies of these profiles, using length units
+$(1-\sqrt\epsilon)\tau$. For a single copy put the peak
+at a finite end. For two put it in the interior with one
+copy on either side. Cut off $U$ smoothly to zero on
+the last unit of rescaled distance before
+$\epsilon^{-1/4}$ and replace $W$ by one beyond that
+distance. The cutoffs cost exponentially little by the
+tail estimates. On a fixed interval away from the profiles
+change the weight by a constant of size $O(\epsilon)$ to
+achieve the exact mean. For finite $p$ this adds
+$O(\epsilon^2)$ to the integral of $D$, which before
+correction was at most $(1-\sqrt\epsilon)\epsilon$.
+Thus the budget holds. For the uniform bound the defect
+$D$ already equals the mean deficit, so the correction
+decreases the weight slightly from one. The amplitude
+is an admissible form trial also for an arbitrary phase
+since it vanishes near the seam. The potential and Robin
+terms are bounded while the derivative energy grows as
+$k I_q/\tau$. By \eqref{eq:edgeaction} the quotient for
+$Y$ is asymptotic to $\tau^2/2$. Together with
+\eqref{eq:edgesqueeze} this proves the sharp estimate for
+$Y$. Since $1/X$ stays bounded, $1/X+1/Y$ and $X/Y$
+give \eqref{eq:edgecollapse} after restoring $R$.
+For the examples $d_2(t)=2t^2(1-t^2)$ and
+$d_1(t)=2\min(t^2,1-t^2)$.
+
+\smallskip\noindent\emph{Rigidity of the limits.}
+In either near equality case $Y\sim\tau^2/2$ and every
+inequality in \eqref{eq:edgesqueeze} is asymptotically
+sharp. Change to length units $\tau$ on the whole domain,
+using the same symbols for the rescaled functions and
+a dot for differentiation. Then
+\begin{equation}\label{eq:edgedefect}
+ \begin{gathered}
+   B\sim\epsilon/2,\qquad
+   \int|\dot u|^2\dd y\to k I_q,\qquad
+   \int (|\dot u|-\sqrt{d_q(u)})^2\dd y\to0,\\
+   \int\big(D(w)-d_q(u)+2w u^2\big)\dd y\to0,\qquad
+   \int D(w)\dd y\le2k I_q.
+ \end{gathered}
+\end{equation}
+For the first line use $B(\epsilon-B)\sim\epsilon^2/4$
+and $\sqrt{AB}\to k I_q$ with $A,B$ still in the original
+units. For the second use
+$2YA\le-2\int w u^2\dd x\le\epsilon-B$
+before rescaling.
+
+Orient each selected side from the peak to the minimum.
+The integral of $|\dot u|\sqrt{d_q(u)}$ on each exceeds
+$I(m)$ by $o(1)$, and on the unused part tends to zero.
+Hence on each selected side
+\[
+              \int(\dot u+\sqrt{d_q(u)})^2\dd y\to0
+\]
+by expanding the squares and using the chain rule for the
+signed cross term. Pass to locally uniform limits by the
+derivative bound. Each limiting side solves
+$\dot U=-\sqrt{d_q(U)}$ from height one, with convergence
+of derivatives in local $L^2$. Each rescaled side has
+length tending to infinity. A finite limiting length would
+give a solution reaching zero at that length by uniform
+equicontinuity, which the divergent distance integral
+excludes. Such a limiting solution can only be
+\eqref{eq:edgeprofile} with a possible initial wait
+at one, including an infinite wait.
+
+On compact subintervals the last line of
+\eqref{eq:edgedefect} forces convergence to the displayed
+weight for the limiting amplitude. For finite $p$ the
+nonnegative integrand has a unique zero in the weight
+variable for every amplitude. It controls a fixed positive
+multiple of $|w|^p$ for uniformly large $|w|$. Truncating
+there and using compactness away from its zero set proves
+strong local $L^p$ convergence. At $p=\infty$ the minimizing
+value of $w$ is unique except at $U=1/\sqrt2$, met at most
+once since the speed there is positive in magnitude.
+Boundedness gives the stated local convergence.
+Thus the integral of $D$ on each limiting side is at least
+$2I_q$ by \eqref{eq:edgeaction}, plus twice any waiting
+time since $D(-1)=2$. The total bound excludes all waiting
+times. When $k=1$, on the other side of the peak the
+vanishing weighted variation forces uniform convergence
+to one there by strict increase of the primitive of
+$\sqrt{d_q}$. Any positive limiting length of this side
+would therefore require extra integral of $D$. It follows
+that its length tends to zero in rescaled units and that
+its endpoint cannot be Dirichlet. These arguments apply
+along every subsequence, proving all convergence statements.
+\end{proof}
+
+\subsection{Second terms and selection of the peak}
+\label{sec:edgeplace}
+
+The first correction can distinguish the two ends. It
+also distinguishes the antiperiodic condition from every
+fixed smaller phase. Keep $1<p\le\infty$, $q=p'$ and the
+notation of Theorem~\ref{th:edgecollapse}. Put
+\[
+        D=8k^2 I_q^2,\qquad K=(q+1)/2 .
+\]
+Let $\mathcal P$ be the closed convex hull of $|f|^2$
+over ground functions of the unweighted energy at
+$\lambda_0$ with $\int |f|^2=1$. Here $\mathcal P$ is
+a singleton except at $\gamma=\pi$. With $k=1$ allow
+sites $x$ at the finite ends and set
+$b(x)=b_i$ at $x=i$. With $k=2$ allow all sites and
+put $b(x)=0$. For $\rho\in\mathcal P$ write
+$V(\rho)=\int_0^1(\rho-1)^2\dd x$.
+
+\begin{theorem}[First relative correction]\label{th:edgeplace}
+In the limits of Theorem~\ref{th:edgecollapse} one has
+\begin{align}
+ \frac{\epsilon^2 R z_p(R,s)}D
+    &=1+\epsilon Z+o(\epsilon),&
+ \frac{\epsilon^2\lambda_0 t_p(R,s)}D
+    &=1+\epsilon P+o(\epsilon),\label{eq:edgeplace}
+\end{align}
+\[
+   Z=\min_x\frac{4b(x)}D+\frac{q-1}4,\qquad
+   P=\min_x\max_{\rho\in\mathcal P}
+   \left\{\frac{4b(x)}D+\frac{q-1}4(3-V(\rho))-K\rho(x)\right\}.
+\]
+For $k=1$ both corrections select the smaller finite
+Robin coefficient. With two Dirichlet ends the ratio
+selects the midpoint. In these assertions every limit
+point of the peaks of trials achieving the expansion is
+a minimizing site. For $k=2$ the ratio correction is
+\[
+ P=\begin{cases}
+    (q-1)/4-1 & 0\le\gamma<\pi,\\
+    5(q-1)/8 & \gamma=\pi,\\
+    5(q-1)/8-(q+1)&\text{two Dirichlet ends}.
+    \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Normalize $R=1$ and use a sequence attaining the leading
+term, extracting a converging sequence of peaks of limit
+$x_0$. We first record consequences of the rigidity proof.
+For this proof denote the convex defect $D(w)$ there by
+$D_p(w)$ to distinguish it from the constant $D$ here.
+Use $A,B,m$ in the original length units of
+\eqref{eq:edgesqueeze}. Then
+\begin{equation}\label{eq:edgecompact}
+      m^2=o(\epsilon),\qquad \norm{w-1}_1=o(\sqrt\epsilon),
+   \qquad
+   \int h\big(1-W_q(u)\big)\dd x=K\epsilon h(x_0)+o(\epsilon)
+\end{equation}
+for every fixed continuous $h$, where
+$W_q(t)=\operatorname{sgn}(1-2t^2)|1-2t^2|^{q-1}$.
+
+Indeed the integrals of $D_p(w)$ and $d_q(u)$ in
+\eqref{eq:edgedefect} are concentrated on the $k$
+rescaled limiting pieces. Precisely, the upper limit of
+either integral outside distance $M\tau$ tends to zero
+as $M\to\infty$, by the full limiting integrals
+\eqref{eq:edgeaction}. The same holds for $u^2$ because
+\[
+ \frac{u^2}{q}\le
+ \frac{1-(1-u^2)^q}{q}\le D_p(w)+w u^2
+   =\tfrac12\big(D_p(w)+d_q(u)+D_p(w)-d_q(u)+2wu^2\big).
+\]
+This proves the first estimate. For the second, use
+$|w-1|\le c_p(\sqrt{D_p(w)}+D_p(w))$ by Taylor expansion
+at one and growth at infinity, or the exact linear
+defect at $p=\infty$. Inside $M\tau$ the integral is
+$O_M(\epsilon)$ and outside use concentration and
+Cauchy--Schwarz. Finally $|1-W_q(u)|\le c_q u^2$.
+On the limiting half-line
+\[
+      \int_0^\infty(1-W)\dd y=(q+1)I_q ,
+\]
+by \eqref{eq:edgeaction} and
+$D_p(W)=1-W-(q-1)d_q(U)$, also valid for $q=1$.
+This proves the last estimate by compact convergence
+away from the possible switch and the tail bound.
+
+\smallskip\noindent\emph{A perturbed Young inequality.}
+Apply Young's inequality at $1-2u^2+\epsilon h$.
+Using \eqref{eq:edgecompact} we obtain
+\begin{equation}\label{eq:edgetilt}
+  -2\int wu^2\dd x
+      \le\epsilon-B+\epsilon\int(1-w)h\dd x
+        +\epsilon^2\left(\frac{q-1}{2}\int h^2\dd x
+                      -K h(x_0)\right)+o(\epsilon^2).
+\end{equation}
+For the expansion of $|1-2u^2+\epsilon h|^q/q$ integrate
+the linear term $\epsilon h W_q(u)$. On $\{u<1/2\}$
+the second derivative tends in measure to $q-1$ and is
+bounded uniformly near these arguments, also for $q=1$.
+On $\{u\ge1/2\}$, of length $O(\epsilon)$, the remainder
+after the linear term is $o(\epsilon)$ uniformly for
+$q>1$ by uniform differentiability on compact sets.
+For $q=1$ it is at most $2\epsilon\norm h_\infty$ and
+vanishes except where $|1-2u^2|\le\epsilon\norm h_\infty$.
+This set has length $o(\epsilon)$ by concentration and
+the single crossing of $1/\sqrt2$ in the limiting
+profile. These observations prove \eqref{eq:edgetilt}.
+
+The energy of the eigenfunction is at least
+$A+b(x_0)+o(1)$ by the peak location and profile theorem,
+using uniform equicontinuity in the rescaled variable.
+Write the right side of \eqref{eq:edgetilt} as $E_h-B$.
+Using $I(m)=I_q-o(\epsilon)$ and $B\sim\epsilon/2$
+in the first inequality of \eqref{eq:edgesqueeze} gives
+\[
+ Y\le \frac{(E_h-B)B}{2(k^2 I(m)^2+(b(x_0)+o(1))B)}
+    \le \frac{E_h^2}{D}
+       \left(1-\epsilon\frac{4b(x_0)}D+o(\epsilon)\right).
+\]
+
+When expanding $(E_h/\epsilon)^2$ and its reciprocal the
+square of $\int(1-w)h$ is $o(\epsilon)$ by
+\eqref{eq:edgecompact}. Use $h=1/2$ for the gap.
+Then $E_h=\epsilon-(q-1)\epsilon^2/8+o(\epsilon^2)$,
+giving the lower bound for $Z$. For the ratio test
+$\lambda_0 X(w)\ge 1-\int(1-w)\rho$ for any
+$\rho\in\mathcal P$ and choose $h=1-\rho/2$.
+The two integrals of the weight in the expansion combine
+to $-\int(1-w)(\rho+2h)=-2\epsilon$. Thus
+\[
+ \frac{\epsilon^2\lambda_0 X(w)}{D Y}
+ \ge1+\epsilon\left(\frac{4b(x_0)}D-2
+      -(q-1)\int h^2\dd x+2K h(x_0)\right)+o(\epsilon).
+\]
+Since $\int h^2=(1+V(\rho))/4$, maximizing over $\rho$
+gives the required lower bound at $x_0$.
+
+For separated ends $\mathcal P$ contains just the squared
+positive ground state of unit integral. If both ends are
+finite, conservation of $f'^2+(\lambda_0-a^2)f^2$
+gives the larger endpoint value at the smaller coefficient,
+with equality for equal coefficients. With two Dirichlet
+ends the squared ground state is $2\sin^2(\pi x)$ with
+variance $1/2$. For $\gamma<\pi$ one has $\rho=1$ by
+Fourier expansion. At $\gamma=\pi$ the convex hull consists
+of $1+c\cos(2\pi(x-x_0))+d\sin(2\pi(x-x_0))$ with
+$c^2+d^2\le1$. The maximum is at $c=-1,d=0$, since
+$V=(c^2+d^2)/2$ and $K>(q-1)/4$. These calculations
+give the stated constants and sites.
+
+\smallskip\noindent\emph{Matching upper bounds.}
+Choose a minimizing site $x_0$, using the midpoint for
+two Dirichlet ends, and a maximizing $\rho$ there for
+the ratio. Put
+\[
+     g=(q-1)h,\qquad
+     J=\frac{q-1}{2}\int h^2\dd x,\qquad
+     h=\begin{cases}1/2&\text{gap},\\1-\rho/2&\text{ratio}.\end{cases}
+\]
+Insert the same $k$ profiles at $x_0$ as before in
+length units $l=\tau(1-\epsilon J-\epsilon^{3/2})$
+for finite $p$ and $l=\tau$ for $p=\infty$. Cut off
+at a sufficiently large multiple of $|\log\epsilon|$
+in these units so that all errors in the integrals of
+the half-line profiles are $O(\epsilon^4)$. On the
+remaining part use $1+\epsilon g$ and correct by a
+constant there to reach the mean exactly. For finite $p$
+the correction is $O(\epsilon^2|\log\epsilon|)$ since
+$\int g=K-1$ and the profiles have total mean deficit
+$K\epsilon+O(\epsilon^2)$. Their integral of $D_p$
+is $\epsilon(1-\epsilon J-\epsilon^{3/2})+O(\epsilon^5)$.
+On the remainder the integral is
+$\epsilon^2 J+O(\epsilon^3|\log\epsilon|)$ by the Taylor
+expansion with second derivative $p-1$. Hence the budget
+holds. For $p=\infty$, $g=0$ and the profile equals one
+beyond the switch, giving exact mean with no correction.
+
+The trial for the negative edge now gives
+\[
+ Y\ge\frac{l^2}{2}\left(1-\epsilon\frac{4b(x_0)}D+
+                  o(\epsilon)\right)
+ =\frac{\epsilon^2}D\left(1-\epsilon(2J+4b(x_0)/D)
+                                      +o(\epsilon)\right)
+\]
+since its derivative energy is $k I_q/l+O(\epsilon^3)$,
+its boundary cost is $b(x_0)$ and its potential cost
+is $O(\epsilon)$. This proves the gap upper bound.
+
+For the ratio note that
+$\epsilon^{-1}(w-1)\dd x$ converges weak star with bounded
+total variation to $g\dd x-K\delta_{x_0}$. The induced
+operator perturbation has size $O(\epsilon)$.
+The restricted-matrix estimate in the proof of
+Theorem~\ref{th:oppcost}, applied at the constant weight,
+therefore gives
+\[
+   \lambda_0 X(w)=1+\epsilon
+        \max_{\rho_1\in\mathcal P}
+           \left(\int\rho_1 g\dd x-K\rho_1(x_0)\right)
+                    +o(\epsilon).
+\]
+The chosen $\rho$ realizes this maximum by differentiating
+the concave objective defining $P$ at its maximizer toward
+$\rho_1$. Indeed $g=(q-1)(1-\rho/2)$ differs from
+$-(q-1)(\rho-1)/2$ by a constant. Substituting this $\rho$
+and $2J=(q-1)\int h^2$ yields the claimed ratio upper
+bound. The lower bounds at each possible limiting site
+then give the selection assertions.
+\end{proof}
+
+\begin{corollary}[Approaching the antiperiodic phase]\label{cor:edgephase}
+Let $\gamma\to\pi$ and $\epsilon\downarrow0$ with
+\[
+     \frac{4\pi(\pi-\gamma)}{(a^2+\gamma^2)\epsilon}
+                  \longrightarrow H\in[0,\infty].
+\]
+Use $\lambda_0=a^2+\gamma^2$ in \eqref{eq:edgeplace}.
+The gap expansion is unchanged. For the ratio replace
+$P$ by
+\begin{equation}\label{eq:edgephase}
+    \frac{q-1}4-1+
+    \max_{0\le r\le1}
+      \left\{Kr-\frac{q-1}{8}r^2
+                  -\frac H2(1-\sqrt{1-r^2})\right\}.
+\end{equation}
+At $H=\infty$ use only $r=0$ with zero penalty.
+At $H=0$ the unique maximizer is $r=1$, and at
+$0<H<\infty$ it is the unique interior root of
+$K-(q-1)r/4=Hr/(2\sqrt{1-r^2})$.
+\end{corollary}
+\begin{proof}
+All tests and estimates through \eqref{eq:edgetilt}
+are uniform in phase. For finite $H$ test $X$ with a unit
+$L^2$ combination of the modes $e^{i\gamma x}$ and
+$e^{i(\gamma-2\pi)x}$ assigning squared coefficient $t$
+to the second. Its energy is
+$\lambda_0+4\pi(\pi-\gamma)t$. The squared moduli in
+their convex hull are
+\[
+       \rho=1+c\cos(2\pi(x-x_0))+d\sin(2\pi(x-x_0)),
+       \qquad c^2+d^2\le4t(1-t),
+\]
+using convex combinations of the two-mode projectors
+with mean squared coefficient $t$, equivalently positive
+semidefinite matrices of trace one with diagonal $1-t,t$.
+This adds $-Ht$ in the lower estimate of the ratio
+correction. At fixed $r=\sqrt{c^2+d^2}$ choose $c=-r$
+and the least possible $t=(1-\sqrt{1-r^2})/2$. This gives
+\eqref{eq:edgephase}. For the upper estimate use the same
+trial as in the theorem with the maximizing $\rho$.
+Compress to the two modes, whose space has a uniform
+gap from all remaining modes. The spectral estimate
+for the complement is still $O(\epsilon^2)$ by the same
+projection argument, using the largest quotient inside
+the two-dimensional space. There the energy denominator
+adds precisely $-Ht$ in the first correction. The
+first-order optimality argument on the convex set of
+pairs $(\rho,t)$ again gives equality.
+
+For $H=\infty$ test only the first mode for the lower
+bound. For the matching trial the complement estimate
+at this single mode is $O(\epsilon^2/(\pi-\gamma))=
+o(\epsilon)$ by the separation of its unperturbed
+reciprocal level. The assertions about the maximizer
+follow by differentiation.
+\end{proof}
+
+\subsection{The change of scale at total variation}
+\label{sec:edgetv}
+
+At $p=1$ the scale is different and the ratio can
+depend on the phase already in the leading term. For
+$0<d\le1$ define the following list of pairs $(A,B)$.
+
+\begin{enumerate}
+\item On a circle let $l=1-d$, $h=a/\sinh(ad)$ and set
+\begin{equation}\label{eq:edgecap}
+ \begin{aligned}
+ A&=a^2 l+\min_{0\le t\le\gamma}
+      \left\{t^2/l+2h\big(\cosh(ad)-\cos(\gamma-t)\big)\right\},\\
+ B&=2a\coth(ad/2).
+ \end{aligned}
+\end{equation}
+Allow only $t=0$ with zero first term if $l=0$.
+\item On an interval with finite coefficients include
+\[
+      A=a^2(1-d)+b_0+b_1+2a\tanh(ad/2),\qquad
+      B=2a\coth(ad/2).
+\]
+Also include, for $i=0,1$ and $j=1-i$,
+\begin{equation}\label{eq:edgecapend}
+ \begin{aligned}
+ A&=a^2(1-d)+b_j+H_i(d),\\
+ B&=\min_{0\le x<d}\big\{H_i(x)+a\coth(a(d-x))\big\},\\
+ H_i(x)&=a\frac{b_i+a\tanh(ax)}{a+b_i\tanh(ax)} .
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Asymptotics at total variation]\label{th:edgetv}
+Let $\epsilon=1-s/R\downarrow0$. Without Dirichlet ends,
+\begin{equation}\label{eq:edgetv}
+  \epsilon R z_1(R,s)\ \longrightarrow\ 2\min B,\qquad
+  \epsilon t_1(R,s)\ \longrightarrow\ 2\min B/A,
+\end{equation}
+where the second minimum is of the quotient over all
+listed pairs and lengths. With a Dirichlet end the
+ratio infimum is zero and the gap limit is
+$2\min_{\max |f|=1} E(f)$.
+\end{theorem}
+
+\begin{proof}
+Normalize $R=1$. By Theorem~\ref{th:edgebudget} it suffices
+to use measures of positive and negative masses $1-N,N$
+with $N=\epsilon/2$. Let $v$ attain $Y=X(-w)>0$ with
+$\max|v|=1$. Then
+\[
+       Y E(v)\le N,\qquad \int|v|^2\dd w^+\le N.
+\]
+For lower bounds on $N$ times the gap or ratio one can
+restrict to sequences with $Y/N$ bounded below. Otherwise
+use $N/Y$ and, for the ratio, the positive lower bound on
+$X$ in the absence of Dirichlet ends. Pass to a uniform
+and weak $H^1$ limit of $v$ and a weak star probability
+limit $\nu$ of $w^+$. Denote the limiting function by $v_0$.
+It vanishes on $\operatorname{supp}\nu$, and
+\[
+   \liminf N/Y\ge E(v_0),\qquad X(w)\to X(\nu).
+\]
+
+Choose the component of $\{v_0\ne0\}$ containing a point
+of maximum modulus, of length $d$. First assume there
+are no Dirichlet ends. Denote by $K$ the complement of
+this component. In the case of two zero traces the least
+energy of a unit peak supported on its closure is
+$B=2a\coth(ad/2)$. Indeed the cost at distance $x$
+from one end is $a\coth(ax)+a\coth(a(d-x))$, minimized at
+the midpoint by strict convexity. On a circle a change of
+phase may be placed at a zero. For a component containing
+the exterior endpoint $i$ use \eqref{eq:edgecapend} instead,
+since the minimum cost to the Robin side of a peak at $x$
+is $H_i(x)$ by free extension. Thus $E(v_0)\ge B$. If an
+exterior endpoint is a zero of $v_0$, count it in $K$.
+The list allows $K$ to contain isolated endpoints.
+
+We show that
+\begin{equation}\label{eq:edgecapvalue}
+         \min_{\nu\ge0,\,\nu(K)=1,\,\nu(K^c)=0} X(\nu)=1/A .
+\end{equation}
+On the interval take a function $f$ equal to one on $K$
+and extend it by $f''=a^2 f$ on the remaining interval,
+using the exterior Robin condition when applicable.
+It is positive and has energy $A$ by the same free
+extension rules, giving the lower bound. Its energy
+pairing with a test function $g$ equals integration of
+$g$ against a positive measure $\mu$ supported on $K$.
+Indeed the density there is $a^2$, there are boundary
+terms $b_i$ at the included ends and the contributions
+at the cuts are $a\tanh(ad/2)$ each for two zero traces
+of $v_0$, or $H_i(d)$ at the sole cut otherwise. Add
+coincident contributions. Testing with $f$ gives mass
+$A$. Testing with $|g|^2/f$ gives the square identity
+\[
+          E(g)-\mu(|g|^2)=\int f^2|(g/f)'|^2\dd x\ge0.
+\]
+This proves the upper bound with $\nu=\mu/A$.
+
+On the circle let $K$ be the closed arc $[0,l]$ with
+the cut chosen accordingly. Use $f(x)=e^{itx/l}$ there
+and free extension across the gap of length $d$, ending
+with value $e^{i\gamma}$. This has energy $A$ at the
+minimizing angle, giving the lower bound in
+\eqref{eq:edgecapvalue}. For $l=0$ the free extension
+with a single fixed point proves equality.
+For $l>0$, a minimizing $t$ has $t<\pi$ and satisfies
+\[
+         \kappa:=t/l=h\sin(\gamma-t).
+\]
+Indeed the derivative at $\gamma>0$ is positive, and at
+zero it is negative unless $\gamma=0,\pi$. If $\gamma=\pi$
+and zero minimizes, the second derivative gives $1/l\ge h$.
+Put
+\[
+     \mu=(a^2+\kappa^2)\mathbf{1}_{[0,l]}\dd x
+        +h\big(\cosh(ad)-\cos(\gamma-t)\big)(\delta_0+\delta_l).
+\]
+It has mass $A$. We check $E(g)-\mu(|g|^2)\ge0$.
+On the free arc use least energy at the two traces.
+On $K$ it remains to minimize
+$\int_0^l(|g'|^2-\kappa^2|g|^2)\dd x$ at fixed endpoints.
+Since $t<\pi$, the Dirichlet inequality gives the minimum
+at the solution of $g''=-\kappa^2g$. The resulting
+Hermitian form in $g(0),g(l)$ has equal diagonal entries
+\[
+      \kappa\cot t+h\cos(\gamma-t)
+        =h\sin\gamma/\sin t\qquad(0<t<\pi),
+\]
+and for $t=0$ the diagonal is $1/l+h\cos\gamma$.
+Both are nonnegative. The form annihilates the vector
+$(1,e^{it})$ by the equation for $\kappa$. Explicitly
+the first row has off-diagonal
+$-\kappa/\sin t-h e^{-i\gamma}$, using $1/l$ for
+$\kappa/\sin t$ at zero. Thus both eigenvalues are
+nonnegative. This proves \eqref{eq:edgecapvalue}
+for every phase.
+
+It follows that the two lower limits with $\epsilon=2N$
+are at least the right sides of \eqref{eq:edgetv}.
+Conversely, for any listed pair take $\nu=\mu/A$
+from \eqref{eq:edgecapvalue}, a maximizing site $x_0$
+of the trial of energy $B$, and put
+$w=(1-N)\nu-N\delta_{x_0}$. Then $Y\ge N/B$ and
+$X\to1/A$, which gives both upper bounds. All minima
+exist since the expressions are continuous for $0<d\le1$,
+$B\to\infty$ as $d\downarrow0$, and $A$ remains bounded
+there by testing $t=\gamma$ in \eqref{eq:edgecap}. At
+$l=0$ use $t\to0$ for the minimizing angles by the
+bounded energy comparison with $t=0$.
+
+If there is a Dirichlet end the universal inequality
+$N/Y\ge E(v)$ gives the claimed lower bound. A trial
+of minimum energy at unit peak can be approximated in
+energy by unit-peak functions vanishing in a neighborhood
+of that end, by the zero trace and cutoff. For each
+such trial put all the positive mass at a fixed interior
+point of this neighborhood and the negative mass at
+the peak. Then $X$ has a strictly positive limit and the
+trial bounds $N/Y$ from above by its energy. First let
+$N\to0$ and then shrink the neighborhood. This proves
+the remaining assertion.
+\end{proof}
+
+\begin{corollary}[Evaluating the leading ratio]\label{cor:edgetvroots}
+Each listed quotient $B/A$ has a unique minimizing length.
+On a circle it is $d=1$ precisely for
+\begin{equation}\label{eq:edgephasecrit}
+                   \cosh a\le 2+\cos\gamma.
+\end{equation}
+Otherwise put $r=a(1-d)/\sinh(ad)$, and let $\theta$
+be the smallest solution of $\theta+r\sin\theta=\gamma$
+in $[0,\gamma]$. Use the unique root with $r\le1$ of
+\[
+        (1-r)\cosh(ad)-2-(1+r)\cos\theta=0 .
+\]
+In particular the antiperiodic minimum is interior at
+every $a>0$, and satisfies $a(1-d)=\sinh(ad)$.
+On the interval the three needed lengths each follow
+from one increasing function as specified in the proof.
+\end{corollary}
+\begin{proof}
+For the circle, differentiation in $t$ in \eqref{eq:edgecap}
+gives $\theta=\gamma-t$. For $0<\gamma<\pi$ the equation
+for $\theta$ has a unique solution, by concavity of its
+left side, the value zero at zero and a value above
+$\gamma$ at $\gamma$. For $\gamma=\pi$, the smaller
+root when $r>1$ corresponds to the minimum by the second
+derivative test at $t=0$. Otherwise the only root is
+$\pi$. For $\gamma=0$ use zero. Thus $\theta$ is continuous
+and nondecreasing in $d$, including the transition at
+$r=1$.
+
+With $D=\cosh(ad)$ and $e=h(D-\cos\theta)$ one has
+\[
+         A'=-e^2,\qquad A=e(2+r(D+\cos\theta)),\qquad
+                  -B'/B=h .
+\]
+For the derivative hold the minimizing angle $t$ fixed,
+which is justified by comparison of the unique minimizers
+at two nearby lengths. Use $t/l=h\sin\theta$ in both
+identities for $A$. The logarithmic derivative of $B/A$
+has the sign of $e^2-h A$, hence of
+$(1-r)D-2-(1+r)\cos\theta$. This is negative for $r>1$
+since it is at most $(1-r)(D-1)$. For $r\le1$ it
+increases strictly as $d$ increases, using $D>1$ and
+the monotonicity of $\theta$. Its value at one proves
+\eqref{eq:edgephasecrit} and the last circle assertion.
+
+For the interval put $h_0=-B'/B>0$. Use the sign of
+\[
+                  V(d)=(-A')/h_0-A .
+\]
+For the pair with two zero traces this is
+\[
+       V(d)=a\tanh(ad/2)(\cosh(ad)-3)
+                         -a^2(1-d)-b_0-b_1 .
+\]
+Dividing its derivative by $a^2$ gives
+$D+1-4/(D+1)>0$ with $D=\cosh(ad)$.
+For \eqref{eq:edgecapend} put
+$d_i=a^{-1}\operatorname{arctanh}(a/b_i)$ when $b_i>a$
+and $d_i=\infty$ otherwise. The minimizer in $B$ is
+$x=(d-d_i)_+/2$. Indeed $H_i'=a^2-H_i^2$.
+For $b_i\le a$ both terms in $B$ are nondecreasing in
+$x$. Otherwise $H_i(x)=a\coth(a(x+d_i))$ and the minimum
+follows by strict convexity. In all cases $A'=-H_i(d)^2$.
+
+For $d\le d_i$ write $z=ad$, $b=b_i/a$,
+$u=\sinh z$, $v=\cosh z$, $P=bv+u$, $Q=v+bu$ and
+$H=P/Q$. We have
+\[
+ B=b_i+a\coth z,\qquad h_0=a/(u Q),\qquad
+ V=aH(Pu-1)-a^2(1-d)-b_j .
+\]
+Using $P'=Q,Q'=P$ in the variable $z$ and
+$Qv-Pu=1$ gives $V'(d)/a^2=2(Pu+H^2)>0$.
+For $d>d_i$ write $z=a(d+d_i)$. Then
+\[
+    B=2a\coth(z/2),\qquad h_0=a/\sinh z,\qquad
+    V=a\cosh z\tanh(z/2)-a^2(1-d)-b_j .
+\]
+This too increases strictly, with matching value at $d_i$
+since the expressions for $B$ and $B'$ agree there.
+Each $V$ starts negative. If $V(1)\le0$ use $d=1$,
+otherwise take the unique zero. For the gap alone all
+listed values of $B$ are decreasing in $d$.
+\end{proof}
+
+\subsection{A finite-budget certificate and numerical tests}
+\label{sec:edgecert}
+
+\begin{corollary}\label{cor:edgefull}
+Take $a=1/2$, $R=1$, $\epsilon=10^{-6}$, $s=1-\epsilon$
+and either Neumann ends or a circle with any phase.
+For $p=2$ and $p=\infty$, with $D=8k^2 I_q^2$,
+\[
+  1-2\epsilon < \frac{\epsilon^2 z_p(1,s)}D < 1+\epsilon,
+  \qquad
+  1-3\epsilon < \frac{\epsilon^2\lambda_0 t_p(1,s)}D < 1+\epsilon.
+\]
+\end{corollary}
+\begin{proof}
+Here are the bounds before rounding. For any admissible
+weight let $n$ be its negative mass. Young's inequality
+at $t=1$ on the negative set gives $2n\le\epsilon$.
+Using the modulus of the negative eigenfunction as in
+\eqref{eq:edgesqueeze}, $m^2(s+n)\le n$, so
+$m^2\le\epsilon/(2-\epsilon)$. Since $d_q(t)\le2t^2$
+one obtains
+\[
+ \epsilon^2/Y\ge 8k^2
+     \left(I_q-\frac{\epsilon}{\sqrt2(2-\epsilon)}\right)^2.
+\]
+The right side bounds $\epsilon^2 z_p(1,s)$ below
+and multiplying by $s$ bounds $\epsilon^2\lambda_0 t_p(1,s)$
+below, since $\lambda_0 X\ge s$ by the constant modulus trial.
+
+For upper bounds use a profile on $0\le y\le b=25/\sqrt2$.
+At $p=2$ use $U=\operatorname{sech}(\sqrt2 y)$,
+$W=1-2U^2$. For $p=\infty$ put $b_0=\pi/(4\sqrt2)$.
+Use $U=\cos(\sqrt2 y)$ and $W=-1$ up to $b_0$, then
+$U=e^{-\sqrt2(y-b_0)}/\sqrt2$, $W=1$.
+Put $\varphi=U-U(b)$ on this piece, zero beyond, and
+extend $W$ by one. Use $k$ copies of length scale $l$
+as in Theorem~\ref{th:edgecollapse}, multiplying the
+whole weight by $M$. For the uniform bound take $M=1$
+and $l=\epsilon/(2kb_0)$. For $p=2$, with the following
+integrals over $[0,b]$, put
+\[
+    B=\int(1-W),\qquad C=\int(1-W^2),\qquad
+    M=s/(1-kl B),\qquad (1-kl B)^2=s^2(1-kl C).
+\]
+Use the smaller positive root for $l$. This gives exactly
+the prescribed mean and norm.
+
+With $A=\int\varphi'^2$, $V=\int\varphi^2$ and
+$N=-\int W\varphi^2$, the quotient
+$y_0=Ml^2N/(A+l^2 V/4)$ bounds $Y$ below. Hence
+\[
+       z_p(1,s)\le1/y_0+\lambda_0/s,\qquad
+             \lambda_0 t_p(1,s)\le M/y_0 .
+\]
+The file \texttt{numerics/edge\_budget\_cert.py} evaluates
+these formulas with $180$-bit real balls, checks $0<klb<1$
+and positivity of the quotient, and makes the indicated
+strict comparisons. Only elementary functions occur.
+For example the first four nonconstant moments of
+$\operatorname{sech}$ on $[0,25]$ are
+$\arctan(\sinh 25)$, $\tanh 25$, half the sum of the
+first and $\tanh 25/\cosh 25$, and
+$\tanh 25-\tanh^3(25)/3$ respectively. For the circle,
+taking $\lambda_0=1/4+\pi^2$ in the gap upper bound
+covers all phases. The other three tests are independent
+of $\gamma$.
+\end{proof}
+
+The floating point program \texttt{numerics/edge\_limits.py}
+checks the limiting integrals in \eqref{eq:edgeaction}
+and \eqref{eq:edgecompact} at six values of $q$. For the
+phase transition it uses the weight $-1$ on a segment of
+length $\epsilon/2$ and $+1$ on the rest of the circle.
+It solves the two trace equations by free transfer, dividing
+by the hyperbolic cosine on the exponential segment to
+keep the calculation bounded. At $q=1$ the correction in
+\eqref{eq:edgephase} equals $-1-H/2+\sqrt{1+H^2/4}$.
+For $H=0,0.1,0.5,1,2,5,12$ the errors of the gap and
+ratio difference quotients decreased by factors below
+$0.4$ at both steps from $\epsilon=0.004$ to $0.001$
+to $0.00025$. The program also compares the scalar roots
+of Corollary~\ref{cor:edgetvroots} to direct nested
+minimization in $36$ circle and one-end cases.
 
 \section{Higher levels and coupled pairs}\label{sec:part}
 For a subinterval $J$ put Dirichlet conditions at its new cuts and
@@ -23122,6 +24283,20 @@ convexity of the interval of reciprocal levels satisfying
 classification of measures, propagation and asymptotic
 estimates use the analytic proofs above.
 
+For Theorem~\ref{th:edgebudget}, \texttt{EdgeMinimax}
+proves the simultaneous choice of a weight from finite
+mixture bounds by separation and compactness, and its
+specializations to the two families of tests in
+\eqref{eq:edual}. \texttt{EdgeRate} proves the pointwise
+comparisons, the integrated estimate, the quadratic action
+bound and the scalar deficit controlling sharpness.
+\texttt{EdgePlace} checks the supporting inequality for
+the disc and the explicit maxima at $q=1$ or $H=0$.
+The spectral applications, compactness of the rescaled
+profiles and asymptotic expansions are analytic proofs.
+Corollary~\ref{cor:edgefull} uses a separate ball
+arithmetic program.
+
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the
 matching and integrated mass bounds. The namespace
@@ -23432,6 +24607,25 @@ F. Li and J. Ao,
 Sharp bounds of Neumann eigenvalue gaps and ratios for Sturm--Liouville
 equations, \emph{J. Differential Equations} \textbf{476} (2026),
 \href{https://doi.org/10.1016/j.jde.2026.114478}{114478}.
+\bibitem{llnp}
+J. Lamboley, A. Laurain, G. Nadin and Y. Privat,
+Properties of optimizers of the principal eigenvalue with
+indefinite weight and Robin conditions,
+\emph{Calc. Var. Partial Differential Equations}
+\textbf{55} (2016), \href{https://doi.org/10.1007/s00526-016-1084-6}{144}.
+\bibitem{mpv}
+D. Mazzoleni, B. Pellacci and G. Verzini,
+Singular analysis of the optimizers of the principal eigenvalue
+in indefinite weighted Neumann problems,
+\emph{SIAM J. Math. Anal.} \textbf{55} (2023),
+\href{https://doi.org/10.1137/22M1490600}{4162--4192}.
+\bibitem{fv}
+L. Ferreri and G. Verzini,
+Asymptotic properties of an optimal principal Dirichlet
+eigenvalue arising in population dynamics,
+\emph{J. Funct. Anal.} \textbf{287} (2024),
+\href{https://doi.org/10.1016/j.jfa.2024.110543}{110543}.
+
 \bibitem{qz}
 J. Qi and Z. Zheng,
 Optimal estimates of the first gap for periodic Sturm--Liouville problems

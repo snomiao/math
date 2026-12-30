@@ -83,7 +83,7 @@ def edge_article(master):
     section = section[section.index(r"\subsection{"):]
     section = section.replace(r"\subsection{", r"\section{")
     refs = []
-    for cite in ("cmz", "zz", "qz", "la"):
+    for cite in ("cmz", "zz", "qz", "la", "llnp", "mpv", "fv"):
         key = r"\bibitem{" + cite + "}"
         item = text.split(key)[1].split(r"\bibitem{")[0]
         refs.append(key + item.rstrip())
