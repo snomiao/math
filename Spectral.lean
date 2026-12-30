@@ -19,6 +19,10 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.ModeReflection
+import Spectral.ModeSix
+import Spectral.ModeMix
+import Spectral.ModeSelection
 import Spectral.MeanWindow
 import Spectral.DoubleUpper
 import Spectral.DoubleAngle

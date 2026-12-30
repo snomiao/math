@@ -47,11 +47,12 @@ $q$ counts passages between peaks. Near maximal mean the sharp
 values have jumps in their second and fifth derivatives in the
 background parameter.
 
-At every positive mean and $p>1$, all relaxed Neumann and periodic
-maximizers from the first level are strictly positive. Under a sup
-norm cap they are unique up to symmetry. The lower periodic member
-forces a double eigenvalue and a system of five equations.
-Four suffice at every other index.
+At positive mean and $p>1$ the relaxed Neumann and periodic
+maximizers from the first level are positive and, under a sup
+norm cap, unique up to symmetry. At finite $p$ near maximal mean,
+two harmonics compete at a lower periodic level. For the fourth
+level an eighth-order calculation gives an interval where
+every gap maximizer lacks reflection symmetry.
 
 We also determine the variation cost for the principal periodic
 Camassa--Holm level and the gap across zero at prescribed mean.
@@ -189,6 +190,14 @@ of solutions. Theorem~\ref{th:doubleunique} proves global
 uniqueness for the five equations in Corollary~\ref{cor:lowerquad}.
 In this case the deficit occupies a positive limiting fraction
 of the circle even as the mean tends to the cap.
+With $1<p<\infty$ the sharp upper value near full mean depends
+on a competition between frequencies $1$ and $q-1$.
+Theorems~\ref{th:modes} and \ref{th:modemix} determine the
+winning frequency and the mixture at equality. The gap
+and ratio can select different frequencies. At $q=4$ an
+eighth-order calculation in Theorem~\ref{th:modebroken}
+exhibits two orbits of gap maximizers exchanged by reflection.
+Their existence rules out reduction to even weights in general.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -11829,6 +11838,1346 @@ Use the same derivative calculation with $F=Y-\kappa X$,
 which is nonconstant, and the two slopes just proved.
 \end{proof}
 
+\section{Which harmonics maximize the lower periodic member?}
+\label{sec:modes}
+
+The linear term of \eqref{eq:couplednear} vanishes for the
+upper bounds from the first level to the lower member of
+a periodic pair. The next term has a change of maximizing
+frequency. At the transition a mixture beats either pure
+frequency. We give the value through the term that distinguishes
+these possibilities.
+
+\subsection{Two competing frequencies}
+
+Take $1<p<\infty$ fixed and $q=2m\ge2$ on the unit circle.
+The indices are $1,q$. Use mean one and measure the levels
+in units of $4\pi^2$. In this section let
+\[
+ \begin{gathered}
+ V=w/s_0=1+h,\qquad \int h=0,\qquad
+ \rho^2=\frac{2((r/s_0)^p-1)}{p(p-1)},\qquad
+ z=\frac{a^2}{4\pi^2},\qquad L=z+q^2/4,\\
+ A=\la_1(V)/(4\pi^2),\qquad B=\la_q(V)/(4\pi^2),\qquad
+ \mathcal P(h)=\frac{2}{p(p-1)}\int (|1+h|^p-1-ph).
+ \end{gathered}
+\]
+The relaxed condition is $\mathcal P(h)\le\rho^2$. The
+observables and their constant values are
+\[
+\begin{array}{c|ccc}
+ &F&F_0& c\\ \hline
+ \mathrm{gap} & B-A& L-z&1\\
+ \mathrm{ratio}& z B/A& L&L/z .
+\end{array}
+\]
+Thus $F=s_0\mathcal G/(4\pi^2)$ or $z\mathcal R$, respectively.
+For $j\ge1$, $j\ne q$, put
+\begin{equation}\label{eq:modeD}
+ D_j=\frac{cz^2}{j^2}+\frac{L^2}{q^2-j^2},\qquad
+ k=q-1,\qquad D=\max(D_1,D_k)>0 .
+\end{equation}
+All Fourier coefficients use the convention
+$h_j=\int h(x)e^{-2\pi i jx}\dd x$.
+
+\begin{theorem}[Selection near the constant weight]\label{th:modes}
+For all sufficiently small $\rho>0$, every relaxed maximizer
+has a double higher level. The sharp upper value satisfies
+\begin{equation}\label{eq:modegain}
+                        F_+=F_0+D\rho^2+O(\rho^4).
+\end{equation}
+For $q=2$ put $j=1$. For $q\ge4$ write
+\[
+     E=\frac{q-1}{(q+1)(2q-1)},\qquad
+     \gamma=\frac{cz^2}{L^2}=
+     \begin{cases}
+        (z/L)^2,&\mathrm{gap},\\ z/L,&\mathrm{ratio}.
+     \end{cases}
+\]
+If $\gamma<E$ put $j=k$ and if $\gamma>E$ put $j=1$.
+In all these single-frequency cases there is a unique maximizer
+up to translation. It is even after translation, with least
+period $1/j$, and
+\begin{equation}\label{eq:modepure}
+                V(x)=1+\sqrt2\rho\cos(2\pi jx)+O(\rho^2)
+\end{equation}
+uniformly. The profile is analytic in $\rho$ at zero in
+$C[0,1]$ and the value is analytic in $\rho^2$.
+For $q\ge4$, $\gamma=E$, both frequencies occur to leading
+order, as quantified in Theorem~\ref{th:modemix} below.
+In all cases the upper values for smooth sign-changing weights
+are the same strict suprema by Theorem~\ref{th:positiveupper}.
+\end{theorem}
+
+The choice at fixed $q$ can differ for the two objectives.
+For example, on $E<z/L<\sqrt E$ the leading frequency is
+one for the ratio and $q-1$ for the gap. When $q>2$ and
+$z/L<E$, the maximizing density has $q-1$ equal periods
+for every fixed finite exponent near maximal mean. At the
+sup norm Theorem~\ref{th:lowerupper} instead gives a single
+connected contact.
+
+\begin{proof}[Proof of Theorem~\ref{th:modes} except for the transition]
+We give details of the reduction, including the regularity
+of the maximizers. The estimate \eqref{eq:holdernear} after
+normalization gives $\norm h_1=O(\rho)$. If
+$h\dd x/\rho$ tends weak star to a measure, this measure is
+$u\dd x$ with $\int u=0$ and $\norm u_2\le1$. Indeed for
+a continuous $g$ of mean zero use
+\[
+  t\int gh\le (1+p(p-1)\rho^2/2)^{1/p}
+                \norm{1+tg}_{p'}-1 .
+\]
+Putting $t=(p-1)\rho/\norm g_2$ for nonzero $g$ gives the claim
+by duality, also for $-g$.
+
+\smallskip\noindent\emph{Analytic coordinates for the two levels.}
+Use the real orthonormal cosine and sine basis at frequency $m$
+and the analytic orthonormal frame from the proof of
+Theorem~\ref{th:nearcoupled}. Invert the compressed reciprocal
+operator and divide by $4\pi^2$. This gives a symmetric two by
+two matrix with eigenvalues the two higher levels in our units.
+Apply the indicated affine function of that matrix with the
+actual ground level $A$ in $F$. Its scalar part $Z(h)$ and
+traceless coordinates $d(h)\in\R^2$ give
+\begin{equation}\label{eq:moded}
+ F=Z(h)-|d(h)|,\qquad Z(0)=F_0,\qquad
+ Z'(0)=0,\qquad |d'(0)h|=L|h_q|
+\end{equation}
+on the mean-zero subspace. Here the coordinates of
+$\left(\begin{smallmatrix}x&y\\y&-x\end{smallmatrix}\right)$
+are $(x,y)$. Projection of the old frame followed by the
+positive inverse square root makes the construction equivariant
+for translations and reflections. The scalar part is invariant
+and the traceless plane carries frequency $q$.
+
+We use two consequences of this construction. The maps $Z,d$
+are analytic in an $L^1$ neighborhood of zero. Their first
+derivatives have continuous densities, taken with mean zero,
+analytic in that same neighborhood with values in $C[0,1]$.
+These derivative densities and their first variations use
+only the perturbation operator. In particular, in a bounded
+family of measures converging weak star, the linear maps
+$Z''(0)h$ into continuous densities and $d'(0)h$ into the plane
+converge in norm. To see these assertions, the spectral projection
+and all the subsequent finite matrix operations are analytic in
+the bounded operator on the energy space. The operator of a unit
+atom at $x$ is continuous in operator norm as a function of $x$
+by the energy estimate. Applying the operator derivative to
+this atom gives the density before centering. The assertion on
+weak star convergence follows from norm convergence of the
+perturbation operators as in Section~1.
+
+Let $\mathcal X$ be the real continuous mean-zero subspace
+with coefficients at $\pm q$ zero. The equation $d=0$
+has the unique local graph
+\begin{equation}\label{eq:modegraph}
+                  h=v+\chi(v),\qquad \chi(v)=O(\norm v_1^2),
+\end{equation}
+where $\chi$ is supported in Fourier space at $\pm q$.
+Indeed the derivative there is invertible by \eqref{eq:moded}.
+This analytic graph also exists in the corresponding $L^1$
+space. For $u\in\mathcal X$ the quadratic part of $Z$ is
+\begin{equation}\label{eq:modeQ}
+             \tfrac12 Z''(0)[u,u]
+                   =\sum_{j\ne0,\pm q} D_{|j|}|u_j|^2 .
+\end{equation}
+For the ground mode elimination of frequency $j\ne0$ contributes
+$-z^2|u_j|^2/j^2$. At frequency $m$ the corresponding divisor
+is $(m+j)^2-m^2=j(j+q)$. Omit $0,-q$ and use the correction
+$-L^2|u_j|^2/(j(j+q))$. Averaging the two diagonal entries
+amounts to pairing $j$ and $-j$. The linear terms vanish on
+this space, proving \eqref{eq:modeQ}. This calculation first
+applies to trigonometric polynomials and extends by continuity.
+In particular \eqref{eq:modeQ} holds for $L^2$ directions.
+The coefficients are summable.
+
+For $j>q$, $D_j<0$. On $0<y<q^2$ the function
+$cz^2/y+L^2/(q^2-y)$ is strictly convex. At the two possible
+maximizers,
+\begin{equation}\label{eq:modetie}
+ D_1-D_k=L^2(1-k^{-2})(\gamma-E)\qquad(q\ge4).
+\end{equation}
+Let $\mathcal U$ be the real span of the maximizing harmonics.
+The operator $\mathcal D$ with multipliers $D_{|j|}$ thus has
+a positive spectral gap below $D$ on the orthogonal complement
+of $\mathcal U$ in $\mathcal X$.
+
+\smallskip\noindent\emph{Concentration in the maximizing harmonics.}
+Taking $v=\sigma u$ on the graph for any unit $u\in\mathcal U$
+and solving $\mathcal P=\rho^2$ with $\sigma=\rho+O(\rho^2)$
+gives a trial value $F_0+D\rho^2+O(\rho^3)$. For maximizers,
+\eqref{eq:moded} and $\norm h_1=O(\rho)$ first give $d=O(\rho^2)$.
+Pass to a weak star limit $h\dd x/\rho\to u\dd x$. Then $u_q=0$
+and \eqref{eq:modeQ}, with continuity of the second variation
+as above, gives
+\[
+  D\le\limsup\frac{F_+-F_0}{\rho^2}
+             \le\sum D_{|j|}|u_j|^2\le D .
+\]
+Hence $u\in\mathcal U$, $\norm u_2=1$. This also proves the
+leading term of \eqref{eq:modegain} with remainder $o(\rho^2)$.
+
+
+\smallskip\noindent\emph{Why a small split is impossible.}
+At a maximum there is a vector $\eta\in\R^2$, $|\eta|\le1$,
+such that $V$ maximizes the linear functional with density
+\[
+              g=Z'(h)-\eta\cdot d'(h)
+\]
+over the mean and norm constraints. If $d(h)\ne0$ one must
+use $\eta=d(h)/|d(h)|$. If $d(h)=0$, the image of the feasible
+displacements under $(Z'(h),d'(h))$ misses the open cone
+$\{(s,v):s>|v|\}$ by the one-sided derivative. Separation
+gives the assertion, since a nonzero dual vector has positive
+first coordinate. We have chosen the densities to be centered.
+
+Along the preceding subsequence set $l=\rho+|\eta|$ and pass
+to limits $\rho/l\to b$, $\eta/l\to e$. In $C[0,1]$,
+\[
+            g/l\longrightarrow g_0=2bD u-e\cdot d'(0).
+\]
+Indeed the derivative of the quadratic term is as in
+\eqref{eq:modeQ}, with zero component at $q$ by translation
+invariance. The two terms on the right are orthogonal, so
+$g_0$ is nonzero since $b+|e|=1$.
+
+Apply the linear optimization of Proposition~\ref{prop:endpoint}
+to $g/l$. Its scalar threshold must go to $-\infty$ as in
+\eqref{eq:analyticnear}, since the mean is one and the norm
+tends to one. Thus for some $\epsilon\downarrow0$,
+\[
+     V=\frac{(1+\epsilon g/l)^{1/(p-1)}}
+               {\int(1+\epsilon g/l)^{1/(p-1)}},\qquad
+     h=\frac{\epsilon}{p-1}\frac gl+O(\epsilon^2)
+                    \quad\text{uniformly}.
+\]
+The norm is active. Since $\mathcal P(h)=\int h^2+
+O(\norm h_\infty^3)$, we get $h/\rho\to g_0/\norm{g_0}_2$
+uniformly. This limit is $u$, forcing $e=0$. In particular
+$\eta=o(\rho)$ along every sequence. Consequently $d(h)=0$
+for all sufficiently small $\rho$ and every maximizer lies
+on \eqref{eq:modegraph}. The distance of $h/\rho$ from the
+unit sphere of $\mathcal U$ in the uniform norm tends to zero.
+
+\smallskip\noindent\emph{Eliminating the other harmonics.}
+Use the real $L^2$ scalar product, even on spaces of continuous
+functions. Let $\mathcal W=\mathcal X\cap\mathcal U^\perp$.
+For a unit vector $u\in\mathcal U$ put
+\[
+ v=\sigma(u+w),\quad w\in\mathcal W,\quad
+ \sigma=\rho\,b(\rho,u,w),\qquad
+                  \mathcal P(v+\chi(v))=\rho^2 .
+\]
+Here $b$ is the unique local analytic function taking the
+value $(1+\norm w_2^2)^{-1/2}$ at zero. This follows on
+dividing the constraint by $\rho^2$ and using the implicit
+function theorem. It covers all maximizers by the uniform
+convergence just proved, taking $\sigma>0$ to be the norm of
+the projection of $v$ onto $\mathcal U$.
+
+Substitute in $(Z-F_0)/\rho^2$. The resulting analytic function
+at $\rho=0$ is
+\[
+                 \frac{D+\ip{w}{\mathcal D w}}{1+\norm w_2^2}.
+\]
+Its gradient in $\mathcal W$ is an analytic continuous function
+of the parameters with values in $\mathcal W$. Indeed each
+derivative here has a continuous $L^2$ density by the frame
+construction, implicit differentiation of the finite equations
+for $\chi,b$, and projection off finitely many harmonics.
+Division by $\rho^2$ removes two vanishing Taylor coefficients
+also in these gradient formulas. At $w=0$, $\rho=0$ the gradient
+derivative is $2(\mathcal D-D I)$, invertible in the uniform
+norm. The inverse multipliers differ from $-1/(2D)$ by a
+summable sequence. Thus there is a unique analytic solution
+$w=w(\rho,u)$ of the projected stationarity equation near zero,
+with $w(0,u)=0$. Compactness of the unit sphere in $\mathcal U$
+gives a common neighborhood. These profiles are feasible and
+include every maximizer, hence it suffices to maximize their
+values over this sphere.
+
+Write $\mathcal F(\rho,u)$ for the resulting value of $F$.
+The reduction commutes with rotations and reflections.
+Also $\mathcal F(-\rho,u)=\mathcal F(\rho,-u)$ by uniqueness.
+Every leading frequency is odd, so a half turn sends $u$ to
+$-u$. Thus $\mathcal F$ is even in $\rho$ and
+\eqref{eq:modegain} follows. In the single-frequency case
+translations are transitive on the sphere. Fixing the cosine
+gives an even profile of period $1/j$ by uniqueness. Its
+nonzero coefficient at $j$ excludes a smaller period.
+\end{proof}
+
+\subsection{The transition and its fourth-order value}
+
+Suppose $q\ge4$ and $\gamma=E$. Up to translation write
+\begin{equation}\label{eq:modeu}
+ u=\sqrt{2T}\cos(2\pi x)
+    +\sqrt{2(1-T)}\cos(2\pi k x+\psi),\qquad 0\le T\le1.
+\end{equation}
+At a maximizer the fraction $T$ is the share of the first
+harmonic in the squared norm of the projection of $h$ onto
+$\mathcal U$. The four real coefficients $a_1,a_k,c_0,h_0$
+in the following statement are specified by finite sums
+below.
+
+\begin{theorem}[Mixing at the transition]\label{th:modemix}
+At the indicated critical background define
+\begin{equation}\label{eq:modefour}
+ \begin{split}
+ \mathcal H(T,\psi)&=a_1 T^2+a_k(1-T)^2+c_0T(1-T)
+                     +h_0 T^{3/2}\sqrt{1-T}\cos\psi ,\\
+ H(T)&=\max_\psi\mathcal H(T,\psi).
+ \end{split}
+\end{equation}
+Here
+\begin{equation}\label{eq:modepositive}
+         c_0-2a_1>0,\qquad c_0-2a_k>0,
+                   \qquad h_0=0\quad(q\ge6).
+\end{equation}
+There is a unique maximum $T_*\in(0,1)$ of $H$ and it is
+nondegenerate. For $h_0=0$,
+\[
+                   T_*=\frac{c_0-2a_k}{2(c_0-a_1-a_k)} .
+\]
+Otherwise $r_*=\sqrt{T_* /(1-T_*)}$ is the unique positive
+root of
+\begin{equation}\label{eq:modecubic}
+ -|h_0|r_*^3+(4a_1-2c_0)r_*^2+3|h_0|r_*+2c_0-4a_k=0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:modequartic}
+ F_+=F_0+D\{\rho^2+H(T_*)\rho^4\}+O(\rho^6),\qquad
+              T=T_*+O(\rho^2).
+\end{equation}
+In particular the maximizers have least period one and
+$V=1+\rho u+O(\rho^2)$ uniformly. At $q=4$,
+\begin{equation}\label{eq:modeH}
+ h_0=
+  \begin{cases}
+   \dfrac{43}{60}(2p-1)(p-p_*),\quad
+         p_*=(58+5\sqrt{105})/86,&\mathrm{gap},\\[3pt]
+   \dfrac{(2p-1)(43p-29)}{60},&\mathrm{ratio}.
+  \end{cases}
+\end{equation}
+When $h_0\ne0$, all sufficiently small positive $\rho$ give
+a unique maximizer up to translation, even with
+$\cos\psi=\operatorname{sgn}h_0$. The same conclusion holds
+with $\cos\psi=1$ at $p=p_*$ for the gap.
+\end{theorem}
+
+
+\begin{proof}
+We give the expansion on the graph and a coefficient certificate
+for the strict inequalities. The exceptional gap case will be
+finished in Lemma~\ref{lem:modesix}.
+
+\smallskip\noindent\emph{Elimination in Fourier coordinates.}
+For $l=0,q$ put $E_0=z,E_q=L$ for the two base energies and
+\[
+ d_l(j)=
+ \begin{cases}
+   1/(j(j+l)),&j\ne0,-l,\\
+   0,&j=0\ \text{or}\ -l .
+ \end{cases}
+\]
+In sums below terms at a zero divisor are thus omitted. Define
+\[
+ \begin{aligned}
+ Q_l(v)&=\sum_j |v_j|^2 d_l(j),&
+ N_l(v)&=\sum_j |v_j|^2 d_l(j)^2,\\
+ R_l(v)&=\sum_{i,j}v_i v_{j-i}v_{-j}d_l(i)d_l(j),
+ \end{aligned}
+\]
+\[
+ S_l(v)=\sum_{i,j,t}v_i v_{j-i} v_{t-j}v_{-t}d_l(i)d_l(j)d_l(t).
+\]
+The relevant homogeneous polynomials of degrees two to four are
+\begin{equation}\label{eq:modewalk}
+ \begin{aligned}
+ E_{l,2}&=-E_l^2 Q_l,\qquad E_{l,3}=-E_l^3 R_l,\\
+ E_{l,4}&=2E_l^3 Q_l^2+E_l^4(Q_l N_l-S_l).
+ \end{aligned}
+\end{equation}
+These give the two energies through degree four in $h$ when
+$d(h)=0$. Indeed start with a unit coefficient at frequency
+$l/2$, and zero at $-l/2$ when $l=q$. At shift $j$ from $l/2$
+the free divisor is $j(j+l)$. Eliminate all nonzero divisors
+using the energy $E_l+\Delta$. At shift zero the terms are
+\[
+ \Delta=-(E_l+\Delta)^2(Q_l+\Delta N_l)
+          -(E_l+\Delta)^3R_l-(E_l+\Delta)^4S_l+O(\norm h_\infty^5).
+\]
+This follows by expansion of $(j(j+l)-\Delta)^{-1}$ and
+iteration of convolution by $h$. The inverse on the complement
+is bounded on $L^2$ and multiplication by $h$ has norm at
+most $\norm h_\infty$, justifying the remainder. The two
+diagonal equations for $l=q$ coincide by reality, and the
+off-diagonal equation at order two fixes the coefficient
+of $\rho^2$ at the omitted frequency:
+\begin{equation}\label{eq:modeomitted}
+         v_{-q}=-L\sum_j u_j u_{-q-j}d_q(j),
+         \qquad v_q=\overline{v_{-q}} .
+\end{equation}
+Hereafter in this calculation $h=\rho u+\rho^2 v+O(\rho^3)$.
+
+Subtract the active constraint times $D$ from $F-F_0$.
+The parts of degrees two, three and four are
+\begin{equation}\label{eq:modeC}
+ \begin{aligned}
+ C_2(h)&=\sum_{j\ne0}(D_{|j|}-D)|h_j|^2,\qquad
+                 D_q=cz^2/q^2-L^2/(4q^2),\\
+ C_3(h)&=E_{q,3}(h)-c E_{0,3}(h)
+                       -D\frac{p-2}{3}\int h^3,\\
+ C_4(h)&=E_{q,4}(h)-c E_{0,4}(h)
+                  -D\frac{(p-2)(p-3)}{12}\int h^4\\
+       &\hspace{12mm}
+          -\mathbf1_{\rm ratio}\frac{E_{0,2}(h)}z
+                            (E_{q,2}(h)-cE_{0,2}(h)).
+ \end{aligned}
+\end{equation}
+The special value at $q$ keeps only one of the two nonzero
+shift candidates. For an arbitrary leading direction $u$ in
+\eqref{eq:modeu}, the constraint gives $\ip{v}{u}=0$ since
+$\int u^3=0$. Its projection onto $\mathcal U$ is parallel to
+$u$ by our parametrization, hence zero. As the Hessian of
+$C_2$ kills $u$ and $C_3(u)=0$, the coefficient at order four
+in $F-F_0-D\rho^2$ is
+\begin{equation}\label{eq:modeadjust}
+                   C_4(u)+C_3'(u)v+C_2(v).
+\end{equation}
+The stationary choice in $\mathcal W$ maximizes this strictly
+concave quadratic in the free coefficients of $v$. Equivalently
+differentiate the reduced function with $w=\rho w_1$ at fixed
+$u$ and take the first nonzero coefficient of its gradient.
+Put $C_3'(u)v=2\Re\sum_{j>0}\overline{b_j}v_j$. Only sums of
+two leading frequencies occur. Thus one uses
+\begin{equation}\label{eq:modev}
+ v_j=\frac{b_j}{2(D-D_j)}
+       \quad(j>0,\ j\notin\{1,k,q\})
+\end{equation}
+and \eqref{eq:modeomitted}. Equations
+\eqref{eq:modewalk}--\eqref{eq:modev} specify $\mathcal H$
+as \eqref{eq:modeadjust} divided by $D$.
+
+\smallskip\noindent\emph{Checking the coefficients.}
+A homogeneous quartic on the leading modes invariant under
+translation and reflection can involve their phases only
+through $\Re(u_1^3\overline{u_3})$ when $k=3$. Thus it has
+the form \eqref{eq:modefour}. Here are details of the algebra
+and of the strict sign check. Use the unnormalized test
+$u_{\pm1}=x/\sqrt2$, $u_{\pm k}=y/\sqrt2$. Then
+$a_1,a_k,c_0,h_0$ are the coefficients of
+$x^4,y^4,x^2y^2,x^3y$. For the mixed term one obtains
+\begin{equation}\label{eq:modemixed}
+ c_0=\frac{(4q^2-14q+14)(p^2-p)+4q^2-17q+17}
+                {4(q-3)(2q-3)}
+           +\mathbf1_{\rm ratio}\,\frac{q^2-2q+2}{8(q-1)} .
+\end{equation}
+
+For reproducibility the following shorter prescription for
+the pure coefficients gives a polynomial sign test without
+the mixed sums. At $j=1,k$ evaluate $C_4$ at the single
+unit cosine of frequency $j$. In \eqref{eq:modewalk} this uses
+\[
+ Q_l=\tfrac12\sum_{\pm} d_l(\pm j),\quad
+ N_l=\tfrac12\sum_{\pm} d_l(\pm j)^2,\quad
+ S_l=\tfrac14\sum_{\pm}d_l(\pm j)^2 d_l(\pm 2j).
+\]
+Put
+\[
+ \begin{gathered}
+ I_l=d_l(j)d_l(-j)+\sum_{\pm}d_l(\pm j)d_l(\pm2j),\\
+ b_{2j}=\tfrac12\{-L^3I_q+cz^3I_0-D(p-2)\},\qquad
+ a_j=\frac1D\left(C_4+\frac{b_{2j}^2}{2(D-D_{2j})}\right).
+ \end{gathered}
+\]
+In fact the only free correction for this cosine has frequency
+$2j$, and \eqref{eq:modeomitted} vanishes. Substitution for
+$q=4$ in the two-frequency sums gives \eqref{eq:modeH}.
+
+For a certificate of \eqref{eq:modepositive}, first replace
+$cz^2$ by $E L^2$, $z$ by $tL$, $L$ by $q^2/(4(1-t))$ and
+$D$ by $L^2q^2/((q^2-1)(2q-1))$. In the ratio case use $t=E$.
+In the gap case keep $t$ independent in the resulting formulas.
+Set $J=(q-3)(q-1)^2(2q-3)$. Multiply $c_0-2a_j$ by the
+factor in the second column and substitute $q=4+X,p=1+Y$.
+For the gap also substitute $t=3Z/(10(1+Z))$ and multiply by
+$(1+Z)^2$. The resulting polynomials have the following data.
+The last column gives the smallest nonzero coefficient.
+\[
+\begin{array}{c|l|r|r|r}
+ &\text{factor}&\text{terms}&\text{constant}&\text{minimum}\\ \hline
+ R,1&192J(q+1)&21&39540&6\\
+ R,k&192J(2q-1)&20&49452&48\\
+ G,1&48J(q+1)^2(1-t)^2&73&24045&27/50\\
+ G,k&48J(q-1)^2(2q-1)^2(1-t)^2&87&319869&24
+\end{array}
+\]
+The entries follow by expansion. In particular they can be
+verified by substituting just the preceding pure formulas,
+$\int u^4=3/2$ and \eqref{eq:modemixed}. The check applies
+since $t=\sqrt E\le\sqrt{3/35}<3/10$ for the gap. The
+accompanying code also derives the mixed coefficient directly
+from the convolution sums.
+
+\smallskip\noindent\emph{Maximization.}
+If $h_0=0$ the strict quadratic maximum is immediate from
+\eqref{eq:modepositive}. Otherwise optimize the cosine first.
+The derivative in $r_*=\sqrt{T/(1-T)}$ has the sign of
+\eqref{eq:modecubic} for $r_*>0$. Dividing the polynomial
+by $r_*$ gives a strictly decreasing function from $+\infty$
+to $-\infty$, with negative derivative. This proves uniqueness,
+interiority and nondegeneracy.
+
+The expansion of $\mathcal F$ through order four is uniform
+on the leading sphere, with analytic remainder of order six
+by evenness. Thus optimal shares tend to $T_*$. If $h_0\ne0$,
+the limiting maximizing phase is $0$ or $\pi$. The Hessian
+in $(T,\psi)$ at the indicated point is negative definite.
+The analytic implicit function theorem gives a unique nearby
+stationary point for small $\rho$, analytic in $\rho^2$.
+Reflection fixes its phase exactly. If $h_0=0$ the same
+argument for $T$ alone gives
+$T=T_*+O(\rho^2)$ uniformly in phase. This proves
+\eqref{eq:modequartic}. In both cases the first harmonic
+persists, so the least period is one.
+\end{proof}
+
+
+\subsection{Determining the phase}
+
+Here is a finite recurrence for the first term which can
+depend on the relative phase. It also explains why the two
+phases need not be distinguished by a fourth-order calculation.
+
+\begin{theorem}[Phase selection]\label{th:modephase}
+Let $q\ge4$, $\gamma=E$ and $k=q-1$. Set
+$u_1=1$, $X_0=Y_0=1$, $X_1=2z$, $Y_1=2L/(1-q^2)$ and
+$W_1=1$. In this recurrence $u_j$ denotes a formal coefficient.
+For $2\le j\le k$ compute
+\begin{equation}\label{eq:moderel}
+ \begin{aligned}
+ x_j&=\frac{2z}{j^3}\sum_{i=1}^{j-1}(2j-i)u_i X_{j-i},&
+ y_j&=\frac{2L}{j(j^2-q^2)}\sum_{i=1}^{j-1}(2j-i)u_i Y_{j-i},\\
+ w_j&=\sum_{i=1}^{j-1}\left(\frac{p i}{j}-1\right)u_i W_{j-i},&
+ f_j&=\frac{cz x_j-L y_j}{2D}-w_j .
+ \end{aligned}
+\end{equation}
+For $j<k$ continue with
+\[
+ u_j=\frac{f_j}{1-D_j/D},\qquad
+ X_j=x_j+\frac{2z}{j^2}u_j,\qquad
+ Y_j=y_j+\frac{2L}{j^2-q^2}u_j,\qquad W_j=w_j+u_j .
+\]
+Then $f_k$ is a polynomial in $p$ of degree $q-2$ with
+positive leading coefficient. For $q=4$ it equals $h_0$.
+Whenever $f_k\ne0$, for all sufficiently small positive $\rho$
+the maximizer is unique up to translation, is even after
+translation and has $\cos\psi=\operatorname{sgn} f_k$.
+Its profile is analytic in $\rho$, its value in $\rho^2$.
+
+For any exceptional exponent at $q\ge6$ the exact remaining
+maximization is that of one analytic function of
+$\cos\psi\in[-1,1]$, obtained from the stationary equations
+in the proof. In particular the expansion \eqref{eq:modequartic}
+and strict mixing hold there as well.
+\end{theorem}
+
+\begin{proof}
+For $U\in\mathcal U$ near zero first prescribe its projection
+directly and let $\lambda$ be near $D$. On \eqref{eq:modegraph}
+with $v=U+w$, $w\in\mathcal W$, solve the projected stationary
+equation in $w$ for
+\[
+                 Z(h)-F_0-\lambda\mathcal P(h).
+\]
+Let $\mathcal J(U,\lambda)$ be the value at this critical
+point. The same invertible Hessian gives an analytic function,
+invariant under rotations and reflections. Its quadratic term
+is $(D-\lambda)\norm U_2^2$. The earlier reduction at fixed
+$\rho,u$ is equivalently obtained by taking the stationary
+value in $b,\lambda$ of
+\begin{equation}\label{eq:modeJs}
+ \rho^{-2}\mathcal J(\rho b u,\lambda)+\lambda
+                  \quad\text{near}\quad(b,\lambda)=(1,D).
+\end{equation}
+In fact the two equations give radial stationarity and the
+norm constraint, and the limiting Hessian in $b,\lambda$
+has zero diagonal and both off-diagonal entries $-2$.
+Thus the critical point exists uniquely and gives the earlier
+solution by the chain rule and uniqueness of that solution.
+
+Every homogeneous term in $\mathcal J$ is an invariant
+polynomial in the Fourier coefficients of $U$. A monomial
+using the relative phase must balance a net frequency $k$
+against $k$ instances of frequency one, so has degree at
+least $q$. At degree $q$ the only such real term, up to a
+constant, is $\Re(U_1^k\overline{U_k})$. The coefficient
+at $\lambda=D$ suffices for the first phase term of the
+constrained value. Indeed omitting all phase terms in
+\eqref{eq:modeJs} changes its stationary parameters by
+$O(\rho^{q-2})$, and their displacement affects the stationary
+value there only by $O(\rho^{2q-4})$. Restoring the factor
+$\rho^2$ gives $O(\rho^{2q-2})=O(\rho^{q+2})$. Evaluation at
+the phase independent parameters instead of $(1,D)$ also has
+error $O(\rho^{q+2})$ in that term.
+
+To compute the coefficient use the complexified Taylor
+polynomials, varying only $U_1$ and taking the derivative
+with respect to $U_{-k}$. By translation equivariance, at
+order $j$ the weight has just the harmonic $j$, with coefficient
+$u_j U_1^j$. All invariant scalars stay at their values at
+zero. A multiplier enforcing $d=0$ transforms in frequency
+$q$ so does not enter through order $k$. More explicitly,
+subtract the multiple of $d'$ that kills the two gradient
+components at $\pm q$. It exists analytically since the
+corresponding derivative is invertible. The resulting gradient
+annihilates $\mathcal W$ by stationarity on the graph and on
+$\mathcal U$ gives precisely the derivative of $\mathcal J$.
+
+On the real double-level graph the centered derivative of
+$Z$ is the centering of $A X-BY$ for the gap or
+$(zB/A)(X-Y)$ for the ratio.
+Here $X$ is the squared ground mode, $Y$ the mean of the
+two squared higher modes in an orthonormal basis, all
+normalized using $V$. This follows by the trace derivative
+at a double eigenvalue. In the formal calculation the two
+coefficients are $cz$ and $-L$ and the constant terms of
+$X,Y$ are one. If $P$ is such a square or sum of squares
+at scaled energy $b$ then
+\[
+       P'''=4(2\pi)^2(z-bV)P'-2(2\pi)^2 b V' P .
+\]
+This identity follows by differentiation, or by taking
+distributions for continuous $V$. The Taylor coefficients
+being used are trigonometric polynomials. At frequency $j$
+the divisors in this equation are $j^3$ and $j(j^2-q^2)$.
+This gives the first two recurrences. The third follows
+by differentiating the power series for
+$W=((1+h)^{p-1}-1)/(p-1)$, using
+$(1+h)W'=(1+(p-1)W)h'$. The constrained gradient at
+harmonic $j$ therefore has coefficient
+\[
+            2D\{f_j-(1-D_j/D)u_j\}.
+\]
+It vanishes for $2\le j<k$ and equals $2D f_k$ at $k$.
+The real term in $\mathcal J(U,D)$ is consequently
+$4D f_k\Re(U_1^k\overline{U_k})$. For \eqref{eq:modeu}
+the phase contribution to $\mathcal F$ becomes
+\begin{equation}\label{eq:modephase}
+     2^{2-q/2}D f_k \rho^q T^{k/2}\sqrt{1-T}\cos\psi
+                            +O(\rho^{q+2}).
+\end{equation}
+
+We justify the assertion on degree. The recurrences give
+degree at most $j-1$ at step $j$. Put $d_j=D_j/D$, and let
+$U(s)$ be the polynomial with coefficients $[p^{j-1}]u_j$
+for $1\le j<k$, zero otherwise. At top degree the product
+sums in $x_j,y_j$ drop out. The corresponding series from
+$W$ is $\exp U-1$, by the leading binomial coefficients.
+Thus through degree $k-1$ the coefficient of $s^j$ in
+$\exp U-1$ is $d_j[s^j]U$. Put $V_*=-U(-s)$,
+$W_*=1-\exp(-V_*)$. Then
+\[
+             V_*=-\log(1-W_*)=\sum_{m\ge1}W_*^m/m .
+\]
+Both series start with $s$. Since $0<d_j<1$ for $2\le j<k$,
+induction gives strictly positive coefficients up to degree
+$k-1$ in each. The coefficient of $s^k$ in $V_*$ is zero,
+so that in $W_*$ is strictly negative. As $k$ is odd the
+latter equals $[s^k](\exp U-1)$, and its negative is
+$[p^{k-1}]f_k$. This proves the claim.
+
+Finally $\mathcal F$ is even and periodic in $\psi$ and
+analytic in $\cos\psi$ also at its two endpoints by reflection.
+The same holds for the remainders in \eqref{eq:modephase}
+near $T_*$. For $q\ge6$ solve the stationary equation in $T$
+by \eqref{eq:modepositive}, after removing the first two
+constant terms and dividing by $\rho^4$. This gives an analytic
+$T(\rho^2,\cos\psi)$ near $T_*$ on the full phase interval.
+If $f_k\ne0$, the partial derivative in $\cos\psi$ has constant
+strict sign by \eqref{eq:modephase}, giving the asserted unique
+choice. When $f_k=0$, substitution of $T(\rho^2,\cos\psi)$
+gives the stated one-variable problem. For $q=4$ use the
+nondegenerate optimization already proved.
+\end{proof}
+
+
+\begin{lemma}[The exceptional fourth index]\label{lem:modesix}
+For the gap at $q=4$, $\gamma=3/35$ and
+$p=p_*=(58+5\sqrt{105})/86$, the relative phase is zero
+for every sufficiently small $\rho>0$. The maximizer is
+unique up to translation and analytic in $\rho$ after centering.
+\end{lemma}
+\begin{proof}
+We include an exact sixth-order test. First the phase dependence
+of the coefficient at order six in $\mathcal F$ is affine
+in $\cos\psi$. Indeed the quartic part of $\mathcal J(U,D)$
+has no phase term. The homogeneous part of degree six can
+involve only the first power of the resonant monomial or its
+conjugate times a squared modulus. To check the effect of
+\eqref{eq:modeJs}, write $J_i(u,\lambda)$ for the homogeneous
+parts of degree $i$ of $\mathcal J$. Its expansion there is
+\[
+  (D-\lambda)b^2+\lambda+
+    \rho^2 b^4 J_4(u,\lambda)+\rho^4 b^6 J_6(u,\lambda)
+       +O(\rho^6).
+\]
+The radial equation gives
+$\lambda=D+2\rho^2 J_4(u,D)+O(\rho^4)$. Hence after restoring
+the factor $\rho^2$ the sixth coefficient is
+$J_6(u,D)+2J_4(u,D)\partial_\lambda J_4(u,D)$.
+This proves the assertion.
+
+It remains to compare phases zero and $\pi$ at $T=T_*$.
+The following computation specifies only rational operations
+in $\mathbb Q(\sqrt{105})$. Use a parameter $\sigma$ with
+first-order Fourier coefficients $1$ at $\pm1$ and $r$ at
+$\pm3$, all real. In this calculation $r$ is a signed amplitude.
+Use $z/L=\sqrt{105}/35$, $L=4/(1-z/L)$,
+$D=16L^2/105$. Denote the coefficient of $\sigma^i$ in $h$
+by $v^{(i)}$. Optimize the coefficients at frequencies $2,6$
+at order two and $5,7,9$ at order three. The coefficients at
+$4$ are imposed by the double level, and those at $1,3$ are
+held fixed after order one. No other free coefficients are
+needed. Indeed the homogeneous forcing at order $j$ is supported
+on sums of $j$ leading frequencies by equivariance in the
+elimination with multiplier $D$. The multiplier change at order
+two times the first-order gradient of the constraint has zero
+projection onto the free complement. Thus through order three
+we can use that elimination at $D$. Free coefficients beginning
+at order four can affect the stationary value only at order
+eight, by Taylor expansion about the stationary point. To
+order six the norm correction from them likewise drops out,
+since the term needed below uses the norm only through order four.
+
+Here are explicit recurrences to verify the sign. Use the
+Fourier state $U^{(0)}_j=\mathbf1_{j=0}$ relative to the base
+frequency $l/2$, $l=4,0$ in that order. With convolution denoted
+by $*$ and $b_0=E_l$, for $1\le i\le6$ form
+\[
+ P^{(i)}=\sum_{a=1}^i v^{(a)}*U^{(i-a)},\qquad
+ R^{(i)}=\sum_{a=0}^{i-1}b_a P^{(i-a)}
+                 +\sum_{a=1}^{i-1}b_a U^{(i-a)},\qquad
+ b_i=-R^{(i)}_0,\quad U^{(i)}_j=d_l(j) R^{(i)}_j .
+\]
+At $l=4$ first determine $v^{(i)}_{\pm4}$ by $P^{(i)}_{-4}=0$.
+These are the Fourier equations with the base coefficient
+fixed. Write $P_i=[\sigma^i]\mathcal P(h)$, and $G_i$ for
+the difference of the two $b_i$ divided by $D$, less $P_i$.
+For each free real coefficient at order $j=2,3$, maximize
+$G_{2j}$ with the preceding orders fixed. The quadratic terms
+are diagonal with negative coefficients by \eqref{eq:modeD}.
+For a quadratic $a x^2+b x+c$ the replacement is $x=-b/(2a)$.
+
+Write
+\[
+ \begin{gathered}
+ G_4=X+Yr^2+Zr^4,\qquad
+ [G_6]_{\rm odd}=d_1 r+d_3 r^3,\qquad
+ [P_4]_{\rm odd}=e_1 r.
+ \end{gathered}
+\]
+Here the odd part is in $r$. These forms follow from frequency
+balance. Thus evaluations at $r=0,\pm1,\pm2$ suffice.
+Writing $(u,v)$ for $u+v\sqrt{105}$, the recurrences give
+\[
+\begin{array}{c|rr}
+ &u&v\\ \hline
+ X/4&-746957/665640&-35753/266256\\
+ Y/4&11817/14792&165/7396\\
+ Z/4&-158891/2795688&-151897/5591376\\
+ d_1&634332603667/5907688128&64313340511/5907688128\\
+ d_3&-118026376567/13784605632&-22982215969/41353816896\\
+ e_1&-270701/22188&-6531/7396
+\end{array}
+\]
+Take $R=(Y-2X)/(Y-2Z)=(1-T_*)/T_*$ and $S=2(1+R)$.
+For $r=\pm\sqrt R$, inversion of
+$\rho^2=S\sigma^2+P_4\sigma^4+O(\sigma^6)$ shows that the
+difference between the two sixth coefficients divided by
+$2D\sqrt R$ equals
+\begin{equation}\label{eq:modesix}
+ \frac{d_1+d_3R-2(X+YR+ZR^2)e_1/S}{S^3}
+                        \ \in\ (147/1000,148/1000).
+\end{equation}
+This enclosure follows by substitution and squaring to compare
+in the quadratic field. In particular the coefficient of
+$\cos\psi$ is positive. By analyticity the partial derivative
+in $\cos\psi$ stays positive throughout the phase interval
+for $T$ near $T_*$ and small positive $\rho$. Thus the maximizing
+phase is zero and the implicit function theorem for $T$ proves
+the assertion, completing Theorem~\ref{th:modemix}.
+\end{proof}
+
+
+\subsection{Varying the background through the transition}
+
+We next let the background depend on the norm. A fixed
+background away from the critical one gives only one leading
+frequency. We determine the interval in which both contribute
+and, inside it, exhibit maximizers with no reflection symmetry.
+
+Let $q\ge4$ be even. Define $z_*$ by $\gamma=E$ and put
+$D_*=D_1(z_*)=D_k(z_*)$. Write
+\begin{equation}\label{eq:modevary}
+ \epsilon=\rho^2,\qquad
+ D_1(z)-D_k(z)=\epsilon D_* \tau,\qquad
+ P=c_0-2a_1,\quad Q=c_0-2a_k,\quad K=P+Q.
+\end{equation}
+Here $P,Q>0$. In this subsection the fourth-order coefficients
+are evaluated at $z_*$. The second equation specifies $z$ near
+$z_*$ analytically for bounded $\tau$ by \eqref{eq:modetie}.
+Use
+\[
+ g(T)=T^{k/2}\sqrt{1-T},\qquad v=\cos\psi,\qquad W=g(T)v,\qquad
+ H_0(T)=a_k+QT-KT^2/2 .
+\]
+We identify translates, but keep track of reflections.
+
+\begin{lemma}[Uniform reduction]\label{lem:modevary}
+For $\tau$ in a compact interval and small $\epsilon>0$,
+the sharp maximum is
+\begin{equation}\label{eq:modevaryval}
+ F_0(z)+D_k(z)\epsilon+D_*\epsilon^2
+ \max_{\substack{0\le T\le1\\|W|\le g(T)}} \Phi(T,W),
+ \qquad
+ \Phi=H_0(T)+\tau T+h_0 W+O(\epsilon).
+\end{equation}
+Here $\Phi$ is analytic in $(T,W,\epsilon,\tau,p)$ on a
+neighborhood of the indicated compact set, locally for
+$1<p<\infty$. Moreover
+\begin{equation}\label{eq:modevaryW}
+ \Phi_W=\epsilon^{q/2-2}
+               \left(2^{2-q/2} f_k+O(\epsilon)\right).
+\end{equation}
+Each maximizing point with $|W|=g(T)$ gives one orbit of
+even profiles up to translation. Each maximizing point with
+$|W|<g(T)$ gives exactly two orbits, exchanged by reflection.
+\end{lemma}
+\begin{proof}
+The concentration and exclusion of splitting in the proof
+of Theorem~\ref{th:modes} apply along any convergent sequence
+of the extra parameters, using their limiting values. The
+same linear estimates are uniform since $p$ ranges over a
+compact subset of $(1,\infty)$ and $z\to z_*>0$. Use both
+harmonics in $\mathcal U$ and eliminate the complement in
+$\mathcal J$ with $z$ as an additional parameter. The
+invertibility on the complement persists. Write $R=b^2$
+in \eqref{eq:modeJs} and set
+$\lambda=D_k(z)+D_*\epsilon l$. After subtracting
+$D_k(z)$ in that equation and dividing by $D_*\epsilon$,
+take the stationary value in $(R,l)$ of
+\begin{equation}\label{eq:modevaryJ}
+ (\tau T-l)R+l+
+ \sum_{i\ge2}\epsilon^{i-2}R^i
+                J_{2i}(u,\lambda;z,p)/D_* .
+\end{equation}
+Indeed the quadratic form is diagonal on the two harmonics
+and equals $D_k(z)-\lambda+\epsilon D_*\tau T$ on unit vectors.
+The two initial equations give
+\[
+     R=1,\qquad l=\tau T+2(H_0(T)+h_0 W)
+\]
+with Hessian determinant $-1$. Thus the change of variables
+continues to give the required stationary value.
+
+To check analyticity in the invariants, pair conjugate monomials
+in the two complex amplitudes. After removing squared moduli,
+each remaining pair is a power of the resonant monomial plus
+its conjugate power. These sums are polynomials in twice its
+real part and its squared modulus by the two-term recursion for
+the power sums of two numbers. Here those variables are constant
+multiples of $W$ and $T^k(1-T)$. On a bounded complex neighborhood
+of the real compact domain the resulting polynomials are bounded
+exponentially in the degree, by the same recursion. The
+convergent Taylor series for $\mathcal J$ therefore gives a
+normally convergent series on such a neighborhood for small
+$|\epsilon|$. This argument includes $T=0,1$.
+
+The first possible dependence on $W$ occurs at $2i=q$.
+The envelope derivative of \eqref{eq:modevaryJ} at that order
+is given by \eqref{eq:modephase}, proving both expansions.
+Finally at an interior share one can make $u_1$ real positive
+in exactly one way by translation. The two choices of phase
+for $-1<v<1$ are interchanged by reflection. No translation
+can then make the two leading harmonics simultaneously even.
+For a single nonzero harmonic, or for $|v|=1$, uniqueness
+in the elimination gives reflection symmetry.
+\end{proof}
+
+
+\begin{theorem}[Change of the first share]\label{th:modevary}
+For bounded $\tau$ and sufficiently small $\epsilon>0$ the
+following descriptions hold.
+
+\smallskip\noindent
+(i) If $q=4$ and $h=|h_0|>0$, put
+\[
+ J=\frac{\sqrt{K^2+4h^2}-K}{4},\qquad
+ T_{\rm j}=\frac{4J^2}{4J^2+h^2}.
+\]
+There is an analytic transition
+$\tau_{\rm j}(\epsilon)=-Q-J+O(\epsilon)$.
+Below it $T=0$ exactly. At the transition this orbit and
+one with $T=T_{\rm j}+O(\epsilon)$ both maximize. Above it
+there is a unique maximizing orbit with $0<T<1$.
+Every mixed maximizer has $v=\operatorname{sgn}h_0$.
+
+\smallskip\noindent
+(ii) If $h_0=0$, set
+\begin{equation}\label{eq:modeaffine}
+         T_\tau=\min(1,\max(0,(Q+\tau)/K)).
+\end{equation}
+Then $T\to T_\tau$ uniformly. On compact subintervals of
+$(-Q,P)$ we have $T=T_\tau+O(\epsilon)$.
+For $q\ge6$ and $f_k\ne0$ there is an analytic threshold
+$\tau_{\rm l}(\epsilon)=-Q+O(\epsilon)$. The unique maximizing
+orbit has $T=0$ at and below it, and $0<T<1$ with
+$v=\operatorname{sgn} f_k$ above it. The share is continuous
+there with right derivative $1/K+O(\epsilon)$.
+
+\smallskip\noindent
+(iii) In this last case set $\delta=\epsilon^{q/2-2}$,
+$d=2^{2-q/2}|f_k|$. There is an analytic
+$\tau_{\rm r}(\epsilon)=P+O(\epsilon)$, defined by
+$\Phi_T(1,0)=0$. For $y=\sqrt{1-T}$,
+\[
+ \begin{array}{ll}
+ \displaystyle y\sim\frac{d\delta}{2(\tau-P)}
+                   &\text{on compact subintervals of }\tau>P,\\[5pt]
+ \displaystyle y=\delta^{1/3}(Y+o(1)),
+  \qquad 2KY^3+2bY=d,\quad Y>0
+                   &\text{if }\tau=\tau_{\rm r}(\epsilon)+b\delta^{2/3}.
+ \end{array}
+\]
+The latter holds uniformly for bounded $b$.
+\end{theorem}
+
+\begin{proof}
+For (i) the phase follows from \eqref{eq:modevaryW}.
+At $\epsilon=0$ subtract the value at $T=0$. The difference is
+\begin{equation}\label{eq:modedelta}
+       T\{\tau+Q-KT/2+h\sqrt{T(1-T)}\}.
+\end{equation}
+At $\tau=-Q-J$ this is exactly
+\[
+        -\frac{T}{4J}\left(2J\sqrt{1-T}-h\sqrt T\right)^2 ,
+\]
+since $h^2=4J(J+K/2)$. Thus there are just the two
+maximizers and the positive one is nondegenerate. For
+$\tau>-Q-J$ the maximum is positive. On its positive set
+\eqref{eq:modedelta} has strictly concave logarithm with
+negative second derivative, since the expression in braces
+is concave. It decreases near one, giving a unique nondegenerate
+maximum. Below the crossing the value at zero is strictly best.
+
+For the perturbed problem the derivative at zero stays strictly
+negative near and below the crossing, uniformly on a short
+initial interval, since $g'(0)=0$. At the other maximum use
+the analytic implicit function theorem. The difference of
+the two stationary values has derivative $T_{\rm j}>0$ in
+$\tau$ at the crossing. This gives $\tau_{\rm j}$. Compactness
+and the strictly smaller values off the indicated neighborhoods
+prove the global conclusions.
+
+When $h_0=0$, \eqref{eq:modeaffine} follows by strict concavity
+at $\epsilon=0$. The error estimate away from the endpoints
+follows from stationarity in $T$ at fixed $v$. Suppose now
+$q\ge6$ and $f_k\ne0$. Use \eqref{eq:modevaryW} to fix the
+phase and optimize $\phi(T)=\Phi(T,g(T)\operatorname{sgn}f_k)$.
+Near $T=0$ its second derivative is $-K+O(\epsilon)$ since
+$k\ge5$. Near $T=1$ the dominant singular term in $\phi''$
+is $\Phi_W g''\operatorname{sgn} f_k$, which is negative
+there. Indeed $\Phi_{WW}=O(\epsilon\delta)$, and for the
+other singular term $\Phi_{WW}(g')^2$ one can use
+$|g'|^2\le C|g''|$ there. Thus $\phi''<0$ everywhere on
+$(0,1)$ for small $\epsilon$. Its derivative tends to
+$-\infty$ at one. At zero the derivative is $\Phi_T(0,0)$,
+equal to $\tau+Q+O(\epsilon)$ with derivative $1+O(\epsilon)$
+in $\tau$. This proves the threshold assertion and the
+one-sided derivative by taking the limit of the interior
+stationarity equation.
+
+
+For (iii) the derivative in $y$ is
+\[
+ \delta\{d+O(\epsilon+y^2)\}-
+  2y\{(\tau-\tau_{\rm r})(1+O(\epsilon))+(K+O(\epsilon))y^2\}.
+\]
+Indeed expand $\Phi_T$ first at $W=0$ and then in $1-T$,
+using $\Phi_{TW}=O(\epsilon\delta)$ and
+$\partial_\tau\Phi_T(1,0)=1+O(\epsilon)$. The first statement
+follows by balancing terms. In the second set $y=\delta^{1/3}Y$.
+The limiting equation has a unique positive root with strictly
+positive derivative of the left side there, as is seen by
+division by $Y$. Uniform convergence on compact $Y$ intervals
+and uniqueness of the maximum prove the limit.
+\end{proof}
+
+\subsection{Maximizers without reflection symmetry}
+
+We now work at $q=4$ for the gap. A sign change of the preferred
+phase can create two maximizing profiles even after translations
+have been factored out. We give two ways to observe the change.
+One keeps $p$ fixed, the other keeps the background fixed.
+
+Use \eqref{eq:modevary} and
+\begin{equation}\label{eq:modep}
+ p=p_*+\epsilon\nu,\qquad
+ \beta=\frac{43}{60}(2p_*-1)>0,\qquad
+ \ell(T)=\ell_0(1-T)+\ell_1 T
+\end{equation}
+with the constants
+\begin{equation}\label{eq:modeell}
+ \ell_0=\frac{111425910901+10474704439\sqrt{105}}{41353816896},
+ \qquad
+ \ell_1=-\frac{9899905345+917604571\sqrt{105}}{3938458752}.
+\end{equation}
+In this subsection $P,Q,K,H_0,T_\tau$ use $p_*$.
+Write
+\begin{equation}\label{eq:modekappa}
+ \kappa=-\frac{937808005204222138997429749+
+                    94051950847706191578036311\sqrt{105}}
+                   {474896543361761147732410368}
+             \ \in(-4.005,-4.004).
+\end{equation}
+
+\begin{theorem}[A band of asymmetric maximizers]\label{th:modebroken}
+Take $\tau$ in a compact subinterval of $(-Q,P)$, $\nu$ bounded
+and $\epsilon>0$ sufficiently small. There are two analytic
+boundaries $\nu_-<\nu_+$ depending on $(\epsilon,\tau)$, with
+\begin{align}
+ \nu_\pm&=-\ell(T_\tau)/\beta+O(\epsilon),\label{eq:modenu}\\
+ \nu_+-\nu_-&=\frac{-4\kappa}{\beta}\,g(T_\tau)\epsilon
+                           +O(\epsilon^2).\label{eq:modeband}
+\end{align}
+Strictly between them there are exactly two maximizing orbits
+under translation, interchanged by reflection. Neither admits
+a center of reflection. Outside, including at either boundary,
+there is a unique maximizing orbit, even after translation.
+It has $v=-1$ at and below the lower boundary, $v=1$ at and
+above the upper one. Inside, $v$ increases strictly from $-1$
+to $1$ as $\nu$ increases.
+
+In particular, at the fixed background $z=z_*$ the two
+exponents bounding this interval and their difference satisfy
+\[
+ \begin{gathered}
+ p_\pm=p_*+b_p\epsilon+O(\epsilon^2),\qquad
+ p_+-p_-=w_p\epsilon^2+O(\epsilon^3),\\
+ -2.7621<b_p<-2.7620,\qquad 1.3213<w_p<1.3214 .
+ \end{gathered}
+\]
+At fixed $p=p_*$ put $T_c=\ell_0/(\ell_0-\ell_1)$ and
+$\tau_c=K T_c-Q$. The two boundaries in the background
+coordinate \eqref{eq:modevary} satisfy
+\[
+ \begin{gathered}
+ \tau_\pm=\tau_c+O(\epsilon),\qquad 2.3102<\tau_c<2.3103,\\
+ \tau_+-\tau_-=w_z\epsilon+O(\epsilon^2),\qquad
+ w_z=\frac{-4\kappa K\,g(T_c)}{\ell_0-\ell_1}
+                         \in(3.1473,3.1474).
+ \end{gathered}
+\]
+Here $v$ decreases through the band as $\tau$ increases.
+Thus the width in $D_1-D_3$ is asymptotic to $D_* w_z\rho^4$.
+All these assertions concern the relaxed positive maximizing
+weights. The sharp values are the strict suprema on the smooth
+sign-changing class with the same data.
+\end{theorem}
+
+
+\begin{proof}
+We compute the first two phase derivatives after eliminating
+the share. We give details since the leading coefficient
+\eqref{eq:modeH} vanishes here and the optimization in $T$
+contributes a positive term to the next curvature.
+
+\smallskip\noindent\emph{The coefficient at order six.}
+Use $X,Y,Z,d_1,d_3,e_1$ from Lemma~\ref{lem:modesix}, so
+$a_1=X/4,c_0=Y/4,a_k=Z/4$. Denote
+\[
+ \alpha=-e_1/4,\qquad
+ b(T)=\frac{d_1T+d_3(1-T)}8,\qquad
+ \Delta=-\frac{2525485}{710016}-\frac{62495}{236672}\sqrt{105}.
+\]
+At order $\epsilon$ in \eqref{eq:modevaryJ} before stationarity,
+the part involving $W$ is
+\begin{equation}\label{eq:modeab}
+      \{R^2 a(l)+R^3 b(T)\}W,\qquad
+      a(l)=\beta\nu+\Delta\tau+\alpha l .
+\end{equation}
+Indeed, at $\lambda=D_*$ the term $J_6/D_*$ has phase
+coefficient $b(T)$, by putting $u_1=\sqrt{T/2}$ and
+$u_3=\pm\sqrt{(1-T)/2}$ in the odd part of $G_6$.
+The derivative of $J_4$ in $\lambda$ is minus the quartic
+constraint coefficient by stationarity, giving $\alpha$.
+The derivative in $p$ follows from \eqref{eq:modeH}.
+
+For the derivative in $z$ at multiplier $D_3(z)$, use the
+calculation \eqref{eq:moderel} with $D_3(z)$ in place of $D$.
+It still gives the coefficient of $W$ in $J_4$ as
+$D_3(z)f_3(z)$. In fact the only eliminated harmonic needed
+there is $2$, and no stationarity in harmonic $1$ is required.
+For clarity set $L=z+4$, $m=D_3(z)$, $d=m-D_2(z)$ and
+\[
+ \begin{aligned}
+ a&=3z^2/2,\quad b=L^2/30,\quad w=p_*/2-1,\qquad
+ u=\{(za-Lb)/2-mw\}/d,\\
+ A_3&=\frac{2z}{27}\{5(a+zu/2)+8zu\},\\
+ B_3&=-\frac{2L}{21}\{5(b-Lu/6)-8Lu/15\},\\
+ m f_3(z)&=(z A_3-L B_3)/2
+           -m\{(p_*/3-1)(w+u)+(2p_*/3-1)u\}.
+ \end{aligned}
+\]
+Differentiating the last line at $z_*$ and dividing by
+$(D_1-D_3)'(z_*)$ gives $\Delta$. Equivalently $d\,m f_3$
+is a polynomial of degree at most six vanishing at $z_*$,
+so its derivative can be taken by exact interpolation and
+divided by $d(z_*)(D_1-D_3)'(z_*)$.
+
+With $l_0(T)=\tau T+2H_0(T)$ the first phase derivative of
+$\Phi$ is consequently
+\begin{equation}\label{eq:modefirst}
+ \Phi_W=\epsilon L_1(T)+O(\epsilon^2),\qquad
+ L_1(T)=a(l_0(T))+b(T).
+\end{equation}
+At $T=T_\tau$ use $\tau=KT_\tau-Q$ to get
+$l_0(T_\tau)=2a_k+QT_\tau$. Thus
+$L_1(T_\tau)=\beta\nu+\ell(T_\tau)$, where direct substitution
+gives \eqref{eq:modeell}.
+
+\smallskip\noindent\emph{The resonant term at order eight.}
+At order $\epsilon^2$ in \eqref{eq:modevaryJ}, with $(R,l)$
+held fixed, only $J_8$ can contribute $W^2$. At $R=1$ its
+contribution, including the factor $1/D_*$, has coefficient
+$C/4$, where
+\begin{equation}\label{eq:modeC8}
+ C=-\frac{4652003732818474321}{29361871657230336}
+      -\frac{65164802576559523}{4194553093890048}\sqrt{105}.
+\end{equation}
+In fact $C$ is the coefficient of $U_1^6 U_{-3}^2$ in
+$\mathcal J(U,D_*)/D_*$ at the critical parameters. Together
+with its conjugate this monomial on the unit sphere gives
+$T^3(1-T)(2v^2-1)/8$.
+
+Here is a finite calculation of \eqref{eq:modeC8}. Use
+independent Fourier coefficients, putting
+$v^{(1)}_1=v^{(1)}_{-3}=1$ and all other first-order coefficients
+zero in the recurrences of Lemma~\ref{lem:modesix}.
+This extracts just the indicated monomial at degree eight
+by frequency balance. For the higher state use two columns
+$l=4,-4$ with the same initial energy $L$. At each order first
+impose both equations $P^{(i)}_{-l}=0$ in their respective
+columns to determine $v^{(i)}_{-l}$. The diagonal energies
+agree since a closed sequence of shifts contributing to one
+column gives one for the other by reversing the order of the
+steps, which reflects the intermediate physical frequencies.
+The convolution factors commute. Equivalently the eliminated
+two by two matrix is symmetric for the bilinear pairing between
+opposite frequencies, so its two diagonal entries agree.
+
+
+As before let $G_i$ be the difference of the two energy
+coefficients divided by $D_*$, less the order $i$ constraint
+coefficient. Determine the free coefficients at orders $j=2,3,4$
+successively. Given all earlier orders, start with the current
+and later free coefficients zero. For a possible frequency $m$
+at order $j$, let $b_m$ be the increment of $G_{2j}$ when
+$v^{(j)}_{-m}$ is changed to one, always recomputing the
+constrained coefficients. Then set simultaneously
+\[
+         v^{(j)}_m=\frac{b_m}{2(1-D_{|m|}/D_*)}.
+\]
+Indeed the quadratic part at this order pairs only opposite
+frequencies and the indicated increment is exactly the linear
+coefficient. These equations set the gradient in the free
+complement to zero through order four. The possible $m$ are
+$j-4i$ for $0\le i\le j$, excluding $0,\pm1,\pm3,\pm4$.
+A negative frequency $m$ with $-m>8-j$ cannot contribute to
+the value through order eight, even by way of another
+coefficient, since the remaining first-order factors can
+supply at most $8-j$ positive units. Thus for the value one
+needs only $2,-2,-6$ at order two and $-5$ at order three.
+Higher free orders beginning at five can affect the stationary
+value only at order ten by Taylor's formula. With these
+instructions the recurrences give
+$G_4=G_6=0$, $2P_4=e_1$ and $G_8=C$ in \eqref{eq:modeC8}.
+All operations are in $\mathbb Q(\sqrt{105})$.
+
+\smallskip\noindent\emph{Effect of the three stationary variables.}
+First impose $L_1(T_\tau)=0$. The coefficient of $W^2$ at
+order $\epsilon^2$ after taking the stationary value in $R,l$
+at $T_\tau$ is
+\begin{equation}\label{eq:modesecond}
+             C/4+\alpha b(T_\tau)+H_0(T_\tau)\alpha^2 .
+\end{equation}
+To see this, the leading Hessian and the coefficient of $W$
+in the order $\epsilon$ gradient there are
+\[
+ \begin{pmatrix}2H_0&-1\\-1&0\end{pmatrix},
+ \qquad \binom{2a(l_0)+3b}{\alpha}=\binom{b}{\alpha}.
+\]
+The change of stationary value is minus one half the quadratic
+form of the inverse Hessian on this vector. Terms independent
+of $W$ in the gradient contribute at most linearly in $W$.
+
+For fixed $v\in[-1,1]$ maximize $\Phi(T,g(T)v)$ near $T_\tau$.
+The maximum over the entire share interval is here by compactness,
+and is analytic in the parameters and $v$ by the implicit
+function theorem with leading second derivative $-K$. Write
+$M(v)$ for its value. We have
+\begin{equation}\label{eq:modeMv}
+ M'(v)=\epsilon g(T_\tau)\{\beta\nu+\ell(T_\tau)\}
+                                      +O(\epsilon^2).
+\end{equation}
+At $\beta\nu+\ell(T_\tau)=0$, taking the stationary value in
+$T$ adds $g(T_\tau)^2 L_1'(T_\tau)^2/(2K)$ to the coefficient
+of $\epsilon^2 v^2$. Here $L_1'$ differentiates at fixed $\tau$
+and $L_1'(T_\tau)=b'-\alpha\tau$. Combining with
+\eqref{eq:modesecond}, we get
+\begin{equation}\label{eq:modeMvv}
+ M''(v)=2\epsilon^2 g(T_\tau)^2\kappa+O(\epsilon^3).
+\end{equation}
+Indeed the entire second-order term is at most quadratic in
+$v$, and for any $T$ the identity
+\[
+ \begin{aligned}
+ &C/4+\alpha b(T)+H_0(T)\alpha^2+
+                   (b'-\alpha(KT-Q))^2/(2K)\\
+ &\hspace{14mm}=C/4+\alpha d_3/8+a_k\alpha^2+
+                   (b'+\alpha Q)^2/(2K)=\kappa
+ \end{aligned}
+\]
+follows on expanding. This cancellation makes the strict
+sign independent of the first share on the transition line.
+
+\smallskip\noindent\emph{Maximization in the phase.}
+The coefficient of $\epsilon^2$ in $M''$ stays strictly
+negative in a neighborhood of that line, uniformly on the
+compact share interval in the theorem. Outside this neighborhood
+\eqref{eq:modeMv} fixes the maximizing endpoint. Inside it,
+$M'$ is strictly decreasing in $v$ and strictly increasing in
+$\nu$. Solve $M'(-1)=0$ and $M'(1)=0$ for $\nu$ after
+division by $\epsilon$. The implicit function theorem gives
+the two analytic boundaries. The zero of $M'$ in the intervening
+interval is the unique maximum. Equations \eqref{eq:modeMv}
+and \eqref{eq:modeMvv} give the width by subtraction. At fixed
+$\nu=0$ the leading slope in $\tau$ at the crossing is
+$g(T_c)(\ell_1-\ell_0)/K$ after division by $\epsilon$,
+giving the reverse ordering in $\tau$ and the stated width.
+
+Finally $b_p=-\ell(Q/K)/\beta$ and
+$w_p=-4\kappa g(Q/K)/\beta$. The numerical enclosures in the
+statement follow by comparing the squares of the positive
+widths and the remaining expressions in the quadratic field.
+Lemma~\ref{lem:modevary} gives the orbit count and
+Theorem~\ref{th:positiveupper} gives the signed conclusion.
+\end{proof}
+
+
+\begin{corollary}[The ends of the mixed region]\label{cor:modeends}
+For the gap with $p=p_*$, $q=4$, the following completes the
+description for bounded $\tau$. Near $-Q$ let $\tau_0(\epsilon)$
+solve $\Phi_T(0,0)=0$. The change from $T=0$ to an interior
+share occurs at
+\[
+ \tau_{\rm j}(\epsilon)=\tau_0(\epsilon)
+             -\frac{\ell_0^2}{2K}\epsilon^2+O(\epsilon^3).
+\]
+The two shares at this parameter are zero and
+$(\ell_0/K)^2\epsilon^2+O(\epsilon^3)$. Below it only zero
+maximizes. Above it and below the asymmetric band only the
+mixed orbit with $v=1$ maximizes. Above the band only the
+mixed orbit with $v=-1$ maximizes. Near $P$ the two formulas
+in part (iii) of Theorem~\ref{th:modevary} apply with
+$\delta=\epsilon$ and $d=-\ell_1$, with $d$ replaced by
+$-\{b(1)+\alpha(\tau+2a_1)+\Delta\tau\}$ in the formula for
+fixed $\tau>P$.
+\end{corollary}
+\begin{proof}
+At $\nu=0$ the coefficient $L_1(T)$ in \eqref{eq:modefirst}
+is positive near $(T,\tau)=(0,-Q)$ and negative near $(1,P)$.
+At $T=1$ it decreases further as $\tau$ increases since
+$\alpha+\Delta<0$ by substitution. This fixes the two phases
+in the respective neighborhoods. For $\tau$ bounded away from
+the mixed interval the limiting maximizing share is a single
+endpoint. Above $P$ the order $\epsilon$ phase coefficient
+at $T=1$ stays negative. Thus the argument with $y=\sqrt{1-T}$
+in Theorem~\ref{th:modevary} applies with the indicated
+coefficient. The proof uses $g''<0$ near one and
+$\Phi_{WW}=O(\epsilon^2)$ by \eqref{eq:modefirst}.
+Below $-Q$ away from the endpoint the negative derivative
+at $T=0$ gives exactly $T=0$.
+
+At the left transition put $x=\sqrt T$. Subtract $\Phi(0,0)$
+from $\Phi(x^2,x^3\sqrt{1-x^2})$ and divide by $x^2$. The
+result $D(x)$ is analytic near zero with
+\[
+ D(0)=\Phi_T(0,0),\quad D'(0)=\epsilon\{\ell_0+
+  O(|\tau+Q|+\epsilon)\},\quad
+ D''(x)=-K+O(\epsilon).
+\]
+Hence it has a unique local maximum near zero, at positive
+$x$. Its height has derivative $1+O(\epsilon)$ in $\tau$
+and, at $\tau_0(\epsilon)$, equals
+$\epsilon^2\ell_0^2/(2K)+O(\epsilon^3)$. The unique crossing
+of this height through zero gives both expansions. When the
+height is positive, $x^2D(x)$ has a unique positive maximum
+there by strict concavity of its logarithm on its positive
+set. No other shares can maximize since the leading maximizer
+at $\tau=-Q$ is zero. The remaining compact subintervals
+are covered by Theorem~\ref{th:modebroken}.
+\end{proof}
+
+\subsection{The upper member at finite exponent}
+
+For comparison the other member of the pair admits a direct
+reduction without a phase equation.
+
+\begin{corollary}\label{cor:modeupper}
+Replace the index $q$ by $q+1$ in the objectives of this section,
+keeping $q$ even and $1<p<\infty$. For all sufficiently small
+positive $\rho$ the maximizer is unique up to translation,
+and even after centering. The higher level is simple.
+The least period is $1/q$ and
+\[
+          F_+=F_0+L\rho/\sqrt2+O(\rho^2),\qquad
+          V=1-\sqrt2\rho\cos(2\pi q x)+O(\rho^2).
+\]
+Both are analytic in $\rho$ at zero. Cutting at zero and
+its antipode gives precisely the Neumann maximizer at
+background $a/2$ and index $m+1$ after rescaling.
+\end{corollary}
+\begin{proof}
+Use the same analytic frame as in \eqref{eq:moded}.
+For the upper member we maximize the quadratic form of
+the two by two matrix jointly over the weights and over
+real unit vectors in the old frame. Translations are
+transitive on these vectors and preserve the constraints,
+so fix the old cosine. Its scalar objective has analytic
+sensitivity with centered density $-L\cos(2\pi qx)$ at zero
+by \eqref{eq:mat}. The feedback and analytic inversion in the
+proof of Theorem~\ref{th:near} apply to this scalar objective.
+They give uniqueness, the two expansions and the analyticity.
+Reflection and translation by $1/q$ preserve the cosine line,
+so the profile has the asserted symmetries. Its nonzero
+coefficient at $q$ proves the least period claim and the
+strict first-order split.
+
+The upper eigenfunction is even about the origin, since the
+projection and orthonormalization preserve reflection and
+the cosine direction realizes the maximum. It is therefore
+Neumann also at the antipode. The ground mode has the same
+boundary conditions and the zero count gives the stated
+index. Conversely reflecting a Neumann maximizer gives a
+competitor whose folded higher mode belongs to the indicated
+pair. Its level is at most the upper member. This gives both
+inequalities for the reflection formula.
+\end{proof}
+
 \section{Attractive additive potentials and positive weight floors}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
@@ -14902,6 +16251,81 @@ maximum entry norm after division by \eqref{eq:lowergain}.
 These checks concern the formulas and give no certification
 of global uniqueness.
 
+For Section~\ref{sec:modes} the symbolic checks are separate
+from the spectral discretizations.
+The program \texttt{numerics/harmonics.py} derives
+\eqref{eq:modemixed} from the convolution sums for general
+$q\ge6$ and separately for $q=4$. It checks
+\eqref{eq:modeH} and the four polynomial certificates of
+\eqref{eq:modepositive}. The programs
+\texttt{numerics/sixth.py} and \texttt{numerics/reflection.py}
+use pairs of rational numbers for $\mathbb Q(\sqrt{105})$.
+They compute the six inputs to \eqref{eq:modesix}, the
+derivative $\Delta$ and the eighth-order monomial
+\eqref{eq:modeC8}, checking the signs and interval endpoints
+in Theorem~\ref{th:modebroken}.
+
+The script \texttt{numerics/modes.py} uses $24$ positive
+Fourier frequencies for the states, $20$ for the weight and
+$256$ midpoints. For even weights it diagonalizes the even
+and odd compressions separately. For the lower member it
+solves for equal levels, the norm and stationarity using
+the gradients of the two eigenvalues with a convex mixing
+parameter. For the upper member it uses the even level and
+checks the strict split. At the transition use $q=4,6,8,10$,
+both objectives, $p=1.5,2,3$, also $p=1.1,p_*$ for $q=4$,
+and $\rho=0.012,0.006,0.003$. In the $84$ tests the maximum
+scaled residual was below $2\cdot10^{-8}$. At the smallest
+$\rho$ the errors in $T_*$ and in the fourth coefficient
+of \eqref{eq:modequartic} after division by $D$ were below
+$0.00008$ and $0.0015$. With $30$ frequencies for the states
+and $22$ for the weight, the difference of the two optimal
+even phase values divided by $D\rho^6$ in Lemma~\ref{lem:modesix}
+was about $0.55445$ at $\rho=0.02$, against a limit of
+$0.55537$.
+
+For single harmonics take $q=2,4,6,8,10$, $p=1.5,2,3$,
+both objectives and $\rho=0.01,0.0025$. The $120$ tests
+for the lower member use $\gamma$ equal to $1/2$ or $3/2$
+times the expression for $E$ in Theorem~\ref{th:modes},
+and the $60$ for the upper member use the expression itself.
+At the smaller $\rho$ the relative errors of the leading gains
+were below $0.00033$ and $0.0017$, respectively. Coefficients
+at positive frequencies outside the multiples of the selected
+one were below $10^{-8}$ after division by $\rho$.
+
+For an independent test allowing asymmetric weights,
+\texttt{numerics/phase\_width.py} uses both sine and cosine
+coefficients for every state. Fix the first Fourier phase and
+$v=-3/4,0,3/4$ in turn. Solve for a double higher eigenvalue
+with two multipliers for the traceless matrix, using the
+gradient on the omitted angular direction to measure $M'(v)$.
+The two columns of the moving frame are aligned by the polar
+factor of the projection onto the original plane. At a double
+level the frame rotation makes no contribution to the derivative.
+Find the parameter near the transition at which $M'(v)=0$.
+Report the distance between the parameters for $v=\pm3/4$
+divided by $3/4$ and by $\epsilon$ in $\tau$ coordinates,
+or $\epsilon^2$ in $p$ coordinates. The factor $3/4$ follows
+from the affine leading variation in $v$ in
+\eqref{eq:modeMvv}. With $16$ state frequencies,
+$14$ weight frequencies and $144$ midpoints, the results were
+\[
+\begin{array}{r|rr}
+ \rho & p=p_*,\ \text{vary }\tau & z=z_*,\ \text{vary }p\\ \hline
+ .045 &3.257&1.298\\
+ .030 &3.196&1.311\\
+ .0225&3.174&1.315\\ \hline
+ \text{limit}&3.14739&1.32134
+\end{array}
+\]
+At the parameter obtained for $v=0$, the derivatives at
+$-3/4,3/4$ were respectively positive and negative. The signs
+persisted with $21$ state frequencies, $18$ weight frequencies
+and $192$ midpoints. These tests resolve the phase derivative
+numerically. They do not certify the size of the neighborhood
+in which the asymptotic theorems apply.
+
 For Theorem~\ref{th:capupper}, \texttt{numerics/high\_max.py}
 checks \eqref{eq:highA} and the second-order upper-level
 coefficient using transfer matrices for short saturated intervals
@@ -15294,6 +16718,27 @@ sharpened dual integral inequality and strict curvature given
 primitive test. The spectral reduction and construction of
 the second-order correction, weak equations, continuation,
 and the limiting expansions remain analytic arguments.
+
+In Section~\ref{sec:modes}, \texttt{ModeSelection} proves
+the convexity defect, exclusion of the tail and all other
+indices, the equality case for a summable weighted series
+and the exact threshold given \eqref{eq:modeQ}.
+The namespace \texttt{ModeMix} proves the quadratic
+elimination, the share formula with a linear term, existence
+and uniqueness of the positive cubic root, a strict comparison
+with every other amplitude, and the square identity and jump
+at coexistence. In \texttt{ModeSix} the inputs are the six
+field elements in Lemma~\ref{lem:modesix}. It verifies
+\eqref{eq:modesix} including the enclosure.
+The namespace \texttt{ModeReflection} takes the additional
+coefficients $\Delta,C$ as inputs. It verifies the two
+stationary corrections, cancellation of the dependence
+on the share, opposite endpoint signs in \eqref{eq:modeell},
+the exact value and enclosure of \eqref{eq:modekappa},
+and interior uniqueness given the phase derivative test.
+The analytic spectral reduction and expansions, Fourier
+recurrences, and proof of the asymmetric band use the
+arguments on paper.
 
 For Theorems~\ref{th:capupper}--\ref{th:highseven},
 \texttt{HighMean} proves the two identities in

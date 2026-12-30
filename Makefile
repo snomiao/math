@@ -54,6 +54,11 @@ numerical: floor-check
 	$(PYTHON) numerics/full_mean.py
 	$(PYTHON) numerics/upper.py
 	$(PYTHON) numerics/double_upper.py
+	$(PYTHON) numerics/harmonics.py
+	$(PYTHON) numerics/sixth.py
+	$(PYTHON) numerics/modes.py
+	$(PYTHON) numerics/reflection.py
+	$(PYTHON) numerics/phase_width.py
 	$(PYTHON) numerics/high_max.py
 	$(PYTHON) numerics/pole.py
 	$(PYTHON) numerics/small.py

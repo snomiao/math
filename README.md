@@ -500,6 +500,67 @@ the following values in the original circle coordinates.
 | $0.5$ | $88.910923$ | $0.667285$ | $179.232133$ | $0.666367$ |
 | $0.9$ | $43.988237$ | $0.526464$ | $159.366797$ | $0.524998$ |
 
+### Which periodic maximizers are even?
+
+For finite $1<p<\infty$, consider a prescribed positive mean
+$s_0$ just below the norm $r$. Normalize the weight to $V=w/s_0$
+and write
+
+$$
+\rho^2=\frac{2((r/s_0)^p-1)}{p(p-1)},\qquad
+z=\frac{a^2}{4\pi^2},\qquad L=z+q^2/4.
+$$
+
+Take the first level and the **lower member** of the periodic
+pair with even index $q$. Every relaxed maximizer has a double
+higher level for sufficiently small $\rho$. Measure the gap by
+$F=s_0\mathcal G/(4\pi^2)$ and the ratio by $F=z\mathcal R$.
+If $F_0$ is the constant-weight value, the sharp gain is
+
+$$
+F_+-F_0=D\rho^2+O(\rho^4),\qquad
+D=L^2\max_{j\in\{1,q-1\}}
+\left(\frac{\gamma}{j^2}+\frac{1}{q^2-j^2}\right).
+$$
+
+For $q\ge4$ put $E=(q-1)/((q+1)(2q-1))$.
+
+| Objective | $\gamma$ | Leading frequency if $\gamma<E$ | Leading frequency if $\gamma>E$ |
+| --- | --- | --- | --- |
+| Gap | $(z/L)^2$ | $q-1$ | $1$ |
+| Ratio | $z/L$ | $q-1$ | $1$ |
+
+For $q=2$ use $j=1$. In each single-frequency case the maximizer
+is unique up to translation, even after centering and has least
+period $1/j$. For the **upper member** of the same pair, the
+maximizer near full mean is always unique up to translation with
+least period $1/q$. Its gain is $L\rho/\sqrt{2}+O(\rho^2)$.
+
+At $\gamma=E$ both frequencies occur to first order. The
+manuscript gives the fourth-order gain, the limiting amplitude
+share and a polynomial recurrence to select the relative phase.
+At the exact transition it proves uniqueness up to translation
+for $q=4$ and for $q\ge6$ outside finitely many exponents per
+index and objective. At the remaining zeros of the phase
+polynomial for $q\ge6$ the proof reduces phase selection to
+one analytic function on $[-1,1]$.
+
+**Symmetry can fail near the transition.** For the gap at $q=4$
+put $p_*=(58+5\sqrt{105})/86$. Fix $z/L=\sqrt{3/35}$ and a
+small $\rho>0$. There is an open interval of exponents with
+
+* both endpoints $p_*-2.76206\ldots\,\rho^2+O(\rho^4)$,
+* width $1.32134\ldots\,\rho^4+O(\rho^6)$.
+
+Throughout this interval there are exactly two maximizing
+profiles up to translation. Reflection exchanges them. Neither
+has a center of reflection. The same phenomenon occurs at fixed
+$p=p_*$ on varying the background. The proof evaluates the
+phase curvature at eighth order. All these upper values are
+strict suprema for smooth sign-changing weights at the same mean
+and norm. The numerical checks test the predicted changes without
+giving an explicit validity radius.
+
 ### Attainment and asymptotics
 
 For every fixed $1<p<\infty$ write $z=(a/(2q))^2$ and normalize
@@ -700,6 +761,11 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [high-mean transitions and asymmetric competitors](numerics/full_mean.py),
 [the positive-mean maximizing branch and its curvature](numerics/upper.py),
 [the double periodic level and its two endpoint limits](numerics/double_upper.py),
+[the fourth-order coefficients](numerics/harmonics.py),
+[the exceptional exponent](numerics/sixth.py),
+[single and mixed harmonics](numerics/modes.py),
+[exact phase curvature](numerics/reflection.py),
+[the width of the asymmetric region](numerics/phase_width.py),
 [high-mean maxima and the best constant interval](numerics/high_max.py),
 [nonlinear profile equations at nine exponents](numerics/pole.py),
 [the finite-exponent sign thresholds](numerics/small.py),
@@ -767,6 +833,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [DoubleFree](Spectral/DoubleFree.lean) and [DoublePhase](Spectral/DoublePhase.lean) | Free slope comparison and quantitative surplus from the normalized phase and derivative identities, including both signs of the higher slope correction |
 | [DoubleCost](Spectral/DoubleCost.lean) | Hyperbolic integral bound, two estimates on the scaled contact, geometric constants and absorption of the ground term |
 | [DoubleUpper](Spectral/DoubleUpper.lean) | Primitive flux identity, weighted integral comparison and strict curvature from the Hessian, endpoint and cost bounds |
+| [ModeSelection](Spectral/ModeSelection.lean) | Selection of Fourier frequencies, threshold and equality test for a summable series |
+| [ModeMix](Spectral/ModeMix.lean) | Quadratic correction, share, cubic root, strict fourth-order comparison and jump at coexistence |
+| [ModeSix](Spectral/ModeSix.lean) and [ModeReflection](Spectral/ModeReflection.lean) | Sixth-order enclosure, invariant eighth-order curvature, sign and interior maximum given the Fourier coefficients and derivative tests |
 | [HighMean](Spectral/HighMean.lean) | Selection by the squared primitive of an arbitrary probability measure, contact geometry, first integral and optimal correction to the length of a constant interval |
 | [Pole](Spectral/Pole.lean) | Nonlinear flux, dilation, exclusion of tangency and uniqueness on the half-line given the equation and endpoint expansions |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
