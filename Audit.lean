@@ -154,6 +154,17 @@ import Spectral
 #print axioms Spectral.GridMotion.mass
 #print axioms Spectral.GridMotion.reduced_curvature
 #print axioms Spectral.GridMotion.slope
+#print axioms Spectral.LongMean.graph_pair
+#print axioms Spectral.LongMean.graph_deriv
+#print axioms Spectral.LongMean.flux_deriv
+#print axioms Spectral.LongMean.flux_const
+#print axioms Spectral.LongMean.source
+#print axioms Spectral.LongMean.kernel_floor
+#print axioms Spectral.LongMean.angular
+#print axioms Spectral.LongMean.trial_improves
+#print axioms Spectral.LongMean.ground
+#print axioms Spectral.LongMean.variance
+#print axioms Spectral.LongMean.scale
 #print axioms Spectral.Phase.interior_cut
 #print axioms Spectral.Phase.endpoints
 #print axioms Spectral.Phase.corrected_deriv

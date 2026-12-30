@@ -102,6 +102,7 @@ build/floor
 .venv/bin/python numerics/robin_width.py
 .venv/bin/python numerics/grid_motion_cert.py
 .venv/bin/python numerics/grid_motion.py
+.venv/bin/python numerics/long_mean.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -183,6 +184,7 @@ from the repository root with the same virtual environment.
 | `robin_width.py` | Five changes of support, two exponents for each and simultaneous width and curvature checks |
 | `grid_motion_cert.py` | Certify three transition points and coefficients through order 3/2 as the exponent decreases to one |
 | `grid_motion.py` | Test the exponentially small negative mass, solve for ties and check their asymptotic coefficients |
+| `long_mean.py` | Exponentially scaled splitting of two-step trials, three near-one coefficients and three large-exponent schedules |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -349,6 +351,15 @@ it uses the exponent derivative at the limiting transition, with
 increments down to 1e-12. Both steps are numerical checks.
 `grid_motion_cert.py` encloses the limiting coefficients separately
 with ball arithmetic and a four-variable contraction test.
+
+For `long_mean.py` the comparison is with explicit two-step
+weights. It integrates a divided difference of the mixed-end
+matching equation and checks it against high precision roots,
+including a gap below 1e-346. The large-background checks use
+three increasing exponents, the square root, first power and
+square of the logarithm of the half length. They test the
+trial estimates used in the uniform rate proof. They do not
+certify global optima numerically.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

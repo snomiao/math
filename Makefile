@@ -69,6 +69,7 @@ numerical: floor-check
 	$(PYTHON) numerics/robin_width.py
 	$(PYTHON) numerics/grid_motion_cert.py
 	$(PYTHON) numerics/grid_motion.py
+	$(PYTHON) numerics/long_mean.py
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
 	$(PYTHON) numerics/half.py

@@ -841,6 +841,36 @@ inequality, curvature test and Gaussian integral given the
 profile estimates. The manuscript proves these estimates.
 
 
+### Which mean wins at large background
+
+For every fixed $0\le\mu_0<1$, there is a finite threshold
+above which the **lowest permitted mean always wins**, uniformly
+over $1\le p\le\infty$ and mean floors $\mu R$ with
+$0\le\mu\le\mu_0$. This holds for the principal Neumann gaps and
+the lower periodic indices above. Every higher mean gives a strictly
+larger minimum. It follows that the near-one change of mean just
+described is the only one on the whole positive $\xi$ axis.
+Uniqueness of the mean alone does not imply uniqueness of a density.
+
+The two sharp lower bounds have a common logarithmic rate.
+Set $H=a/(2q)$, $\Theta=H^{1-1/p}$, $m=\mu\Theta$, $d=m/H$.
+Take $X$ to be the sharp ratio minus one or the sharp gap times
+$R/(4q^2H\Theta)$. Either at prescribed mean $\mu R$ or with
+that lower bound, as $H\to\infty$,
+
+$$
+-\frac{\log X}{2H}=\sqrt{1-d\,p^{1/(2p)}}
+ +O_{\mu_0}\left(\frac{d}{p}+\frac{(1+m)^{1/3}}{H}\right)
+$$
+
+with the factor $p^{1/(2p)}$ set to one at infinity.
+At $p=\log H$ and fixed positive $\mu$, the leading rate is
+$\sqrt{1-\mu/e}$ and the next term has size
+$\log\log H/\log H$. The [trial checks](numerics/long_mean.py)
+resolve the exponentially small splitting directly, with independent
+high-precision roots for comparison.
+
+
 ### Antiperiodic lower levels
 
 Let $q\ge3$ be odd. For the **first and $q$th positive levels**
@@ -1512,6 +1542,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [changes of optimal mean near exponent one](numerics/grid_motion.py) and [three certified expansions](numerics/grid_motion_cert.py),
+[large-background trials and scaled splittings](numerics/long_mean.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [antiperiodic measures](numerics/twisted.py) and [density profiles](numerics/angular.py),
 [the sup-norm optimum](numerics/caps.py),
@@ -1610,6 +1641,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
 | [GridMotion](Spectral/GridMotion.lean) | Critical cell margin, reduced curvature, sign and derivative of the transition expansion, Gaussian mass limit under quadratic bounds |
+| [LongMean](Spectral/LongMean.lean) | First integral including zeros, equation for the difference of squared modes, Neumann integral bound, and scalar estimates in the uniform error bound |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
 | [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |

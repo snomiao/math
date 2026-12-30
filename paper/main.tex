@@ -228,6 +228,12 @@ At exponents just above one the two possible minimizers
 both change sign. Theorem~\ref{th:gridmotion} gives the
 three leading terms of the change in transition point and
 the exponentially small negative mass near the grid.
+Theorem~\ref{th:largemean} proves that above a sufficiently
+large background the lowest permitted mean wins uniformly
+over all exponents. Corollary~\ref{cor:longlog} gives
+the common logarithmic rate for the gap and the excess
+of the ratio over one. Theorem~\ref{th:longerror} quantifies
+the error when the exponent varies with the background.
 Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
@@ -17475,6 +17481,515 @@ from Theorem~\ref{th:transition}. Substitution with interval
 arithmetic gives the displayed bounds.
 \end{proof}
 
+\subsection{At large background the lower mean is necessary}
+\label{sec:largemean}
+
+The bounded range in Theorem~\ref{th:gridmotion} can be
+removed for the selection of the mean. The point is uniformity
+in the norm exponent. After changing the length unit, the
+effective mass of a peak can have many different limits,
+even if the exponent tends to one.
+
+\begin{theorem}[A uniform range of increasing gaps]\label{th:largemean}
+Use the Neumann and periodic indices of Corollary~\ref{cor:halfscale}.
+Given $0\le\mu_0<1$ there exists $X_0<\infty$ such that for
+\emph{every} $1\le p\le\infty$, $\xi=a/q\ge X_0$ and
+$0\le\mu\le\mu_0$, the sharp gap with $\int w\ge r\mu$
+and $\norm w_p\le r$ has all its relaxed minimizers at
+$\int w=r\mu$. In particular every strictly higher mean, up to
+and including $r$, gives a strictly larger fixed-mean minimum.
+Requiring smooth sign-changing weights of exact norm and
+$\int w>r\mu$ leaves the infimum unchanged and excludes
+attainment.
+
+For all sufficiently small $p-1>0$ there is consequently just
+one change of optimal mean on the \emph{whole} positive
+$\xi$ axis. The change is given by \eqref{eq:gridmove}.
+Below it the only minimizing mean is $r\mu_{\rm e}$, at the
+change both means minimize and above it only $r\mu$ minimizes.
+The assertions here about large $\xi$ concern the mean and
+do not assume uniqueness at fixed mean.
+\end{theorem}
+
+\begin{proof}
+At $p=1$ use Corollary~\ref{cor:meanfloor} and at
+$p=\infty$ use Theorem~\ref{th:capphase} below, proved
+independently. We treat sequences $H=\xi/2\to\infty$
+and $1<p<\infty$ with a minimizing mean strictly above
+the lower bound. Normalize $r=1$. The optimum has full
+norm by dilation and is stationary with the mean free, by variation
+along short segments in the ball. We will obtain a
+contradiction in each of the three cases for a subsequential
+limit of $p$.
+
+\smallskip\noindent\emph{Scaling and two elementary estimates.}
+On the half interval of Corollary~\ref{cor:halfscale}
+use distance from the peak in units of $1/\xi$.
+Thus $0\le t\le H$, with the upper mode zero at $H$.
+Use the notation
+\begin{equation}\label{eq:longscale}
+ \Theta=H^{1-1/p},\quad
+ W(t)=H^{-1/p}w(1/2-t/\xi),\quad
+ \int_0^H |W|^p=1,\quad \int_0^H W=m .
+\end{equation}
+The normalized mean is $m/\Theta$.
+Denote the two positive levels in the new variables by
+$A,TA$, $T=1+s$. The full gap in the original normalization
+is $4q^2 H\Theta A s/r$. The equations are
+\begin{align*}
+ u''&=(1-AW)u,\qquad u'(0)=u'(H)=0,\\
+ y''&=(1-TAW)y,\qquad y'(0)=y(H)=0 .
+\end{align*}
+Take $u>0$, $y>0$ before the node. By \eqref{eq:halfslope}
+the two functions are nonincreasing. Set
+$\omega=-u'/u$, $\eta=-y'/y$. Then
+\begin{equation}\label{eq:longcontrol}
+       \int_0^H\omega^2=H-Am,\qquad
+       \eta-T\omega\ge s t .
+\end{equation}
+The function $\eta-T\omega$ starts at zero and has derivative
+$s+\eta^2-T\omega^2$, so the estimate follows by continuation.
+
+Write $E(f)=\int_0^H(f'^2+f^2)$. The endpoint evaluation
+inequality $u(0)^2\tanh H\le E(u)$ follows by minimizing
+at prescribed $u(0)$. H\"older interpolation with
+$\int u^2\le E(u)$ gives $A\ge(\tanh H)^{1/p}$.
+For $s$ small, \eqref{eq:angbound} with parameter one
+on this half interval, in the direction from node to peak,
+gives
+\begin{equation}\label{eq:longangle}
+ \frac{\log(1/s)-1}{1+s}\le
+ \int_0^\infty
+ \frac{\dd x}{\lambda_{\max}
+  \left(\begin{smallmatrix}x^2+s&Tx\\Tx&Ts\end{smallmatrix}\right)}
+             \le 2H-Am .
+\end{equation}
+Indeed take $x=\cot\theta$ in the angular integral.
+The largest eigenvalue is at most $T(x^2+x+s)$, and
+$1/(x^2+x+s)\ge1/(x+s)-1$ for $0\le x\le1$.
+
+\smallskip\noindent\emph{Trials at the permitted lower mean.}
+Put $m_0=\Theta\mu\le m$. Uniformly along any of our sequences
+we have, with fixed constants,
+\begin{equation}\label{eq:longtrial}
+      A s\le C e^{-cH},\qquad
+      A s\le C\exp(-2H+C m_0),\qquad A\le C .
+\end{equation}
+We detail the first two bounds. Take a two-step test of
+integral $m_0$ and norm at most one, constant $b$ after
+a fixed distance $R$ from the peak. Suppose its first
+level $A_b$ is bounded above and $k_b=\sqrt{1-A_b b}$
+is bounded away from zero. In these tests the higher
+weight is on $[0,R]$. The first mode $U$, normalized
+at zero, is a decreasing cosine followed by a multiple of
+$\cosh(k_b(H-t))$, by positivity and matching. Its energy
+is bounded below and $\int W U^2=E(U)/A_b$. Cutting it
+off linearly to zero on the last unit of length bounds
+the test gap by $C\exp(-2k_b(H-R))$. Indeed the excess
+in the numerator above $A_b$ times the denominator is
+just the integral of $U^2$ on the last unit, by the
+ground identity. The denominator changes exponentially
+little. Reflection gives the two indices, or equivalently
+one may use the separated half levels.
+
+For bounded $p$ take $R=1$, a small fixed positive
+height increment $c_0$ on $[0,1]$ and $b=(m_0-c_0)/H$.
+The norm is at most $\mu_0+2c_0$ and $b=o(1)$.
+A cosine supported on the first unit gives $A_b\le C$.
+For $p\to\infty$ take height $c_0\in(\mu_0,1)$ on $[0,R]$
+with $R$ fixed and large, and $b=(m_0-c_0 R)/(H-R)$.
+Now $|b|H^{1/p}\le\mu_0+o(1)$ and the norm condition
+holds eventually. Here
+\[
+        A_b\le (1+\pi^2/(4R^2))/c_0
+\]
+by the supported cosine, so $A_b b$ is bounded strictly
+below one for sufficiently large $R$. Both constructions
+give $k_b H\ge H-C m_0$ when $b\ge0$, and $k_b\ge1$
+otherwise. These prove the trial bounds. The last assertion
+of \eqref{eq:longtrial} follows from \eqref{eq:longangle},
+since $Hs\to0$ and $\log A+A m\le C+C m_0$.
+
+In the case $p\to\infty$, pass to a subsequence with
+$m_0/H\to d\in[0,\mu_0]$. First let $R$ increase and
+$c_0$ increase to one in the resulting limit superior.
+We have
+\begin{equation}\label{eq:longrate}
+       \limsup \frac{\log(A s)}{2H}\le-\sqrt{1-d}.
+\end{equation}
+
+\smallskip\noindent\emph{An identity for a stationary free mean.}
+Normalize the two modes by $\int W(y^2-u^2)=0$ and
+\[
+       F=Ty^2-u^2=\operatorname{sgn}(W)|W|^{p-1}
+\]
+as in \eqref{eq:gridstat}. In particular $\int WF=1$.
+Write $g=|W|^p$, $P=\int W_+$, $N=\int W_-$ and
+$\nu=1/(p-1)$. Define
+\[
+   D=u^2-y^2,\qquad Z=s y^2
+     =\frac{Y^2}{\int W Y^2},\quad Y=y/y(0),\qquad
+   c_p=2-1/p .
+\]
+There is a positive constant $J$ with
+\begin{align}
+  2J&=y'^2-u'^2+D+(1-1/p)A g,\nonumber\\
+  D&=J-2A c_p K g,\qquad
+  F=Z-J+2A c_p K g .                          \label{eq:longidentity}
+\end{align}
+Indeed $g=|F|^{1+\nu}$, so differentiation proves constancy
+and evaluation at $H$ gives positivity. Direct differentiation
+gives $D''=4D-4J+2A c_p g$ and Neumann conditions.
+Here $K$ inverts $-\partial_t^2+4$ with those conditions,
+with symmetric kernel
+\[
+ K(t,x)=\frac{\cosh(2t)\cosh(2(H-x))}{2\sinh(2H)}
+                       \quad(t\le x).
+\]
+The row integral is $1/4$ and the kernel is bounded by
+$C e^{-2|x-t|}$ for $H\ge1$. Also
+$Z(0)=TA/E(Y)\le C$ by endpoint evaluation and
+$\int Z\le TA$. It follows that
+\begin{align}
+ 0<J&\le\Theta^{-1}+C/H,\qquad |F|\le C,\qquad
+ JP\ge2A c_p\int W_+ K g.                   \label{eq:longJ}
+\end{align}
+For the first bound integrate $F$ and use $\int |F|\le H^{1/p}$.
+For the last use $\int W D=0$ and $D=Z-F>0$ where $W<0$. In this normalization
+only the value of $D$ on the negative set is needed.
+
+The positive set starts at the peak, since $y/u$ is strictly
+decreasing and $P>0$. On this set \eqref{eq:longcontrol} gives
+\begin{equation}\label{eq:longdecay}
+    -F'=2\omega F+2T(\eta-\omega)y^2
+         \ge2\omega F+2Tt Z,\qquad
+       -(\log W)'\ge 2\nu\omega .
+\end{equation}
+In particular $W_+(t)\le t^{-1/p}$. For any $R$ with
+$A R^{-1/p}\le1/2$, comparison in the ground equation gives
+\begin{equation}\label{eq:longtail}
+     \omega(t)\ge
+     2^{-1/2}\tanh((H-t)/\sqrt2)\qquad(R\le t\le H).
+\end{equation}
+This follows also by integrating the logarithmic derivative
+equation backwards from $H$.
+
+\smallskip\noindent\emph{Bounded exponents.}
+We can now use a fixed $R$ in \eqref{eq:longtail}.
+By \eqref{eq:longdecay}, $W_+$ and its $p$th power
+have uniformly exponentially small integral tails, first up to
+$H-1$, then by monotonicity. Thus $P\le C$, while
+$P\ge E(Y)/(TA)\ge c>0$. For a fixed large $R$ the integrals
+of both $W_+$ and $g$ over $[0,R]$ are bounded below by
+positive constants by H\"older's inequality. The kernel has a
+uniform positive lower bound on this square. Hence $J\ge c>0$
+by \eqref{eq:longJ}, excluding all limits $1<p_*<\infty$.
+
+Suppose $p\to1$. The functions $Z$ are bounded away from
+zero on every fixed $[0,R]$. Indeed $Z(0)\ge1/P$ and
+\[
+ \eta(t)\le\coth(H-t)+TA\int_t^H
+       \left(\frac{\sinh(H-z)}{\sinh(H-t)}\right)^2 W_-(z)\dd z .
+\]
+Use the free hyperbolic sine as test in the form at the
+upper level to the right of $t$, after division by the
+boundary value. The actual positive solution minimizes
+this form at fixed trace by the first mixed-boundary
+inequality on the full interval, extending variations by zero.
+The integral is bounded by H\"older. The analogous hyperbolic cosine
+test gives $\omega\le C$ everywhere for the ground mode.
+The kernel and \eqref{eq:longidentity} thus give a uniform
+Lipschitz bound for $F$ on every such compact interval.
+
+It follows that $F(0)\to1$. A larger limit contradicts
+$\int |F|^{1+\nu}=1$ by the Lipschitz bound, and a
+smaller one contradicts the positive mass on a fixed
+interval. The second term of \eqref{eq:longdecay} now
+implies concentration of $W_+$ and $W_+^p$ at zero.
+More precisely, $F_+$ stays strictly less than one
+by a uniform margin at every fixed positive distance from zero for sufficiently
+large $H$, and we already have uniform tail bounds.
+After passing to a subsequence let $P\to P_*$, $A\to A_*$.
+The limiting mass of $W_+^p$ is also $P_*$ since
+$W_+^p=F W_+$. On every bounded interval $W_-\to0$
+uniformly by $J\le1+o(1)$ and $F\ge Z-J$.
+
+Normalize the ground mode to be one at the peak. Its integral
+equation on bounded intervals now has the limiting solution
+$\cosh t-A_* P_*\sinh t$, by the uniform derivative bound
+and the preceding measure convergence. This solution must be
+nonnegative and nonincreasing on the whole half-line, so
+$A_*P_*=1$. Also $\int W Y^2\le P$, and
+$\liminf\int W Y^2\ge1/A_*$ by endpoint evaluation.
+The kernel at the peak gives $K g(0)\to P_*/2$ by
+exponential decay. Taking limits at zero in
+\eqref{eq:longidentity} yields
+\[
+    J\longrightarrow A_*+A_*P_*-1=A_*\ge1.
+\]
+Consequently $\Theta\to1$, $A_*=P_*=1$ and $N\to0$
+by $P+N\le\Theta$.
+
+In the long interval units \eqref{eq:transferbound} reads
+\[
+       A s\ge\frac{2}{\sinh(2H)}\,
+                  \frac{\exp(-AN\tanh H)}{P}.
+\]
+Hence $\liminf e^{2H} A s\ge4$. To contradict this take
+$\bar\mu=\mu_0$, $\rho=(1-\bar\mu)/(1+\bar\mu)>0$,
+and $l=p-1$. Use the trial
+\begin{equation}\label{eq:longpeak}
+ W=\frac{P_l}{l}\mathbf1_{[0,l]}-b,\qquad
+ b=\frac{P_l-\Theta\bar\mu}{H},\qquad
+ P_l=\frac{1+\bar\mu}{l^{1/p-1}+1/\Theta}.
+\end{equation}
+Eventually $b>0$, $P_l\to1/(1+\rho)$.
+The norm bound follows by the triangle inequality.
+Its ground level $A_l$ tends to $1+\rho$. The lower
+bound follows by the endpoint estimate since the mode
+decreases, and the upper by testing $e^{-t}$. Normalize
+this mode $U$ at zero and put $k=\sqrt{1+A_l b}$.
+Then $U(l)\to1$ by the equation and
+$k(H-l)=H+\rho/2+o(1)$. The outer solution is the Neumann
+hyperbolic cosine. In particular
+\[
+ S=\int_0^H U^{-2}
+   =O(l)+\frac{\sinh(2k(H-l))}{2k U(l)^2}
+     \sim \tfrac14 e^{2H+\rho}.
+\]
+Use the upper test $U(t)(1-S^{-1}\int_0^t U^{-2})$.
+The ground form on this test is $1/S$, and the weighted
+denominator tends to $1/(1+\rho)$ since the test tends
+uniformly to one on the peak and $\int U^2=O(1)$.
+The resulting upper limit for $e^{2H} A s$ is
+$4(1+\rho)e^{-\rho}<4$, as required.
+
+\smallskip\noindent\emph{Unbounded exponents.}
+Suppose $p\to\infty$ and use $d$ from \eqref{eq:longrate}.
+The ground identity and Cauchy--Schwarz, now using
+the modes normalized at zero, give
+\[
+ A s\,P\ \ge\ \left(\int_0^H u^{-2}\right)^{-1}
+       \ge H^{-1} e^{-2\int_0^H\omega}.
+\]
+Since $P\le\Theta\le H$, \eqref{eq:longrate} and
+\eqref{eq:longcontrol} imply
+\[
+ \liminf H^{-1}\int\omega\ge\sqrt{1-d},\qquad
+ \limsup H^{-1}\int\omega^2\le1-d,\qquad
+ H^{-1}\int(\omega-\sqrt{1-d})^2\to0 .
+\]
+Here $m\ge m_0$ and $A\ge1-o(1)$. In particular
+$\int_0^{\delta H}\omega\ge c_\delta H$ for every fixed
+$0<\delta<1$. By \eqref{eq:longdecay} both $F_+$
+and $Z$ are exponentially small on $[\delta H,H]$,
+using $\eta\ge\omega$ for $Z$.
+
+We need a lower bound for $J$ to use this decay. Now
+$|W|\le C$ since $|F|\le C$ and $\nu\to0$.
+If $\int W_-^p\ge1/2$ then $J N\ge1/2$ since
+$-F\le J$. Otherwise write $g_+=W_+^p\le C W_+$.
+By \eqref{eq:longJ} and positivity of the Neumann inverse,
+\[
+    J P\ge c\int g_+ K g_+
+       \ge\frac{c}{4H}\left(\int g_+\right)^2 .
+\]
+The last inequality follows by separating the constant mode.
+Thus $J\ge c H^{-2}$ in either case.
+
+The positive interval has length $o(H)$. Otherwise on a
+subsequence containing $[0,\delta H]$ in the positive set,
+take $t=\delta H/2$. On $[\delta H/4,3\delta H/4]$ we have
+$g=W_+ F_+$ exponentially small. Outside that interval the
+kernel at $t$ is exponentially small. This contradicts
+$F(t)=Z(t)-J+2A c_p K g(t)>0$.
+Consequently $P=o(\Theta)$ by H\"older.
+On the other hand, integrating the same identity from
+$H/2$ to $H$ gives
+\[
+    JH/2\le o(JH)+C\int_{H/4}^H |F| .
+\]
+Indeed the kernel from $[0,H/4]$ is exponentially small
+there and elsewhere $g\le C|F|$. On $[H/4,H]$ we have
+$-J\le F\le0$. Thus $-F\ge cJ$ on a set of length
+at least $cH$, and
+\begin{equation}\label{eq:longneg}
+             N\ge c H^{1-2/(p-1)} .
+\end{equation}
+If $H^{-1/p}$ stays bounded away from zero this contradicts
+$N\le P=o(\Theta)$. Otherwise take a subsequence with
+$H^{-1/p}\to0$. With fixed $C_0>2\sup A+1$, put
+$R=C_0^p=H^{o(1)}$. Equations \eqref{eq:longtail} and
+\eqref{eq:longdecay} give
+$P\le C(R+p)=H^{o(1)}$ by integration up to $H-1$
+and monotonicity on the last unit. This again contradicts
+\eqref{eq:longneg}.
+
+These contradictions prove the uniform assertion. At each
+higher mean a relaxed minimum exists, so its value is strictly
+larger. Smooth recovery and passage through nearby interior
+means follow from Theorem~\ref{th:forward}. Taking $X$ in
+Theorem~\ref{th:gridmotion} larger than $X_0$ and the limiting
+transition points proves the last assertion.
+\end{proof}
+
+\begin{corollary}[A uniform logarithmic rate]\label{cor:longlog}
+Let $G$ denote $r/q^2$ times the sharp gap either at mean $r\mu$
+or with mean at least $r\mu$. Let $S$ be the corresponding
+sharp ratio minus one. Uniformly for $0\le\mu\le\mu_0<1$
+and $1\le p\le\infty$, including varying exponents, one has
+\begin{equation}\label{eq:longlog}
+  -\frac{\log G}{\xi}=\sqrt{1-\mu H^{-1/p}}+o(1),\qquad
+  -\frac{\log S}{\xi}=\sqrt{1-\mu H^{-1/p}}+o(1)
+   \quad(H=\xi/2\to\infty).
+\end{equation}
+For example, with $p/\log H\to b\in(0,\infty)$ the factor
+$H^{-1/p}$ tends to $e^{-1/b}$. At any relaxed gap optimizer
+in the long interval variables,
+\[
+  \frac1H\int_0^H
+    \left(\omega-\sqrt{1-\mu H^{-1/p}}\right)^2\to0 .
+\]
+If $\mu H^{-1/p}\to d>0$ then $A\to1$. In this case the
+normalized weights on the fixed half interval, rescaled
+to $[0,1]$, differ weakly from the constant $\mu$ by $o(1)$
+in each finite $L^j$, $1\le j<\infty$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{th:largemean} use the fixed mean and take
+a sequence with $m/H=\mu H^{-1/p}\to d$. The least ratio
+also uses the lower mean by dilation when $\mu>0$ and by
+Theorem~\ref{th:groundratio} when $\mu=0$. On bounded
+exponents the two-step upper bound gives \eqref{eq:longrate}
+with $d=0$, also at $p=1$. For unbounded exponents take
+a subsequence tending to infinity. The trials proving
+\eqref{eq:longrate} apply unchanged at the cap, with
+$\Theta=H$. The same upper estimates hold for the ratio excess since
+the trial first levels are bounded below. For its lower bound
+take $k=\sqrt{1-\mu H^{-1/p}\tanh H}$. Use the angular
+inequality with parameter $1/k^2$ in the long interval units.
+For $x=kz$ the largest eigenvalue in the integral becomes
+\[
+ k^2\lambda_{\max}
+ \begin{pmatrix}z^2+s/k^2&Tz\\Tz&Ts\end{pmatrix}
+ \le k^2 T(z^2+z+s/k^2).
+\]
+Exactly as in \eqref{eq:longangle} we get
+\[
+ \frac{\log(k^2/s)-1}{kT}
+       \le H+(H-Am)/k^2\le 2H
+\]
+since $A\ge\tanh H$. This applies at the minimizing positive
+mean, using the reflected optimizer. At $p=1$ the inequality
+passes by approximation, or one can use cancellation of
+the jumps in \eqref{eq:uv}. At zero mean the same bound
+with $k=1$ follows directly by halving the period integral
+in \eqref{eq:env} after rescaling. Thus the rate asserted
+for $S$ follows.
+
+The lower comparison for the gap by the ground identity
+and $\int\omega^2=H-Am$ is valid for the optimizing measures
+too, by the weak equations with endpoint masses included.
+The modes are monotone by construction, $A\ge\tanh H$
+and $P\le H$. Thus in the argument following \eqref{eq:longrate}
+both bounds are equalities in the limit. This proves the
+first two claims since $\log(4H\Theta)=o(H)$. If $d>0$
+then $A\to1$ by the energy identity. Use
+$A W=1-\omega^2+\omega'$ against each smooth test
+$\psi(t/H)$ after division of the integrals by $H$.
+The derivative term tends to zero by integration by parts.
+Thus $W(H\,\cdot)-m/H$ tends to zero in distributions.
+Here $p\to\infty$ and $H^{1/p}$ stays bounded. Multiplication
+by $H^{1/p}$ gives the claimed conclusion by density and
+boundedness of the rescaled weights in every fixed finite
+$L^j$, using $L^2$ also to obtain weak $L^1$ convergence.
+\end{proof}
+
+\begin{theorem}[Joint error estimate for the two rates]\label{th:longerror}
+With the notation of Corollary~\ref{cor:longlog}, take
+$X=S$ or $X=G/(4H\Theta)$. Write $m=\mu\Theta$,
+$d=m/H$, $\sigma_p=p^{1/(2p)}$ with $\sigma_\infty=1$.
+For $H$ sufficiently large,
+\begin{equation}\label{eq:longerror}
+ \left|\frac{-\log X}{2H}-\sqrt{1-d\sigma_p}\right|
+   \le C_{\mu_0}\left(\frac d p+\frac{(1+m)^{1/3}}{H}\right).
+\end{equation}
+In particular when $p=\log H$ and $0<\mu<1$ is fixed,
+\[
+ \frac{-\log X}{2H}
+  =\sqrt{1-\mu/e}
+   -\frac{\mu}{4e\sqrt{1-\mu/e}}\frac{\log\log H}{\log H}
+   +O(1/\log H).
+\]
+Thus dropping $\sigma_p$ in \eqref{eq:longerror} would lose
+the stated uniform precision.
+\end{theorem}
+
+\begin{proof}
+We first improve the lower bound on the first level for
+any admissible density. Put $t=\norm{u'}_2/\norm u_2$.
+Integrating $(u^2)'$ from a point of at most average square
+gives $\norm u_\infty^2\le(H^{-1}+2t)\norm u_2^2$.
+H\"older's inequality yields
+\begin{equation}\label{eq:longground}
+ A\ge\frac{1+t^2}{(H^{-1}+2t)^{1/p}}
+   \ge \left(\frac{\sqrt{p\wedge H^2}}2\right)^{1/p}
+       =:L_{p,H}.
+\end{equation}
+The first bound is also valid for measures at $p=1$.
+For the second, use
+\[
+ \sqrt{p\wedge H^2}(H^{-1}+2t)
+ \le1+2\sqrt p\,t\le 2(1+pt^2)\le 2(1+t^2)^p .
+\]
+Take $L_{\infty,H}=1$ directly. Thus
+$0\le\sigma_p-L_{p,H}\le C(1/p+\log H/H^2)$,
+using monotonicity of $(\log p)/p$ above $e$.
+Both $1-d\sigma_p$ and $1-d L_{p,H}$ are bounded
+away from zero for large $H$, by first separating large
+$p$ and then using $d\le H^{-1/p}$ for bounded $p$.
+Use $k=\sqrt{1-dL_{p,H}}$ in the angular inequality
+of Corollary~\ref{cor:longlog}. Since $S$ is exponentially
+small, this gives $-\log S\le2kH+C$. For the other choice
+of $X$ use $X\ge L_{p,H} S$. This proves the upper bound
+on $-\log X$.
+
+For the lower bound on $-\log X$ use the trials in
+\eqref{eq:longtrial} for $1\le p\le p_0$, where $p_0$
+is a sufficiently large fixed number. They give
+$-\log X\ge 2H-C(1+m)$, which suffices in this range.
+For $p\ge p_0$ take fixed $\mu_1\in(\mu_0,1)$,
+a large fixed $R_0$ and put
+\[
+ R=\max\{R_0,\min(\sqrt p,(1+m)^{1/3})\},\qquad
+ V=\left(\frac{1-\mu_1^p}{R}\right)^{1/p},\qquad
+ b=\frac{m-RV}{H-R},
+\]
+using $V=1$ at the cap. The trial has value $V$ on $[0,R]$
+and $b$ elsewhere. For $p_0\ge4$,
+$R/\Theta=o(1)$ uniformly, so $|b|H^{1/p}\le\mu_1$
+for large $H$. Hence the trial is feasible. We may choose
+$R_0$ first, then $p_0\ge R_0^2$, so $V>\mu_1$ and
+\[
+ A_b\le V^{-1}(1+\pi^2/(4R^2))
+       \le \sigma_p+C(1/p+1/R^2),\qquad A_b b\le1-c
+\]
+with fixed $c>0$. The last inequality uses
+$b\le d\le\mu_0$. The cutoff estimate of
+\eqref{eq:longtrial} has a constant independent of $R$,
+since $U\le1$ and $E(U)/A_b$ stays bounded below.
+It gives
+\[
+ -\frac{\log X}{2H}\ge
+ \sqrt{1-d\sigma_p}-C\left(\frac d p+\frac d{R^2}
+                          +\frac R H\right).
+\]
+Here $R/H\le C(1+m)^{1/3}/H$ and
+$d/R^2\le d/p+(1+m)^{1/3}/H$.
+This proves the estimate, and Taylor expansion at
+$p=\log H$ gives the last formula.
+\end{proof}
+
 \subsection{The lower antiperiodic member}\label{sec:twistedhalf}
 
 Let $q=n\ge3$ be odd, with antiperiodic conditions. The
@@ -32701,6 +33216,21 @@ checks the third coefficient by \eqref{eq:gridslope}
 at the limiting crossing in all three rows of
 Proposition~\ref{prop:gridcert}. These floating point checks
 are separate from the interval proof.
+
+In Theorem~\ref{th:largemean}, \texttt{LongMean} proves the
+derivative of the dual power through zero, constancy of the
+first integral and the equation for $D$ from the two mode
+equations. It gives the constant-mode bound for the Neumann
+inverse by integration by parts, the scalar angular estimate
+and the strict trial improvement. It verifies the interpolation
+step in \eqref{eq:longground}, the variance estimate and the
+algebra for the trial width. The limiting comparisons
+are on paper. \texttt{numerics/long\_mean.py} checks the trial
+in \eqref{eq:longpeak} and the decay rates for three schedules
+of increasing exponents. It solves for an exponentially scaled
+gap using a divided difference of the matching equation.
+Independent high precision roots check this method on four
+shorter examples. These tests concern the trials only.
 
 For Theorems~\ref{th:half} and \ref{th:halfsys}, namespace
 \texttt{Half} checks the cancellation and the projected

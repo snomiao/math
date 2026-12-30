@@ -92,5 +92,6 @@ import Spectral.Step
 import Spectral.Half
 import Spectral.Crossing
 import Spectral.GridMotion
+import Spectral.LongMean
 import Spectral.Phase
 import Spectral.Threshold
