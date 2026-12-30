@@ -168,6 +168,9 @@ certifies four jumps of the second derivative of a
 single sharp ratio. For the first pair with unequal
 ends Theorem~\ref{th:robinswitch} gives two distinct
 global gap minimizers at the same fixed mean and norm.
+For measures Theorem~\ref{th:robincorner} isolates the
+two solutions and determines the one-sided slopes of
+the sharp gap at the transition.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -10929,6 +10932,275 @@ samples from \texttt{robin\_chain.py}. Theorem~\ref{th:chainchanges}
 certifies four local changes by a separate calculation.}
 \label{fig:robinchain}
 \end{figure}
+
+\subsection{A corner in the least gap and its dependence on the two ends}
+\label{sec:robincorner}
+Theorem~\ref{th:robinswitch} shows coexistence throughout
+an interval of exponents. We now determine the transition
+locally for measures. We retain the normalization
+$P=1$, $N=\rho$ and write
+\[
+        g(T,\rho)=(T-1)\mathcal A(T,\rho),\qquad
+        G_1(\rho)=\min_T g(T,\rho).
+\]
+
+\begin{theorem}[Two isolated global minimizers]\label{th:robincorner}
+Let $n=2$, $a=1/2$ and $(b_0,b_1)=(0,25)$. At a
+mass $\rho_c$ the gap has exactly two minimizing
+measures. Their ratios $T_-<T_+$ are nondegenerate
+minima of $g(\cdot,\rho_c)$. For $\rho$ sufficiently
+close to $\rho_c$ on either side there is a unique
+minimizing measure. Its ratio continues analytically
+to $T_+$ from the left and to
+$T_-$ from the right. At $T_-$ both atoms are at the
+endpoints. At $T_+$ the right atom is in the interior.
+The transition persists locally as an analytic function
+of $(a,b_0,b_1)$ relative to the allowed parameters.
+
+Write $s_c$ for the transition mean at unit variation
+and $\widehat G$ for the corresponding gap function
+of the mean. All entries below are strict lower
+endpoints. Add $10^{-18}$ to each entry in the
+left half of the table and $10^{-5}$ to each entry on
+the right to obtain strict upper endpoints.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Quantity & Lower endpoint & Derivative & Lower endpoint\\
+\midrule
+$\rho_c$ & $0.100861190865758885$ &
+ $G_1'(\rho_c-)$ & $-7.22127$\\
+$G_1(\rho_c)$ & $5.395412422008390393$ &
+ $G_1'(\rho_c+)$ & $-29.52701$\\
+$T_-$ & $1.214451532400550939$ &
+ $\partial_{b_0}\rho_c$ & $-1.91214$\\
+$T_+$ & $1.951864604997698532$ &
+ $\partial_{b_1}\rho_c$ & $-0.02229$\\
+$s_c$ & $0.816759475758359998$ &
+ $\widehat G'(s_c-)$ & $16.42707$\\
+$\widehat G(s_c)$ & $5.939600144104065084$ &
+ $\widehat G'(s_c+)$ & $1.54771$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+The interval verification is in
+\texttt{robin\_corner.py}. It uses 220-bit arithmetic
+and exact rational specifications of all input decimals.
+We give the equations, the checks that the two solutions
+give global minima and the arguments for continuation.
+
+\smallskip\noindent\emph{Simultaneous stationarity.}
+For each branch take
+$z=(T,M,\eta,x,y_0)$, with
+$x=\sinh\theta_0$, $y_0=\sinh\theta_1$.
+Use both equations \eqref{eq:paireq}, length one,
+$B=\rho A$ and
+\begin{equation}\label{eq:cornerstat}
+                 M+\rho=(T-1)m_y/A .
+\end{equation}
+On the lower branch the exterior lengths are zero.
+On the upper branch adjoin $e$ at the right and
+\eqref{eq:pairtail}, using
+\[
+  t_1=\frac1{2a}\log\frac{(e+a)(25-a)}{(e-a)(25+a)} .
+\]
+The first eleven equations for the two branches,
+together with equality of $(T-1)A$, give twelve
+equations in $(\rho,z_-,z_+,e)$.
+The two midpoint updates, integration of the three
+quantities and computation of their derivatives
+are as in Theorem~\ref{th:chainchanges}. The radii
+in this order are
+\[
+       10^{-23}(1,1,1,40,2,2,2,2,40,1,1,10).
+\]
+The scaled contraction bound is below $4\cdot10^{-12}$.
+The tests include $0<M<1$, positive contact length,
+the strict slope conditions of Lemma~\ref{lem:robintrial}
+and strict exterior choices. The computed $e$ on
+the upper branch lies strictly between $a$ and $25$.
+Thus the solutions give admissible measures.
+
+The matching systems with $T,\rho$ fixed, dropping
+\eqref{eq:cornerstat}, have invertible Jacobians of
+orders four and five by the interval solves. Hence
+near each solution the matching problem gives analytic
+functions of $T,\rho$ and the three coefficients of the
+problem. Analyticity of the integrals follows by moving
+the endpoints to a fixed interval, with $D$ bounded
+away from zero. These solutions realize the minimum
+first level by \eqref{eq:pairsupport}. Both allow $T$
+to decrease slightly, and \eqref{eq:pairat} gives
+$T_{\rm at}>2.64$ at the crossing. Consequently
+Theorem~\ref{th:robinfront} applies, and
+\eqref{eq:cornerstat} is precisely $\partial_T g=0$.
+
+\smallskip\noindent\emph{Strict quadratic lower bounds.}
+Write $g_c$ for the common candidate gap. At either
+solution take the trial curves
+\[
+ z(h)=z_\pm+h(1,d_\pm),\qquad
+ Q(h)=\frac{(T_\pm+h-1)\mathcal L(z(h))}{M(h)+\rho_c},
+\]
+where the four slopes in order are
+\[
+\begin{array}{c|rrrr}
+ - & 97.163&1429.425&-23.82508&-6.90743\\
+ + & 1.2178&33.81243&-0.471218&0.212786 .
+\end{array}
+\]
+These rational slopes approximate the derivatives
+from the matching systems, but their accuracy is
+irrelevant to validity. The exterior terms in
+$\mathcal L$ use the minimizing lengths of
+Lemma~\ref{lem:robintrial} at the trial traces.
+Every competitor of ratio $T_\pm+h$ has gap at least
+$Q(h)$. There is equality for the matching measure at
+zero. Thus $Q(0)=g_c$ and $Q'(0)=0$, by tangency to
+$g(T_\pm+h,\rho_c)$.
+
+On $|h|\le R$ we verify
+\begin{equation}\label{eq:cornerquad}
+  Q(h)\ge g_c+c h^2,\qquad
+  (R,c)=(0.00022,4000)\ \text{or}\ (0.025,1/2)
+\end{equation}
+in the same order. In detail, with $q_j=Q^{(j)}/j!$
+the test is
+\[
+ q_2(0)-\sum_{j=3}^8 R^{j-2}|q_j(0)|
+                  -R^7\max_{|h|\le R}|q_9(h)|>c .
+\]
+All coefficients use interval power series. For the
+integral in $\mathcal L$ change to
+$v=(x+y_0)s-x$ with $0\le s\le1$, so the integrand
+including the differential factor becomes
+\[
+          (x+y_0)\sqrt{\frac{D(D+\eta)}{1+v^2}},
+               \qquad D=1-(T-1)v^2.
+\]
+Evaluate each series on whole subintervals of $s$
+and sum the enclosures times the subinterval lengths.
+At $h=0$ use $2048$ and $512$ equal subintervals
+respectively. For the ninth coefficient divide
+$[-R,R]$ into $32$ and $64$ equal subintervals,
+using $32$ panels in $s$ on each. The checks include
+all strict inequalities needed for the trial and
+the analytic exterior formulas throughout these
+subintervals. This proves \eqref{eq:cornerquad}
+by Taylor's theorem and gives $\partial_T^2g\ge 2c$
+at the respective solutions.
+
+\smallskip\noindent\emph{Global exclusion.}
+At $T=1.21344$ use $M=-\rho_c$ and the trial
+\[
+       (\eta,\theta_0,\theta_1)=
+       (21.9162065619,1.1591150431,-0.3637555579).
+\]
+The lower bound on $\mathcal L$ from $512$ chords
+is positive, excluding all ratios through $T$ by
+\eqref{eq:pairdual}. For $t\ge 2.64$ use
+$K(1-1/t)>g_c$ by \eqref{eq:pairone}. Between
+these tests the remaining cover consists of
+\[
+\begin{array}{ccc}
+ \text{left}&\text{right}&\text{subinterval count}\\
+ 1.21344&1.21424&15\\
+ 1.21467&1.927&461\\
+ 1.9767&2.64&335 .
+\end{array}
+\]
+Both omitted intervals are strictly inside the
+neighborhoods of \eqref{eq:cornerquad}.
+
+For reproducibility, at each right endpoint $t$
+use the linearly interpolated trial data in the script
+at $T=t$, using the first row unchanged with its
+larger ceiling if $t$ precedes the first row.
+Bound $\mathcal L$ from below by the chord sum
+as in Theorem~\ref{th:robinswitch}, using $256$
+chords through $1.2155$, then $64$ below $1.23$
+and $32$ thereafter. Denote this bound divided by
+$M+\rho_c>0$ by $U$. The left endpoint $l$ is
+obtained by rounding $1+g_c/U$ strictly upwards on
+a mesh of $10^{-8}$, truncated to the interval being
+covered. Check $l<t$ and $(l-1)U>g_c$ directly
+on each step, then continue from $l$. The step
+counts are given for the specified arithmetic.
+This proves strict exclusion by \eqref{eq:pairdual}
+throughout the cover. At $T_\pm$ the equality case
+of \eqref{eq:pairsupport} gives exactly one measure
+each, proving the first assertion.
+
+\smallskip\noindent\emph{Continuation and the two slopes.}
+By \eqref{eq:cornerquad} the equation $\partial_Tg=0$
+gives exactly one analytic local branch near each
+solution, also for nearby problem parameters. Write
+$G_\pm$ for the two stationary values. Locally the
+global minimum equals $\min(G_-,G_+)$. Indeed,
+minimizing measures for parameters tending to the
+crossing have limit points in the two optimal measures.
+To see this, take weak limits of both sign parts. The
+mean stays positive, so the first level stays bounded
+by the constant test, and the analytic trials bound
+the gap. Both levels then pass to the limit by operator
+norm continuity, also as the coefficients in the energy
+vary. The limiting gap is at most $g_c$, so equality
+holds and the ratio approaches one of $T_\pm$ along
+the subsequence. Every nearby minimizer therefore
+gives one of the two stationary branches by
+Theorem~\ref{th:robinpair}.
+
+Put $D_\pm=M_\pm+\rho_c$. At the crossing,
+\[
+ \partial_\rho G_\pm=-g_c/D_\pm,\qquad
+                  0<D_-<D_+ ,
+\]
+by \eqref{eq:chainfront}. Hence the larger ratio
+wins to the left and the smaller to the right.
+The equality $G_-=G_+$ defines the asserted analytic
+transition by the implicit function theorem.
+
+For boundary derivatives put
+$Z_{\pm,i}^{\rm end}=y_\pm(i)^2-u_\pm(i)^2$ at the
+physical ends $i=0,1$. By \eqref{eq:cornerstat} and
+the moment identity, $m_u=m_y$. Thus
+\begin{equation}\label{eq:cornersens}
+ \partial_{b_i}G_\pm=\frac{g_c}{D_\pm} Z_{\pm,i}^{\rm end},
+ \qquad
+ \partial_{b_i}\rho_c=
+ \frac{D_+ Z_{-,i}^{\rm end}-D_- Z_{+,i}^{\rm end}}{D_+-D_-}.
+\end{equation}
+For the first equality hold the measure fixed.
+Differentiating the energy form at a simple level
+gives the squared boundary trace divided by the
+weighted square integral, hence the difference is
+$A Z_{\pm,i}^{\rm end}/m_y$. This derivative is also
+the derivative of the stationary value. Indeed each
+branch minimizes among ratios in a fixed small closed
+neighborhood of its ratio. Using the minimizing measure
+before and after a change as trials in the other
+problem gives the claimed derivative by continuity
+of the modes and simplicity. Their ratios stay in
+the prescribed neighborhood. This argument includes
+the right derivative at $b_0=0$. The second equality
+now follows by implicit differentiation.
+To check the entries use $Z_i$ at an endpoint atom.
+With a nonempty exterior use $J/(b_i^2-a^2)$,
+since the squared attenuation is
+$(e^2-a^2)/(b_i^2-a^2)$ by free transfer.
+Finally the normalized mean is $s=(1-\rho)/(1+\rho)$
+and the gap at unit variation is $(1+\rho)G_1(\rho)$.
+The derivative on either branch at the crossing becomes
+\[
+        \frac{(1+\rho_c)^2g_c}{2}
+                 \left(\frac{1+\rho_c}{D_\pm}-1\right).
+\]
+The order of the sides is reversed. Direct interval
+substitution gives all the stated enclosures.
+\end{proof}
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -28383,6 +28655,13 @@ of the coefficients, and the strict chord and
 monotonicity comparisons. The spectral reduction,
 regularity of the inputs, shooting and the interval
 certificates are outside these formal results.
+For Theorem~\ref{th:robincorner}, \texttt{RobinCorner}
+verifies the cell and Taylor comparisons, the
+two-ratio conclusion under these bounds, the change
+of minimizing branch and one-sided derivatives from
+the differentiable local values, and the algebra of
+the boundary shift. The local matching, numerical
+enclosures and spectral sensitivity are separate.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

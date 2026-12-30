@@ -544,6 +544,25 @@ is an odd integer. The [interval proof](numerics/robin_switch.py)
 uses explicit step competitors and inequalities valid for all
 weights, independently of the computed stationary points.
 
+**Exactly two minimizing measures and a corner in the sharp gap.**
+In the same example with $P=1$ the
+[global certificate](numerics/robin_corner.py) locates a switch
+at negative mass $\rho_c=N=0.100861190865758885\ldots$.
+The minimum gap is $5.395412422008390393\ldots$.
+A local analytic branch on each side gives the following limits.
+
+| Approach in $\rho$ | Optimal ratio | Right atom | Derivative of minimum gap |
+| --- | --- | --- | --- |
+| From below | $1.951864604997698532\ldots$ | Interior | $-7.22126949\ldots$ |
+| From above | $1.214451532400550939\ldots$ | Endpoint | $-29.52700786\ldots$ |
+
+At unit variation this is a switch at mean
+$0.816759475758359998\ldots$ with gap $5.939600144104065084\ldots$.
+Locally increasing either Robin coefficient moves the switch to smaller
+negative mass. The proof isolates both stationary values together,
+bounds the gap quadratically near each, and excludes the remaining
+ratios by trial inequalities and the one-level bound.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1280,6 +1299,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [coexistence at fixed mean](numerics/robin_switch.py),
 [the higher-index Robin equations](numerics/robin_chain.py),
 [four support changes and curvature jumps](numerics/robin_chain_cert.py),
+[the switch between two global gap minimizers](numerics/robin_corner.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1318,6 +1338,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [RobinNodes](Spectral/RobinNodes.lean) | Weighted square identity, positivity and uniqueness of the least diagonal allocation given the contact and node equations |
 | [RobinChain](Spectral/RobinChain.lean) | Slope and last minimum tests, sign inequalities and consecutive ordering of occupied gaps from the matching rules |
 | [RobinFront](Spectral/RobinFront.lean) | First derivative formulas from comparisons and limits, strict chord test and growth of the contact value |
+| [RobinCorner](Spectral/RobinCorner.lean) | Cell and Taylor comparisons, change of minimizing branch, unequal one-sided derivatives and boundary response identities |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

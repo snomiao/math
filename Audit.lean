@@ -680,6 +680,14 @@ import Spectral
 #print axioms Spectral.RobinFront.strict_chord
 #print axioms Spectral.RobinFront.contact_increases
 #print axioms Spectral.RobinFront.gap_derivatives
+#print axioms Spectral.RobinCorner.exclude_cell
+#print axioms Spectral.RobinCorner.quadratic_bound
+#print axioms Spectral.RobinCorner.only_two
+#print axioms Spectral.RobinCorner.contact_slopes
+#print axioms Spectral.RobinCorner.sides
+#print axioms Spectral.RobinCorner.corner
+#print axioms Spectral.RobinCorner.boundary_shift
+#print axioms Spectral.RobinCorner.boundary_trace
 #print axioms Spectral.RobinNodes.ground
 #print axioms Spectral.RobinNodes.energy_nonneg
 #print axioms Spectral.RobinNodes.zero_perturbation

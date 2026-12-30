@@ -42,7 +42,10 @@ The sharp ratio is continuously differentiable on
 $(0,1)$. We certify four jumps of its second derivative
 in a six-peak example. For $a=1/2$ and Robin coefficients
 $0,25$, two different ratios can give the same minimum
-gap at a fixed positive mean under a unit $L^p$ budget.
+gap at a fixed positive mean. For measures we locate a
+balance with exactly two minimizers and distinct
+one-sided derivatives of the sharp gap. Two different
+ratios also minimize under a unit $L^p$ budget.
 This occurs for every $1\le p\le1.0001$, with smooth
 sign-changing minimizers when $1/(p-1)$ is an odd integer.
 \end{abstract}
@@ -87,6 +90,8 @@ used in the proof. Theorem~\ref{th:robinswitch} shows
 why the outer minimization for the gap matters.
 Theorems~\ref{th:robinfront} and~\ref{th:chainchanges}
 describe differentiability in the mass balance.
+Theorem~\ref{th:robincorner} proves a corner in the sharp
+gap and gives its dependence on both end coefficients.
 For the local support bound and the cost of restricting
 negative mass to points see Theorems~\ref{th:robinfinite}
 and~\ref{th:robink}.

@@ -59,6 +59,7 @@ numerical: floor-check
 	$(PYTHON) numerics/robin_switch.py
 	$(PYTHON) numerics/robin_chain.py
 	$(PYTHON) numerics/robin_chain_cert.py
+	$(PYTHON) numerics/robin_corner.py
 	$(PYTHON) numerics/peaks.py
 	$(PYTHON) numerics/cells.py
 	$(PYTHON) numerics/half.py
