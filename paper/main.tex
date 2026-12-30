@@ -146,6 +146,12 @@ two for $p>1$ and exponent one at total variation, with
 a Dirichlet exception for the ratio. We give the limiting
 profiles, the first correction for $p>1$ and the transition
 as the phase approaches $\pi$.
+When the exponent also varies,
+Theorem~\ref{th:edgeentropy} gives the intervening
+entropy problem. For a Dirichlet end,
+Theorem~\ref{th:edgelayer} determines the leading
+equivalent of the lower ratio as the exponent tends to one,
+including at any fixed positive mean below the budget.
 
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
@@ -4203,6 +4209,1113 @@ since the expressions for $B$ and $B'$ agree there.
 Each $V$ starts negative. If $V(1)\le0$ use $d=1$,
 otherwise take the unique zero. For the gap alone all
 listed values of $B$ are decreasing in $d$.
+\end{proof}
+
+\subsection{A simultaneous limit in the mean and the norm exponent}
+\label{sec:edgeentropy}
+
+The different powers of the mean deficit at $p=1$ and
+$p>1$ leave open the transition when $p$ tends to one.
+By homogeneity take $R=1$, $s=1-\epsilon$. Write $z_p,t_p$
+for the two infima at this mean and budget. We first take
+$p\downarrow1$, $\epsilon\downarrow0$ with
+\[
+      (p-1)/\epsilon\ \longrightarrow\ \kappa,\qquad
+                        0<\kappa<\infty .
+\]
+
+Let $J$ be a connected relatively open subinterval or
+open arc of length $d\in(0,1)$, $K=J^c$. On $J$ let $B_J$
+be the least energy of a function supported on $\overline J$
+with maximum modulus one, vanishing on $K$ and obeying
+the form conditions. Use $2a\coth(ad/2)$ for two zero
+traces and the value of $B$ in \eqref{eq:edgecapend} if
+$J$ contains a finite Robin end. When a cut is exactly at
+a finite end we allow either including the end in $J$ or
+requiring zero trace there. Only lengths
+\[
+              0<d<1-e^{-1/\kappa}
+\]
+are used. With $\mathcal K$ as in \eqref{eq:eb}, define
+$A_\kappa(K)$ by
+\begin{equation}\label{eq:edgeentropyroot}
+       \min_{f\in\mathcal K}\int_K
+               e^{-A_\kappa(K)f}\dd x=e^{-1/\kappa}.
+\end{equation}
+
+\begin{theorem}[Transition at total variation]\label{th:edgeentropy}
+The root in \eqref{eq:edgeentropyroot} is unique and positive.
+The sharp limits are
+\begin{align}
+ \epsilon z_p&\longrightarrow
+       2\min_J\frac{B_J}{1+\kappa\log(1-d)},\notag\\
+ \epsilon t_p&\longrightarrow
+       \frac2\kappa\min_J\frac{B_J}{A_\kappa(K)} .
+                         \label{eq:edgeentropy}
+\end{align}
+For the gap choose the smaller finite Robin coefficient
+if one is available. With two zero traces the location
+does not affect the leading gap. For the chosen type
+the optimal length is unique.
+
+For sequences attaining either limit, pass to a subsequence.
+The positive part of the weight converges in $L^1$ to a
+probability density $\rho$ on $K$ for a minimizing $J$.
+For the gap this is uniform there. For the ratio it is
+\[
+   \rho=\mathbf1_K e^{1/\kappa-A_\kappa(K)f}
+\]
+with $f$ minimizing \eqref{eq:edgeentropyroot}.
+In both cases the negative part divided by $\epsilon$
+converges weak star to a single atom of mass
+\[
+        \frac{1-\kappa H(\rho)}2,\qquad
+        H(\rho)=\int\rho\log\rho\dd x ,
+\]
+at the peak of the minimum-energy function on $J$.
+Here $0\log0=0$.
+\end{theorem}
+\begin{proof}
+Write $n=\int w^-\dd x$, $p=1+\delta$. Then $2n\le\epsilon$
+and
+\begin{equation}\label{eq:edgeH}
+       \frac{2n}\epsilon+\frac{\delta}\epsilon H(|w|)\le1
+\end{equation}
+by $x^{1+\delta}\ge x+\delta x\log x$.
+Along a subsequence $n/\epsilon\to m$ and $|w|\dd x$
+converges weak star to a probability. The entropy is
+lower semicontinuous for this convergence, with value
+infinite on measures with a singular part. Indeed for
+a positive measure $\mu$ use
+\[
+ H(\mu)=\sup_{h\ \mathrm{continuous}}
+       \left\{\int h\dd\mu-\int e^{h-1}\dd x\right\}.
+\]
+For a density this follows by optimizing pointwise with
+$h$ first bounded by $M$ in absolute value and increasing
+$M$. Bounded measurable tests can be approximated in
+$L^1(\mu+\dd x)$ by continuous ones with the same bound,
+so both integrals converge. For a singular part use an
+arbitrarily large constant on a null set of positive mass.
+Thus the limit has density $\rho$, and
+$2m+\kappa H(\rho)\le1$.
+
+As in the proof of Theorem~\ref{th:edgetv}, $X(w)\to X(\rho)>0$,
+now even with Dirichlet ends, since $\rho$ is a density.
+For either objective we may restrict the lower bound to
+sequences with $Y/\epsilon$ bounded below by a positive
+constant. With $v$ a negative-edge eigenfunction of peak
+modulus one,
+\[
+       YE(v)\le n,\qquad \int|v|^2 w^+\dd x\le n .
+\]
+Thus $m>0$, and along a subsequence $v$ converges uniformly
+and weakly in the energy space to $v_0$.
+
+Choose $J$ as the component of $\{v_0\ne0\}$ containing
+a maximum. The support of $\rho\dd x$ lies in $K$. Hence
+$H(\rho)\ge-\log(1-d)$ by Jensen's inequality, giving
+the strict length restriction. We obtain
+\begin{equation}\label{eq:edgeHlower}
+ \liminf\frac\epsilon Y\ge
+       \frac{E(v_0)}m\ge\frac{2B_J}{1-\kappa H(\rho)}.
+\end{equation}
+For the gap minimize the right side using the uniform
+density on $K$. For the ratio minimize its product with
+$X(\rho)$.
+
+To solve the latter minimization on $K$, the left side
+of \eqref{eq:edgeentropyroot}, as a function of $A\ge0$,
+is continuous by compactness, starts at $1-d$ and tends
+to zero by a trial positive almost everywhere on $K$.
+It decreases strictly, since for $A>0$ any minimizer is
+positive on a set of positive measure in $K$. At the
+root $A$ differentiate toward any other $g\in\mathcal K$.
+With $\rho_*=\mathbf1_K e^{1/\kappa-A f}$ this gives
+\[
+          \int g\rho_*\dd x\le\int f\rho_*\dd x=X(\rho_*),
+\]
+where the equality follows by maximizing in $g$. For every
+probability density supported on $K$,
+\[
+ H(\rho)+A X(\rho)\ \ge\
+ H(\rho)+A\int f\rho\dd x\ \ge\ 1/\kappa .
+\]
+The second inequality is $\int_K\rho\log(\rho/\rho_*)\dd x\ge0$,
+with equality only for $\rho=\rho_*$ by strict convexity.
+Both are equalities there. Thus $1-\kappa H(\rho_*)>0$
+and the minimum of $X(\rho)/(1-\kappa H(\rho))$ for
+positive denominators is $1/(\kappa A)$, uniquely at
+$\rho_*$. This gives the two lower bounds. The root is
+computable by the finite nets used in \eqref{eq:edgegrid}.
+For fixed $A$ the integrand is $A$-Lipschitz in $f\ge0$,
+and the sampled integral uses the cell lengths in $K$.
+
+Conversely take either indicated bounded density and any
+$0<m<(1-\kappa H(\rho))/2$. Assign mass $1-\epsilon+m\epsilon$
+to this density and mass $-m\epsilon$ uniformly on a
+segment in $J$ of length $\epsilon$ tending to a peak of
+the minimizing trial for $B_J$. Then
+\[
+ \int|w|^p\dd x
+  =1+\epsilon(-1+2m+\kappa H(\rho))+o(\epsilon).
+\]
+This follows by differentiation under the integral at
+one for the bounded density, and the negative segment
+contributes $\epsilon m^p$. The trial gives
+$Y\ge(m+o(1))\epsilon/B_J$ and $X\to X(\rho)$.
+Letting $m$ increase to its upper bound proves equality
+of the limits with the infima over $J$. The lower bound
+argument on optimizing sequences also proves attainment
+of those infima.
+
+For the gap, a finite end strictly lowers the cost at
+fixed $d$ compared to two zero traces. Indeed
+$H_i(x)<a\coth(ax)$ at $x=d/2$, and $H_i$ increases
+with $b_i$. The logarithmic derivative $-B'_J/B_J$ is
+positive and strictly decreasing from infinity, by the
+formulas in Corollary~\ref{cor:edgetvroots}. It crosses
+the increasing function
+$\kappa/((1-d)(1+\kappa\log(1-d)))$ exactly once.
+
+In equality in the limit we must have $E(v_0)=B_J$,
+$2m+\kappa H(\rho)=1$ and the indicated minimizing density.
+The free extensions giving $B_J$ have a unique peak,
+and $v_0$ has no energy on other components.
+Since $YE(v)\sim n$, the negative mass concentrates at
+this peak. Also $H(|w|)\to H(\rho)$ by \eqref{eq:edgeH}.
+To obtain strong convergence, apply lower semicontinuity
+to the arithmetic means of $|w|$ and $\rho$. For
+$h(x)=x\log x$ the pointwise difference
+\[
+       (h(x)+h(y))/2-h((x+y)/2)\ge
+                   (x-y)^2/(8(x+y))
+\]
+for $x+y>0$ follows from $h''(t)\ge1/(x+y)$ between
+them. Its integral tends to zero. Cauchy--Schwarz gives
+$L^1$ convergence and $n\to0$ completes the proof.
+\end{proof}
+
+There is a simpler description of \eqref{eq:edgeentropyroot}
+in terms of a single complex trial, including at the
+antiperiodic phase.
+\begin{corollary}\label{cor:edgeentropycap}
+One has
+\[
+ A_\kappa(K)=\min\left\{E(u):\int_K e^{-|u|^2}\dd x
+                                      \le e^{-1/\kappa}\right\}.
+\]
+A minimizer satisfies in the weak sense
+\[
+ -u''+a^2u=c\,\mathbf1_K u e^{-|u|^2},\qquad
+                c=e^{1/\kappa}/X(\rho_*).
+\]
+\end{corollary}
+\begin{proof}
+Every admissible trial has energy at least the root by
+rescaling. For equality, the maximizing face of
+$\mathcal K$ for $\rho_*$ is the convex hull of squares
+from its top eigenspace, with energy one. Indeed in any
+finite convex approximations to a point of the face
+the total coefficient outside any neighborhood of the
+maximizing squares tends to zero by compactness. Their
+convex hull is closed since it lies in a finite-dimensional
+space. At a simple level it is a singleton. A double
+level requires a real boundary condition, since the real
+transfer matrix would otherwise be a nonreal scalar.
+Using a real energy-orthonormal basis, every mixture
+is given by a real positive semidefinite $2$ by $2$
+matrix of trace one, taking real parts of the coefficient
+products. Decompose this matrix into two real outer
+products and use the resulting linear combinations as
+real and imaginary parts of one trial. Thus $f=|u|^2/A_\kappa(K)$
+for a rescaled eigenfunction $u$. Its equation and energy
+give the claims.
+\end{proof}
+
+\begin{corollary}[Location of the excluded interval]\label{cor:edgeentropyplace}
+In the second minimum of \eqref{eq:edgeentropy}, with
+two Dirichlet ends $J$ must be centered. With equal finite
+Robin coefficients it must be centered or adjacent to
+an end. For Neumann conditions it must be adjacent to
+an end. With unequal coefficients, if $J$ is interior
+then the longer of the two pieces of $K$ is at the larger
+coefficient, counting a Dirichlet end as infinite.
+\end{corollary}
+\begin{proof}
+Fix $d$ and first use two zero traces for $B_J$, including
+at the limiting cuts. We must maximize $A_\kappa(K)$.
+Let $t$ be the left cut, so $K=[0,t]\cup[t+d,1]$
+up to null sets. On the interval the minimizing
+$f$ in \eqref{eq:edgeentropyroot} is unique, since the
+maximizing eigenspace for $\rho_*$ is simple and the
+density is unique. Write $A=A_\kappa(K)$ and take the
+positive solution $u$ with $u^2=A f$ from
+Corollary~\ref{cor:edgeentropycap}. Then
+\[
+ \frac{\dd A}{\dd t}
+ =\frac{ e^{-u(t)^2}-e^{-u(t+d)^2}}
+             {\int_K f e^{-A f}\dd x}.
+\]
+Indeed the integral varies continuously with both
+parameters and $f$, so the strict root and unique
+minimizer vary continuously by compactness. For fixed
+$f$ the two partial derivatives are continuous jointly
+also in $f$ by uniform convergence. Compare at two
+nearby cuts and roots, testing the new minimum with the
+old minimizer and conversely. The two differences for
+fixed tests bracket zero, giving the derivative since
+the partial derivative in $A$ is strictly negative.
+At the two extremes use one-sided derivatives.
+
+A limiting cut at a Dirichlet end cannot maximize $A$
+by the sign of this derivative. A cut at a finite
+endpoint with zero trace imposed on the negative trial
+is improved by including that endpoint in $J$, strictly
+decreasing $B_J$ without changing $A$. At any interior
+optimum the two cut values of $u$ coincide, so the
+outward logarithmic derivatives there into $K$ both
+equal $a\tanh(ad/2)$ by the free solution.
+
+Starting there, the solutions on the two pieces of $K$
+therefore coincide up to the shorter length. They are
+strictly concave while positive. Indeed a maximum of
+$u$ lies in one of the pieces, away from a cut and
+possibly at a Neumann end. There $c e^{-u^2}>a^2$ by
+the differential equation and uniqueness, since equality
+would give a constant solution on that piece. Hence
+the strict inequality holds throughout $K$.
+The logarithmic derivative is strictly decreasing to
+the negative of the imposed coefficient, or to $-\infty$
+at a Dirichlet end. This proves the order and the
+centering assertions.
+
+For Neumann ends we exclude even an interior centered
+interval by comparison at the same $d$. Let $A_e$ be
+the value with $J$ at the right end. Use a minimizing
+amplitude for $A_e$, with maximum $M$, and let $z$ be
+its value at $1-d$. The free extension gives
+$A_e\ge a\tanh a\,M^2$ by the minimum energy at unit
+peak. Also $M$ occurs on the part $[0,1-d]$.
+Split this part into two pieces of the prescribed lengths
+of $K$, carrying their values with them. We may reverse
+either piece. Join the two new inner traces by a free
+arc. This preserves the integral constraint.
+Write $D=ad$ and $r=1/\cosh D$. If the inner traces are
+the same, the added energy is at most
+$2a\tanh(D/2) M^2$, even ignoring the removed free
+extension. Alternatively use inner traces $w,z$, where
+$w$ is the splitting value, by reversing the second
+piece. Subtracting the old extension cost gives net
+increase
+\[
+         a\coth D\,(w-rz)^2\le a\coth D\,M^2 .
+\]
+Consequently
+\[
+       \frac{A_\kappa(K)}{A_e}
+        \le 1+\min\{2/(1+r),1/(1-r^2)\}
+        <2+2r=\frac{2a\coth(D/2)}{a\coth D}.
+\]
+For $r\ge1/2$ use the first bound and otherwise the
+second. This strict comparison proves the last exclusion.
+\end{proof}
+
+\begin{corollary}[The two outer regimes]\label{cor:edgeentropyends}
+Let $p\downarrow1$, $\epsilon\downarrow0$.
+If $(p-1)/\epsilon\to0$, the limits of $\epsilon z_p$
+and $\epsilon t_p$ are those of Theorem~\ref{th:edgetv}.
+If $(p-1)/\epsilon\to\infty$, then with $q=p'$
+\begin{equation}\label{eq:edgeq}
+   q\epsilon^2 z_p\to8k^2,\qquad
+   q\epsilon^2\lambda_0 t_p\to8k^2 .
+\end{equation}
+Consequently the two functions of $\kappa$ on the right
+of \eqref{eq:edgeentropy} converge to the total variation
+constants as $\kappa\downarrow0$ and are asymptotic to
+$8k^2\kappa$ and $8k^2\kappa/\lambda_0$ as $\kappa\to\infty$.
+\end{corollary}
+\begin{proof}
+In the first regime use nesting for the lower bounds.
+For the upper bounds take the trials giving the limits at
+total variation. The positive probability can first be
+replaced by any bounded density approximating it weak star
+in an arbitrarily small neighborhood of its support, with
+positive $X$. Trim the peak function to zero in this
+neighborhood at arbitrarily small energy cost. This is
+possible at each cut by its zero trace and linear cutoff.
+In the case of a Dirichlet end one can put the density
+in a small interval there, obtaining arbitrarily small
+$X>0$ with bounded trial energy. Now use the construction
+of Theorem~\ref{th:edgeentropy} with $m<1/2$ and the fixed
+density. Its entropy term is $o(\epsilon)$. Take limits
+first in $\epsilon$, then in the approximations and $m$.
+
+In the second regime $\norm{w-1}_1\to0$ uniformly. Indeed
+$|w|$ has integral tending to one and $H(|w|)\to0$ by
+\eqref{eq:edgeH} and Jensen's inequality. Apply the midpoint
+estimate in the proof above with the constant one and
+use $2n\le\epsilon$. Hence $X\to1/\lambda_0$. By dominated
+convergence $\sqrt q I(m)\to1$ in \eqref{eq:edgesqueeze}
+since the minimum modulus $m$ tends to zero. This gives
+the lower bounds in \eqref{eq:edgeq}.
+
+For the reverse choose an interval of length
+$d=1-\exp(-\epsilon/(2(p-1)))\sim q\epsilon/2$
+adjacent to a finite end for $k=1$, centered otherwise.
+Put positive mass $1-3\epsilon/4$ uniformly on the
+complement, and negative mass $\epsilon/4$ uniformly on
+a segment of length $d/\sqrt q$ at the peak of a linear
+tent in the interval. The tent has $k$ linear pieces
+of length $d/k$ going from height one to zero, and
+vanishes outside. The negative density in absolute value
+tends to zero. Thus
+\[
+     \int |w|^p\dd x\le
+      (1-3\epsilon/4)e^{\epsilon/2}+\epsilon/4\le1
+\]
+for small $\epsilon$, as seen by expanding to second order.
+The tent energy is $k^2/d+O(1)$, so
+$Y\ge(1+o(1))q\epsilon^2/(8k^2)$. This proves the limits.
+The assertions on the constants follow by a diagonal
+choice of $\epsilon$ for each $\kappa$, with $p-1=\kappa\epsilon$,
+making the errors in \eqref{eq:edgeentropy} tend to zero
+and also $\kappa\epsilon\to0$.
+\end{proof}
+
+\begin{corollary}[Shape in the second regime]\label{cor:edgetents}
+Along any optimizing sequence for either limit in
+\eqref{eq:edgeq}, $n\sim\epsilon/4$. In units of length
+$l=q\epsilon/(2k)$ the negative mass normalized by $n$
+concentrates at a peak of the negative eigenfunction.
+Its modulus of peak height one tends to $(1-y)_+$ on
+each of the $k$ sides at rescaled distance $y$ from
+that peak, uniformly along the traversals to the global minimum
+and in
+$H^1$ on compact subintervals of $[0,1)$. For $k=1$
+the peak is within $o(l)$ of a finite end.
+\end{corollary}
+\begin{proof}
+Use $u,A,B$ from \eqref{eq:edgesqueeze}. As in the proof
+of Theorem~\ref{th:edgecollapse}, $B\sim\epsilon/2$,
+$qAB\to k^2$ and $YA\sim\epsilon/4$. In rescaled units,
+with derivatives denoted by dots, this gives
+\begin{equation}\label{eq:edgetent}
+ \int|\dot u|^2\dd y\to k,\qquad
+ \int q\big(D_p(w)+2wu^2\big)\dd y\to k.
+\end{equation}
+The second integrand is nonnegative. It dominates
+$qD_p(|w|)$, which is at least $1-|w|+|w|\log|w|$
+by the inequality used in \eqref{eq:edgeH}.
+On any set where $u$ is bounded below by a fixed positive
+constant, $w\to0$ in measure in rescaled units since
+$\int |w|u^2\dd x\le2n\le\epsilon$. Thus on such sets the
+integrand is at least $1-o(1)$ outside a set of vanishing
+length.
+
+From the peak follow the $k$ traversals to the minimum
+and stop each on first reaching height $b\in(0,1)$.
+If $D$ is the union of the stopped pieces, then
+$\limsup |D|\le k$ by the preceding estimate. Also
+\[
+   \int_D(\dot u+1)^2\dd y
+       =\int_D\dot u^2\dd y+|D|-2k(1-b),
+\]
+with derivatives oriented away from the peak. Thus the
+upper limit of this integral plus the derivative energy
+outside $D$ is at most $2kb$. It follows by integration
+and Cauchy--Schwarz that each stopped length differs from
+one by $O_k(\sqrt b)$ in the limit, and on the pieces
+$u$ differs from $1-y$ by at most this order. Moreover
+$|D|$ has lower limit at least $k(1-b)^2$ by
+Cauchy--Schwarz. Outside $D$ the length where $u$ exceeds
+any fixed positive height therefore has upper limit at
+most $k-k(1-b)^2$. By equicontinuity there can be no
+further excursion to a fixed positive height on the
+traversals as $b\downarrow0$. For $k=1$ any unused side
+of nonvanishing length would consume extra length above
+height $1/2$, again by equicontinuity from the peak.
+This proves the profile and location assertions.
+
+Finally $\int qD_p(|w|)\dd y$ has lower limit at least
+$k$ using $D$. In the original units
+$\int D_p(w)\dd x=\int D_p(|w|)\dd x+2n\le\epsilon$.
+Thus $n\le(1+o(1))\epsilon/4$, whereas
+$\int w^-u^2\dd x\ge YA\sim\epsilon/4$.
+The profile just proved gives the concentration.
+\end{proof}
+
+\subsection{The small ratio at a Dirichlet end}
+\label{sec:edgelayer}
+
+At $p=1$ a Dirichlet end permits an arbitrary ratio at
+any fixed positive mean below the norm budget. For
+$p>1$ the lower bound is positive. The next result
+gives the rate at which this bound disappears. It also
+resolves the zero limit of $\epsilon t_p$ in
+Corollary~\ref{cor:edgeentropyends}. Keep the unit budget
+and write $j\in\{1,2\}$ for the number of Dirichlet ends,
+$b$ for the sum of the remaining coefficients and
+\[
+         B=\min_{\max |v|=1} E(v),\qquad C=\sqrt{\pi/2}.
+\]
+Thus $B=2a\coth(a/2)$ if $j=2$, and otherwise use $B$
+from \eqref{eq:edgecapend} at $d=1$. Let $q=p/(p-1)$.
+
+\begin{theorem}[Dirichlet limit]\label{th:edgelayer}
+Let $q\to\infty$ and $0<s<1$ with $s^q\to0$. The mean
+may vary. Then
+\begin{equation}\label{eq:edgelayer}
+       t_p(1,s)\ \sim\ \frac{2(1+s)B}{\pi j^2}\,q s^q .
+\end{equation}
+For any sequence achieving this equivalent one has
+\begin{equation}\label{eq:edgelayerpair}
+       X\sim \frac{2s^{q+1}}{\pi j^2},\qquad
+       Y\sim\frac{s}{q(1+s)B}.
+\end{equation}
+If $\liminf s>0$, the negative mass is asymptotic to
+$s/(q(1+s))$ and, normalized to a probability, tends to
+a point mass at the unique optimal peak for $B$.
+
+For all such means the positive part accounts for
+asymptotically the entire $p$-th power of the norm.
+At each Dirichlet end, in distance units $l=s^q/(j C)$,
+the rescaled densities $l(w^+)^p$ tend in $L^1(0,\infty)$
+to
+\begin{equation}\label{eq:edgelayerprofile}
+       \frac{1}{j C}\exp(-F(y)^2),\qquad
+       y=\int_0^{F(y)} e^{t^2/2}\dd t .
+\end{equation}
+Use the portion closest to that end and extend it by zero.
+\end{theorem}
+
+We first give a bound at finite $q\ge2$. Define
+\[
+ C_q(z)=\int_0^z(1-t^2)^{q/2}\dd t,\qquad
+ L_q(z)=\int_0^z(1-t^2)^{-q/2}\dd t,\qquad
+ C_q=C_q(1),\quad f_q=L_q^{-1}.
+\]
+In particular $f_q$ increases from zero to one on the
+half-line and $f_q'=(1-f_q^2)^{q/2}$. Let $x_D$ be the
+distance to the nearest Dirichlet end and set
+$f=f_q(x_D/\ell)$.
+\begin{lemma}[A bound with two scalar parameters]\label{lem:edgelayer}
+For $0\le r<s$, $0\le\xi<1$, put
+$\ell=(s^q-r^q)/(j C_q)$. Then
+\begin{equation}\label{eq:edgelayerlower}
+ t_p(1,s)\ge
+ \frac{(\xi+r)B}{j C_q/\ell+
+      (a^2+b+B\xi/(1-\xi))\norm f_\infty^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $v$ denote the modulus of a negative eigenfunction
+of peak height one. Since the boundary conditions are
+separated, a real eigenfunction is available and taking
+the modulus preserves its energy. Write $V=E(v)\ge B$.
+Use the trial $\phi=f\sqrt{1-\xi v^2}$ for $X$. Then
+\[
+ Z=1-(\xi+r)v^2-\phi^2
+     =(1-f^2)(1-\xi v^2)-r v^2,\qquad
+           -r\le Z\le1-f^2.
+\]
+By the change of variable $t=f_q(y)$,
+\[
+ \int_0^\infty(1-f_q^2)^q\dd y
+    =\int_0^\infty f_q'^2\dd y=C_q .
+\]
+It follows for any $\ell>0$ that
+\begin{equation}\label{eq:edgelayerdual}
+ s+(\xi+r)YV-XE(\phi)\le\int w Z\dd x
+           \le (j C_q\ell+r^q)^{1/q}.
+\end{equation}
+
+Resolve $\phi'$ against the unit vector
+$(\sqrt{1-\xi v^2},\sqrt\xi v)$ to get
+\[
+  |\phi'|^2\le |f'|^2+\frac{\xi f^2|v'|^2}{1-\xi v^2},
+  \qquad
+  E(\phi)\le \frac{j C_q}\ell+
+        (a^2+b+V\xi/(1-\xi))\norm f_\infty^2 .
+\]
+With the indicated $\ell$ the right side of
+\eqref{eq:edgelayerdual} is $s$. Thus we get
+\eqref{eq:edgelayerlower} first with $V$ in place of $B$.
+The expression increases with $V$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:edgelayer}]
+Put $h=-q\log s\to\infty$,
+$\eta=\max(h^{-1/2},q^{-1/2})$, $\xi=1-\eta$ and $r=s\xi$.
+Then $r^q=o(s^q)$. In the variable $u=\sqrt q\,t$,
+Gaussian domination gives $\sqrt q C_q\to C$.
+In \eqref{eq:edgelayerlower} we have
+\[
+       \ell\sim\sqrt q\,l,\qquad
+       \norm f_\infty^2=O((1+h)/q).
+\]
+Indeed $L_q(z)\ge q^{-1/2}\int_0^{\sqrt q\,z} e^{u^2/2}\dd u$
+and for $\sqrt q\,z\ge2$ use the upper half of the interval
+to bound this integral below by $e^{qz^2/8}$. Consequently
+\[
+   (1+\xi/(1-\xi))\norm f_\infty^2
+        =o(j C_q/\ell)
+\]
+since $h^{3/2}e^{-h}\to0$. This proves the lower equivalent
+in \eqref{eq:edgelayer}.
+
+\smallskip\noindent\emph{The trial at the ends.}
+Take $n=s/(q(1+s))$, $P=s+n$. Prescribe negative mass $n$
+uniformly on an interval of length $1/q$ about the optimal
+peak for $B$, one-sided if necessary. Its contribution to
+the $p$-th power of the norm is $u=(qn)^p/q$.
+Choose $0<z<1$ by
+$q z^2=\min(\sqrt h,\sqrt q)$ and put
+\[
+   M_q(z)=\int_0^z(1-t^2)^{q/2-1}\dd t,\quad
+   M=M_q(z),\quad N=C_q(z),\quad
+   \ell_*=\frac{P^q}{j M}
+               \left(\frac{N}{M(1-u)}\right)^{q-1}.
+\]
+Use the positive density
+\begin{equation}\label{eq:edgelayertrial}
+   \frac{P}{j\ell_* M}
+         (1-f_q(x_D/\ell_*)^2)^{q-1}
+       \quad\text{for }x_D\le\ell_* L_q(z)
+\end{equation}
+and zero elsewhere outside the negative interval.
+Indeed, by rescaling in $M$ and in $M-N$,
+\[
+         \sqrt q M\to C,\qquad q(1-N/M)\to1 ,
+\]
+using $\int_0^\infty t^2e^{-t^2/2}\dd t=C$ and Gaussian
+domination for $q\ge4$. Also
+\[
+ q\log(P/s)=1/(1+s)+o(1),\qquad
+ -(q-1)\log(1-u)=s/(1+s)+o(1)
+\]
+uniformly, since $x^p\to x$ uniformly on $[0,1]$.
+Therefore $\ell_*\sim\sqrt q\,l$ and
+$\ell_* L_q(z)\le\ell_* z(1-z^2)^{-q/2}\to0$ by the
+choice of $z$. The supports are disjoint for large $q$.
+Changing variables gives positive mass $P$ and
+$p$-th power integral $P^p(j\ell_*)^{1-p}N/M^p=1-u$.
+Thus both constraints hold exactly.
+
+Since $-f_q''=q f_q(1-f_q^2)^{q-1}$ and $f_q'>0$,
+for $g(0)=0$ one has
+\[
+       q\int_0^{L_q(z)} (1-f_q^2)^{q-1}|g|^2\dd y
+            \le\int_0^{L_q(z)}|g'|^2\dd y .
+\]
+Expand the nonnegative integral of
+$f_q^2|(g/f_q)'|^2$ and keep the nonnegative end term
+$(f_q'/f_q)|g|^2$ on the right in the identity for the
+energy difference. At zero $|g(y)|^2=o(y)$ by
+Cauchy--Schwarz. Summing the rescaled inequalities gives
+\[
+                      X\le\frac{P\ell_*}{q j M}.
+\]
+For $Y$ take the minimizing trial for $B$, cut to vanish
+on the positive layers with $o(1)$ energy error by its
+zero traces there. This gives $Y\ge(1+o(1))n/B$.
+Combining the estimates proves \eqref{eq:edgelayer}.
+
+\smallskip\noindent\emph{Rigidity.}
+For any sequence attaining the equivalent, the lower
+estimate with $V$ in place of $B$ forces $V\to B$.
+Indeed if $V\ge B+c$ along a subsequence for some
+$c>0$, use the bound with $B+c$ in place of $B$ to
+obtain a strict improvement. By compactness $v$ converges
+uniformly to the unique nonnegative minimizing peak,
+determined by the free extensions. To separate $X,Y$ put
+$\ell=\theta s^q/(j C_q)$ in \eqref{eq:edgelayerdual}
+for fixed $\theta>0$. The same estimates of $E(\phi)$
+apply, and the right side is
+$s(1+(\log\theta+o(1))/q)$. Put
+$D=s/(q(1+s)YV)$. After division by $(1+s)YV$,
+\[
+                 1-D(\log\theta+o(1))\le1/\theta+o(1).
+\]
+Taking $\theta<1$ first shows boundedness of $D$.
+For any subsequential limit $D_0$ one has
+$\theta(1-D_0\log\theta)\le1$ for all $\theta>0$,
+with equality at one. Differentiation gives $D_0=1$,
+proving \eqref{eq:edgelayerpair}.
+
+Use $\theta=1$. From the same estimates
+$\int wZ\dd x\ge s-o(s/q)$. Write
+$A=1-f^2$. By the formula for $Z$,
+\begin{align*}
+ s-o(s/q)&\le\int wZ\dd x\\
+ &\le\int(Aw^++rw^-)\dd x
+        -r\int(v^2w^++(1-v^2)w^-)\dd x\\
+ &\le s+o(s/q)
+        -r\int(v^2w^++(1-v^2)w^-)\dd x .
+\end{align*}
+The last step is H\"older on the disjoint union of two
+copies of the interval. Thus
+$n-YV=o(1/q)$, proving the stated mass and location
+assertions when $s$ stays bounded below.
+
+On the same two copies take $a_1=(w^+)^p,(w^-)^p$
+and $a_2=(A/s)^q,(r/s)^q$ respectively. Their integrals
+are at most one and $1+o(1)$, and
+$\int a_1^{1/p}a_2^{1/q}\ge1-o(1/q)$.
+The inequality
+\[
+    \frac{a_1}p+\frac{a_2}q-a_1^{1/p}a_2^{1/q}
+           \ge\frac{(\sqrt{a_1}-\sqrt{a_2})^2}q
+\]
+follows by weighted arithmetic and geometric means on
+$a_1,\sqrt{a_1a_2}$ with weights $1-2/q,2/q$.
+Hence $\norm{a_1-a_2}_1\to0$ by Cauchy--Schwarz.
+The second copy of $a_2$ has integral tending to zero.
+In the first, $\sqrt q f_q(ly/\ell)\to F(y)$ locally
+uniformly by inversion of the integral defining $L_q$.
+Thus $l(A/s)^q$ tends pointwise to
+\eqref{eq:edgelayerprofile}. The limiting integral at
+each end is $1/j$ by the substitution $t=F(y)$.
+The total integral is at most one, so pointwise
+convergence gives $L^1$ convergence by integrating the
+pointwise minimum with the limit. This finishes the proof.
+\end{proof}
+
+\subsection{Exponential accuracy by a single peak problem}
+\label{sec:edgenehari}
+
+For the same Dirichlet problem a scalar differential
+equation captures also the smaller corrections.
+For nonnegative real form functions $v$ of maximum one put
+\[
+   J_v(c)=\int (c v^2-1)_+^q\dd x,\qquad
+   \mathcal D_q(s)=\frac{1}{(j C_q)^2}\min_v E(v)
+               \max_{c\ge0} c\big(s^q-J_v(c)\big).
+\]
+The two scalar optimizations in the following proof
+give a way of separating the two signs up to an error
+exponentially small in $q$ at any fixed $s<1$.
+
+\begin{theorem}\label{th:edgenehari}
+With $h=-q\log s$, as $h,q\to\infty$ one has
+\[
+             t_p(1,s)=\mathcal D_q(s)(1+O(e^{-h/8})).
+\]
+Both extrema in $\mathcal D_q(s)$ are attained.
+For any optimizing pair $(v,c)$ put
+$V=E(v)$ and $A=s^q-J_v(c)$. Then $c>1$ and
+\begin{equation}\label{eq:edgenehari}
+ \begin{aligned}
+ A&=q c\int v^2(c v^2-1)_+^{q-1}\dd x,\\
+ -v''+a^2v&=\frac{q c V}A (c v^2-1)_+^{q-1}v .
+ \end{aligned}
+\end{equation}
+The boundary conditions are the original separated ones.
+\end{theorem}
+\begin{proof}
+For fixed $v$ the derivative in $c$ is
+$s^q-J_v(c)-cJ'_v(c)$, positive up to one and strictly
+decreasing from there to $-\infty$. In particular
+$J_v(c)\le A/q$ at the maximum, so $A\ge q s^q/(q+1)$.
+If $E(v)$ is bounded, $c$ is bounded uniformly for
+$q\ge2$, by testing $J_v$ where $v\ge1/2$ on a set
+of uniformly positive length. Conversely, taking $c=1$
+in the inner problem bounds $E(v)$ uniformly on minimizing
+sequences by comparison with the trial for $B$.
+This proves attainment by weak compactness, uniform
+convergence and lower semicontinuity. For the equation
+allow arbitrary nonzero real trials by homogeneity
+in $v$ with inverse square scaling in $c$. The objective
+is unchanged by modulus. Differentiating the maximum
+uses only the derivative at the unique maximizing $c$,
+by continuity of the maximizing parameter and comparison
+in both directions. This gives \eqref{eq:edgenehari},
+including the natural boundary condition. Positivity
+off the Dirichlet ends follows by ordinary uniqueness.
+
+\smallskip\noindent\emph{Lower estimate.}
+Consider an actual optimizing weight for the ratio, and
+take $v$ to be the modulus of its negative eigenfunction
+of maximum one. Thus $V$ is bounded by the rigidity proof
+of Theorem~\ref{th:edgelayer}. Use the maximizing $c$
+for this $v$ and set $\eta=s^2/2$,
+$\ell=(A-\eta^q)/(j C_q)$. In the trial of
+Lemma~\ref{lem:edgelayer} replace the square root by
+$P_\eta(1-cv^2)$, where
+\[
+ P_\eta(t)=
+ \begin{cases}
+     0&t\le0,\\
+     t/\sqrt{\eta}&0<t<\eta,\\
+     \sqrt t&t\ge\eta .
+ \end{cases}
+\]
+Then $\phi=fP_\eta(1-cv^2)$ satisfies
+\[
+     \int|1-cv^2-\phi^2|^q\dd x
+           \le J_v(c)+\eta^q+j C_q\ell=s^q .
+\]
+In fact on $1-cv^2\ge\eta$ the residual is bounded
+by $1-f^2$, and the middle range costs at most $\eta^q$.
+Hence $X E(\phi)\ge cYV$ by H\"older. By the triangle
+inequality for derivatives and the lower order terms,
+\[
+    E(\phi)^{1/2}\le
+         (j C_q/\ell)^{1/2}+O(\eta^{-1/2}\norm f_\infty).
+\]
+As before $\norm f_\infty^2=O((1+h)/q)$ and
+$j C_q/\ell$ has order $e^h/q$. Thus the relative error is
+\[
+       O(\sqrt{1+h}\,e^{-h/2+h/q})=O(e^{-h/4}).
+\]
+Also $\eta^q/A=O(e^{-h})$. This gives the lower estimate
+after minimizing over $v$.
+
+\smallskip\noindent\emph{Upper estimate.}
+Now use an optimizing $(v,c)$ for $\mathcal D_q(s)$.
+Choose
+\[
+ w^-=s^{1-q}(cv^2-1)_+^{q-1},\qquad
+ u=\int(w^-)^p\dd x=J_v(c)/s^q,\qquad
+ P=s+\int w^-\dd x=(1+1/q)s^{1-q}A .
+\]
+The last identity follows from \eqref{eq:edgenehari}.
+The support of $w^-$ stays a fixed positive distance
+from every Dirichlet end, since $V,c$ are bounded.
+On a fixed neighborhood of these ends $v$ solves
+$v''=a^2v$ and has bounded derivative.
+
+Take the positive layers \eqref{eq:edgelayertrial} with
+these $P,u$ and $z=\sqrt{1-s}$. Recall that
+$M_q(1)=(1+1/q) C_q$ by integration by parts.
+At the formal value $z=1$ the formula for $\ell_*$
+gives exactly $A/(j C_q)$. Truncating at $z$ gives
+\[
+       \ell_*=\frac{A}{j C_q}(1+O(e^{-h/4})).
+\]
+To see this without losing a factor $q$ in the exponent,
+the tails of $M_q$ and $q(M_q-C_q)$ are both
+$O(q^{-1/2}e^{-h/4})$. Indeed remove the factor
+$(1-t^2)^{q/4}\le s^{q/4}$ and integrate the remaining
+$(1+qt^2)(1-t^2)^{q/4-1}$ by Gaussian comparison.
+Thus $q\log(N/M)$ changes by $O(e^{-h/4})$.
+Moreover $\ell_* L_q(z)=O(\sqrt h e^{-h/2})$ by
+$z\le\sqrt{h/q}$ and $L_q(z)\le z e^{h/2}$.
+This proves disjointness and both constraints as before.
+
+For $Y$ cut $v$ linearly to zero on these end layers,
+restoring it over the same additional distance. The
+bounded derivative implies an energy error of order
+$O(\sqrt h e^{-h/2})$. By \eqref{eq:edgenehari} this yields
+\[
+ Y\ge\frac{s^{1-q}A}{q c V}(1-O(e^{-h/4})),
+ \qquad X\le\frac{P\ell_*}{q j M}
+        =\frac{s^{1-q}}q
+          \left(\frac{A}{j C_q}\right)^2(1+O(e^{-h/4})).
+\]
+Dividing proves the upper estimate.
+\end{proof}
+
+\subsection{The first correction to the Dirichlet ratio}
+\label{sec:edgelayercoef}
+
+Assume the right end is Dirichlet. Denote by $P(x)$ the
+cost of a unit peak at $x$, given by free extension to
+both ends. Write
+\[
+  P(x)=H(x)+a\coth(a(1-x)),\qquad
+  H(x)=
+  \begin{cases}
+    H_0(x)&j=1,\\
+    a\coth(ax)&j=2.
+  \end{cases}
+\]
+Let $x_*$ be its unique minimizer and put
+\[
+       L=a\coth(a(1-x_*)),\qquad
+       \sigma=H(x_*)/L,\qquad \Delta=s/(1+s).
+\]
+Thus $B=(1+\sigma)L$. When $j=1$ and $b\le a\coth a$,
+$x_*=0$ and $\sigma=b/(a\coth a)$. In all other cases
+$x_*>0$ and $\sigma=1$.
+
+\begin{theorem}\label{th:edgelayercoef}
+At fixed $0<s<1$ one has
+\begin{align}
+ \frac{\pi j^2 t_p(1,s)}{2(1+s)Bq s^q}
+      &=1+\frac{\mathcal R}q+o(q^{-1}),\notag\\
+ \mathcal R&=\frac32+\Delta
+  \left(\log L-2+
+       \frac{2\log2-(1-\sigma)\log(1-\sigma)}{1+\sigma}\right).
+                                    \label{eq:edgelayercoef}
+\end{align}
+This includes the threshold $b=a\coth a$.
+\end{theorem}
+\begin{proof}
+Take a minimizing pair from Theorem~\ref{th:edgenehari}.
+We have $A/s^q\to1$, $cV\to(1+s)B$ by
+\eqref{eq:edgelayer} and $\liminf c\ge1+s$ by
+$A\le q c(c-1)^{q-1}$. Therefore $c\to1+s$,
+$V\to B$ and $v$ converges uniformly to the free peak
+at $x_*$. Denote the peak point of $v$ by $x_q$.
+The first integral of \eqref{eq:edgenehari} is
+\begin{equation}\label{eq:edgelayerode}
+  v'^2=\Lambda_q^2(1-U^q)-a^2(1-v^2),\qquad
+ U=\frac{(c v^2-1)_+}{c-1},\qquad
+ \Lambda_q^2=\frac{V}A(c-1)^q .
+\end{equation}
+Here $\Lambda_q>0$. Evaluating on a fixed free portion
+next to the right end shows that
+$\Lambda_q\to L>a$, since the endpoint derivative converges
+by the free equation. The right side of
+\eqref{eq:edgelayerode} is concave in $v^2$, strictly
+positive at zero and zero at one. Thus $v'$ cannot vanish
+below the peak. At a peak $v''<0$ for large $q$ by
+\eqref{eq:edgenehari}. Hence the peak is unique and $v$
+is decreasing towards each end, allowing $x_q=0$ at
+a Neumann end.
+
+\smallskip\noindent\emph{Rescaling at the peak.}
+On either side let $r$ be distance from the peak and put
+\[
+      y=qLr/\Delta,\qquad Z_q(y)=q(1-v)/\Delta .
+\]
+The initial values $Z_q(0),Z_q'(0)$ vanish, and
+\[
+ Z_q''=\frac{\Delta c}{c-1}\frac{\Lambda_q^2}{L^2}
+           v U^{q-1}-\frac{\Delta a^2}{qL^2}v .
+\]
+The right side converges locally uniformly as a function
+of $Z_q\ge0$ to $e^{-2Z_q}$. By the uniform bounds on
+the second derivative and uniqueness for the limit,
+$Z_q\to\log\cosh y$ in $C^1$ on bounded intervals
+within the side, including at moving finite endpoints.
+In particular the limiting outward derivative of $v$
+is $-L\tanh y$.
+
+There are constants $c_0,C_0>0$ independent of $q$ such
+that on both sides
+\begin{equation}\label{eq:edgelayertail}
+                  U^{q-1}\le C_0 e^{-c_0 y}.
+\end{equation}
+Indeed at a sufficiently large fixed $y_0$,
+$\Lambda_q^2 U^q$ is less than $(L^2-a^2)/4$ for all
+large $q$ whenever the side reaches $y_0$, by the
+convergence to $L^2\operatorname{sech}^2 y_0$. By
+monotonicity this persists beyond $y_0$, so $|v'|$
+is bounded below there by \eqref{eq:edgelayerode}.
+Use $1-U\ge1-v$ to get the estimate. On the left the
+limiting length in these units is
+$D=\operatorname{arctanh}\sigma$, allowing infinity.
+For $x_*>0$ this is immediate. If $x_*=0$, then
+$v(0)\to1$. A finite limiting length requires
+$L\tanh D=b$ by the boundary condition, and an infinite
+one requires $b=L$ by \eqref{eq:edgelayerode} and
+\eqref{eq:edgelayertail}.
+
+It follows by integration in the rescaled coordinates that
+\begin{equation}\label{eq:edgelayerac}
+       q J_v(c)/A\to\frac{L^2}B\frac{\Delta}L(1+\sigma)
+        =\Delta,\qquad
+       q\log\frac{c-1}s\to\log(L^2/B).
+\end{equation}
+Indeed the integral of $U^q$ uses the two integrals
+of $\operatorname{sech}^2 y$. For the second limit use
+$(c-1)^q/s^q=\Lambda_q^2 A/(V s^q)$.
+
+\smallskip\noindent\emph{Location error.}
+Write $S=-v''+a^2v$. By \eqref{eq:edgelayertail},
+$0\le S\le C_1 q e^{-c_0 y}$. On either side of length
+$d$, free extension from the end using the actual value
+and derivative of $v$ gives peak value $1+O(1/q)$,
+since the error is bounded by
+$\int_0^d a^{-1}\sinh(ar) S(r)\dd r=O(1/q)$.
+At the right end this gives
+\[
+       \Lambda_q^2=a^2\coth^2(a(1-x_q))+O(1/q)
+\]
+by the first integral and the free extension value
+$|v'(1)|\sinh(a(1-x_q))/a$. At the left end it gives
+\[
+       \Lambda_q^2=H(x_q)^2+\Lambda_q^2 U(0)^q+O(1/q),
+\]
+where $U(0)$ here is evaluated at $x=0$. For a finite end
+use $v(0)(\cosh(ax_q)+(b/a)\sinh(ax_q))=1+O(1/q)$ and
+$H(x_q)^2-a^2=(b^2-a^2)/(\cosh(ax_q)+(b/a)\sinh(ax_q))^2$.
+For a Dirichlet end use the argument at the right end.
+
+Thus $P'(x_q)=\Lambda_q^2 U(0)^q+O(1/q)$ since the
+derivatives of the free costs in their length variables
+are $a^2$ minus their squares. If $\sigma=1$, then
+$P'(x_*)=0$ and $P''(x_*)=4L(L^2-a^2)>0$.
+When $x_*>0$ we obtain $|x_q-x_*|=O(1/q)$. At
+the threshold $x_*=0$, use
+$x_q=O(e^{-c_2 q x_q}+1/q)$ by \eqref{eq:edgelayertail}
+to deduce $x_q=O((\log q)/q)$, by splitting at
+$q x_q=2(\log q)/c_2$. In both cases
+$q(P(x_q)-B)\to0$. For $\sigma<1$ the limit instead is
+$\Delta L(1-\sigma^2)D$ by $P'(0)=L^2(1-\sigma^2)$.
+
+\smallskip\noindent\emph{Energy excess.}
+On a side of length $d$ let $h(r)$ be its free cost for
+the remaining distance $d-r$, so $h'=h^2-a^2$ in the
+outward coordinate $r$. Completing a square on each side
+gives
+\[
+        V-P(x_q)=\sum_{\mathrm{sides}}\int_0^d
+                    (\partial_r v+h v)^2\dd r .
+\]
+The Robin term is included, and $h v^2\to0$ at a Dirichlet
+end. For $W=\partial_r v+h v$ we have
+$W'=hW-S$ and limiting value zero at the outer end,
+by the boundary condition or the free equation near a
+Dirichlet end. Integrating back and using $h\ge0$ gives
+$|W|\le\int_r^d S\dd r\le C_3 e^{-c_0 y}$. Consequently
+\[
+ \lim q(V-B)=\Delta L\left\{
+   (1-\sigma^2)D+\int_0^D(\tanh y-\sigma)^2\dd y
+            +\int_0^\infty(1-\tanh y)^2\dd y\right\},
+\]
+with the first term zero at $\sigma=1$. A side of length
+zero contributes no integral and its boundary term
+already occurs in $P$.
+
+The braces evaluate to
+$2\log2-1+(1+\sigma)\log(1+\sigma)
+ -(1-\sigma)\log(1-\sigma)-\sigma$ by integrating $\tanh$
+and $\tanh^2$. Finally
+\[
+      \sqrt q C_q=C(1-3/(4q)+o(1/q)).
+\]
+In the Gaussian scaling $u=\sqrt q\,t$, expand up to
+$u=q^{1/10}$, obtaining $e^{-u^2/2}$ times
+$1-u^4/(4q)+O((u^6+u^8)/q^2)$, and bound the remainder
+of the integral by the Gaussian tail. Combining these
+calculations and \eqref{eq:edgelayerac} in
+$cVA/(j C_q)^2$ gives \eqref{eq:edgelayercoef}, since the
+relative error from Theorem~\ref{th:edgenehari} is
+$o(1/q)$.
+\end{proof}
+
+\begin{corollary}[Finite exponents near one]\label{cor:edgelayerdigits}
+Take $a=s=1/2$, unit norm, either two Dirichlet ends
+or one Dirichlet and one Neumann end. For $q=1024,2048,4096$
+the quotient of the optimal ratio by the right side of
+\eqref{eq:edgelayer} lies in $(0.998,1.003)$.
+For $q=4096$ it lies in $(0.9994,1.0008)$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:edgelayer} with $\norm f_\infty$
+replaced by one, $\xi=1-2^{-q/4}$ and $r=s(1-(\log q)/q)$.
+For the upper bound use \eqref{eq:edgelayertrial} with
+$z=1/2$ and the same $n,P,u$ as in its proof. Place the
+negative interval of length $1/q$ at the Neumann end or
+centered for two Dirichlet ends. Reserve
+$\ell_* z(1-z^2)^{-q/2}$ at each Dirichlet end for the
+positive layer. Denote the remaining length by $D$.
+Use the free unit peak there, extended by zero. This gives
+\[
+   X\le\frac{P\ell_*}{q j M},\qquad
+   Y\ge\frac{n}{j a\coth(aD/j)}
+        \left(\frac{\sinh(a(D-1/q)/j)}{\sinh(aD/j)}\right)^2
+\]
+by the minimum amplitude on the negative interval.
+The file \texttt{numerics/edge\_layer\_cert.py} checks
+$D>1/q$ and both strict bounds using $1408$-bit balls.
+For the even exponents it uses $C_0(z)=z$ and
+$(q+1)C_q(z)=z(1-z^2)^{q/2}+q C_{q-2}(z)$ by integration
+by parts, with $M_q(z)=C_{q-2}(z)$.
+\end{proof}
+
+To check \eqref{eq:edgelayercoef} independently, the
+floating point script \texttt{numerics/edge\_layer.py}
+uses \eqref{eq:edgelayerode} with $y=\sqrt{1-U}$ on the
+nonlinear portion. This removes the singularity at a
+peak. It imposes length one and the first equation in
+\eqref{eq:edgenehari}, with unknowns $\Lambda_q$ and
+$q\log((c-1)/s)$. It checks the energy by direct integration
+and by the first integral at the peak. At
+$(a,s)=(1/2,1/4),(1/2,1/2),(2,4/5)$, take a left coefficient
+of $0,0.4,1,1.6$ times $a\coth a$ and also a Dirichlet
+left end. For $q=128,512,2048,8192$ all $60$ systems
+had absolute residuals below $10^{-10}$. At the last
+exponent, multiplying the normalized excess for these
+stationary solutions by $q$ gave errors below
+$2.5\cdot10^{-4}$ against $\mathcal R$. The numerical
+selection of a stationary solution uses the limiting
+initial guess and makes no uniqueness test.
+
+\begin{corollary}[A transition with certified constants]
+\label{cor:edgeentropydigits}
+For Neumann conditions, $a=1/2$ and $\kappa=1$ in
+\eqref{eq:edgeentropy}, the limits of $\epsilon z_p$ and
+$\epsilon t_p$ are in open intervals of width $10^{-18}$
+with respective left endpoints
+\[
+       10.138726518483163907,\qquad
+       40.966750851923108801 .
+\]
+\end{corollary}
+\begin{proof}
+We give details of the global enclosure since stationary
+solutions alone would not suffice for the ratio.
+Use $J$ at the right endpoint by
+Corollary~\ref{cor:edgeentropyplace}. Write
+$l=1-d$, $H=a\tanh(ad)$, $B=a\coth(ad)$ and let
+$A$ be the energy minimum in
+Corollary~\ref{cor:edgeentropycap}. For the gap the
+length equation is $l(1+\log l)=\sinh d$, with a unique
+root by Theorem~\ref{th:edgeentropy}. The code brackets
+this root before evaluating $2B/(1+\log l)$.
+
+For the ratio we need $\max A/B$. Write $y=x/l$ on
+$K$, and use a fixed positive polynomial $v(y)$
+of degree $36$ given in \texttt{numerics/edge\_entropy\_cert.py}.
+Primes below denote $y$ derivatives. At the single
+length $d_0$ in the code we verify for a positive $c$
+\[
+    v'(0)=0,\quad v'(1)+l H v(1)\ge0,\qquad
+       a^2v-l^{-2}v''\ge c v e^{-v^2}.
+\]
+Thus $E(u)\ge c\int_K e^{-v^2}|u|^2\dd x$ by completing
+a square against $v'/v$ and including the free extension
+cost $H|u(l)|^2$. The tangent line to the exponential now
+gives
+\[
+    A\ge c\left(l\int_0^1 e^{-v^2}(1+v^2)\dd y-e^{-1}\right).
+\]
+
+Conversely, on $1/4\le d\le7/16$ put
+$t=1+\log(l\int_0^1 e^{-v^2}\dd y)$. The trial
+$\sqrt{v^2+t}$ with free extension satisfies the integral
+constraint exactly. Hence
+\[
+ A\le l^{-1}\int_0^1\frac{v^2 v'^2}{v^2+t}\dd y+
+        a^2 l\int_0^1(v^2+t)\dd y+H(v(1)^2+t).
+\]
+Here $r=v(0)^2-v^2$ has sum of absolute coefficients below
+$0.04$, and $C=v(0)^2+t>0.4$. Use the first $28$ terms
+of the geometric expansion of $(C-r)^{-1}$ and add
+$10^{-26}$ to the resulting derivative integral before
+multiplication by $l^{-1}$. This bounds the tail since
+$v^2v'^2$ has sum of absolute coefficients below one.
+Elsewhere use a constant on $K$ with free extension,
+giving $A\le (1+\log l)(a^2l+H)$.
+
+The program uses $240$-bit balls. In $e^{-v^2}$ it expands
+$e^r$ to degree $16$ in $r$ with absolute error at most
+$e^{1/25}25^{-17}/17!$. It checks the differential
+inequality by the constant coefficient against the sum
+of the absolute remaining coefficients and the tail.
+For the upper bound on $A/B$ it bisects the unit
+interval, discarding lengths beyond $1-e^{-1}$.
+For the geometric expansion bound it uses its value at
+the midpoint plus radius times a bound on the absolute
+derivative over the interval. This derivative is of the
+explicit upper bound, including the constant tail allowance.
+The constant trial uses direct interval bounds. The
+calculation examines $245$ intervals through depth $35$,
+proving the stated strict inequalities after reciprocation.
 \end{proof}
 
 \subsection{A finite-budget certificate and numerical tests}
@@ -24296,6 +25409,21 @@ The spectral applications, compactness of the rescaled
 profiles and asymptotic expansions are analytic proofs.
 Corollary~\ref{cor:edgefull} uses a separate ball
 arithmetic program.
+
+For Theorem~\ref{th:edgeentropy} the file
+\texttt{EdgeEntropy} proves the integral entropy budget,
+the relative entropy bound with its equality criterion,
+the supporting inequality for the exponential minimum
+and the quotient bound with the optimizing density.
+The proof takes the root and the variational bound
+on $X$ as inputs. For Lemma~\ref{lem:edgelayer},
+\texttt{EdgeLayer} proves the pointwise derivative
+and residual estimates, the pairing estimate on a
+measure space and the ratio inequality given the
+two energy bounds and the integral budget of the test.
+The compactness and profile arguments are analytic.
+The enclosures in Corollaries~\ref{cor:edgelayerdigits}
+and~\ref{cor:edgeentropydigits} use ball arithmetic.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

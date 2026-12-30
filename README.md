@@ -243,6 +243,49 @@ At $a=1/2$, $\epsilon=10^{-6}$ and $p=2,\infty$,
 both normalized optima within three parts per million of the
 limits for Neumann ends and all phases.
 
+## When the exponent tends to one
+
+There is a transition when the mean approaches the norm budget
+as $p$ decreases to one. Use unit norm, $s=1-\epsilon$, and
+let $\kappa$ be the limit of $(p-1)/\epsilon$.
+
+* For $\kappa=0$ the limits of $\epsilon z_p,\epsilon t_p$ are
+  the total variation constants.
+* For $0<\kappa<\infty$, the negative mass concentrates at one
+  point. If $\rho$ is the limiting positive probability density,
+  the negative mass is asymptotic to
+  $\epsilon(1-\kappa\int\rho\log\rho)/2$. For the least gap,
+  $\rho$ is uniform off an interval. For the least ratio,
+  $\rho$ is an exponential of a squared eigenfunction there.
+  This interval is centered with two Dirichlet ends and touches
+  one end with Neumann data.
+* For $\kappa=\infty$, with $p$ still tending to one, both
+  $q\epsilon^2 z_p$ and $q\epsilon^2\lambda_0 t_p$ tend to
+  $8k^2$. The rescaled negative mode has a linear profile on
+  each side of its peak.
+
+For Neumann data at $a=1/2$ and $\kappa=1$, the two scaled limits
+lie in intervals of width $10^{-18}$ starting at
+$10.138726518483163907$ and $40.966750851923108801$ respectively.
+The [global certificate](numerics/edge_entropy_cert.py) uses a
+polynomial trial and a differential inequality in opposite directions.
+
+With $j=1,2$ Dirichlet ends a second scale appears. Let $B$ denote
+the least energy of a trial of peak height one. As $p\downarrow1$
+with $0<s<1$ and $s^q\to0$, including at fixed $s$,
+
+$$
+ t_p(1,s) \sim \frac{2(1+s)B}{\pi j^2}\,q s^q .
+$$
+
+The paper gives the shape of the positive layers at the ends,
+the individual levels, a reduction to one differential equation
+with an error exponentially small in $q$ at fixed mean, and
+[the first correction](numerics/edge_layer.py). At $s=a=1/2$
+with two Dirichlet ends or one Neumann and one Dirichlet end,
+[interval arithmetic](numerics/edge_layer_cert.py) proves a
+relative error below $0.08\%$ for the leading term at $q=4096$.
+
 ## Dirichlet ratios and gaps
 
 For the sign-changing version of Remark 5.6, a strictly negative
@@ -1102,6 +1145,9 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [six certified nonzero-mean thresholds](numerics/edge_front_cert.py),
 [limiting profiles and the antiperiodic transition](numerics/edge_limits.py),
 [finite-budget gap and ratio enclosures](numerics/edge_budget_cert.py),
+[the entropy transition at Neumann ends](numerics/edge_entropy_cert.py),
+[the first Dirichlet correction](numerics/edge_layer.py),
+[certificates for small Dirichlet ratios](numerics/edge_layer_cert.py),
 [the endpoint curvature certificate](numerics/curvature.py),
 [Neumann maximizing sites and transfer equations](numerics/attractive.py),
 [the positive-floor interval proof](numerics/floor.cpp),
@@ -1178,6 +1224,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [EdgeMinimax](Spectral/EdgeMinimax.lean) | Simultaneous linear inequalities on a compact convex set via separation, with applications to the gap and ratio tests |
 | [EdgeRate](Spectral/EdgeRate.lean) | Pointwise and integral estimates, action bound and sharpness deficit near the maximal mean |
 | [EdgePlace](Spectral/EdgePlace.lean) | Global supporting inequality for the phase correction and maxima at the two explicit limits |
+| [EdgeEntropy](Spectral/EdgeEntropy.lean) | Integral entropy budget, relative entropy and equality, supporting inequality for the exponential minimum, sharp quotient given a root and a variational bound |
+| [EdgeLayer](Spectral/EdgeLayer.lean) | Signed pairing, derivative and residual estimates, Dirichlet ratio bound from the test budget and energy estimates |
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
 | [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |

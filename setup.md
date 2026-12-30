@@ -74,6 +74,9 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/edge_front_cert.py
 .venv/bin/python numerics/edge_limits.py
 .venv/bin/python numerics/edge_budget_cert.py
+.venv/bin/python numerics/edge_entropy_cert.py
+.venv/bin/python numerics/edge_layer.py
+.venv/bin/python numerics/edge_layer_cert.py
 .venv/bin/python numerics/curvature.py
 .venv/bin/python numerics/attractive.py
 .venv/bin/python numerics/floor.py
@@ -137,6 +140,9 @@ from the repository root with the same virtual environment.
 | `edge_front_cert.py` | Six fixed-mass ratio thresholds in intervals of width $10^{-20}$ with a two-variable interval contraction |
 | `edge_limits.py` | Six profile integrals, trace equations at seven approach rates to antiperiodicity, and 36 scalar optimization checks |
 | `edge_budget_cert.py` | Rigorous bounds on both scaled optima near full mean, with Neumann conditions or any phase on the circle |
+| `edge_entropy_cert.py` | Two simultaneous-limit constants for Neumann ends with interval bounds on all cuts |
+| `edge_layer.py` | 60 nonlinear peak equations with independent energy checks and comparison of first corrections |
+| `edge_layer_cert.py` | Small Dirichlet ratios for conjugate exponents from 128 to 4096 |
 | `curvature.py` | Exact integer certificate for the second mass derivative of the upper Neumann level |
 | `attractive.py` | Neumann ground matrices, phase jumps, finite differences and the small and large budget estimates |
 | `floor.py` | Two-coordinate curvature tests, Neumann gap and ratio searches, and the moving large-budget transition |
@@ -242,6 +248,12 @@ quadrature and independent transfer tests. Use `edge_budget_cert.py`
 for the 180-bit python-flint certificate at mean $1-10^{-6}$ and
 unit norm. It tests both the analytic lower bounds and explicit
 trial upper bounds at $p=2$ and $p=\infty$.
+For the joint limit in the mean and exponent use `edge_entropy_cert.py`.
+It verifies two intervals of width $10^{-18}$ at 240 bits.
+For the Dirichlet limit run `edge_layer.py` for floating point
+quadrature and `edge_layer_cert.py` for 1408-bit comparisons of the
+trial and universal bounds. The large precision keeps the parameter
+$1-2^{-1024}$ separated from one.
 
 ## Troubleshooting
 

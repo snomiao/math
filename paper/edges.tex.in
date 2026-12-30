@@ -38,7 +38,11 @@ For every $p$ we give direct gap and ratio bounds
 at a norm budget and an interval of prescribed means.
 Near maximal mean we compute the divergence rates,
 the limiting shape and a transition at the antiperiodic
-phase. We certify examples by interval arithmetic.
+phase. A simultaneous limit in the mean and the exponent
+leads to a constrained entropy problem. At a Dirichlet end
+we determine the exponential rate and prefactor of
+the ratio as the exponent tends to one at fixed positive
+mean. We certify examples by interval arithmetic.
 \end{abstract}
 
 \section{Introduction}
@@ -85,7 +89,12 @@ copies of the profile are required on the circle, while one
 copy suffices at a single finite Robin end. The leading
 constant in the gap differs by a factor of four.
 At total variation an auxiliary problem on the complement
-of an interval determines the ratio.
+of an interval determines the ratio. We show how these
+scales meet by letting the norm exponent tend to one
+with the mean deficit. With Dirichlet conditions there is
+a further possibility. A thin positive layer next to
+the boundary contributes very little to the spectrum.
+We compute its limiting profile and the induced ratio.
 
 The comparison uses the complementary amplitudes
 $u$ and $\sqrt{1-cu^2}$ in two Rayleigh quotients. At
@@ -132,7 +141,23 @@ profiles and asymptotic expansions are analytic proofs.
 Corollary~\ref{cor:edgefull} uses a separate ball
 arithmetic program.
 
+For Theorem~\ref{th:edgeentropy} the file
+\texttt{EdgeEntropy} proves the integral entropy budget,
+the relative entropy bound with its equality criterion,
+the supporting inequality for the exponential minimum
+and the quotient bound with the optimizing density.
+The proof takes the root and the variational bound
+on $X$ as inputs. For Lemma~\ref{lem:edgelayer},
+\texttt{EdgeLayer} proves the pointwise derivative
+and residual estimates, the pairing estimate on a
+measure space and the ratio inequality given the
+two energy bounds and the integral budget of the test.
+The compactness and profile arguments are analytic.
+The enclosures in Corollaries~\ref{cor:edgelayerdigits}
+and~\ref{cor:edgeentropydigits} use ball arithmetic.
+
 \begin{thebibliography}{9}
+\small
 % INCLUDED REFERENCES
 \end{thebibliography}
 \end{document}
