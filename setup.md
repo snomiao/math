@@ -68,6 +68,8 @@ uv pip install --python .venv/bin/python -r numerics/requirements.txt
 .venv/bin/python numerics/partition.py
 .venv/bin/python numerics/forward.py
 .venv/bin/python numerics/cross.py
+.venv/bin/python numerics/opposite.py
+.venv/bin/python numerics/opposite_cert.py
 .venv/bin/python numerics/curvature.py
 .venv/bin/python numerics/attractive.py
 .venv/bin/python numerics/floor.py
@@ -125,6 +127,8 @@ from the repository root with the same virtual environment.
 | --- | --- |
 | `forward.py` | Signed Green matrices, Robin shooting with boundary atoms and exact cell elimination |
 | `cross.py` | Periodic transfer at antipodes, exact inverse costs, splitting and displacing signed masses |
+| `opposite.py` | Quadratures and discrete weights at the limiting cusp, four boundary conditions and three ratios each |
+| `opposite_cert.py` | Four 20-decimal enclosures of the sharp zero-mean ratio by ball quadrature and interval Jacobians |
 | `curvature.py` | Exact integer certificate for the second mass derivative of the upper Neumann level |
 | `attractive.py` | Neumann ground matrices, phase jumps, finite differences and the small and large budget estimates |
 | `floor.py` | Two-coordinate curvature tests, Neumann gap and ratio searches, and the moving large-budget transition |
@@ -203,7 +207,7 @@ The two precisions gave the same counts on the tested host.
 
 For a TeX Live build use `latexmk -pdf -halt-on-error -outdir=build
 paper/main.tex`. The source includes its own bibliography and figures.
-Use `make source` for both deterministic source archives. The TeX-only
+Use `make source` for all deterministic source archives. The TeX-only
 version is `build/arxiv.tar.gz`. The version with verification sources is
 `build/arxiv-with-code.tar.gz`. It keeps `main.tex` at the root and
 places the Lean, Python and C++ sources in the
@@ -211,6 +215,16 @@ places the Lean, Python and C++ sources in the
 After extraction, follow `anc/README.txt` to run the checks independently.
 The build verifies file contents and archive metadata. Submission and
 author metadata remain separate.
+
+For the shorter version on the two opposite edges run `make edges`.
+It reads the main section and its cited references from `paper/main.tex`,
+adds the introduction in `paper/edges.tex.in` and builds `build/edges.pdf`.
+With TeX Live run `mkdir -p build`, `.venv/bin/python tools/pack.py --edges`
+and `latexmk -pdf -halt-on-error -outdir=build build/edges.tex`.
+The archives `build/edges.tar.gz` and `build/edges-with-code.tar.gz`
+from `make source` use this same generated source. For the two numerical
+checks run `opposite.py` and `opposite_cert.py` as above. The latter
+requires python-flint and should finish with four strict inclusions.
 
 ## Troubleshooting
 

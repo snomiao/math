@@ -39,6 +39,12 @@ formulas and leaves the orientation of their $h$ unspecified.
 We claim no priority for allowing both signs of the mean or for
 studying the gap across zero.
 
+There is also a converse. For any class allowing antipodal
+approximation at each of its sign balances, the two simultaneous
+reciprocal bounds at the balance $\eta$ force that balance and
+hence the mean. The paper proves this conditional statement
+independently. It does not require identifying the symbol $h$.
+
 The continuous and smooth **density** statements in this table are formalized
 in [Camassa.lean](Spectral/Camassa.lean). The positive spectrum is defined by
 the periodic differential equation with two real functions for the state
@@ -79,6 +85,70 @@ The expansion includes small amounts of mass far from the centers.
 classical equation by transferring mass between disjoint smooth bumps.
 [CrossBounds](Spectral/CrossBounds.lean) verifies the inverse formula
 and the integral identities for the stability expansion.
+
+## Both edges, the ratio and the gap at fixed mean
+
+Fix $s=\int w$ for $-u''+a^2u=\lambda wu$ on a unit interval.
+Write $\alpha$ and $-\beta$ for the levels nearest zero, with
+$T=\beta/\alpha$ and $z=\alpha+\beta$. For finite nonnegative
+Robin coefficients or a circle with **any phase**, the exact condition
+for a smooth sign-changing weight is
+
+$$
+\mathcal L(T)<\beta s<-T\mathcal L(1/T).
+$$
+
+Even finite signed measures satisfy strict inequalities. With a
+Dirichlet end, every $\alpha,\beta>0$ and real $s$ is possible.
+
+For a nonnegative amplitude $u$ of maximum one, write $E_*(u)$
+for the energy of $u$ with least phase cost. The energy includes
+the Robin terms when present. On a circle the phase cost for
+$\gamma\in[0,\pi]$ is $\gamma^2/\int u^{-2}$, zero at a zero of
+$u$. With $c=T/(1+T)$ the boundary function is
+
+$$
+\mathcal L(T)=\min_u\left\{TcE_*(u)-E_*\big(\sqrt{1-cu^2}\big)\right\}.
+$$
+
+The paper gives quadratures and proves that
+$D(T)=(1+1/T)\mathcal L(T)$ increases strictly from $-\infty$ to
+$+\infty$. Thus the sharp interval at any fixed gap $z$ is
+$(1/D^{-1}(-zs),D^{-1}(zs))$. Put $T_*=D^{-1}(0)$.
+
+* At **mean zero**, every positive gap permits exactly
+  $1/T_*<T<T_*$.
+* Under **nonnegative mean**, every positive gap permits exactly
+  $T>1/T_*$. Strictly positive mean gives the same answer.
+
+Each entry below is smaller than $T_*$ by less than $10^{-20}$.
+These are [verified enclosures](numerics/opposite_cert.py).
+
+| Boundary condition at $a=1/2$ | Lower endpoint of enclosure for $T_*$ |
+| --- | --- |
+| Neumann | 1.36771712393551728953 |
+| Periodic | 1.17173997927959517312 |
+| Antiperiodic | 3.01681337239026704628 |
+| Robin coefficients $3/5,4/5$ | 1.93288257873844784631 |
+
+At fixed $T$ let $\delta$ be the distance from $\beta s$ to the
+nearer endpoint. The least cost $\beta\lVert w\rVert_p$ grows
+as $\delta^{-(4/3-1/p)}$ up to constant factors. The limiting
+amplitude has a cusp of order $2/3$. The [mesh test](numerics/opposite.py)
+checks both reciprocal levels as the variation diverges.
+
+For every admissible pair and mean, including at Dirichlet ends,
+the paper gives a variational formula for the minimum cost. **Every
+larger norm is attained by a smooth weight.** The proof varies the
+two levels independently, including at double antiperiodic edges.
+
+| Exponent | Attainment of the minimum |
+| --- | --- |
+| $p=1$ | Every minimizing measure has an atom |
+| $1<p<\infty$ | Every minimizer has a continuous representative. Smooth attainment is equivalent to $1/(p-1)$ being an odd integer |
+| $p=\infty$ | The minimum occurs in $L^\infty$ and has no continuous representative |
+
+Run `make edges` for a focused PDF of this part of the manuscript.
 
 ## Dirichlet ratios and gaps
 
@@ -920,6 +990,10 @@ The build produces `build/main.pdf`, `build/axioms.txt` and
 self-contained LaTeX file. The second archive `build/arxiv-with-code.tar.gz`
 includes the same article and an `anc/` directory with the verification
 sources and reproduction instructions. Both omit local metadata.
+The same build generates `build/edges.pdf` from the section on the
+two opposite edges, with its own introduction and bibliography.
+`build/edges.tar.gz` and `build/edges-with-code.tar.gz` package that
+shorter version for review. All four archives are rebuilt from source.
 The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
 weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
@@ -929,6 +1003,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [Robin endpoint transitions](numerics/partition.py),
 [the cross-zero bounds and boundary atoms](numerics/forward.py),
 [periodic transfer, inverse costs and two-sided stability](numerics/cross.py),
+[opposite levels on nonuniform meshes](numerics/opposite.py),
+[four certified zero-mean thresholds](numerics/opposite_cert.py),
 [the endpoint curvature certificate](numerics/curvature.py),
 [Neumann maximizing sites and transfer equations](numerics/attractive.py),
 [the positive-floor interval proof](numerics/floor.cpp),
@@ -996,6 +1072,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [CrossGap](Spectral/CrossGap.lean), [CrossDensity](Spectral/CrossDensity.lean) | Periodic gap across zero with fixed sign masses, simultaneous atomic equality, strict density bounds and classical smooth recovery |
 | [FreeBalance](Spectral/FreeBalance.lean) | Optimization of the gap across zero over both masses on a variation ball and the quantitative mean estimate |
 | [CrossRange](Spectral/CrossRange.lean) | All attainable gaps across zero with fixed sign masses or fixed variation, normalized balance and antipodal transfer roots |
+| [EdgeBalance](Spectral/EdgeBalance.lean) | Strict monotonicity and recovery of the mean under two simultaneous sharp bounds at a realized balance |
+| [EdgeAction](Spectral/EdgeAction.lean), [EdgeRays](Spectral/EdgeRays.lean) | Comparison from Rayleigh tests, completion of squares, gap conversion and exact recovery from two bracketing rays with continuous convex radial data |
+| [EdgeFlux](Spectral/EdgeFlux.lean), [EdgeSign](Spectral/EdgeSign.lean) | Differential and jump identities for the independence proof, multiplier signs and the integral comparison near a change of sign |
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
 | [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |

@@ -4,6 +4,7 @@ from io import BytesIO
 from pathlib import Path
 from tarfile import TarInfo, open as taropen
 import re
+import sys
 
 
 def read(name):
@@ -71,7 +72,37 @@ def pack(name, files):
     print(f"Verified build/{name} ({len(files)} source files)")
 
 
+def edge_article(master):
+    """A shorter reading of the opposite-edge section of the same work."""
+    text = master.decode("utf-8")
+    begin = r"\section{Prescribing both edges at a fixed mean}\label{sec:opposite}"
+    end = r"\section{Higher levels and coupled pairs}"
+    if text.count(begin) != 1 or text.count(end) != 1:
+        raise ValueError("Expected unique section boundaries")
+    section = text.split(begin)[1].split(end)[0].strip()
+    section = section[section.index(r"\subsection{"):]
+    section = section.replace(r"\subsection{", r"\section{")
+    refs = []
+    for cite in ("cmz", "qz"):
+        key = r"\bibitem{" + cite + "}"
+        item = text.split(key)[1].split(r"\bibitem{")[0]
+        refs.append(key + item.rstrip())
+    template = read("paper/edges.tex.in").decode("utf-8")
+    article = template.replace("% INCLUDED BODY", section)
+    article = article.replace("% INCLUDED REFERENCES", "\n".join(refs))
+    return article.encode("utf-8")
+
+
 if __name__ == "__main__":
     tex = {"main.tex": read("paper/main.tex")}
+    edges = {"main.tex": edge_article(tex["main.tex"])}
+    if sys.argv[1:] == ["--edges"]:
+        Path("build/edges.tex").write_bytes(edges["main.tex"])
+        sys.exit(0)
+    if sys.argv[1:]:
+        sys.exit("Usage: python tools/pack.py [--edges]")
+    ancillary = code()
     pack("arxiv.tar.gz", tex)
-    pack("arxiv-with-code.tar.gz", tex | code())
+    pack("arxiv-with-code.tar.gz", tex | ancillary)
+    pack("edges.tar.gz", edges)
+    pack("edges-with-code.tar.gz", edges | ancillary)

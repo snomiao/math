@@ -2,8 +2,8 @@ PYTHON ?= .venv/bin/python
 TECTONIC ?= tectonic
 TEXFLAGS ?=
 
-.PHONY: check proof audit audit-all numerical floor-check paper source
-check: audit audit-all numerical paper source
+.PHONY: check proof audit audit-all numerical floor-check paper edges source
+check: audit audit-all numerical paper edges source
 
 proof:
 	lake build
@@ -38,6 +38,8 @@ numerical: floor-check
 	$(PYTHON) numerics/partition.py
 	$(PYTHON) numerics/forward.py
 	$(PYTHON) numerics/cross.py
+	$(PYTHON) numerics/opposite.py
+	$(PYTHON) numerics/opposite_cert.py
 	$(PYTHON) numerics/curvature.py
 	$(PYTHON) numerics/attractive.py
 	$(PYTHON) numerics/floor.py
@@ -79,6 +81,12 @@ paper:
 	mkdir -p build
 	$(TECTONIC) $(TEXFLAGS) --keep-logs --outdir build paper/main.tex
 	! grep -E 'Undefined|undefined references|Overfull|Missing character|^!' build/main.log
+
+edges:
+	mkdir -p build
+	$(PYTHON) tools/pack.py --edges
+	$(TECTONIC) $(TEXFLAGS) --keep-logs --outdir build build/edges.tex
+	! grep -E 'Undefined|undefined references|Overfull|Missing character|^!' build/edges.log
 
 source:
 	mkdir -p build

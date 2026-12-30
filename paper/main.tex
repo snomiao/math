@@ -66,9 +66,15 @@ every gap maximizer lacks reflection symmetry.
 
 We also determine the variation cost for the principal periodic
 Camassa--Holm level and the gap across zero at prescribed mean.
+For the two levels nearest zero on opposite sides,
+we characterize every admissible pair at fixed mean.
+With finite Robin ends or any phase on the circle the
+cost at a boundary of the region has exponent $4/3-1/p$.
 For attractive Neumann potentials with a mass budget a single
 atom maximizes every gap from the first level.
 \end{abstract}
+
+\clearpage
 
 \setcounter{tocdepth}{1}
 \begingroup
@@ -113,6 +119,17 @@ Here we separate the feasibility endpoint, the two types of
 nonattainment and exact smooth recovery at a prescribed mean.
 Our forward results in Section~\ref{sec:forward} compare two
 \emph{positive} levels.
+Prescribing both individual edges at fixed mean gives
+the strict feasibility criterion of Theorem~\ref{th:opposite}.
+At zero mean this restricts their absolute ratio to an open
+interval at every prescribed gap. Theorem~\ref{th:opprate}
+gives the norm growth at either boundary. The two independent
+directions of Lemma~\ref{lem:oppblocks} give the exact cost
+range and the regularity test in Theorem~\ref{th:oppcost},
+including double antiperiodic levels. The one-dimensional
+actions and their quadratures cover arbitrary phases on
+the circle.
+
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
 Zhang and Zhang \cite{zz} allow variation of a potential as well as an
@@ -563,6 +580,35 @@ $4PN=r^2-s_0^2$. Equal masses $R/2$ at opposite poles give
 equality. In particular every minimizing sequence uses the full
 budget in the limit and its mean tends to zero.
 
+\begin{proposition}[When a parameter has to fix the mean]\label{prop:forcebalance}
+Suppose a class of signed weights of variation $r$ allows
+approximation of the antipodal pair at every sign balance
+it contains. Fix $0<\eta<1$ and set
+\[
+ B(t)=\sqrt{g^2(1-2t)^2+t(1-t)/a^2}+g(1-2t).
+\]
+If the simultaneous upper bounds on the two reciprocal
+edges $1/\la_1(w)$ and $1/\la_1(-w)$ are $rB(\eta)/2$
+and $rB(1-\eta)/2$, respectively, then every member has
+mean $r(1-2\eta)$. Conversely this mean suffices for the
+two bounds.
+\end{proposition}
+\begin{proof}
+With $d=1/(2a)$, the square root in $B$ is
+$\sqrt{d^2+(g^2-d^2)(1-2t)^2}$. Its derivative with
+respect to $1-2t$ has magnitude strictly below $g$ since
+$g>d>0$. Thus $B$ is strictly decreasing. If $t=N/r$
+occurs, the antipodal limit gives both $B(t)\le B(\eta)$
+and $B(1-t)\le B(1-\eta)$ by Corollary~\ref{cor:cross}.
+Together they imply $t=\eta$. The converse follows from
+the same corollary.
+\end{proof}
+
+This criterion applies, for example, to classes defined solely
+by the two sign masses. It is conditional on the approximation
+property. We do not infer the missing definition in
+\cite[(3.2)]{qz} from a formula alone.
+
 \begin{remark}[Normalization of the gap]\label{rem:normalization}
 The introduction visible in the publisher's preview of \cite{qz}
 displays $4\tau/r$ for the infimum with
@@ -929,6 +975,1188 @@ have distinct first and distinct second coordinates. Consequently
 both extremal sets are singletons. Equality in the integral bound
 then forces the indicated two atoms.
 \end{proof}
+
+\section{Prescribing both edges at a fixed mean}\label{sec:opposite}
+
+We prescribe the first eigenvalue on each side of zero. In this section the mean is fixed and there is
+no norm budget. The two constraints together restrict the ratio even
+at mean zero. The boundary will involve a cusp and is inaccessible
+to finite measures.
+
+\subsection{The region of admissible pairs}
+
+Use either the interval with finite nonnegative Robin coefficients
+$b_0,b_1$, including Neumann conditions, or a circle of length one.
+On the circle we allow an arbitrary phase $0\le\gamma\le\pi$ with
+$u(1)=e^{i\gamma}u(0)$ in the complex form domain, thus including
+both real signs. Write
+\[
+ E(f)=\int_0^1(|f'|^2+a^2|f|^2)\dd x+\sum_i b_i|f(i)|^2,
+ \qquad a>0,
+\]
+with the sum omitted on the circle. For a real signed measure $w$
+set
+\[
+  X(w)=\sup_{f\ne0}\frac{\int |f|^2\dd w}{E(f)}.
+\]
+This is nonnegative, using oscillating tests, and positive
+precisely when the positive part of $w$ is nonzero. In the
+latter assertion use a continuous localized test followed by
+approximation in the form domain, allowing a phase on the
+circle. When both signs are present the first two levels on
+opposite sides of zero are denoted by $\alpha>0$ and $-\beta<0$,
+so $X(w)=1/\alpha$, $X(-w)=1/\beta$. A real sign gives the same
+quotients on real and complex functions.
+
+Let $C=a^2+\sum b_i$ on the interval, $C=a^2+\gamma^2$ on
+the circle. Put
+\[
+   M=\min_{\max |f|=1} E(f).
+\]
+Equivalently $1/M$ is the largest squared norm of a point
+evaluation in the energy space. The minimum exists by weak
+compactness and uniform convergence. We define an increasing
+function $\mathcal L(T)$ for $T>0$. All ingredients depend
+on $a$ and the ends.
+
+For an amplitude $u\in H^1$, $0\le u\le1$, $\max u=1$, periodic
+on the circle, write
+\[
+ c=\frac{T}{1+T},\qquad A=Tc,\qquad v=(1-cu^2)^{1/2},\qquad
+ G_T(t)=\frac{T^2(1-t^2)}{1+T(1-t^2)}.
+\]
+Put $J(u)=0$ on the interval. On the circle use
+\[
+ J(u)=\gamma^2\bigg/\int_0^1 u^{-2}\dd x ,
+\]
+with value zero if $u$ vanishes. This is the least energy
+of the phase for modulus $u$. Indeed for positive modulus,
+Cauchy--Schwarz gives the bound with equality for phase
+derivative proportional to $u^{-2}$. At a zero the entire
+phase change can occur there, and the inverse square is
+nonintegrable by the $H^1$ estimate. Write $E_*(u)=E(u)+J(u)$,
+using the same real integral expression for $E(u)$ even
+when $u$ is only a modulus.
+Define
+\begin{equation}\label{eq:oppmin}
+ \begin{aligned}
+  \mathcal L(T)
+  &=\inf_{\max u=1}\{ A E_*(u)-E_*(v)\}\\
+  &=\inf_{\max u=1}\bigg\{\int_0^1
+       \big(G_T(u)u'^2+a^2(Tu^2-1)\big)\dd x
+       +\sum_i b_i(Tu(i)^2-1)+ A J(u)-J(v)\bigg\}.
+ \end{aligned}
+\end{equation}
+Both infima use the amplitudes specified above. The second
+formula uses $G_T(t)=A-c^2t^2/(1-ct^2)$. Below we give
+quadratures to evaluate this minimum.
+
+\begin{theorem}[Two levels of opposite sign]\label{th:opposite}
+For $s\in\R$ and $\alpha,\beta>0$ put $T=\beta/\alpha$.
+There exists a smooth sign-changing weight of mean $s$ with
+these two edges if and only if
+\begin{equation}\label{eq:opprange}
+             \mathcal L(T)<\beta s<-T\mathcal L(1/T).
+\end{equation}
+The same strict inequalities characterize continuous densities,
+integrable densities and finite signed measures. At fixed $T$ the
+two bounds are distinct and sharp. Approaching either boundary
+with the negative level normalized to $-1$ forces total variation
+to diverge.
+
+The functions $\mathcal L(T)$ and $\mathcal L(T)/T$ are
+continuous and strictly increasing, with
+\[
+ \lim_{T\downarrow0}\mathcal L(T)=-C,\qquad
+ \lim_{T\to\infty}\mathcal L(T)/T=M .
+\]
+In particular $\mathcal L$ has a unique zero $T_*>1$.
+\end{theorem}
+
+\begin{corollary}[A ratio and a gap across zero]\label{cor:oppgap}
+At mean zero the possible ratios $\beta/\alpha$ form exactly
+$(1/T_*,T_*)$ at \emph{every} prescribed gap $\alpha+\beta>0$.
+If only nonnegative mean is imposed the range is
+$(1/T_*,\infty)$, also with strictly positive mean. With an
+arbitrary fixed mean $s$ and a fixed gap $z>0$ the exact range is
+\begin{equation}\label{eq:oppgap}
+      \frac{1}{D^{-1}(-zs)}<\frac{\beta}{\alpha}<D^{-1}(zs),
+      \qquad D(T)=(1+1/T)\mathcal L(T).
+\end{equation}
+All statements apply to the classes in Theorem~\ref{th:opposite}.
+\end{corollary}
+\begin{proof}
+The sum $D$ is strictly increasing from $-\infty$ to $+\infty$.
+Multiply \eqref{eq:opprange} by $1+1/T$ and use
+$\beta(1+1/T)=z$. The interval is always nonempty since
+$D(T)<-D(1/T)$ for every $T$. For nonnegative mean there
+exists an admissible $\beta s\ge0$ exactly when the upper bound
+in \eqref{eq:opprange} is positive. Then a strictly positive
+choice is possible as well.
+\end{proof}
+
+\subsection{A comparison and its singular extremum}
+
+Normalize the negative level by putting $W=\beta w$, so
+$X(-W)=1$ and $X(W)=T$. Let $u$ be the normalized modulus of
+a maximizing positive-edge eigenfunction. By minimizing its
+phase we have $\int u^2\dd W=T E_*(u)$. The opposite inequality
+applied to $v$ gives
+\begin{equation}\label{eq:oppineq}
+     W(1):=\int\dd W
+        =c\int u^2\dd W+\int v^2\dd W
+        \ \ge\ A E_*(u)-E_*(v)\ \ge\ \mathcal L(T).
+\end{equation}
+Interchanging signs yields the other bound. The normalization
+$\max u=1$ is important. The coefficient $G_T$ is positive
+below one and has a simple zero there.
+
+Make the change of variable
+\[
+        z=\Phi_T(u),\qquad
+        \Phi_T(t)=\int_0^t\sqrt{G_T(y)}\dd y,\qquad
+        Z=\Phi_T(1).
+\]
+Temporarily require only $z\in H^1$, $0\le z\le Z$, $\max z=Z$,
+and periodicity on the circle. The kinetic term in the
+second formula of \eqref{eq:oppmin} becomes $\int z'^2$.
+The transformed minimum is attained. Indeed all remaining terms
+are bounded and continuous under uniform convergence on bounded
+$H^1$ sets. If the limit $u=\Phi_T^{-1}(z)$ vanishes, its
+inverse square has infinite integral since $\Phi_T^{-1}$ is
+Lipschitz near zero. Fatou's lemma gives continuity of $J$
+there. The direct method now applies.
+
+Here are the regularity and evaluation details.
+On the interval split at a point of maximum, considering each
+piece from the exterior endpoint to the maximum. At length
+$\ell>0$ and exterior coefficient $b$ the action including the
+endpoint term, without the constant terms, is
+\[
+  \int_0^\ell (z'^2+a^2T u^2)\dd x+bT u(0)^2,\qquad z(\ell)=Z .
+\]
+It has exactly one minimizer. In fact $u^2$ is strictly convex
+as a function of $z\ge0$ since $\Phi_T$ is increasing and concave.
+The solution starts at $u(0)=r\in(0,1)$ with
+$z'(0)=bTr/\sqrt{G_T(r)}$, obeys
+$z''=a^2T u/\sqrt{G_T(u)}$, and reaches $Z$ after time
+\begin{equation}\label{eq:oppend}
+ \ell=\int_r^1\frac{\sqrt{G_T(t)}\dd t}
+     {\sqrt{a^2T(t^2-r^2)+b^2T^2r^2/G_T(r)}} .
+\end{equation}
+The time decreases continuously from infinity to zero.
+For strict decrease compare two starts. The larger start has
+no smaller initial slope and has larger acceleration while
+the ordering holds. It reaches the terminal height strictly
+earlier. The limit at zero follows by comparison with a
+constant times $1/t$ on $[2r,1/2]$ for small $r$. The upper
+limit follows by integration of a multiple of
+$1/\sqrt{t-r}$ near $r=1$. The equation comes from the first
+integral and the initial slope. It verifies minimality by
+the tangent inequality and integration by parts. The terminal
+slope of $z$ is finite and strictly positive, so the singular
+acceleration there is integrable.
+
+Let $A_b(\ell)$ denote the resulting action and put $A_b(0)=bT$.
+Compute $\mathcal L$ by minimizing
+\[
+     A_{b_0}(\ell)+A_{b_1}(1-\ell)-C,\qquad 0\le\ell\le1.
+\]
+There is no peak at an endpoint with $b>0$. Indeed, if
+$d=b^2T^2r^2/G_T(r)-a^2Tr^2$, then
+\[
+ A_b(\ell)=bTr^2+2\int_r^1\sqrt{G_T(t)(a^2Tt^2+d)}\dd t-d\ell,
+ \qquad A_b'(\ell)=-d .
+\]
+For the derivative, rescale the length in both minimizing
+profiles at two nearby lengths and squeeze the difference
+quotient using continuity of $r$ and the first integral.
+The action tends to $bT$ at zero since $r\to1$ and the constant
+trial gives an upper bound. The derivative tends to $-\infty$
+there for $b>0$. With two Neumann ends the action $A_0$ is
+strictly concave since $A_0'=a^2Tr^2$, so the two optimal
+peaks are at the endpoints. If $b_0,b_1\ge a$ instead,
+the minimizing peak is unique and interior. In fact
+$d=(b^2-a^2)Tr^2+b^2r^2/(1-r^2)$ increases strictly
+with $r$ at each end, giving strict convexity of the two
+actions. The two values of $d$ agree at the minimum.
+
+On the circle pin one maximum at $0=1$. The solution has
+$z<Z$ on $(0,1)$. Indeed on $\{z>0\}$ away from the pin,
+decreasing $z$ by a small nonnegative test function can
+only decrease the two phase terms together, since $J(u)$
+increases with $u$ and $v$ decreases. The potential
+$a^2T u^2$ has derivative bounded below by a strictly
+positive constant locally on this set. Thus the variational
+inequality gives $z''>0$ there, in the sense of distributions
+with a positive local lower bound. This excludes another
+maximum.
+
+Set
+\[
+ \nu=\frac{\gamma}{\int_0^1 u^{-2}\dd x},\qquad
+ \omega=\frac{\gamma}{\int_0^1 v^{-2}\dd x},\qquad
+ V(t)=a^2Tt^2-\frac{A\nu^2}{t^2}+\frac{\omega^2}{1-ct^2}.
+\]
+Omit the inverse square term when $\nu=0$. On $0<z<Z$
+the Euler equation is $2z''=(\dd/\dd z)V(u)$ by direct
+differentiation of both phase terms. Thus $z'^2=V(u)+d$
+with a real constant on each piece. In particular on either
+side of the maximum the one-sided slope of $z$ is finite and
+nonzero. This finishes the regularity argument on both domains.
+At distance $\delta$ from a peak, on each incident piece of
+positive length, we have
+\begin{equation}\label{eq:oppcusp}
+   1-u\asymp\delta^{2/3},\qquad
+   |u'|\asymp\delta^{-1/3},\qquad
+   |G_T(u)u'|=O(\delta^{1/3}).
+\end{equation}
+Indeed $Z-\Phi_T(t)$ is comparable to $(1-t)^{3/2}$ there.
+Consequently $u\in H^1$ as required in \eqref{eq:oppmin}.
+No normalized eigenfunction modulus of a finite measure can
+have this behavior, since its derivative is bounded by the
+equation. This proves strictness in \eqref{eq:oppineq}.
+
+For clarity we spell out quadratures on the circle. If the
+minimum $r$ of $u$ is positive, the two pieces from $r$ to
+$1$ are reflected copies by uniqueness at the minimum and
+the first integral. Determine $r,\nu,\omega$ by
+\begin{equation}\label{eq:oppcircle}
+ \int_r^1\left(1,\frac{\nu}{t^2},\frac{\omega}{1-ct^2}\right)
+       \frac{\sqrt{G_T(t)}\dd t}{\sqrt{V(t)-V(r)}}
+              =\left(\tfrac12,\tfrac{\gamma}{2},\tfrac{\gamma}{2}\right).
+\end{equation}
+If $u$ has a zero, take $r=0$, $\nu=0$, omit the middle
+equation and replace the denominator by $\sqrt{V(t)+d}$
+with $d>-V(0)$. Again use two equal pieces. Evaluate
+\eqref{eq:oppmin} on the resulting profiles and take the least
+value. For $\gamma=0$ one can just use \eqref{eq:oppend} with
+$b=0$, $\ell=1/2$, and two copies of the resulting profile.
+This follows by uniqueness of the convex fixed-peak problem
+and reflection.
+
+To justify the zero case, hold one zero fixed. At any minimizer,
+the last phase term can equivalently be written as the minimum
+over $k\in\R$ of
+\[
+            k^2\int_0^1 (1-cu^2)^{-1}\dd x-2k\gamma ,
+\]
+attained at $k=\omega$. With $k$ fixed at this value the
+profile must minimize the two actions from the pinned zero
+to the peak with potential $V$ at $\nu=0$. This potential
+is strictly convex in $z$, so each piece has a unique
+increasing solution, with length
+$\int_0^1\sqrt{G_T(t)/(V(t)+d)}\dd t$. This integral
+decreases from infinity to zero as $d$ increases from
+$-V(0)$ to infinity. The action derivative in the length
+is $-d$, by the rescaling argument above. It is strictly
+increasing. Moving the chosen zero to the midpoint and using
+two copies at length $1/2$ would strictly decrease the action
+if the two lengths differed. This proves the stated prescription.
+Every profile considered is an admissible trial, including
+those carrying the full phase change at a zero.
+
+\subsection{Sharpness and exact smooth recovery}
+
+We first check the parameter assertions. The functional in the
+second line of \eqref{eq:oppmin} is strictly increasing in $T$
+at each amplitude. The same is true upon division by $T$.
+Indeed both $G_T$ and $G_T/T$ increase, $v$ decreases, and
+$A/T=c$ increases. The potential term gives strictness,
+using $a>0$. Applying the two comparisons at a minimizer for
+the larger $T$ proves the assertions for the minimum.
+Continuity follows by comparison at the same amplitudes.
+On compact $T$-intervals inside $(0,\infty)$ the ratios
+of the kinetic coefficients at nearby parameters tend
+uniformly to one for $0\le t<1$, and the remaining terms
+are uniformly continuous in the parameter since $v$ is
+uniformly positive. At zero use $J(v)\le\gamma^2$ in the
+circle case and the constant trial to get the limit $-C$.
+
+For the limit at infinity, the upper bound follows by testing
+the amplitude of a minimizer for $M$, since $G_T/T\le1$.
+For the lower bound use $z/\sqrt T=\Phi_T(u)/\sqrt T$ at
+minimizers. It is bounded in $H^1$ by the same comparison,
+and $\Phi_T(t)/\sqrt T\to t$ uniformly on $[0,1]$ by dominated
+convergence of the defining integrands. A subsequential
+limit thus has maximum one and is the uniform limit of $u$.
+Lower semicontinuity of the derivative term and convergence
+of the other terms, including $J(u)$ as above, give at least
+$M$. Finally $\mathcal L(T)<-T\mathcal L(1/T)$ at every $T$.
+Indeed a smooth signed weight with this ratio exists when
+the mean is free. Use $k f-g$ for disjoint nonzero nonnegative
+smooth bumps and vary $k$ from zero to infinity. The quotient
+$X(w)/X(-w)$ varies continuously and has limits zero and
+infinity by homogeneity. Apply the already proved strict
+inequalities. In particular $\mathcal L(1)<0$.
+
+To prove sharpness let $u$ be a minimizer and work in the
+real dual of $H^1$, periodic on the circle, with dual pairing
+$W(\psi)$. Define $p=v'/v$ and set $\omega=0$ on the interval.
+Consider
+\begin{equation}\label{eq:oppdual}
+ W(\psi)=\int_0^1
+     \big[-p\psi'+(p^2-a^2-\omega^2 v^{-4})\psi\big]\dd x
+                  -\sum_i b_i\psi(i).
+\end{equation}
+This is a continuous functional since $p\in L^2$. The
+definition of $X$ extends by using $W(|f|^2)$ in the
+numerator. It is Lipschitz in the dual norm by the product
+bound in one-dimensional $H^1$. Also the corresponding form
+operator is compact. Smooth densities are dense in this dual
+by the injective embedding into $L^2$ and density there,
+and their operators are compact. Thus $X\ge0$.
+
+A square completion gives
+\[
+ E(f)+W(|f|^2)
+      =\int_0^1 \left(v^2|(f/v)'|^2-\omega^2|f|^2/v^4\right)\dd x
+      \ \ge\ 0.
+\]
+On the circle use the length coordinate $\dd y=v^{-2}\dd x$.
+The first energy per squared norm for this phase on an
+interval of length $\int v^{-2}$ is $\omega^2$ by the
+Fourier series of the periodic function obtained after
+multiplication by $e^{-i\omega y}$. Equality holds with
+$f=v e^{i\omega y}$, or with $f=v$ on the interval.
+Therefore $X(-W)=1$ and $E_*(v)=-W(v^2)$.
+
+We claim that the derivative of $A E_*(u)-E_*(v)$ in
+the direction $u$ vanishes, where $v$ varies through
+$v^2=1-cu^2$. This direction changes the prescribed maximum.
+First use $\chi u$ with $\chi=0$ within distance $\delta$
+of the peak, $\chi=1$ beyond $2\delta$, and
+$|\chi'|\le2/\delta$. This is an admissible two-sided
+variation for fixed $\delta$. Use the second integrand
+in \eqref{eq:oppmin} to pass to the limit. The extra term
+$2\int G_T(u)u'u\chi'$ tends to zero by \eqref{eq:oppcusp}.
+The terms with $\chi$ converge by integrability of $u'^2$.
+There is no omitted nonzero endpoint term by the exclusion
+of peaks at positive Robin coefficients. For $J(u)$ at a
+zero the multiplicative variations preserve that zero, and
+otherwise both phase terms differentiate by ordinary
+integration. This proves the claim.
+
+The derivative of $E_*(v)$ in any real direction $h$ is
+$-2W(vh)$, as follows directly from \eqref{eq:oppdual}.
+For the scaling above $h=-cu^2/v$, so
+\[
+     W(u^2)=T E_*(u),\qquad W(1)=\mathcal L(T).
+\]
+Thus $X(W)\ge T$. Inequality \eqref{eq:oppineq} also holds
+for this functional by compactness, using an eigenfunction
+at $X(W)>0$. Since $\mathcal L$ is strictly increasing,
+$X(W)=T$. This constructs the limiting pair. Interchanging
+signs and multiplying by $T$ at parameter $1/T$ constructs
+$X(W)=T$, $X(-W)=1$, $W(1)=-T\mathcal L(1/T)$.
+
+It remains to hit the exact mean and both edges with smooth
+densities. Fix $S=\beta s$ strictly between the bounds in
+\eqref{eq:opprange}. On the set
+\begin{equation}\label{eq:oppsphere}
+              W(1)=S,\qquad X(-W)=1
+\end{equation}
+there is a functional with $X(W)>T$, by the construction
+at $\mathcal L^{-1}(S)$. There is also one with $X(W)<T$.
+If $S>-M$, use the inverse of $t\mapsto-t\mathcal L(1/t)$,
+which increases continuously from $-M$ to infinity.
+For $-C<S\le-M$ take a nonpositive measure of mass $S$.
+Indeed at mass $-S$ the norm $X$ of a nonnegative measure
+can be $(-S)/M$ at a maximizing point evaluation, or $(-S)/C$
+using the corresponding multiple of $a^2\dd x+\sum b_i\delta_i$
+on the interval or of Lebesgue measure on the circle.
+Interpolate these measures to give $X=1$ and change the sign.
+
+There exists a smooth density $W_0$ of integral $S$ with
+$X(-W_0)<1$. For $S\ge0$ use a constant, and otherwise
+approximate the second nonpositive example above in the dual
+norm, preserving the integral by a constant correction.
+For every nonzero smooth density $d$ of integral zero, the
+ray $W_0+t d$ meets \eqref{eq:oppsphere} exactly once at
+$t>0$. Indeed $X(-W_0-t d)$ is convex, starts below one
+and tends to infinity since $X(-d)>0$. The intersection
+parameter varies continuously by strict inequalities on
+either side. The punctured space of such directions is
+path connected, by joining any two through a third outside
+their span. Thus the smooth part of \eqref{eq:oppsphere}
+is path connected. It is also dense there. Approximate any
+$W-W_0$ by smooth directions of integral zero. The ray
+parameters tend to one since the limiting convex function
+is strictly below one before that point and strictly above
+it afterwards.
+
+By continuity, the smooth part therefore contains $W$
+with $X(W)=T$. Both signs occur and $w=W/\beta$ has the
+required mean and levels. This proves sufficiency. Finally
+a sequence approaching either bound at fixed $T$ with
+bounded total variation after normalization would have a
+weak star limit measure with the boundary data. Indeed
+weak star convergence on bounded sets is uniform on the
+compact closure in $C$ of the energy-unit squared moduli.
+This contradicts strictness and completes the proof of
+Theorem~\ref{th:opposite}.
+
+\begin{corollary}[The antiperiodic quadrature]\label{cor:oppanti}
+For $\gamma=\pi$ it suffices to use the zero case of
+\eqref{eq:oppcircle}. There is a unique solution for
+$d$ and $\omega$ there, given by two monotone scalar equations.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:oppineq} to the limiting functional with
+$X(W)=T$, $W(1)=\mathcal L(T)$, choosing a real maximizing
+eigenfunction, possible by complex conjugation. Its modulus
+vanishes somewhere and equality throughout gives a minimizing
+profile with a zero.
+
+Write $h(t)=(1-ct^2)^{-1}$,
+$R(t)=a^2Tt^2+\omega^2(h(t)-1)+e$, $e=d+\omega^2>0$.
+Put $\dd m=\sqrt{G_T(t)/R(t)}\dd t$ on $[0,1]$.
+For each $\omega\ge0$ the first equation
+$\int\dd m=1/2$ uniquely determines $e$, since the integral
+decreases from infinity to zero. Set $\bar h$ equal to the
+mean of $h$ for $\dd m/R$. Differentiating the equation
+gives $e'=-2\omega(\bar h-1)$. Consequently
+\[
+   \frac{\dd}{\dd\omega}\left(\omega\int h\dd m\right)
+    =\int h\dd m-\omega^2\int (h-\bar h)^2\,\frac{\dd m}R
+    \ \ge\ \int h\dd m-\omega^2\int (h-1)^2\,\frac{\dd m}R
+    \ \ge\ \frac12 ,
+\]
+by $R\ge\omega^2(h-1)$. This proves the assertion for the
+second equation $\omega\int h\dd m=\pi/2$.
+\end{proof}
+
+\subsection{Norm growth on approaching an edge of the region}
+\label{sec:opprate}
+
+For $T>0$, $1\le p\le\infty$, write $R_p(T,S)$ for the
+infimum of the $L^p$ norms of smooth real densities $W$ with
+\[
+   X(W)=T,\qquad X(-W)=1,\qquad W(1)=S .
+\]
+Thus for the unscaled problem the least cost is
+$R_p(\beta/\alpha,\beta s)/\beta$.
+
+\begin{theorem}[Cost of prescribing the two edges]\label{th:opprate}
+For fixed $T$ put
+\[
+   \delta=\min\{S-\mathcal L(T),-T\mathcal L(1/T)-S\}.
+\]
+As $\delta\downarrow0$ from within the feasible interval,
+\begin{equation}\label{eq:opprate}
+        R_p(T,S)\asymp\delta^{-(4/3-1/p)}
+               \qquad (1\le p\le\infty).
+\end{equation}
+The exponent is unchanged for integrable weights of finite
+$p$-norm and, at $p=1$, for signed measures with total
+variation in place of the norm.
+\end{theorem}
+
+\begin{proof}
+It suffices to approach the lower boundary. The substitution
+$W\mapsto-W/T$ interchanges the edges and changes a distance
+from the upper boundary into a distance from the new lower
+boundary divided by $T$. Write $F_T(u)$ for the objective in
+\eqref{eq:oppmin}.
+
+\smallskip\noindent\emph{Lower estimate.}
+Take a sequence with $S=\mathcal L(T)+\delta$, $\delta\to0$,
+and normalized moduli $u$ as in \eqref{eq:oppineq}. Thus
+$F_T(u)\le\mathcal L(T)+\delta$. Passing to a subsequence,
+$z=\Phi_T(u)$ converges uniformly to a minimizing profile,
+and maxima converge to its peak. Choose the side with
+available length at least $1/2$, passing to a fixed side.
+Measure $x$ from the chosen maximum on that side.
+Let $m(l)=(Z-z(l))/l$. For all sufficiently small $l$
+we have
+\begin{equation}\label{eq:oppchord}
+       \int_0^l (z'+m(l))^2\dd x\le \delta+ C_1 l^{4/3}.
+\end{equation}
+Indeed replacing this part by its chord saves precisely the
+left side in kinetic energy. The amplitudes on the part
+are $1-O(l^{1/3})$ by the bounded derivative norm of $z$
+and the inverse change of variables near $Z$. Hence the
+changes in the other integrals cost $O(l^{4/3})$, including
+the inverse integrals on this part since both moduli stay
+away from zero there. The reciprocals of the full integrals
+have the same bound on the change, including the case of a
+zero elsewhere. The endpoint terms do not change. This proves
+\eqref{eq:oppchord}.
+
+Cauchy--Schwarz gives
+\[
+  |m(l/2)-m(l)|\le C_2\left(\sqrt{\delta/l}+l^{1/6}\right).
+\]
+The limiting peak has nonzero one-sided slope in $z$.
+Choose a fixed small $l_0$ so that $m(l_0)$ is bounded below
+by a positive constant and the sum of the $l^{1/6}$ errors
+under repeated halving is less than a quarter of this bound.
+Stop at a length $l$ between $K\delta$ and $2K\delta$.
+The remaining errors sum to $O(K^{-1/2})$. Fixing $K$ large
+enough gives $m(l)$ bounded below and $1-u(l)\ge c_1 l^{2/3}$.
+
+On the other hand put $R=\norm W_p$. Project the normalized
+eigenfunction onto its direction at the peak. The projection
+has value one there and is bounded above by the modulus. At an
+interior maximum its derivative is zero for a density. At
+an exterior endpoint use the Robin condition. Integration of
+the equation at level $1/T$ gives
+\[
+           1-u(l)\le C_3(l+l^2+R l^{2-1/p}).
+\]
+For a measure at $p=1$ the one-sided slope at an interior
+peak is bounded by the jump, since the two projected slopes
+straddle zero. The boundary condition at an endpoint includes
+at most the additional slope $R/T$. These estimates give the
+same inequality. The term $O(l)$ is negligible compared with
+$l^{2/3}$, giving \eqref{eq:opprate} from below.
+The subsequence argument rules out any sequence for which
+the normalized lower estimate tends to zero.
+
+\smallskip\noindent\emph{An inner modification with adjustable mean.}
+Start from a minimizing $u$ and the corresponding $v,W$
+of \eqref{eq:oppdual}. In the construction below $W$ denotes
+this fixed functional. Put $v_p=\sqrt{1-c}$, where the
+subscript refers to the peak. At distance $x$ on each incident
+side the first integrals above give
+\begin{equation}\label{eq:oppinner}
+        v=v_p+k x^{2/3}+O(x^{4/3}),\qquad k>0,
+\end{equation}
+with differentiable remainders to every fixed order inside
+that side. Indeed the distance integral near $u=1$ is
+$(1-u)^{3/2}$ times a positive analytic function of $1-u$,
+so the expansion is analytic in $x^{2/3}$. Away from the peak
+$v$ is smooth. At a zero of $u$ this follows from the equal
+pieces and the odd continuation of the solution in $z$,
+since the potential for $\nu=0$ is even and analytic near
+zero, as is $v$ as a function of $z$.
+
+Modify $v$ for $0\le x\le l$ to
+\[
+        v_l^0=v_p+l^{2/3} f_l(x/l)
+\]
+on each side. Use a continuous family of smooth nonnegative
+$f_l$ flat at zero with value zero, agreeing with the exact
+rescaled profile near one and bounded uniformly in $C^2$.
+The two ends of the family can be chosen so that
+$\int_0^1 (f_l')^2$ is strictly below and strictly above
+$4k^2/3$, with fixed margins. For the first choice smooth
+the line $kt$ to zero near zero and join it to $kt^{2/3}$
+near one. These changes have derivative cost tending to
+zero on shrinking end neighborhoods. Fix such neighborhoods
+and use \eqref{eq:oppinner} to replace the last piece by
+the exact rescaling with a smooth cutoff. For the second
+choice add a sufficiently large nonnegative smooth bump
+in the middle. Interpolate between the two choices with
+one common parameter for all incident sides.
+
+Define $u_l=\sqrt{(1-(v_l^0)^2)/c}$, retaining $u$ elsewhere.
+This amplitude has maximum one. In the changed part,
+$1-u_l=O(l^{2/3})$, $u_l'=O(l^{-1/3})$ and
+$G_T(u_l)=O(l^{2/3})$. Hence
+\begin{equation}\label{eq:opptrial}
+       F_T(u_l)\le\mathcal L(T)+C_4 l
+\end{equation}
+by \eqref{eq:oppmin}. On an interval, near endpoints other
+than the peak, finally modify $v_l^0$ to $v_l$ satisfying the
+Robin derivative at each endpoint. Add a constant multiple
+of the inward distance times a smooth cutoff in a layer
+of length $l$, with coefficient chosen to correct the
+inward derivative to $b_i v(i)$. The constant is independent
+of $l$ and of the central modification. A peak endpoint is
+Neumann and already satisfies the condition. On the circle
+set $v_l=v_l^0$.
+
+Use \eqref{eq:oppdual} with $v_l$ and the corresponding
+$\omega_l$ to define $W_l$, retaining $v_l^0$ in
+\eqref{eq:opptrial}. All the $W_l$ are smooth densities.
+Indeed the boundary terms cancel on the interval and
+\[
+      W_l=\frac{v_l''}{v_l}-a^2-\frac{\omega_l^2}{v_l^4},
+      \qquad X(-W_l)=1,\qquad
+      \norm{W_l}_p\le C_5 l^{1/p-4/3}.
+\]
+For the norm use $O(l^{-4/3})$ inside the central part,
+$O(x^{-4/3})$ outside it near the peak and $O(l^{-1})$
+in the Robin layers. The moduli are uniformly positive.
+Also $W_l\to W$ in the dual norm uniformly over the
+interpolation parameter by $H^1$ convergence of $v_l$.
+
+By \eqref{eq:oppdual} the change in mean is
+\[
+  W_l(1)-\mathcal L(T)=
+   \frac{l^{1/3}}{v_p^2}\sum_{\rm sides}
+       \left(\int_0^1 (f_l')^2\dd t-\frac{4k^2}{3}\right)
+                                      +O(l).
+\]
+Indeed only the squared logarithmic derivatives contribute
+at that order, by \eqref{eq:oppinner}. The Robin layers and
+the phase contribution cost $O(l)$. Hence we can realize any
+$S=\mathcal L(T)+K_1 l$ for fixed $K_1>0$ and small $l$.
+The estimate
+\[
+  0\le E_*(v_l^0)+W_l((v_l^0)^2)\le C_6 l
+\]
+is exact with zero on the circle. On the interval use the
+square completion with $v_l$ and the bounded first derivatives
+in the Robin layers. Consequently
+\[
+  c\big(W_l(u_l^2)-T E_*(u_l)\big)
+     =S-F_T(u_l)-\big(E_*(v_l^0)+W_l((v_l^0)^2)\big)>0
+\]
+if $K_1>C_4+C_6$. Take $l=\delta/K_1$. This gives the
+correct mean and $X(W_l)>T$ with the required norm bound.
+
+\smallskip\noindent\emph{Reaching the exact second equality.}
+In the ray construction for \eqref{eq:oppsphere}, use a
+smooth center at $S_0=\mathcal L(T)$ and a smooth boundary
+point with $X<T$ at that mean, available by the lower-side
+construction in the proof of Theorem~\ref{th:opposite}
+since $S_0<-T\mathcal L(1/T)$. Change the center by the
+constant $S-S_0$ and project in the fixed direction from the
+old center to that boundary point. This gives a smooth lower
+trial at $S$ with bounded norm by continuity.
+
+Connect the two directions at $S$ by two line segments through
+a fixed smooth direction of integral zero outside the span of
+the two limiting directions in the dual. The projected path
+has bounded ray parameters uniformly as $\delta\downarrow0$.
+Indeed the limiting segments are compact in the dual and
+avoid zero. For each nonzero real functional $d$ there with
+$d(1)=0$ one has $X(-d)>0$. Test with modulus $1+t\psi$ for
+a smooth $\psi$ with $d(\psi)\ne0$, choosing the sign of $t$
+and including the prescribed phase if necessary. Thus the
+limiting parameters are finite and continuous by the same
+strict crossing argument as before. Compactness gives the
+uniform bound. Every projected density therefore has
+$p$-norm $O(l^{1/p-4/3})$ and some point has $X=T$.
+This proves the upper estimate.
+\end{proof}
+
+\subsection{Changing the two edges independently}\label{sec:oppperturb}
+
+We next impose a norm as well as the mean and both levels.
+The perturbation argument works for all the preceding conditions
+and also if one or both separated ends are Dirichlet.
+Use the energy space with the corresponding vanishing traces
+in the latter case. Keep $X(W)=T>0$, $X(-W)=1$. For a real
+perturbation $d$ of integral zero let $B_+(d),B_-(d)$ be the
+matrices of the forms
+\[
+      \int |f|^2\dd d,\qquad -\int |f|^2\dd d
+\]
+on the positive and negative maximizing spaces respectively,
+using energy-orthonormal bases. For real signs take real bases.
+At a nonreal phase both spaces have complex dimension one.
+Indeed a two-dimensional space would require the real transfer
+over the period to be a nonreal scalar matrix. At separated
+ends each space is one-dimensional. In the following lemma
+$d$ denotes a direction in the space of weights.
+
+\begin{lemma}[Two independent perturbations]\label{lem:oppblocks}
+There are smooth zero-integral directions $d_+$ and $d_-$
+with
+\begin{equation}\label{eq:oppaxes}
+ B_+(d_+)>0,\quad B_-(d_+)=0,\qquad
+ B_-(d_-)>0,\quad B_+(d_-)=0 .
+\end{equation}
+Here $>0$ means positive definite on the whole indicated space.
+If $W$ is atomless, we may alternatively take directions
+$d=hW$ with $h$ real, continuous and of integral zero separately
+against each sign of $W$.
+\end{lemma}
+
+\begin{proof}
+We prove a rigidity assertion for a combination of products.
+Put $\alpha=1/T$, $\beta=1$. Write $\phi$ for a nonzero
+positive semidefinite combination of squared solutions at
+$\alpha$, and $\psi$ for any real symmetric combination of
+products at $-\beta$, allowing a real multiple of the squared
+modulus in complex dimension one. Thus after diagonalizing
+we have $\phi=\sum |u_j|^2$ and $\psi=\sum c_j|v_j|^2$, where
+$c_j$ need not have the same sign. Set
+\[
+  F=\phi+\psi,\qquad H=\alpha\phi-\beta\psi,\qquad
+  L=\sum |u_j'|^2+\sum c_j |v_j'|^2+a^2 F .
+\]
+In the interior or on the circle the distributional equations give
+\begin{equation}\label{eq:oppconserve}
+    \dd F'=2L\dd x-2H\dd W,\qquad
+    \dd L=2a^2 F'\dd x-H'_{\rm av}\dd W .
+\end{equation}
+Here the average of left and right traces at a jump gives the
+exact difference of squares. All products are legitimate since
+the solutions are Lipschitz with derivatives of bounded variation.
+
+Suppose $F$ is constant on an open interval. There $L\dd x=H\dd W$
+and
+\[
+              \dd(HL)=H'L\dd x-HH'_{\rm av}\dd W=0
+\]
+since $H\dd W$ has no atoms there. Hence $H^2\dd W$ is a
+constant multiple of length on that interval. If $H$ has a
+zero even in the closure, the constant must vanish. Otherwise
+the Lipschitz bound at that zero would require infinite mass.
+A nonzero constant therefore forces a density of one strict
+sign there.
+
+In particular $F$ cannot be constant on the whole domain.
+First consider the circle. The two signs force
+$H=0$ on the support of $|W|$. Thus $\phi$ has one constant
+value there, strictly positive by $\int\phi\dd W>0$, and
+$\psi$ has a strictly positive constant value there as well.
+In particular $W(1)>0$. On the complementary intervals
+$\phi$ is convex by the free equation, so never larger than
+its support value. It follows that $\psi$ is strictly positive
+everywhere. Its matrix must be positive definite. For a
+simple level this is immediate. The only possible double
+principal level is antiperiodic, since the periodic ground
+level is simple by taking the absolute value and using
+uniqueness at a zero of a nonnegative solution. For a pair of
+independent antiperiodic solutions their value vector meets
+every real line through the origin, since each linear
+combination has a zero and there is no common zero.
+This proves the definiteness assertion. But then
+$\int\psi\dd W<0$ by the equation, contradicting its constant
+positive value on the support and $W(1)>0$.
+
+For separated ends write $F=u^2+c_1v^2$ with positive
+principal solutions on the open interval, using absolute
+values and uniqueness at a zero. If $c_1\le0$, constancy
+gives $u'v'\ge0$ almost everywhere. This contradicts
+energy orthogonality, since $a^2uv>0$ in the interior and
+all boundary terms are nonnegative. For $c_1>0$ a constant
+$F$ must be positive, excluding a Dirichlet end. Then
+$L\ge a^2 F>0$, so $H$ has no zero even at an endpoint.
+Indeed $HL$ is constant and cannot vanish identically,
+since $L\dd x=H\dd W$. Hence the interior density is of one
+sign. The endpoint conditions in inward coordinates give
+\[
+       0=F'_{\rm in}(i)=2b_iF(i)-2H(i)W\{i\}.
+\]
+This allows only the same sign at the endpoints, a contradiction.
+
+For the first direction in \eqref{eq:oppaxes}, if the image
+of $B_+$ on the kernel of $B_-$ in the smooth zero-integral
+directions misses the open positive definite cone, separate
+this subspace from the cone. A nonzero positive semidefinite
+linear functional annihilates the image. Its composition
+with $B_+$ therefore factors through $B_-$ by finite-dimensional
+linear algebra. This gives $\int F\dd d=0$ for all such $d$,
+with the sign of the second matrix absorbed into $\psi$.
+It forces $F$ constant, just excluded. Interchange signs for
+the second direction.
+
+With the alternative directions the same separation makes
+$F$ constant separately on the two closed supports. Indeed
+the functional against $F\dd W$ now factors through the two
+integrals of $h$, and the two sign measures are mutually
+singular. Each support is perfect and $F$ is $C^1$ since
+there are no atoms. On a complementary interval with both
+ends in the union of the supports, $F'$ vanishes at either
+end and $(F')''=4a^2 F'$. Thus $F$ is constant across the
+gap. This also equates the two constants if the supports
+are disjoint, by using a gap between them. On an exterior
+gap all the solutions are multiples of the same free
+solution satisfying the exterior condition. It has strictly
+increasing modulus in the inward direction away from the
+endpoint, with nonzero derivative. Since $F'$ vanishes at
+the support end of this gap, $F$ must be identically zero
+on it. This again gives a globally constant $F$ and proves
+the lemma.
+\end{proof}
+
+\begin{corollary}[One Dirichlet end]\label{cor:oppdir}
+With at least one Dirichlet end every triple of positive
+$\alpha,\beta$ and real $s$ is attained by a smooth signed
+density.
+\end{corollary}
+\begin{proof}
+Scale two disjoint bumps as in the free-mean argument to
+give $X(W)=T$ and $X(-W)=1$. Put the remaining mass
+$S-W(1)$ at the Dirichlet end, where $S=\beta s$.
+Both forms are unchanged. Smooth approximation with the
+two corrections in the next proof preserves all three data.
+\end{proof}
+
+\subsection{All larger costs and the minimum}\label{sec:oppcost}
+
+Use any feasible normalized data $T,S$, including the
+Dirichlet case. On the relaxed space, $L^p$ for $p>1$
+and finite signed measures at $p=1$, minimize the norm
+under the three constraints. Denote the minimum by $m_p$.
+Here is a formula without spectral constraints. For energy-unit
+$f,g$ take the supremum of
+\begin{equation}\label{eq:oppdualnorm}
+        bS+cT-d-T\sum_j E(u_j)-\sum_j E(v_j)
+\end{equation}
+over real $b,c,d$ and arbitrary finite lists of form vectors,
+possibly empty, satisfying
+\[
+   \left\| b+c|f|^2+d|g|^2-\sum_j |u_j|^2+\sum_j |v_j|^2
+                      \right\|_{p'}\le1,\qquad 1/p+1/p'=1.
+\]
+Take the minimum over $f,g$ of this supremum. In the dual of
+measures the displayed norm is the uniform norm.
+
+\begin{theorem}[Exact costs of two opposite edges]\label{th:oppcost}
+The formula \eqref{eq:oppdualnorm} gives $m_p$, and
+$m_p=R_p(T,S)>|S|$. Every strictly larger cost occurs for
+a smooth sign-changing density with the exact data.
+\begin{enumerate}
+\item At $p=1$ every minimizing measure has an atom.
+At $p=\infty$ no minimizing density is continuous.
+\item For $1<p<\infty$ every minimizer is continuous up
+to a change on a null set. On the interior it satisfies
+\begin{equation}\label{eq:oppholder}
+    |W|^{p-2}W=c_0+\phi+\psi ,
+\end{equation}
+where each of $\phi,\psi$ is a signed multiple of a sum
+of squared moduli of solutions at the corresponding level.
+The minimum occurs for a smooth density exactly when
+$1/(p-1)$ is an odd integer. For $p>2$ every minimizer has
+sharp H\"older exponent $1/(p-1)$.
+\end{enumerate}
+For continuous densities the range
+is a closed ray at every $1<p<\infty$.
+\end{theorem}
+
+\begin{proof}
+On norm balls take weak or weak star convergence as appropriate.
+The two form operators converge in norm by uniform compactness
+of the energy-unit squared moduli, also for the signed measures.
+This gives attainment and the strict inequality $m_p>|S|$
+because the minimizer has both signs.
+
+Fix $f,g$ and replace the constraints by
+\[
+ W(1)=S,\quad W(|f|^2)=T,\quad W(|g|^2)=-1,\qquad
+ -E(v)\le W(|v|^2)\le T E(v)\quad\text{for all }v.
+\]
+The supremum in \eqref{eq:oppdualnorm} is a lower bound by
+integration. Conversely, if the constraints fail on a closed
+ball of radius $R$, finitely many already fail by compactness.
+Separate the compact convex image of the ball under these
+finitely many evaluations from the closed convex set of
+allowed values. Taking the smaller side of the separating
+functional on the allowed set forces the coefficient of an
+upper inequality to be nonpositive and of a lower inequality
+nonnegative. Absorb the square roots of these magnitudes
+into the vectors. Thus the infimum on the allowed side is
+\eqref{eq:oppdualnorm}, strictly greater than $R$ times
+the displayed dual norm. Scale, including arbitrary scaling
+if that norm is zero. This proves the formula also for
+infeasible $f,g$. Each feasible weight has maximizing
+vectors, hence the outer minimum gives $m_p$.
+
+\smallskip\noindent\emph{Smooth recovery and a third parameter.}
+Use the two smooth directions of Lemma~\ref{lem:oppblocks}
+at a minimizing $W$. On
+$W+t_+d_++t_-d_-$ with $|t_\pm|\le h$, the differences from
+$T,1$ have the signs of $t_+,t_-$ respectively on the two
+opposite faces $t_\pm=\pm h$ for sufficiently small $h$.
+Indeed the first-order term of either top eigenvalue is
+the largest eigenvalue of the corresponding restricted
+matrix, with error $O(h^2)$ uniformly on the square.
+For a direct proof split a unit vector into the unperturbed
+maximizing space and its orthogonal complement. A complement
+of norm $l$ costs at least $\kappa l^2$ in the unperturbed
+quotient by spectral isolation, while the perturbation
+changes by at most $O(hl+hl^2)$ from its value on the
+normalized projection. Optimize in $l$, using the direct
+test on the maximizing space for the reverse bound.
+
+These strict signs persist after replacing $W$ by a sufficiently
+close smooth weight of the same integral with norm at most
+$m_p+o(1)$. Here closeness is in operator norm. Move endpoint
+atoms into the interior if needed and use positive smoothing
+kernels of integral one. For densities one may use periodic
+convolution after identifying the endpoints, since convergence
+in $L^1$ suffices and the norm does not increase. The
+intermediate value theorem on a rectangle in its
+Poincar\'e--Miranda form gives a simultaneous zero. This
+also proves the smooth approximation used in
+Corollary~\ref{cor:oppdir}, with any finite starting norm.
+For a prescribed $R>m_p$ take $h$ and the smoothing error
+small enough that the whole square costs less than $R$.
+Add $\theta\sin(2\pi kx)$ for $0\le\theta\le B$. Take $B$
+so large that the face $\theta=B$ costs more than $R$,
+using the $L^1$ norm of the sine and the reverse triangle
+inequality. For sufficiently large integer $k$ the initial
+four face signs persist for all these $\theta$ by weak
+convergence with bounded variation and operator norm continuity.
+The same rectangle theorem in three dimensions gives all
+three equalities. For either dimension the theorem follows
+by subtracting the vector of residuals from the variable
+and projecting coordinatewise back to the box. A fixed
+point exists by Brouwer and is interior by the strict signs.
+
+\smallskip\noindent\emph{Variation and uniform norm.}
+If a minimizing measure were atomless, decrease the two sign
+masses by the same small amount by scaling them separately.
+Use the alternative directions of Lemma~\ref{lem:oppblocks}
+at the original measure with a fixed sufficiently small
+square. The strict signs persist for a sufficiently small
+decrease. Both signs of the new decomposition stay unchanged
+under these bounded relative perturbations, which preserve
+their new masses. The simultaneous zero contradicts minimality.
+
+For the uniform norm, suppose $W$ continuous. The same two
+directions as in \eqref{eq:oppaxes} can be found with smooth
+support compactly contained in the open set $|W|<m_\infty$.
+Otherwise separation as before makes $F$ constant on that
+set. Some component contains both signs, by choosing a
+transition through zero. By \eqref{eq:oppconserve},
+$H^2 W$ is constant there and must vanish. Thus on the
+open parts of this component where $W\ne0$, $\phi$ is a
+fixed constant, necessarily positive by uniqueness of
+solutions. The equation for $\phi$ gives
+\[
+  \alpha W\phi=\sum |u'_j|^2+a^2\phi
+\]
+there, impossible as $W$ approaches zero. Interchange the
+signs for the second direction. Now move $W$ slightly toward
+the constant $S$, decreasing its uniform norm, and correct
+both levels on the compact set of slack by the square
+argument. This contradicts minimality.
+
+\smallskip\noindent\emph{The two multipliers for $1<p<\infty$.}
+Write $f=|W|^{p-2}W$, $D(h)=\int f h\dd x$,
+$k_\pm=D(d_\pm)$. For a smooth zero-integral direction $h$
+let
+\[
+  s_\pm(h)=\max_{\substack{P\ge0\\
+    \operatorname{tr}(P B_\pm(d_\pm))=1}}
+                   \operatorname{tr}(P B_\pm(h)).
+\]
+These maxima are over compact convex sets of matrices by
+\eqref{eq:oppaxes}. The largest eigenvalues of both blocks
+vanish in the direction
+$h-s_+(h)d_+-s_-(h)d_-$. Indeed subtracting $s_\pm B_\pm(d_\pm)$
+gives a negative semidefinite matrix with a null vector by
+the defining maximum. Thus
+\begin{equation}\label{eq:oppsub}
+       D(h)\ge k_+s_+(h)+k_-s_-(h).
+\end{equation}
+To see this, vary by a small positive multiple of the
+indicated direction, allowing errors in both $s_\pm$ within
+an arbitrarily small fixed square. The strict face signs
+hold for the two blocks by definite ordering, hence also
+for the two levels for small multiples. At the simultaneous
+zero use minimality and differentiate the $p$th power of
+the norm divided by $p$, then shrink the square.
+
+The right side of \eqref{eq:oppsub} is at least the minimum
+of the same linear combination of traces over the two matrix
+sets, for either sign of $k_\pm$. It follows that $D$ itself
+is such a combination on the zero-integral directions.
+Indeed the set of combinations is compact convex in the
+finite-dimensional span of the matrix entries and $D$.
+A separating functional in this span would be evaluation
+at a direction $h$, since these evaluations separate points
+and hence span the dual. Thus for some $c_0$ and nonnegative
+sums of squares $\Phi,\Psi$ at $1/T,-1$ we have
+\begin{equation}\label{eq:opptwosigns}
+         f=c_0+k_+\Phi-k_-\Psi .
+\end{equation}
+This gives \eqref{eq:oppholder} and continuity. Furthermore
+each sum has strictly positive total energy, by its matrix
+normalization.
+
+At least one $k_\pm$ is strictly positive. To prove this,
+if both are nonpositive, \eqref{eq:opptwosigns} makes $W$
+a global minimizer at its mean of
+\[
+    \norm W_p^p/p + A_1 X(W)+ A_2 X(-W)
+\]
+for some $A_1,A_2\ge0$. Indeed integration against
+$\Phi,\Psi$, after division by their respective total
+energies, gives supporting linear functionals for the two
+Rayleigh suprema, with a minus sign for the second one.
+This proves the assertion by the tangent inequality for
+the norm cost.
+
+For mean $S>0$ the latter convex minimization has a
+nonnegative minimizer. First omit $A_2 X(-W)$ and take
+a minimizer $V$ by weak compactness. Its positive reciprocal
+level is nonzero. If $A_1=0$ the minimizer is constant.
+Otherwise, differentiating in any zero-integral direction
+and using the largest eigenvalue of the restricted matrix
+gives
+\[
+         |V|^{p-2}V=c_1-A_1\Phi_1 ,
+\]
+where $\Phi_1$ is a nonnegative sum of squared maximizing
+solutions of total energy one. This follows by the same
+separation argument as in \eqref{eq:oppsub}, now using
+positive semidefinite matrices of trace one. Integration
+against $V$ gives $c_1 S=\norm V_p^p+A_1 X(V)>0$.
+If $V$ ever takes a negative value then a maximum of
+$\Phi_1$ lies in $\{V<0\}$, where $\Phi_1''>0$ by the
+differential equation. This is impossible even at a finite
+Robin endpoint since the inward derivative is nonnegative,
+and a Dirichlet endpoint has value zero. Hence $V\ge0$ and
+the omitted term vanishes. For $S=0$ use the zero density
+and for $S<0$ interchange signs. Strict convexity now
+contradicts the two signs of $W$. This proves the assertion
+on the multipliers.
+
+\smallskip\noindent\emph{Regularity at a change of sign.}
+Let $r=1/(p-1)$ and $W=\operatorname{sgn}(f)|f|^r$.
+Use \eqref{eq:oppconserve} for
+$F=k_+\Phi-k_-\Psi$, with $H,L$ computed for these same
+coefficients. In particular $H=(k_+/T)\Phi+k_-\Psi$.
+At a zero with $f'=f''=0$ one has $L=0$. For $r\ge1$
+the system
+\[
+         f''=2L-2H W,\qquad L'=2a^2 f'-H' W
+\]
+with $H,H'$ treated as continuous coefficients is locally
+Lipschitz in $(f,f',L)$ and has the zero solution, an
+impossibility. Thus the zeros are isolated and at least one
+interior zero changes sign and is simple. Near a simple
+zero $|W|$ is comparable to the $r$th power of distance,
+so smoothness requires an odd integer $r$ by Taylor expansion
+and change of sign. Conversely, for odd integral $r$ the
+full equations with $W=f^r$ are analytic ordinary differential
+equations, giving smoothness up to the ends.
+
+Suppose $r<1$ and $f$ has no simple zero. Orient the
+coordinate so there is a negative
+point followed by a positive point in the interior. Take
+the last point in the closure of $\{f<0\}$ before this
+positive point as the new origin. Then $f(0)=f'(0)=f''(0)=0$
+by the one-sided signs. If a zero interval follows the
+origin, move it to the right end of that interval, retaining
+all three equalities. Now $f\ge0$ to the right near zero
+and takes positive values arbitrarily close. As $L(0)=0$,
+both $k_\pm$ must be strictly positive. Otherwise the two
+terms in $L$ have the same weak sign and at least one
+is strictly of that sign by uniqueness for the column
+equations.
+
+Thus $H\ge0$. For all sufficiently small $0\le t\le x$
+we have $H(t)+(x-t)H'(t)\ge0$. If $H(0)>0$ this follows
+by continuity. If $H(0)=0$, each column vanishes there
+and the nonzero columns have nonzero slope, so $H''(0)>0$.
+Integrating the two equations gives
+\[
+ f(x)=4a^2\int_0^x(x-t)f(t)\dd t
+       -2\int_0^x\big(H(t)+(x-t)H'(t)\big)W(t)\dd t .
+\]
+On a sufficiently short interval on the right the maximum
+of $f$ must be zero, by dropping the second integral and
+using $2a^2x^2<1$. Hence a simple zero exists. The signed $r$th power
+is $r$-H\"older and $f$ is Lipschitz. At the simple zero
+the weight has magnitude comparable to distance to the
+power $r$, excluding any larger exponent.
+\end{proof}
+
+\subsection{Certified thresholds at the Camassa--Holm background}
+\label{sec:oppcert}
+
+\begin{corollary}\label{cor:oppdigits}
+At $a=1/2$ each entry in the middle column is a strict lower
+bound on the zero $T_*$ of $\mathcal L$. Adding $10^{-20}$
+gives a strict upper bound. In particular at zero mean the
+upper bound for the absolute ratio across zero is different
+for the two real signs.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Conditions} & \text{Lower bound on }T_* &
+           \text{Upper bound on normalized image radius}\\
+\midrule
+ \text{Neumann} &1.36771712393551728953 &0.030\\
+ \text{Periodic}&1.17173997927959517312 &0.022\\
+ \text{Antiperiodic}&3.01681337239026704628 &0.175\\
+ b_0=3/5,\ b_1=4/5 &1.93288257873844784631 &0.097\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+We specify the computer-assisted part so that the enclosures
+can be checked independently. In every row solve the action
+equation $F_T=0$ along with the length conditions.
+For Neumann use one piece of length one, for periodic two
+equal pieces of length $1/2$, both from \eqref{eq:oppend}
+with $b=0$. For antiperiodic use the two equations in
+Corollary~\ref{cor:oppanti} with unknowns $e,\omega$.
+For Robin take two pieces of total length one, using a
+common $d$ and the two equations
+$d=(b_i^2-a^2)Tr_i^2+b_i^2r_i^2/(1-r_i^2)$.
+All solutions in the indicated domains give the global
+minimum at their $T$ by the preceding uniqueness arguments.
+
+On one piece set $t^2=r^2+(1-r^2)\sin^2\theta$,
+$C_1=1-t^2$, $D_1=1+TC_1$, $h=(1+T)/D_1$.
+Let $Q=z'^2$ and $m=\dd x/\dd\theta$. For the three
+types of pieces the integrands are given by
+\[
+\begin{array}{lcc}
+ & Q & m\\
+ b=0 & T(t^2-r^2)/4 & 2T C_1/\sqrt{D_1 T t^2}\\
+ \text{Antiperiodic},\ r=0&
+ Tt^2/4+\omega^2(h-1)+e & TC_1/\sqrt{D_1 Q}\\
+ b>0&Tt^2/4+d &TC_1\sin\theta
+             \sqrt{(1-r^2)/(D_1 t^2 Q)} .
+\end{array}
+\]
+Use $\omega=0$ outside the antiperiodic row. The length
+and negative phase are integrals of $m$ and $\omega h m$
+over $[0,\pi/2]$. The action contribution is
+\[
+    b(Tr^2-1)+\int_0^{\pi/2}
+       \left(Q+(Tt^2-1)/4-\omega^2h\right)m\dd\theta ,
+\]
+with no boundary term on the circle.
+
+For each system $F$ the file
+\texttt{numerics/opposite\_cert.py} supplies a center $y$.
+On the box with common radius $\epsilon=10^{-24}$
+around the binary midpoint of the supplied decimals the
+code computes $F(y)$ by complex ball quadrature. It uses
+$200$-bit arithmetic, requiring the analytic square root
+test on complex neighborhoods. The Jacobian is enclosed
+throughout the box by order-one real ball series in each
+parameter on $512$ equal panels of $[0,\pi/2]$, multiplying
+each enclosure by its panel length and adding. Let $B$
+be the resulting interval matrix, $P$ the inverse of its
+midpoint. The last column of the table bounds
+\[
+   \max_i\left\{\frac{|(PF(y))_i|}{\epsilon}
+                       +\sum_j |(I-PB)_{ij}|\right\}.
+\]
+Thus $x\mapsto x-PF(x)$ takes the box strictly inside
+itself and is a contraction. The box is in the admissible
+domain and its projection to $T$ lies strictly in the
+reported interval. This proves the enclosures.
+\end{proof}
+
+As an independent numerical check, \texttt{numerics/opposite.py}
+computes the actions and the means of \eqref{eq:oppdual}
+at $T=1,T_*,5T_*/4$ in all four cases. Their discrepancies
+were below $2\cdot10^{-12}$. To check both edges it also
+samples $v$ on a mesh uniform in $\theta$ on each piece.
+Write $K$ for the matrix of the exact free energy on the
+node values, with the boundary sign included. Set
+$W_i=-(Kf)_i/f_i$ with $f_i=v_i$ for the real positive
+ground case. In the antiperiodic case give $v_i$ phases
+whose successive increments $\Delta_i$ sum to $\pi$, with
+\[
+        \frac{a v_i v_{i+1}}{\sinh(a l_i)}
+                    \sin\Delta_i
+\]
+independent of $i$, where $l_i$ are the physical spacings.
+This gives real masses. The two extreme eigenvalues of
+$\operatorname{diag}(W_i)$ relative to $K$ give the two
+signed reciprocal edges. On doubling the mesh counts from
+$24$ through $192$ per piece the errors in the mean and
+positive edge each fell by a factor below $0.6$, while
+the variation grew by factors between $1.8$ and $2.2$.
+These convergence checks are separate from the enclosures.
 
 \section{Higher levels and coupled pairs}\label{sec:part}
 For a subinterval $J$ put Dirichlet conditions at its new cuts and
@@ -12592,7 +13820,7 @@ assertion.
 \end{proof}
 
 \begin{corollary}[Sharp values to third order]\label{cor:capcubic}
-In the same normalization put $h_X=\min(2,d_X(z))$,
+Set $h_X=\min(2,d_X(z))$,
 $T_0=(z+K)/z$ and
 \[
                  Q_X=d_X(z)/h_X^2-2/h_X .
@@ -20890,6 +22118,23 @@ comparison given the indicated estimates. Construction of
 the half interval, identification on the full domain,
 differentiation of the moving boundary and stability are
 analytic.
+
+For Proposition~\ref{prop:forcebalance}, \texttt{EdgeBalance}
+checks strict monotonicity and recovers the mean from both
+bounds at a realized balance. For Section~\ref{sec:opposite},
+\texttt{EdgeAction} proves the complementary-amplitude identity,
+the integrated comparison given the two spectral tests, the
+square completion and the gap conversion. The theorem
+\texttt{EdgeRays.hit\_pair} gives exact recovery from two
+bracketing directions, continuity and convexity on rays, and
+a dense connected family of directions. In \texttt{EdgeFlux}
+the column and jump calculations and the differential
+conservation law for $\dd(HL)=0$ are verified for the
+indicated derivative hypotheses. The namespace \texttt{EdgeSign}
+treats the multiplier signs and the short-interval integral
+comparison for $p>2$. The variational minimization, analysis
+of the peak, spectral separation and norm estimates are
+proved in the text.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

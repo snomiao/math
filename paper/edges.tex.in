@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfauthor={},pdftitle={Two spectral edges at a prescribed mean for indefinite Sturm-Liouville weights}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\title{Two spectral edges at a prescribed mean\\
+for indefinite Sturm--Liouville weights}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $-u''+a^2u=\lambda wu$ we characterize all pairs of
+principal eigenvalues of opposite signs at a prescribed mean.
+With finite nonnegative Robin coefficients or an arbitrary
+phase on the circle, two strict inequalities in one function
+of the ratio describe the region. A singular change of
+variable turns the boundary problem into a one-dimensional
+action minimum. Its cusp prevents attainment even by a finite
+measure. Near either boundary the least $L^p$ cost has order
+$\delta^{-4/3+1/p}$ in normalized distance.
+For separated ends, including Dirichlet, and for either
+simple or double edges on the circle, every larger cost
+occurs for a smooth weight. We determine exactly when a
+smooth minimizer exists. At zero mean and $a=1/2$ we
+certify four sharp ratio thresholds.
+\end{abstract}
+
+\section{Introduction}
+Consider the equation on a unit interval
+\[
+        -u''+a^2u=\lambda w u,\qquad a>0,\qquad \int\dd w=s.
+\]
+Write $\alpha$ and $-\beta$ for the eigenvalues nearest
+zero on its two sides. For a sign-changing weight the
+gap $\alpha+\beta$ and the ratio $\beta/\alpha$ specify
+both levels. Which pairs are possible at a prescribed
+mean, and how much norm does a pair require?
+
+In the periodic Camassa--Holm problem the convention is
+$a=1/2$ and $w=-m$. The mean of the potential and the
+variation cost occur together in the reverse spectral
+problems of \cite{cmz}, including a prescribed first
+periodic eigenvalue. The first gap in \cite{qz} is the
+difference across zero. Its formulation involves a variation
+constraint and the two signs of an indefinite weight.
+Here we prescribe the \emph{individual} edges and the mean
+simultaneously. Even with no cost ceiling, at zero mean an
+arbitrary gap permits only a bounded open interval of ratios.
+At a Dirichlet end the behavior changes, since a measure at
+that end can change the mean at no spectral cost.
+
+The comparison uses the complementary amplitudes
+$u$ and $\sqrt{1-cu^2}$ in two Rayleigh quotients. At
+the limiting pair the phase of the second amplitude
+determines a real functional in the dual of $H^1$.
+A perturbation with two independent directions gives
+exact smooth recovery even when a first eigenspace has
+dimension two. The norm growth exponent comes from the
+$2/3$ power at a peak of the first amplitude. For a fixed
+pair in the feasible region, an optimization formula and a
+regularity test distinguish the different norm exponents.
+
+% INCLUDED BODY
+
+\begin{thebibliography}{9}
+% INCLUDED REFERENCES
+\end{thebibliography}
+\end{document}
