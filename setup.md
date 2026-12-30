@@ -83,6 +83,8 @@ build/floor
 .venv/bin/python numerics/angular.py
 .venv/bin/python numerics/switches.py
 .venv/bin/python numerics/angular_limits.py
+.venv/bin/python numerics/upper_entry.py
+.venv/bin/python numerics/upper_gain.py
 .venv/bin/python numerics/caps.py
 .venv/bin/python numerics/cap_phase.py
 .venv/bin/python numerics/cap_ratio.py
@@ -136,6 +138,8 @@ from the repository root with the same virtual environment.
 | `angular.py` | 40 antiperiodic density profiles, corrected derivative inequality and independent Fourier spectra for $p=2,4/3$ |
 | `switches.py` | Rational interval enclosures for 12 antiperiodic changes of optimal mean, including all five residuals and their partial derivatives |
 | `angular_limits.py` | Independent quadrature of the switches and tests of the large-index shift and small-negative-mass asymptotic |
+| `upper_entry.py` | Upper periodic and antiperiodic minimizers near maximal mean, with independent transfers for 154 profiles |
+| `upper_gain.py` | Cubic and fifth-order gains from spreading midpoint atoms, with a transfer series and constant density comparison |
 | `caps.py` | Rational bounds for the sup-norm switch, optimizing mean and least gap |
 | `cap_phase.py` | Contact exclusion at every fixed nonnegative mean for $a/q\le1$, the global transition and coalescence of stationary steps |
 | `cap_ratio.py` | Exact interval signs and derivatives for the small-background ratio in two coordinate systems |

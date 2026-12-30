@@ -391,6 +391,56 @@ For $q=3$ it is about $16.71004821$.
 [Independent quadrature](numerics/angular_limits.py) tests
 both asymptotics and the twelve switches.
 
+### Upper periodic and antiperiodic levels near maximal mean
+
+Take the first and $n$th positive levels, with **odd $n\ge3$ for
+periodic** or **even $n\ge4$ for antiperiodic** conditions.
+Write $P,N$ for the two masses, $\rho=N/P$, $h=a/(2n)$,
+$\theta_1=(n-1)\pi/n$ and $\theta_0=0$ or $\pi/n$, respectively.
+Set
+
+$$
+t_j=\frac{2na(\cosh(2h)-\cos\theta_j)}{\sinh(2h)},\qquad
+b_j=\frac{\cos^2(\theta_j/2)}{\cosh^2 h}.
+$$
+
+At $N=0$ the unique minimizer of either the gap or the ratio,
+up to rotation, is the equal positive grid with $n$ atoms.
+Its levels are $t_0/P,t_1/P$. For **all sufficiently small**
+$\rho>0$ the positive grid persists, and the negative part
+is identical between consecutive sites. The sharp values are
+strict infima for smooth sign-changing densities of these exact
+masses. Both levels at the optimizer are double except for the
+periodic first level.
+
+For $\epsilon=0$ for the gap or $\epsilon=1$ for the ratio, form
+
+$$
+H_0=t_1^2 b_1-(t_1/t_0)^\epsilon t_0^2 b_0 .
+$$
+
+| Sign at $\rho=0$ | Negative measure in each gap for small $\rho>0$ |
+| --- | --- |
+| $H_0>0$ | One midpoint atom of magnitude $N/n$ |
+| $H_0<0$ | A density on a centered interval of width proportional to $\rho$ |
+| $H_0=0$ | A density on a centered interval of width proportional to $\rho^2$ |
+
+In the atomic case the exact levels are $x_j/P$ where $x_j>0$
+solves $x_j=t_j+x_j\rho b_j/(1+x_j\rho\tanh h/(2na))$.
+For intervals the paper gives a regular system using the mass
+fraction as coordinate. At $a=1/2$ the periodic gap and ratio
+both select atoms. The antiperiodic gap selects atoms while
+the antiperiodic ratio selects intervals. With variation $r$
+fixed and the mean allowed to range in a nontrivial interval
+sufficiently near $r$, the gap infimum uses the **highest**
+mean and the ratio infimum the **lowest**.
+
+[Arc transfers](numerics/upper_entry.py) check both levels and
+widths. The gain over using midpoint atoms is cubic in $\rho$
+for $H_0<0$ and of order five for $H_0=0$. The
+[high-precision comparison](numerics/upper_gain.py) tests
+both coefficients. These results are local at $\rho=0$.
+
 ### Other exponents for Neumann and periodic conditions
 
 For $1<p\le\infty$ the same Neumann and lower periodic indices
@@ -962,6 +1012,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [AngularSlope](Spectral/AngularSlope.lean) and [AngleFree](Spectral/AngleFree.lean) | Antiperiodic contact estimates, reciprocal Riccati equations, exclusion for continuous data, phase square and the cut comparison on a free interval |
 | [Virial](Spectral/Virial.lean), [TwistedGeometry](Spectral/TwistedGeometry.lean) and [TwistedGap](Spectral/TwistedGap.lean) | Two integrations by parts across the cut, matching inequalities and the direction of a stationary crossing given the variation bounds |
 | [SwitchCut](Spectral/SwitchCut.lean), [SwitchTrace](Spectral/SwitchTrace.lean) and [MeanSwitch](Spectral/MeanSwitch.lean) | Antiperiodic cut and trace inequalities, exact trial cost and strict improvement for small negative atoms given the integrated cell bounds |
+| [UpperArc](Spectral/UpperArc.lean), [UpperControl](Spectral/UpperControl.lean) and [UpperGain](Spectral/UpperGain.lean) | Upper coupled levels near maximal mean. Phase Hessian, equal arcs given the derivative bounds, transition algebra and the integrated variation of a transfer column under compression |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
 | [CapRatio](Spectral/CapRatio.lean) | Scaled mean equations, cut cubic, arc signs, derivative comparisons, elimination for the next correction and pointwise ramp comparison |

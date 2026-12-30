@@ -50,6 +50,8 @@ numerical: floor-check
 	$(PYTHON) numerics/angular.py
 	$(PYTHON) numerics/switches.py
 	$(PYTHON) numerics/angular_limits.py
+	$(PYTHON) numerics/upper_entry.py
+	$(PYTHON) numerics/upper_gain.py
 	$(PYTHON) numerics/caps.py
 	$(PYTHON) numerics/cap_phase.py
 	$(PYTHON) numerics/cap_ratio.py

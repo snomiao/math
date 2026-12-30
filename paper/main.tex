@@ -52,6 +52,10 @@ nonnegative mean jumps to zero at $a/q\simeq0.712739$, where
 $q$ counts passages between peaks. Near maximal mean the sharp
 values have jumps in their second and fifth derivatives in the
 background parameter.
+At upper coupled indices near maximal mean for a variation
+budget, the negative mass occupies midpoint atoms or short
+intervals. The gain from spreading the atoms is cubic in the
+negative mass and of order five at the transition.
 
 At positive mean and $p>1$ the relaxed Neumann and periodic
 maximizers from the first level are positive and, under a sup
@@ -141,6 +145,14 @@ four equations, uniqueness and quantitative stability.
 Theorems~\ref{th:apends} and \ref{th:aptransition} determine
 the optimal mean under a lower bound and compare the transitions
 at different antiperiodic indices.
+At upper coupled indices Theorem~\ref{th:upgrid} gives
+rigidity of the nonnegative optimizer. With a small prescribed
+negative mass Theorem~\ref{th:upentry} classifies the two
+possible supports by optimizing the endpoint energies in
+the phase increments. At $a=1/2$ the antiperiodic ratio and
+gap select different supports. Corollary~\ref{cor:upfloor}
+gives the endpoints selected by a high mean constraint and
+Theorem~\ref{th:upgain} quantifies the cost of using atoms.
 The perturbations and endpoint tests in Theorems~\ref{th:open},
 \ref{th:holder} and \ref{th:upperholder} distinguish exact smooth
 attainment from approximation of a relaxed extremum.
@@ -7532,6 +7544,835 @@ are analytic with differentiable remainders, so division by
 $\delta^2$, implicit solution in $d$, and inversion in $\rho$
 give \eqref{eq:apsmallbalance}. Uniformity follows by
 compactness of the angle interval.
+\end{proof}
+
+\subsection{Upper members from the positive endpoint}
+\label{sec:upperpositive}
+
+The index in this subsection is $n=q+1$ with $q\ge2$ and
+coupled sign $(-1)^q$. Thus we compare the first positive
+level with the \emph{upper} member of a pair. Put $\gamma=0$
+for the periodic sign and $\gamma=\pi$ for the antiperiodic
+sign, and write
+\[
+ \tau=\gamma/n,\quad \sigma=q\pi/n,\quad h=a/(2n).
+\]
+We first give the comparison at nonnegative weights. Its
+rigidity is used below to obtain a result for sign-changing
+weights with two prescribed masses.
+
+\begin{theorem}[A positive grid for the upper member]\label{th:upgrid}
+Among nonnegative measures of mass one the minimum ratio
+and gap are, respectively,
+\[
+      \frac{\beta_0}{\alpha_0},\qquad \beta_0-\alpha_0,
+      \qquad
+      \alpha_0=\frac{2na(\cosh(2h)-\cos\tau)}{\sinh(2h)},\qquad
+      \beta_0=\frac{2na(\cosh(2h)-\cos\sigma)}{\sinh(2h)} .
+\]
+The equal grid of $n$ masses $1/n$ is the unique minimizer
+for either quantity, up to translation.
+\end{theorem}
+
+\begin{proof}
+Take a minimizer of the ratio $T=\beta/\alpha$,
+$\alpha=\la_1$, $\beta=\la_n$. It exists by compactness
+since the first reciprocal level is bounded below by testing
+on $e^{i\gamma x}$. The measures with fewer than $n$ positive
+directions do not contribute. For later use we record a
+first variation also valid at prescribed sign masses $1,\rho$,
+writing the admissible measures as $w=\mu_+-\mu_-$ with those
+masses. For the ratio put $c=T$ and for the gap put $c=1$.
+There are real vector solutions $U,Y$ at $\alpha,\beta$
+respectively, with one or two independent components each,
+such that
+\begin{equation}\label{eq:upkkt}
+ \begin{gathered}
+ \int |U|^2\dd w=\int |Y|^2\dd w=1,\qquad F=T|Y|^2-c|U|^2,\\
+ \supp\mu_+\subset\{F=\max F\},\qquad
+ \supp\mu_-\subset\{F=\min F\},\\
+ |Y'|^2-a^2|Y|^2-c(|U'|^2-a^2|U|^2)
+                      =\text{constant a.e.}
+ \end{gathered}
+\end{equation}
+Indeed take bases orthonormal for integration against $w$,
+which is positive definite on either eigenspace by the
+equation. Use segments in the two measure components together
+with pushforward by $x\mapsto x+\epsilon f(x)$ for arbitrary
+smooth periodic $f$. The first variation on a block at $t$
+is
+\[
+  \int f'(a^2 u^2-u'^2)\dd x-t\int u^2\dd\kappa ,
+\]
+where $\kappa$ is the change of measure before pushforward.
+This follows as in \eqref{eq:location}, or by eliminating
+the complementary block as in \eqref{eq:mat} with the
+changed normalization. Strict decrease of the upper block
+relative to $c$ times the lower one is impossible. The
+separation in Theorem~\ref{th:open}, applied to this cone
+of allowed variations, gives the two positive semidefinite
+matrices of trace one. Diagonalize and absorb the square
+roots of their eigenvalues into the solutions. Independent
+mass transfers and arbitrary $f$ give \eqref{eq:upkkt}.
+In particular at every atom of $w$ the average of the
+one-sided derivatives of $F$ vanishes, by the jump in
+the last identity. At any other point of the two supports
+the ordinary derivative vanishes.
+
+\smallskip\noindent\emph{The change of coordinate.}
+Return to $\rho=0$, $c=T$. Then $|Y|\le|U|$ with equality
+on the support of $w$. First $r=|U|$ has no zero. Otherwise
+both solutions are scalar by uniqueness at a zero. The
+Wronskian $P=UY'-U'Y$ satisfies
+$\dd P=-(\beta-\alpha)UY\dd w$. Its square is constant.
+Indeed where $UY\ne0$ on the support one has $Y=\pm U$,
+and equality of the averaged derivatives of the squares gives
+$Y'_{\rm av}=\pm U'_{\rm av}$ with the same sign. Thus
+$2P_{\rm av}\dd P=0$. At the common zero $P=0$, contradicting
+$\int U^2\dd w=1$ by the equation for $P$.
+
+Use the increasing coordinate $s=\int_0^x r^{-2}\dd x$,
+with one turn of length $L$. Write $V$ for the pushforward
+of $r^2 w$, and use
+\[
+       f=Y/r,\qquad g=1/r,\qquad
+       \eta=|\det(U,U')|
+\]
+with $\eta=0$ for a scalar. The Wronskian is constant,
+and $\eta L=\gamma$ since the two-component ground
+solution, when present, turns through $\pi$ by zero counting.
+Now $|f|\le1$ and the measure $V$ is supported where
+$|f|=1$. In the new variable the equations are
+\begin{equation}\label{eq:upcoordinate}
+ \dd f_s=-\eta^2 f\dd s-(\beta-\alpha) f\dd V,\qquad
+ -\dd g_s-\eta^2g\dd s+\alpha g\dd V=a^2g^{-3}\dd s .
+\end{equation}
+For example, $f_s=rY'-r'Y$, $g_s=-r'$ and
+$\dd r'=(a^2r+\eta^2/r^3)\dd x-\alpha r\dd w$.
+The positive periodic solution of the second equation is
+unique at fixed data. Its left hand form on $v$ equals
+\[
+         \int g^2 |(v/g)_s|^2\dd s
+                       +a^2\int v^2/g^4\dd s
+\]
+by testing the equation with $v^2/g$. Subtract two equations
+and test with the difference, using the decreasing right side.
+
+\smallskip\noindent\emph{Returns to the unit circle.}
+In the first equation of \eqref{eq:upcoordinate} put
+$R=|f|^2$. Both $E=|f_s|^2+\eta^2 R$ and the absolute
+Wronskian $\omega=|\det(f,f_s)|$ are constant, using zero
+for the scalar Wronskian. For $E$ use
+$\dd E=-(\beta-\alpha)(R_s)_{\rm av}\dd V=0$, as
+$(R_s)_{\rm av}=0$ on the support by \eqref{eq:upkkt}.
+All these square rules use the average of the two traces
+in the derivative of the square of a function of bounded
+variation. Consequently, at every point with $R=1$,
+\[
+         (R_s/2)^2=E-\eta^2-\omega^2=:d^2
+\]
+on either side. On a free interval $R_{ss}=2E-4\eta^2R$.
+If $d>0$, each point with $R=1$ must carry mass
+$2d/(\beta-\alpha)$, since the two one-sided derivatives
+are $2d,-2d$. Each free interval has exactly the same
+length, the first positive return time to one from the
+same initial data. Hence $V$ is an equal grid.
+
+If $d=0$ there are no atoms. A component of $R<1$ would
+have endpoint data $R=1$, $R_s=0$ at both ends. This is
+impossible if $\eta=0$. Otherwise the component must have
+length $\pi/\eta=L$, leaving no room for the nonzero
+atomless measure $V$. Thus $R\equiv1$, and differentiating
+twice shows $(\beta-\alpha)\dd V=(E-2\eta^2)\dd s$.
+In either case uniqueness of $g$ gives it every period
+of $V$. Since $\dd x=g^{-2}\dd s$ and $w$ is recovered
+from $g^2\dd V$, the original measure is an equal grid
+or a constant.
+
+An equal grid must have $p\ge n$ atoms by rank.
+Lemma~\ref{lem:chain} gives the ratio
+\[
+ 1+\frac{\sin((q\pi+\gamma)x)\sin((q\pi-\gamma)x)}
+             {\sinh^2(ax)+\sin^2(\gamma x)},\qquad x=1/(2p).
+\]
+It increases strictly with $p$, with the constant-weight
+value as limit. For $\gamma=0$ divide by $x^2$ in numerator
+and denominator. Otherwise divide by $\sin^2(\pi x)$ and
+use strict decrease of $\sin(kz)/\sin z$ for $k>1$ and
+$0<z<\pi/k$, from the decrease of $z\cot z$. This proves
+the assertion for the ratio. For the gap use
+$\beta-\alpha=\beta(1-1/T)$ and $\beta\ge\beta_0$ from
+Theorem~\ref{th:upper}. Both lower bounds hold with equality
+on the same grid.
+\end{proof}
+
+\subsection{When the negative mass first appears}\label{sec:upperentry}
+
+Prescribe positive mass one and negative mass $\rho>0$.
+At positive mass $P$ instead, take $\rho=N/P$ and divide
+both levels by $P$. In the notation of Theorem~\ref{th:upgrid}
+set
+\[
+  t_0=\alpha_0,\quad t_1=\beta_0,\quad
+  \theta_0=\tau,\quad \theta_1=\sigma,\qquad
+  b_j=\frac{\cos^2(\theta_j/2)}{\cosh^2 h},\quad j=0,1 .
+\]
+Let $\epsilon=0$ for the gap and $\epsilon=1$ for the ratio.
+Define
+\begin{equation}\label{eq:upsign}
+ \begin{aligned}
+  c_0&=(\beta_0/\alpha_0)^\epsilon,\qquad
+  H_0=\beta_0^2 b_1-c_0\alpha_0^2 b_0,\\
+  L_0&=\frac{a(\beta_0^2-c_0\alpha_0^2)}{n\sinh(2h)},\qquad
+  K_0=(5-\epsilon)\beta_0^2 b_1(b_0-b_1).
+ \end{aligned}
+\end{equation}
+In particular $L_0,K_0>0$. Below, a contact interval is
+an interval where the mass variation of the objective is
+constant.
+
+\begin{theorem}[Atoms or a negative interval at the upper member]
+\label{th:upentry}
+Fix $a>0$. For all sufficiently small $\rho>0$ each
+objective has a unique relaxed minimizer up to rotation.
+The positive part consists of $n$ equal masses at the grid
+sites. The negative part is the same in every gap between
+sites and is symmetric about its midpoint. The target level
+is double, as is the first level for the antiperiodic sign.
+The sharp values are infima for smooth sign-changing
+densities of the exact masses and are unattained by densities.
+\begin{enumerate}
+\item If $H_0>0$, the negative part in each gap is a
+midpoint atom of magnitude $\rho/n$. The two levels
+$\alpha,\beta$ are respectively the unique positive roots
+$\lambda$ for $j=0,1$ of
+\begin{equation}\label{eq:upatom}
+         \lambda=t_j+
+          \frac{\lambda\rho b_j}{1+\lambda\rho\,\tanh h/(2na)} .
+\end{equation}
+\item If $H_0\le0$, the negative part in each gap has
+a strictly positive density in magnitude on one closed
+interval and vanishes elsewhere. The density is analytic
+up to the ends from inside. The \emph{full} interval length
+is
+\begin{equation}\label{eq:upwidth}
+ \begin{cases}
+       -\rho H_0/(nL_0)+O(\rho^2),&H_0<0,\\
+       \rho^2 K_0/(nL_0)+O(\rho^3),&H_0=0 .
+ \end{cases}
+\end{equation}
+The density divided by its average on this interval tends
+uniformly to one. A regular system for the exact levels
+is given below in the mass coordinate.
+\end{enumerate}
+In both cases the two levels are analytic from $\rho=0$
+with first derivatives $t_j b_j$.
+\end{theorem}
+
+\begin{corollary}[Two different changes of support]\label{cor:upentry}
+Put $R=(b_0/b_1)^{1/(2-\epsilon)}$. A positive threshold
+$a_*$ at $\rho=0$ is determined by
+\begin{equation}\label{eq:uptrans}
+        \cosh(a_*/n)=\frac{R\cos\tau-\cos\sigma}{R-1}.
+\end{equation}
+It exists for both objectives with periodic sign and
+only for the gap with antiperiodic sign. At each such
+threshold there is a unique local analytic transition
+\[
+      a_*(\rho)=a_*+\frac{K_0}{\partial_a H_0}\rho+O(\rho^2),
+      \qquad \partial_a H_0<0
+\]
+with coefficients evaluated at $a_*$. Below this curve
+the optimizer has negative atoms, and above it negative
+intervals. On the curve it has negative atoms.
+For the antiperiodic ratio $H_0<0$ at every $a>0$.
+
+In particular, at $a=1/2$ with periodic sign the same
+measure minimizes both objectives for small $\rho$. With
+antiperiodic sign the negative part of the gap minimizer
+is atomic and that of the ratio minimizer has a density.
+\end{corollary}
+
+We give the proof in several steps. All smallness assertions
+are for fixed index and are local in $a>0$. In particular
+the assertions on either side of \eqref{eq:uptrans} apply
+in a two-parameter neighborhood of the corresponding point.
+
+\paragraph{Concentration and the number of positive sites.}
+Use the relaxed class of differences of nonnegative measures
+of masses $1,\rho$, which is exactly the ball with variation
+at most $1+\rho$ and mean $1-\rho$. By compactness, both
+objectives attain minima. As $\rho\downarrow0$ all minimizing
+measures converge, up to rotation, to the grid of
+Theorem~\ref{th:upgrid}. Indeed one may use the grid with
+the added midpoint masses as a trial. The first level stays
+bounded above by the constant-modulus test, so any limit
+has finite target level and solves the limiting problem.
+The solutions in \eqref{eq:upkkt} are bounded in energy,
+with uniformly bounded derivatives of bounded variation.
+One can pass to limits in that equation with uniform
+convergence of the functions and strong $L^2$ convergence
+of derivatives, using the equations and compactness.
+
+At the limiting grid the normalized vector solutions in
+\eqref{eq:upkkt} have squared lengths one at every site.
+To see this write their site values as
+$A\cos(j\theta)+B\sin(j\theta)$, with $\theta=\tau$ or
+$\sigma$, using the twisted discrete modes of
+Lemma~\ref{lem:chain}. The averaged spatial derivative is
+the derivative in the angle $j\theta$ multiplied by
+$a\sin\theta/\sinh(a/n)$, by free interpolation from
+the two neighbors. The squared lengths on the sites consist
+of their mean one and a harmonic of angular frequency
+$2\theta$. In the periodic case the ground is constant
+on the sites, so constancy of $F$ forces the target
+harmonic to vanish. In the antiperiodic case the two
+harmonics have opposite frequencies modulo $2\pi$ and
+the factors $\sin\theta$ coincide. Constancy of $F$ and
+vanishing of its averaged derivative therefore make both
+harmonics zero. Explicitly, in the basis
+$\cos(2\pi j/n),\sin(2\pi j/n)$ the first relation
+equates the two weighted coefficient vectors and the
+second equates one to the negative of the other. The two
+columns are independent since $n\ge3$.
+
+In particular, with local coordinate $x$ centered between
+two adjacent sites, the limiting squared lengths are
+\begin{equation}\label{eq:upfree}
+ f_j(x)=b_j\cosh^2(ax)+
+                \frac{\sin^2(\theta_j/2)}{\sinh^2 h}\sinh^2(ax).
+\end{equation}
+Thus $\beta_0 f_1-c_0\alpha_0 f_0$ has second derivative
+$2 L_0\cosh(2ax)$ on each open arc. Its minima are the
+midpoints and its maxima are the sites. Consequently in
+\eqref{eq:upkkt} the positive and negative measures have
+disjoint supports near the respective sets for small $\rho$.
+The limiting target frame has rank two, and the ground
+frame has rank two for the antiperiodic sign. This also
+proves the multiplicity assertions for small $\rho$.
+
+Each site neighborhood carries just one positive atom.
+Here are details to rule out clusters of nearby atoms and
+diffuse mass at the same time. In the neighborhood one has
+in distributions, with constants uniform for small $\rho$,
+\[
+          \dd F'\le C\dd x-\kappa\dd\mu_+,\qquad \kappa>0 .
+\]
+Indeed the mass coefficient in $\dd F'$ is
+$-2\alpha(T^2|Y|^2-c|U|^2)$, strictly negative there, and
+the remaining second derivative is bounded. If the support
+in this neighborhood has distinct leftmost and rightmost
+points, integrate between them with half the endpoint atoms.
+The left side is zero by the averaged derivative condition.
+The right side is at most $C$ times the diameter minus
+$\kappa$ times half the mass there. This is impossible as
+the diameter tends to zero and the mass tends to $1/n$.
+This proves the claim.
+
+\paragraph{Two trace inequalities.}
+Let $\ell_i$ be the distances between consecutive positive
+sites and $\mu_i$ the negative measures in the corresponding
+centered intervals. They satisfy
+\[
+        \sum_i\ell_i=1,\quad \sum_i m_i=\rho,\quad
+        m_i=\mu_i(\R),\qquad \supp\mu_i\subset[-d,d]
+\]
+for arbitrarily small fixed $d>0$ if $\rho$ is small enough.
+Define for $j=0,1$ the common local energy function
+\begin{equation}\label{eq:uptrace}
+  E(\ell,\mu,\lambda,\theta)=
+    \min_{Z(\pm\ell/2)=e^{\pm i\theta/2}}
+       \left\{\int_{-\ell/2}^{\ell/2}(|Z'|^2+a^2|Z|^2)\dd x
+                 +\lambda\int |Z|^2\dd\mu\right\}.
+\end{equation}
+At a specified $\lambda$ near $t_j$, take the sum of
+these energies over the arcs, with angles $\theta_{ji}$
+near $\theta_j$ and $\sum_i\theta_{ji}=n\theta_j$.
+For $j=0$ take the local minimum in the angles and for
+$j=1$ the local maximum. Call these sums $E_j(\lambda)$.
+At $\mu=0$ the single-arc energy is
+$2a(\cosh(a\ell)-\cos\theta)/\sinh(a\ell)$.
+The two angle Hessians have the required strict signs
+since $\cos\tau>0>\cos\sigma$. The optimizations thus
+have unique local solutions near the reference angles.
+Write $p_j$ for the common value of $E_\theta$ on all
+arcs in the $j$th optimization.
+
+Let $\Lambda_j$ be the root of $E_j(\Lambda_j)=\Lambda_j$
+near $t_j$. These definitions are regular in a fixed
+small neighborhood. In fact on the fixed central interval
+the solution in \eqref{eq:uptrace} is obtained by applying
+$(I+\lambda G_\ell\mu)^{-1}$ to the free interpolation,
+where $G_\ell$ is the zero-boundary Green kernel and
+$G_\ell\mu$ acts by integration against $\mu$.
+For small mass the Neumann series converges uniformly,
+also under differentiation in $\ell,\lambda,\theta$.
+Here the arguments of the kernel stay away from the endpoints
+and moving an endpoint differentiates only smooth factors
+in its two ordered formulas. Thus these operations are
+continuous for weak convergence of $\mu$ on $[-d,d]$, and
+analytic for variations in total variation norm. The angle
+equations and the two scalar roots now follow by the
+implicit function theorem. In particular $E_j'=O(\rho)$.
+
+We have
+\begin{equation}\label{eq:uproxy}
+                 \alpha\le\Lambda_0,\qquad \beta\ge\Lambda_1 .
+\end{equation}
+Here subscripts $0,1$ on the local roots refer to the two
+trace equations. Indeed at $\alpha$ the whole form is
+nonnegative. At $\beta$ its restriction to the functions
+vanishing at every positive site is strictly positive.
+Minimizing on each interval for fixed complex site values
+leaves a form of dimension $n$, with at least $n$
+nonpositive directions by the index of $\beta$. Hence it
+is nonpositive on the entire value space. Use site values
+of unit modulus with the indicated phase increments,
+which meet the appropriate sign after one turn. Subtracting
+the cost of the positive atoms gives $E_0(\alpha)\ge\alpha$
+and $E_1(\beta)\le\beta$, proving \eqref{eq:uproxy}.
+
+Minimize $\Lambda_1-\Lambda_0$ or $\Lambda_1/\Lambda_0$
+over the displayed arc data, with the $\ell_i$ in a small
+closed neighborhood of $1/n$. Compactness and continuity
+give a minimum. As $\rho\to0$ these lengths tend to $1/n$,
+so the neighborhood boundaries are inactive. We justify
+this and the needed strict second variation next.
+At equal lengths with identical negative measures on every
+arc, the trace extrema are attained by the constant choices
+of the angles. With positive masses $1/n$, equality holds
+in both parts of \eqref{eq:uproxy}. Indeed after minimizing
+on the arcs the matrix is invariant under the twisted shift,
+and has strictly negative nearest-neighbor entries before
+the boundary sign. The latter follows from the off-diagonal
+entry $-1/S(\ell)$ of the interval form for the solution
+with left column $(0,1)$, for which $S(\ell)>0$.
+The discrete modes of Lemma~\ref{lem:chain} give the two
+extreme eigenvalues, at the angles used here. This locates
+the two levels by the same index test.
+
+\paragraph{The two independent quadratic forms.}
+Consider one negative mass $m$ at the center of an arc.
+With $z=\tanh(a\ell/2)$, $y=\lambda m/(2a)$ and $C=\cos\theta$,
+evaluation of \eqref{eq:uptrace} gives
+\begin{equation}\label{eq:upcentral}
+     \frac E{2a}=\frac1z-\frac{(1+C)(1-z^2)}{2z(1+zy)} .
+\end{equation}
+Indeed the center value is the free one divided by
+$1+\lambda m G_\ell(0,0)$, with $G_\ell(0,0)=z/(2a)$.
+At fixed $p=E_\theta$ differentiate $E-p\theta$ twice
+in the coordinates $u=a\ell/2,y$ at $y=0$. The result is
+\begin{equation}\label{eq:upschur}
+ -\frac{a(1-z^2)}{C z^3}
+   \left(\big[1-C+(1+C)z^2\big]\dd u
+                +(1+C)z^2\dd y\right)^2 .
+\end{equation}
+This is the Schur complement obtained by subtracting
+$(\dd E_\theta)^2/E_{\theta\theta}$ from the fixed-angle
+Hessian, with the differential in $u,y$ only. It is
+positive semidefinite for the target and negative
+semidefinite for the first level. At $\ell=1/n$,
+$t_j=na[1-C+(1+C)z^2]/z$. Thus, in the common variables
+$(\ell,m)$, the linear factors are multiples of
+\[
+            a\dd\ell+nz(1+\cos\theta_j)\dd m .
+\]
+They are independent. The target form minus $c_0$ times
+the first form is therefore positive definite.
+
+At zero masses and for length variations of sum zero the
+first variations of the two roots vanish by symmetry.
+The first variations of the phase multipliers also vanish,
+since each individual angle variation is determined by
+the same linear relation to the corresponding length and
+multiplier variations, and the sum of the angle variations
+is zero. Thus the Hessians of the roots on these variations
+are the sums of \eqref{eq:upschur} at $\dd m=0$.
+For the ratio use their difference with coefficient $c_0$
+and divide by $\alpha_0$. This proves strict local
+minimality in lengths at zero mass and justifies the
+choice of a small closed neighborhood above by uniform
+convergence of the two objective functions.
+
+\paragraph{A point or an interval on each arc.}
+At a minimizer of the trace bound write $Z_{ji}$ for the two
+fields of \eqref{eq:uptrace} on arc $i$ and put
+\begin{equation}\label{eq:upcoefficient}
+ D_j=1-\sum_i\int |Z_{ji}|^2\dd\mu_i,\qquad
+ b=(\Lambda_1/\Lambda_0)^\epsilon D_1/D_0 .
+\end{equation}
+Here $D_j=1-E_j'(\Lambda_j)>0$ and $b\to c_0$.
+Suppress $i$ on a single arc. The derivatives of the
+objective in length and measure, up to a common positive
+factor, are
+\begin{equation}\label{eq:upgrad}
+       P=E_{1,\ell}-b E_{0,\ell},\qquad
+       F(x)=\Lambda_1|Z_1(x)|^2-b\Lambda_0|Z_0(x)|^2 .
+\end{equation}
+The partial derivatives are of the individual energies
+with fixed spectral parameter and angle. The angle terms
+cancel by the equal multipliers and the prescribed sums.
+The variation in the measure follows by testing the
+minimized energy with its own solution. In particular all
+the $P$ are equal. Each $\mu_i$ is supported on minimizers
+of $F$, with a common minimum value on the occupied arcs
+and at least that value on empty arcs. This uses mass
+transfer between arbitrary points of the allowed central
+intervals.
+
+Define on the arc
+\begin{align*}
+ H&=\Lambda_1^2|Z_1|^2-b\Lambda_0^2|Z_0|^2,\\
+ L&=\Lambda_1(|Z_1'|^2+a^2|Z_1|^2)
+        -b\Lambda_0(|Z_0'|^2+a^2|Z_0|^2).
+\end{align*}
+The second derivative of $F$ is $2L\dd x+2H\dd\mu$.
+As the parameters approach the reference values, the
+fields and their one-sided derivatives approach the free
+fields and derivatives uniformly on $[-d,d]$ by the
+Green formula. Hence $L$ is bounded below by a positive
+constant, since at the reference it is $L_0\cosh(2ax)$.
+All minima of $F$ are interior and converge to zero.
+
+On an occupied arc the support is connected. A complementary
+gap between two support points would yield a strictly convex
+function with equal minimum values at its ends. If the
+support is a singleton, the mass must be at the center.
+In fact for a mass $m>0$ at $x$ the extra energy over the
+free value is
+\[
+       \frac{\lambda m |Z_{\rm free}(x)|^2}
+                      {1+\lambda m G_\ell(x,x)} .
+\]
+At the given angles and levels the derivative in $x$ of
+the target energy minus $b$ times the first energy, divided
+by $m$, is odd with strictly positive derivative near zero
+by \eqref{eq:upfree}. At the optimum it vanishes, again
+by cancellation of the angle variations. The jump of
+$F'$ at this mass requires $H(0)\ge0$.
+
+If the support is a nontrivial interval, then throughout
+its interior $H\dd\mu=-L\dd x$. This implies $H<0$ even
+at the two endpoints. Indeed $H\le0$ by continuity and
+a zero would force infinite mass by the Lipschitz bound
+on $H$ and the positive lower bound on $L$. Explicitly,
+in a one-sided interval of length $t$ at such a zero
+the middle half would carry mass bounded below independently
+of $t$. Thus no endpoint can carry an atom, since the jump
+of $F'$ at a minimum must be nonnegative. The density is
+$-L/H$ on the support. The resulting differential system
+is analytic up to each end from within the interval.
+
+\paragraph{A regular equation through the change of support.}
+Regard $(\Lambda_0,\Lambda_1,b,p_0,p_1)$ for now as five
+common external parameters near their limiting values. On a
+single arc of length $\ell$ and mass $m$ solve the two phase
+equations $E_{j,\theta}=p_j$. For an atom at the center
+these are analytic equations with invertible derivative
+in the angles at the reference. Denote the corresponding
+value of $H(0)$ by $H_{\rm a}$.
+
+For an interval replace the spatial coordinate on its
+support by the fraction $t\in[0,1]$ of its mass traversed
+from the left. With $V_j=Z'_j$ and a dot denoting this
+new derivative, propagate by
+\begin{equation}\label{eq:upmass}
+       \dot x=-mH/L,\qquad
+       \dot Z_j=V_j\dot x,\qquad
+       \dot V_j=a^2 Z_j\dot x+\Lambda_j m Z_j .
+\end{equation}
+Outside use free propagation, from $-\ell/2$ to $x(0)$
+and from $x(1)$ to $\ell/2$. Prescribe the endpoint values
+of \eqref{eq:uptrace} and require
+\begin{equation}\label{eq:upcontact}
+               F'(x(0)-)=0,\qquad
+               2\Im(\overline Z_j V_j)=p_j .
+\end{equation}
+The phase formula follows by differentiating the two
+endpoint values in the energy and using the Wronskian.
+Along the new system the expression for $F'$ stays zero
+because $L\dot x+m H=0$.
+
+These are regular equations even when $m$ or $H$ vanishes.
+Take as unknowns the two complex derivatives at $-\ell/2$,
+the two angles and $x(0)$. At $m=0$ the interior propagation
+is the identity. The prescribed right endpoint values first
+fix the derivatives by the nonzero free Dirichlet entry.
+The phase equations then fix the angles by the two nonzero
+angle Hessians. Finally the derivative in $x(0)$ in the
+first condition of \eqref{eq:upcontact} is $2L_0>0$ at the
+reference. Thus there is just one nearby branch, analytic
+also as a formal solution when $\dot x$ is not positive.
+Every interval obtained in the preceding paragraph belongs
+to it since its initial data converge to the reference.
+Complex conjugation combined with reflection and
+$t\mapsto1-t$ preserves these equations and the phase
+increments. By uniqueness the interval is centered, and
+its density is even.
+
+The correct branch is selected by the sign of $H_{\rm a}$.
+If $H_0\ne0$ this follows at once by continuity and the
+necessary signs proved above. At $H_0=0$, the quantity
+$H_{\rm a}$ can serve as a local coordinate in place of $b$,
+since its derivative in $b$ is $-t_0^2 b_0$ at the reference.
+When $H_{\rm a}=0$ the atom also solves the formal system
+with $x\equiv0$, constant $Z_j$ on the mass interval and
+$V_j$ interpolating linearly between the one-sided
+derivatives. Indeed the jump of $F'$ is zero and the
+averaged derivative vanishes by evenness. Hence $H$ on
+the analytic interval branch vanishes identically at these
+parameters. Division in the new coordinate gives
+\begin{equation}\label{eq:updivide}
+           H(t)=H_{\rm a} K(t)
+\end{equation}
+with analytic $K$ tending uniformly to one at the reference.
+The value one follows since the two constructions agree at
+$m=0$ for all nearby $b$. Thus $H_{\rm a}\ge0$ selects the
+atom and $H_{\rm a}<0$ the interval, for any occupied arc.
+
+\paragraph{Equalization.}
+For the fixed external parameters form the two-vector
+\[
+        \mathcal M(\ell,m)=(P,F(0))
+\]
+by the selected branch. In defining $F(0)$ on the interval
+branch, take the value at $t=1/2$. For $m=0$ use the free
+fields, for which the minimum is at zero. The map is
+continuous and piecewise analytic. For example the derivative
+in $\ell$ of an energy with the measure held fixed in
+centered coordinates is
+\[
+     \tfrac12\sum_{x=\pm\ell/2}\big(a^2-|Z'(x)|^2\big),
+\]
+by differentiating the two free endpoint segments. The
+fields and these derivatives agree where the two branches
+meet. At the reference the two Jacobians of $\mathcal M$
+in $(\ell,m)$ are the same. Indeed, to first order in the
+mass, the changes in the free endpoint columns come from
+a point mass at zero. Directly in \eqref{eq:upmass}, the
+terms with $\dot x$ are free propagation and cancel the
+change of the lengths of the two exterior intervals. The
+remaining increment of $V_j$ is $\Lambda_j m Z_j(0)$ to
+first order. The same calculation up to $t=1/2$ gives
+the central values, since $x(1/2)=0$ and a point jump
+leaves the value unchanged. This proves agreement also
+after solution of the phase equations.
+
+For the atomic branch $\mathcal M$ is the gradient in
+$(\ell,m)$ of the difference of the two functions
+$E-p_j\theta$ with coefficient $b$, evaluated at their
+stationary angles. Its Jacobian at the reference is the
+positive definite difference in \eqref{eq:upschur}.
+Consequently in a sufficiently small common neighborhood
+\begin{equation}\label{eq:upmonotone}
+    (\mathcal M(z)-\mathcal M(\tilde z))\cdot(z-\tilde z)
+                       \ge\kappa |z-\tilde z|^2,\qquad \kappa>0 .
+\end{equation}
+Indeed each continuation separately has the bound along
+the whole segment by integration of the symmetric part
+of its Jacobian. Use a single continuation if the endpoint
+choices agree. Otherwise there is a point on the segment
+where $H_{\rm a}=0$. Apply the first bound up to that point
+and the second from there to the other endpoint, always
+taking the scalar product with the original displacement.
+The two continuations agree at the joining point.
+
+Apply \eqref{eq:upmonotone} to any two arcs of the
+minimizing trace data. The length derivatives coincide.
+The second entries agree on occupied arcs and can only be
+larger on empty arcs. Hence the scalar product is
+nonpositive. This forces all lengths and masses equal, so
+all arcs are occupied and use identical negative measures.
+Thus the lower bound in \eqref{eq:uproxy} is realized by
+a measure with equal positive masses, proving sharpness
+for the original optimization. Conversely any optimizer
+must give equality in both trace bounds. The unit-modulus
+ground trace then has zero energy in the nonnegative
+first-level form. Its weak equation gives equal positive
+masses, because the two incident logarithmic derivatives
+repeat at every site. This also excludes any density.
+
+\paragraph{Closing the equations and locating the transition.}
+It remains to remove the common parameters. Now prescribe
+$\ell=1/n$, $m=\rho/n$ and both angles $\theta_j$, omitting
+the phase equations in \eqref{eq:upcontact}. Use the atomic
+or interval construction and solve
+\begin{equation}\label{eq:upclose}
+      \Lambda_j=n E_j^{\rm arc},\qquad
+      b=(\Lambda_1/\Lambda_0)^\epsilon D_1/D_0,\qquad
+      D_j=1-\rho\int_0^1 |Z_j(t)|^2\dd t .
+\end{equation}
+For the atomic construction the integrand is the constant
+squared central value. For the formal interval construction
+use the boundary expression
+$E_j^{\rm arc}=[\Re(\overline Z_j V_j)]_{-\ell/2}^{\ell/2}$,
+which equals the arc energy by integration by parts
+whenever the mass coordinate is increasing. Both systems
+are analytic with nonsingular derivative at $\rho=0$.
+Indeed the first two equations then fix $\Lambda_j=t_j$
+independently of $b$, and the last coefficient condition
+sets $b=c_0$. This proves local uniqueness on each branch.
+
+For the atomic construction \eqref{eq:upcentral} gives
+\eqref{eq:upatom} and
+\[
+      |Z_j(0)|^2=\frac{b_j}
+                {(1+\Lambda_j\rho\tanh h/(2na))^2}.
+\]
+By the same first-order comparison as for $\mathcal M$,
+both branches have $\Lambda_j=t_j(1+\rho b_j)+O(\rho^2)$
+and the same central values to first order.
+At $H_0=0$ the atomic value of $H$ after solving
+\eqref{eq:upclose} therefore satisfies
+\begin{equation}\label{eq:upderivative}
+           H_{\rm a}=-K_0\rho+O(\rho^2).
+\end{equation}
+Indeed the relative derivative of $\Lambda_j^2|Z_j(0)|^2$
+is $2b_j-2t_j\tanh h/(2na)$, and that of $b$ is
+$(1-\epsilon)(b_0-b_1)$. Use
+$(t_1-t_0)\tanh h/(2na)=b_0-b_1$.
+
+The sign of $H_0$ is the sign of
+$\beta_0/\alpha_0-R$. This ratio is strictly decreasing
+in $a$ since $\cos\tau>\cos\sigma$. Equality gives
+\eqref{eq:uptrans}, and the right side there is greater
+than one except for the antiperiodic ratio, when it is one.
+At a positive threshold $\partial_a H_0<0$. Therefore the
+zero of the solved $H_{\rm a}$ varies analytically with
+$\rho$ with the derivative in Corollary~\ref{cor:upentry}.
+The formal interval construction agrees with the atomic
+one on this zero set, now including \eqref{eq:upclose},
+by the collapsed solution of \eqref{eq:upmass}. Thus
+\eqref{eq:updivide} applies also to the solved systems,
+using $a$ for the local coordinate changed to $H_{\rm a}$.
+The two candidate systems give only one admissible branch
+and agree at the transition. Since a minimizer exists,
+this proves uniqueness and the asserted choice.
+
+Finally integrate $\dot x=-mH/L$ over $[0,1]$.
+For $H_0<0$, use $H=H_0+O(\rho)$, $L=L_0+O(\rho)$.
+For $H_0=0$, use $H=-K_0\rho+O(\rho^2)$ uniformly in $t$
+by \eqref{eq:updivide} and \eqref{eq:upderivative}.
+This gives \eqref{eq:upwidth} and the density assertion.
+Smoothing the two separated signs preserves their masses
+and gives both infima by spectral continuity.
+
+For the last assertion of the corollary the periodic ratio
+requires $\sinh h<\sin(\pi/(2n))$ for positive $H_0$.
+This holds at $h=1/(4n)$, and then so does the gap condition.
+In the antiperiodic gap case the right side of
+\eqref{eq:uptrans} is $1+\sin(\pi/n)$, greater than
+$\cosh(1/(2n))$. This completes the proof of
+Theorem~\ref{th:upentry} and Corollary~\ref{cor:upentry}.
+
+\begin{corollary}[Choosing a mean near the positive endpoint]\label{cor:upfloor}
+Fix $r>0$. Let the mean vary in $[s_-,s_+]\subset(0,r]$,
+where $s_-<r$ is sufficiently close to $r$. Among smooth
+sign-changing densities of variation $r$ the gap infimum
+comes from $s_+$, the ratio infimum from $s_-$. The values
+are those of Theorems~\ref{th:upgrid} and~\ref{th:upentry}
+with $P=(r+s)/2$, $\rho=(r-s)/(r+s)$ at the respective
+endpoints. Every strictly larger value of either observable
+is attained, and neither endpoint value is attained for
+densities. This also holds with a ceiling $r$.
+\end{corollary}
+
+\begin{proof}
+At the given variation the sharp gap is
+$(1+\rho)(\beta-\alpha)/r$, the sharp ratio $\beta/\alpha$.
+Their right derivatives in $\rho$ at zero are
+\[
+       (\beta_0-\alpha_0)(b_0+b_1)/r,\qquad
+        -(\beta_0/\alpha_0)(b_0-b_1)
+\]
+respectively, since $t_j\tanh h/(2na)=1-b_j$. Each
+sign persists by analyticity for fixed $a$. Use
+Theorem~\ref{th:forward} for the ranges at each mean below
+$r$, taking a limit if $s_+=r$. At fixed mean these
+ranges are unchanged by replacing equality by the ceiling.
+\end{proof}
+
+\paragraph{How much is gained by spreading the negative atoms?}
+Denote the objective with positive mass one by $J$. Let
+$J_{\rm a}$ be the value for the two interlacing equal grids
+from \eqref{eq:upatom} even when these are suboptimal.
+Use $H_{\rm a}$ for the corresponding solved quantity as in
+\eqref{eq:upderivative}, and $J_*$ for the sharp infimum.
+
+\begin{theorem}[Order of the gain]\label{th:upgain}
+Locally in $a>0$ and for all sufficiently small $\rho>0$,
+\begin{equation}\label{eq:upgain}
+   J_{\rm a}-J_*=\rho^3\min\{0,H_{\rm a}\}^2 B(a,\rho),\qquad
+   B(a,0)=\frac{1}{12n^2\alpha_0^\epsilon L_0},
+\end{equation}
+where $B$ is positive and real analytic near $\rho=0$.
+In particular the first gain is cubic in the interval
+regime $H_0<0$ and of order five at $H_0=0$, with
+coefficient $K_0^2 B(a,0)$ there. For any fixed sufficiently
+small $\rho>0$ the sharp value is $C^1$ at a transition in
+$a$ but its second derivative jumps.
+\end{theorem}
+
+\begin{proof}
+It suffices to consider the interval side and its boundary.
+Write $X(t)$ for the centered position on the solved interval
+branch. For $0\le v\le1$ place the mass at $x(t)=vX(t)$,
+keeping the same positive grid and endpoint phases.
+These measures have the two extreme levels given by the arc
+equations \eqref{eq:upclose}, now with the position prescribed.
+All fields in the mass coordinate, both levels, $D_j$ and $b$
+are analytic in the parameters, uniformly for $v,t\in[0,1]$.
+Indeed at $\rho=0$ the propagation in the mass coordinate
+is the identity, exactly as before. Denote by $J(v)$ the
+resulting objective and put
+\[
+  W_v(t)=2\Re\big(\Lambda_1\overline Z_1 V_1
+                            -b\Lambda_0\overline Z_0 V_0\big).
+\]
+Here and below the quantities on the right are evaluated
+for this compression. We have
+\begin{equation}\label{eq:upcompress}
+ \frac{\dd J}{\dd v}
+   =\frac{\rho}{D_1\Lambda_0^\epsilon}\int_0^1 X W_v\dd t,
+ \qquad
+ \dot W_v=2vL\dot X+2mH,\qquad m=\rho/n .
+\end{equation}
+
+For the first identity differentiate the boundary flux at
+fixed $\Lambda_j$, writing $\partial=\partial_v$. The
+derivative in $t$ of
+$\Re(\overline Z_j\partial V_j-\overline V_j\partial Z_j)$
+is $(a^2|Z_j|^2-|V_j|^2)\dot X$. The two exterior pieces
+contribute the negative of the bracket of
+$(a^2|Z_j|^2-|V_j|^2)X$ at the ends of the mass interval,
+since only their lengths vary. Integration by parts therefore
+gives $2\Lambda_j m\int X\Re(\overline Z_j V_j)\dd t$ for
+the derivative of the arc energy. Implicit differentiation
+of the level equations gives the first identity. The second
+follows by the propagation equations.
+
+For every compression $H=H_{\rm a}(1+O(\rho))$, with
+analytic quotient, and $L=L_0+O(\rho)$. Indeed if $H_0=0$
+the entire family collapses on $H_{\rm a}=0$, so the same
+analytic division as in \eqref{eq:updivide} applies. The
+quotient at $\rho=0$ is one by continuity from $H_0\ne0$.
+By symmetry $X(1/2)=W_v(1/2)=0$. Applying the contact
+equation at $v=1$ and integrating \eqref{eq:upcompress}
+from the center gives
+\[
+  X=-mH_{\rm a}\left(\frac{t-1/2}{L_0}+O(\rho)\right),
+  \qquad
+  W_v=2mH_{\rm a}\big((1-v)(t-1/2)+O(\rho)\big),
+\]
+again with analytic factors in parentheses. Now
+$J_{\rm a}-J_*=-\int_0^1 J'(v)\dd v$ on the interval
+side. The integral of $(t-1/2)^2$ is $1/12$, giving
+\eqref{eq:upgain} with a positive analytic factor, which
+also works on the atomic side by the minimum in that
+formula. On a neighborhood entirely on the atomic side
+one can simply take $B(a,\rho)=B(a,0)$. Finally the switch
+is transverse by Corollary~\ref{cor:upentry}, proving the
+derivative assertion.
 \end{proof}
 
 \subsection{Switches at the sup norm}\label{sec:halfcap}
@@ -19296,6 +20137,34 @@ of $\rho$ from $10^{-3}$ the errors in both the logarithmic
 formula and the limiting cut decreased by factors between
 $1.95$ and $2.05$. These last tests are numerical.
 
+For Theorem~\ref{th:upentry},
+\texttt{numerics/upper\_entry.py} uses \eqref{eq:upmass}
+in units of a half interval and independently computes
+transfer products with $1200$ point masses for the intervals.
+The indices were $n=3,4,5,6$ with seven negative fractions
+$\rho=0.01/2^j$, $0\le j\le6$. There were $42$ atomic
+tests, $70$ linear-width tests and $42$ quadratic-width
+tests. The largest relative residual in the two levels
+was below $10^{-11}$. For each nonzero width we divided by
+the prediction in \eqref{eq:upwidth}. Twice the last ratio
+minus the preceding one differed from one by less than
+$4\cdot10^{-7}$ in all cases.
+
+For Theorem~\ref{th:upgain},
+\texttt{numerics/upper\_gain.py} fits the positions of
+five mass fractions on a half interval by an odd polynomial.
+A power series for the two transfer columns gives the levels
+at $50$ decimal digits of working precision. The same comparison
+uses a uniform trial on the interval of the predicted width
+by a piecewise constant transfer. For $n=3,4$ we tested
+both objectives in the interval regime and also at each
+positive threshold. At $\rho=2^{-11},2^{-12}$, linear
+extrapolation of the gain divided by its leading term
+gave one to within $4.1\cdot10^{-6}$ in all seven cases
+for both tests. The position fits start with floating-point
+integration. These checks do not certify a range of validity
+for the small-mass theorems.
+
 For Theorems~\ref{th:capratio} and \ref{th:pole},
 \texttt{numerics/cap\_branch.py} checks the endpoint calculation
 \eqref{eq:crend} against \eqref{eq:leading} and
@@ -20033,6 +20902,21 @@ interval of strictly improving trial masses. Its inputs include
 the mass, trace and matching estimates on the critical cell.
 The construction of the trial, the differential comparisons
 giving these inputs and the spectral interpretation are on paper.
+
+For Theorem~\ref{th:upentry}, namespace \texttt{UpperArc}
+checks the reduction of the second partials to \eqref{eq:upschur},
+strict positivity in two directions, and the implication
+from the two derivative bounds and mass conditions to equal
+arcs in \texttt{equal\_arcs\_from\_derivatives}. It allows
+a change of support along the segment. The namespace
+\texttt{UpperControl} treats uniqueness in \eqref{eq:upatom},
+the sign tests, transition coefficient and variation at
+fixed cost. For Theorem~\ref{th:upgain}, \texttt{UpperGain}
+proves the integrated flux formula for a real component
+from the column and variation equations, the field derivative
+and the moments determining the gain. The spectral
+inequalities, concentration, regularity of the free
+boundary problem and analytic estimates are on paper.
 
 For Theorems~\ref{th:halfcap} and \ref{th:capfree}, namespace
 \texttt{Step} checks the flux identity, the comparison given
