@@ -280,31 +280,49 @@ times the corresponding first gap.
 
 ### Sharp gap at the sup norm
 
-For $\lVert w\rVert_\infty=r$, $\int w\ge0$ and $a/q\le1/2$,
-the least gap for these indices comes from a **step of positive mean**.
-Between neighboring peaks $i/q$ and $(i+1)/q$, put $-r$ on the
-central fraction $v_*$ of the interval and $r$ elsewhere.
-The step is unique up to rotation on the circle. No continuous
-sign-changing density attains this lower bound.
+Take $\lVert w\rVert_\infty=r$, let $z=(a/(2q))^2$ and write
+$v=(1-s_0/r)/2$. **At every prescribed mean $0\le s_0<r$
+and $a/q\le1$ the unique relaxed minimizer is a step**, allowing
+rotation on the circle. Between neighboring peaks $i/q$ and
+$(i+1)/q$ set $w=-r$ on the central fraction $v$ and $w=r$
+elsewhere. Continuous sign-changing weights approach the gap
+without attaining it.
 
-Write $z=(a/(2q))^2$. On the unit interval let $A(v),B(v)$ be
-the first positive Neumann and Dirichlet–Neumann levels, respectively,
-for the weight equal to $-1$ up to $v$ and $1$ afterwards, with
-background $z$. Then $A'(v_*)=B'(v_*)$ has a unique solution in
-$(0,9/50)$ and the sharp gap is $4q^2(B(v_*)-A(v_*))/r$.
-For the first Neumann pair with $a=1/2$ and $r=1$,
-[rational enclosures](numerics/caps.py) give
+On the unit interval, let $A(v),B(v)$ be the first positive
+Neumann and Dirichlet–Neumann levels for the weight $-1$ up
+to $v$ and $1$ afterwards, with background $z$. The sharp
+gap at the prescribed mean is $4q^2(B(v)-A(v))/r$ in this range.
+
+When all **nonnegative means** are allowed, two thresholds play
+different roles. The [interval checks](numerics/cap_phase.py)
+give the strict bounds
+
+| Threshold in $a/q$ | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| Change of global minimizing mean | 0.71273881500120797 | 0.71273881500120799 |
+| Coalescence of the two stationary steps | 0.96488750628296660 | 0.96488750628296662 |
+
+Below the first threshold, use $v_-$, the smaller solution of
+$B'(v)=A'(v)$. Above it only mean zero minimizes, for every
+background. At the threshold the two winning steps have mean
+zero and approximately $0.72173727r$. The positive-mean local
+minimum persists up to the second threshold.
+
+For any nondegenerate closed interval of allowed means in $[0,r]$,
+below the second threshold compare the two endpoint steps and
+the step at $v_-$ if admissible. From the second threshold on,
+only the smallest allowed mean can win. For $a/q>1$ the value
+at that mean uses the half-interval problem. Its solution has
+at most three pieces, with an explicit density possibly preceding
+the negative and positive steps.
+
+For the first Neumann pair with $a=1/2$, $r=1$ and nonnegative
+mean, the [rational enclosures](numerics/caps.py) give
 
 | Quantity | Strict lower bound | Strict upper bound |
 | --- | ---: | ---: |
 | Mean of the optimal step | 0.82779798535078447385 | 0.82779798535078447386 |
 | Gap infimum | 9.83876263423615266318 | 9.83876263423615266319 |
-
-At arbitrary $a>0$ and fixed mean the optimal half-interval profiles
-for the first-level constraint have at most three pieces. An explicit
-density can precede the negative and positive steps. The manuscript
-gives matching equations and shows how to compare endpoint means
-with stationary steps when the mean varies in an interval.
 
 ### Attainment and asymptotics
 
@@ -499,6 +517,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [the sup-norm optimum](numerics/caps.py),
+[the two changes of optimal step](numerics/cap_phase.py),
 [the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
@@ -553,6 +572,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
+| [CapPhase](Spectral/CapPhase.lean) | Integrated energy identities and bounds, contact exclusion from scalar inequalities, and signs at stationary steps |
 | [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |

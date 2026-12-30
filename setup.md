@@ -77,6 +77,7 @@ build/floor
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
 .venv/bin/python numerics/caps.py
+.venv/bin/python numerics/cap_phase.py
 .venv/bin/python numerics/small.py
 .venv/bin/python numerics/cone.py
 .venv/bin/python numerics/threshold_cost.py
@@ -110,6 +111,7 @@ from the repository root with the same virtual environment.
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
 | `caps.py` | Rational bounds for the sup-norm switch, optimizing mean and least gap |
+| `cap_phase.py` | Contact exclusion at every fixed nonnegative mean for $a/q\le1$, the global transition and coalescence of stationary steps |
 | `small.py` | Small-background gap and ratio expansions, negative mass and the two mean thresholds |
 | `cone.py` | Exact integer coefficient checks for the endpoint rule, then independent quadrature |
 | `threshold_cost.py` | Two formulas for the leading variation cost and a large-background comparison |

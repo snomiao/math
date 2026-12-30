@@ -48,8 +48,10 @@ in these variation problems occurs at an endpoint. Under the sign
 restriction alone a single transition at $a/q\simeq2.504921$
 separates a positive grid from a zero-mean optimizer, where $q$
 counts passages between peaks. For $p>1$ a first-level constraint
-gives a unique short-interval profile. At the sup norm and
-$a/q\le1/2$, a step with positive mean gives the least gap.
+gives a unique short-interval profile. Under a sup norm cap
+the fixed-mean gap minimizer is a step for $a/q\le1$. The optimal
+nonnegative mean drops to zero at $a/q\simeq0.712739$ and the
+two stationary steps coalesce at $a/q\simeq0.964888$.
 For finite $p>1$ and small $a/q$ two distinct mean thresholds
 govern the change of sign of the gap and ratio optimizers.
 For two finite Robin ends and nonnegative
@@ -168,7 +170,9 @@ mean, the least first Neumann gap is about $9.83876263$,
 with mean near $0.82779799$ in the limit
 (Corollary~\ref{cor:capdigits}). Theorems~\ref{th:halfcap}
 and \ref{th:capfree} give the switching equations and the
-small-background classification.
+small-background classification. Theorem~\ref{th:capphase}
+determines the minimizing mean at all backgrounds, including a
+tie at which the optimal mean jumps by over $72\%$ of the cap.
 At finite $p>1$ the small-background results in
 Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
 interval on which the gap optimizer changes sign and the ratio
@@ -5677,6 +5681,447 @@ The arguments lie in $[0,3/2]$. The script
 comparisons in Theorem~\ref{th:capfree}.
 \end{proof}
 
+\subsection{The minimizing mean at every background under a sup norm cap}
+\label{sec:capphase}
+
+Retain the indices of Theorem~\ref{th:half}, put $p=\infty$ and
+write $s=s_0/r$, $\xi=a/q$ and $z=\xi^2/4$. On the rescaled unit
+interval take cap one and mean $s$. Write
+\[
+    v=(1-s)/2,\qquad G(v,z)=B(v,z)-A(v,z),
+\]
+where $A,B$ are the step levels in \eqref{eq:steps}. The step
+means $-1$ on the initial interval of length $v$ and $+1$ on the
+remainder. In the original variable it has value $-r$ on the
+central fraction $v$ between consecutive peaks and $r$ elsewhere.
+The gap in the original units is $4q^2G/r$ whenever the step wins.
+
+\begin{theorem}[Two changes in the sup norm problem]\label{th:capphase}
+There are two constants $\xi_c<\xi_d$ satisfying
+\begin{align*}
+  0.71273881500120797&<\xi_c<0.71273881500120799,\\
+  0.96488750628296660&<\xi_d<0.96488750628296662 .
+\end{align*}
+The following assertions concern the gap from the first positive level.
+\begin{enumerate}
+\item At every prescribed $0\le s<1$ and $0<\xi\le1$ the step is
+the unique relaxed minimizer, up to periodic rotation.
+\item For $0<\xi<\xi_d$ the equation $G_v=0$ has just two
+solutions $v_-<v_+$ in $(0,1/2)$. The step gap decreases,
+increases and decreases on the three successive intervals.
+Both stationary points are nondegenerate. At $\xi_d$ they
+coalesce at $0.2895342620462545<v_d<0.2895342620462547$.
+For $\xi\ge\xi_d$ the step gap decreases strictly on $[0,1/2]$,
+with $G_v<0$ except at this one point of coalescence.
+\item For a nondegenerate closed interval of allowed means in
+$[0,r]$, if $\xi<\xi_d$ compare just the two endpoint steps
+and the step at $v_-$ when admissible. For $\xi\ge\xi_d$ only the
+\emph{smallest} allowed mean can minimize. When $\xi>1$ use
+\eqref{eq:halfouter} at this mean. All winning weights are given
+by these rules.
+\item When all nonnegative means are allowed, below $\xi_c$ only
+the positive mean $r(1-2v_-)$ wins. Above $\xi_c$ only mean zero
+wins. At $\xi_c$ both steps minimize, with
+\[
+ \begin{split}
+  0.7217372699679941 &<1-2v_-<0.7217372699679942,\\
+  9.7659115823553608 &<4G(v_-,z)=4G(1/2,z)<9.7659115823553610 .
+ \end{split}
+\]
+\end{enumerate}
+The same infima hold for smooth sign-changing densities at exact
+norm. Continuous sign-changing densities do not attain them.
+\end{theorem}
+
+The change at $\xi_c$ is a crossing of values. The local minimum
+persists until $\xi_d$. The argument uses two independent
+comparisons, first with profiles containing a contact interval
+and then among steps. The finite rational inequalities in both
+comparisons are detailed below.
+
+\begin{lemma}[Excluding contacts]\label{lem:capcontact}
+For $0<z\le1/4$ and $0\le s<1$, no minimizing profile for the
+gap can have an initial contact of positive length.
+\end{lemma}
+\begin{proof}
+Only in this proof let $A,B$ denote the actual lower and upper levels
+of a minimizer, $T=B/A$. Assume an initial contact and normalize
+as in \eqref{eq:capdensity}, with $u(0)=1$, $d=y'(0)^2$.
+Write $p_0=u'/u$, $V=\log u$ and
+\[
+  P=\int p_0^2=z-As,\qquad S=\int u'^2,\qquad R=\int y'^2,
+       \qquad \chi=1+4z/\pi^2.
+\]
+All integrals are over $[0,1]$. The inequalities
+$A>z$ and $p_0\ge0$ follow from the half-interval construction.
+The upper mode is increasing. The normalization fixes the
+contact value at $-1$ and gives the identities
+\begin{equation}\label{eq:capvirial}
+   Td\le A+z,\qquad 2(R-S)=d+P,\qquad
+   R+z\int y^2=T\left(S+z\int u^2\right).
+\end{equation}
+Indeed the first inequality uses the cap at zero. For the second,
+the constant first integral is
+\[
+ y'^2-u'^2-z(y^2-u^2)+A|1+Ty^2-u^2|=d+z.
+\]
+Integrate, replace the absolute value by $w(1+Ty^2-u^2)$ using the
+graph and apply both level equations. The last identity follows
+from \eqref{eq:halfcritical}. By the Dirichlet--Neumann Poincar\'e
+inequality, $R+z\int y^2\le\chi R$. Consequently, for every
+$F\le 2T/\chi$,
+\begin{equation}\label{eq:capd}
+              d\ge Fz\int u^2+(F-2)S-P .
+\end{equation}
+
+For $z\le1/64$ a short argument suffices. The logarithmic derivative
+equation gives
+\[
+   R\le (T-1)z\int y^2+2T\int p_0 y y'.
+\]
+Since $y(0)=0$, $y(x)^2\le x\int_0^x y'^2$ and hence
+$\int y^2\le R/2$, $\int y^2 y'^2\le R^2/2$.
+Using $P\le z$ yields $1\le T\sqrt z(\sqrt z/2+\sqrt2)$.
+Thus $T\sqrt z\ge2/3$, $T\ge16/3$. Take $F=200T/101$ in
+\eqref{eq:capd}. Since $u\ge1$ and $S\ge P$,
+\[
+ (T-1)A\ge (T-1)(200T^2z/101-z)>18/5 .
+\]
+But the step has upper level at most $B(1/2,1/64)<18/5$
+in the step notation, by \eqref{eq:steps}, a contradiction.
+
+For the remaining range we improve the energy estimates. For every
+$L\ge0$ with $(A+z)L^3\le P^2$ one has
+\begin{equation}\label{eq:capenergy}
+        S\ge P(1+L+L^2/3),\qquad
+               \int u^2\ge1+\frac{8S}{5(A-z)} .
+\end{equation}
+Indeed $0\le V\le\sqrt P\le1/2$. Put $Q(x)=\int_0^x p_0^2$.
+Since $p_0'\le A+z$ and $p_0(0)=0$,
+$p_0^2\le2(A+z)V$. Cauchy--Schwarz gives
+\[
+ Q(x)^2\le V(x)\int_0^x p_0^3
+      \le 2(A+z)V(x)\int_0^x Vp_0=(A+z)V(x)^3 .
+\]
+Here $P>0$ since the weight is nonconstant. It follows from
+$Q\le P$ that $V\ge LQ/P$. Now integrate
+$u^2 p_0^2\ge (1+LQ/P)^2 Q'$. For the second inequality,
+test the ground equation with $u-1$. This gives
+$S\le(A-z)\int u(u-1)$. Use
+$u^2-1\ge(8/5)u(u-1)$, since $1\le u\le e^{1/2}<5/3$.
+
+We give the remaining exclusion on rectangles
+$[l,h]\times[c,f]$ for $(z,v)$ in $[1/64,1/4]\times[0,1/2]$.
+Use $B_0$ as a lower bound on the upper step level at $(l,c)$
+and $G_0$ as the upper step level at $(h,f)$ minus the lower step
+level at $(l,c)$, rounded up. Both levels increase with either
+coordinate. The unconditional upper-level minimum is the step.
+Thus $B\ge B_0$ and $(T-1)A\le G_0$.
+
+For $t>1$ let $J(t)$ be the integral on $0<x<\infty$ of the
+reciprocal largest eigenvalue of
+\[
+ \begin{pmatrix}
+ x^2+t-1&\sqrt5\,tx/2\\
+ \sqrt5\,tx/2&5t(t-1)/4
+ \end{pmatrix}.
+\]
+A sufficient test for $T>t$ is
+\begin{equation}\label{eq:capangle}
+ J(t)>\frac{\sqrt h}{5}
+            \left(9-\frac{4(1-2f) B_0}{th}\right).
+\end{equation}
+In fact the angle of the pair $(y'-Tp_0y,y)$ runs from $0$ to
+$\pi/2$. Use \eqref{eq:angbound} on this interval with
+$d$ there equal to $4/(5z)$ and substitute $x=\cot\theta/\sqrt z$.
+This gives $J(T)\le\sqrt z(1+4P/(5z))$.
+If $T\le t$, then $J(t)\le J(T)$ by entrywise comparison,
+$A\ge B_0/t$ and $s\ge1-2f$. This contradicts the test.
+
+Given such a $t$, put $A_0=G_0/(t-1)$, an upper bound for $A$.
+Discard if $A_0\le l$, and otherwise set
+\[
+ P_0=\max(0,l-A_0(1-2c)),\qquad F=\frac{2t}{1+4h/9.869}.
+\]
+Choose $L\ge0$ with $L^3\le P_0^2/(A_0+h)$, put
+$m=1+L+L^2/3$ and $S_0=mP_0$. Discard the rectangle if $F\ge3$ and
+\begin{equation}\label{eq:capbox}
+ t\left[Fl\left(1+\frac{8S_0}{5(A_0-l)}\right)
+                  +(F-2)S_0-P_0\right]>A_0+h .
+\end{equation}
+Indeed $P\ge P_0$ and $(F-2)S-P\ge((F-2)m-1)P_0$.
+The left side is therefore at most $Td$ by \eqref{eq:capd}
+and \eqref{eq:capenergy}, contradicting \eqref{eq:capvirial}.
+All rectangles are discarded by the finite checks below.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:capphase}]
+The first assertion follows from Lemma~\ref{lem:capcontact}
+and Theorem~\ref{th:halfcap}. Return to the notation for steps.
+Put
+\begin{equation}\label{eq:capfunc}
+ D=v^2(BU-AY),\qquad
+ J=\log\frac{B_v}{A_v}=\log\frac{BU}{AY},\qquad
+ H=G(v,z)-G(1/2,z).
+\end{equation}
+Here $U,Y$ are given by \eqref{eq:stepmom}. For $v>0$ the
+three quantities $G_v,D,J$ have the same sign. Use the continuous
+extension of $D$ at zero.
+
+\smallskip\noindent\emph{Small $z$.}
+Let $0<z\le1/16$. Theorem~\ref{th:capfree} handles
+$0<v\le9/50$. On $[.18,.38]$ one has
+$Bv^2(1-2v)^2-zv^2Y>0$ by the interval tests below.
+This gives $D>0$ by $U\ge1-2v$ and the constant test for $A$.
+To control the other end without loss at $(z,v)=(0,1/2)$ define
+\[
+  R(t)=\int_0^1\left(\frac{\cos(\sqrt t\,x)}{\cos\sqrt t}\right)^2
+       \dd x,\qquad t<\pi^2/4 ,
+\]
+with hyperbolic cosines for negative $t$.
+Both $R$ and $R'$ increase. Indeed the first and second derivatives
+of the normalized cosine in $t$ solve the differentiated equations
+with zero Neumann data at $0$ and zero Dirichlet data at $1$.
+The inverse of $-\partial_x^2-t$ for these conditions preserves
+positivity, as follows by testing against the negative part.
+The respective right sides are the normalized cosine and twice
+its first derivative. Also $R'(0)=2/3$ by expansion.
+Set $X=k^2C^2$. Then
+\[
+ U=C R(X)-v R(-h^2 v^2),\qquad U_A\le C^3 R'(X)+2v^3/3,
+\]
+where the partial derivative uses the two separately normalized
+profiles at fixed $v$. At $v=1/2$ we have $U/A\le R'(X)/4$.
+The end test below gives $B R'(X)/4<Y$ there.
+
+At a zero of $D$ we have $A/U=B/Y$ and
+\[
+ U J_v = 4A/B+2(m-p_0)U-4+2B U_A/Y-2A Y_B/Y .
+\]
+Indeed the two total derivatives of the moments are
+$-2-2p_0U+A_v U_A$ and $-2-2mY+B_v Y_B$, respectively.
+The partial $Y_B$ is nonnegative by the same pointwise
+comparisons as for $U_A$. On $[.38,.5]$ the test
+\begin{equation}\label{eq:capdown}
+ 4A/B+2mU-4+2B(C^3 R'(X)+2v^3/3)/Y<0
+\end{equation}
+therefore makes every zero a strict downward crossing. There is
+exactly one, since the end signs are opposite.
+
+\smallskip\noindent\emph{Intermediate $z$.}
+For $1/16\le z\le1/4$, the finite tests below give the strict signs
+\[
+\begin{array}{c|c}
+ v & \text{inequalities}\\ \hline
+ [0,.06]\ \text{or}\ \{.5\} &D<0\\
+ {[.06,.24]}&J_v>0\\
+ {[.24,.35]}&J_{vv}<0,\quad J_z<0\\
+ {[.35,.5]}&J_v<0 .
+\end{array}
+\]
+Thus $J$ has a unique maximum on $[.06,.5]$.
+Its location is interior to $[.24,.35]$ and depends analytically
+on $z$. Its value decreases with strictly negative derivative.
+It is positive at $1/16$ by the preceding analysis, and negative
+at $1/4$ by the next comparison. It vanishes at precisely
+$z_d=\xi_d^2/4$. This gives the stated alternatives for $G_v$.
+In particular $G$ is strictly decreasing even at $z=z_d$.
+At the double zero $(v_d,z_d)$ the two derivatives $J_{vv},J_z$
+are strictly negative. Writing $b=\sqrt{2J_z/J_{vv}}$ there, one gets
+\begin{equation}\label{eq:capfold}
+ \begin{split}
+ v_\pm &= v_d\pm b\sqrt{z_d-z}+O(z_d-z),\\
+ G(v_+,z)-G(v_-,z)&\sim
+        \tfrac43 A_v(v_d,z_d)(-J_z)b\,(z_d-z)^{3/2}.
+ \end{split}
+\end{equation}
+For the first formula divide the Taylor expansion of $J$ by
+$z_d-z$ after scaling $v-v_d$ by $\sqrt{z_d-z}$, and use the two
+simple limiting roots. For the second integrate
+$G_v=A_v(\exp J-1)$ between them.
+
+\smallskip\noindent\emph{Large $z$.}
+The tests give $D<0$ on $[1/4,9/2]\times[0,1/2]$ in $(z,v)$.
+For $z\ge9/2$ an analytic comparison avoids cancellation as the
+gap tends to zero. Fix $0<v\le1/2$ and set
+$\rho=v/C$, $Z=zC^2$, $\phi(X)=\tan\sqrt X/\sqrt X$.
+Using the tangent sides in \eqref{eq:steps}, $2U/(AC^3)$
+and $2Y/(BC^3)$ are the values at $X=k^2C^2$ and $X=j^2C^2$ of
+\[
+ \frac{(1-\rho)(X+2Z)+X((1+\rho)X+2Z)\phi(X)^2+2Z\phi(X)}
+      {(X+Z)(X+2Z)} .
+\]
+This quotient increases strictly on $0<X<\pi^2/4$.
+The coefficients of $\phi$ are positive by the equation for
+the tangent. The first three ratios of numerator to denominator
+coefficients in ascending order are
+\[
+ \frac{2-\rho}{Z},\qquad
+ \frac{1-\rho}{3Z}+\frac89,\qquad 1+\rho+\frac85 Z .
+\]
+They are nondecreasing since
+$Z\ge3(5-2\rho)/8$ and $Z\ge9/8$.
+The former inequality uses
+$(5-2\rho)(1+\rho)^2\le12$ for $0\le\rho\le1$.
+All later numerator coefficients are positive and the denominator
+has degree two. Cross multiplication at two arguments and pairing
+the terms with interchanged degrees proves strict increase.
+It follows that $G_v<0$.
+
+\smallskip\noindent\emph{Minimization over means.}
+For $\xi\le1$ we have the step at each prescribed mean, including
+the constant for $s=1$. The derivative signs prove the interval
+rule. Suppose $\xi>1$ and a minimizer has mean strictly above the
+smallest allowed mean. For a step, increasing $v$ slightly improves
+the gap. This includes $v=0$. For an initial contact, decrease
+the weight on a short subinterval of that contact with room above
+$-1$. This is possible by \eqref{eq:capdensity}. Reflect as before.
+The derivative formula in Corollary~\ref{cor:halfcritical} is
+strictly negative because the switching function is $-1$ there.
+Thus in this case too the smallest mean is necessary.
+
+It remains to compare $v_-$ with $1/2$ when all nonnegative
+means are allowed. For $1/16\le z\le .128$ the test $D(.16,z)>0$
+puts $v_-$ in $(.06,.16)$. On this strip $H_z>0$.
+Therefore $H(v_-(z),z)$ has strictly positive derivative, as
+$H_v=0$ there. The comparison is negative at $1/16$ by
+Theorem~\ref{th:capfree}, and becomes positive before $.128$
+by the enclosures below. In particular there is one transversal
+crossing $z_c=\xi_c^2/4$, and the minimum as a function of $z$
+has distinct one-sided derivatives there.
+For $.128\le z\le 1/4$, $H_z>0$ throughout $0\le v\le.38$.
+At $.128$ the zero-mean step is already the unique minimum, and
+$v_-<.35$ whenever it exists in this range. This proves the
+last assertion. Recovery and nonattainment follow from
+Theorem~\ref{th:forward} and \eqref{eq:halfgraph} at the cap.
+In fact continuity at a transition from the negative to the
+positive step is impossible. If the negative step is absent,
+a contact followed by the positive step is either nonnegative
+or discontinuous at the junction.
+\end{proof}
+
+\paragraph{Rational verification for Theorem~\ref{th:capphase}.}
+The script \texttt{numerics/cap\_phase.py} checks the following
+inequalities. For the fixed-mean exclusion, start
+with $[1/64,1/4]\times[0,1/2]$ and use
+\eqref{eq:capangle}--\eqref{eq:capbox}. To bound $J(t)$ from below
+in \eqref{eq:capangle}, split at one and use $x\mapsto1/x$ on
+the tail. Both integrands on $[0,1]$ decrease by entrywise
+comparison. Use $n=512$ right rectangles. Explicitly, for
+$t=i/j$ and each $k=1,\ldots,n$, sum over $(u,v)=(k,n),(n,k)$
+the lower bounds
+\[
+ \frac1{10^{12}}
+ \left\lfloor\frac{8j^2n^2\,10^{12}}
+ {a+b+1+\lfloor\sqrt{(a-b)^2+80i^2j^2u^2v^2}\rfloor}\right\rfloor ,
+ \quad a=4j(ju^2+(i-j)v^2),\quad b=5i(i-j)v^2
+\]
+and divide by $n$. Use $t=k/1000$ with $1900\le k<8000$.
+After checking the low end, bisect using the lower midpoint,
+raising the low end on success and lowering the high end on
+failure. Retain the last successful low end. Only the successful
+test is used. Round $L$ down to multiples of $10^{-7}$ by cubing.
+On an undecided rectangle bisect the longer side, choosing $v$ in
+a tie. The result is $115$ terminal rectangles at depth at most $16$.
+
+For the step comparisons let $c(t)=\cos\sqrt t$,
+$f(t)=\sin\sqrt t/\sqrt t$ with their real continuations.
+All intervals for elementary operations are rounded outwards to
+multiples of $10^{-31}$, using integer square root for square
+roots. For $|t|\le5$ use Horner evaluation of the Taylor polynomials
+of degree $N=13$ in $t$ and add symmetric errors
+$2\cdot5^{N+1}/(2N+2)!$ by the geometric tail bound. In the final
+decimal enclosures use $N=20$ after obtaining the initial brackets.
+
+For a level minus $z$ denoted by $x$, put $l=x+2z$, $X=xC^2$,
+$W=-lv^2$. The two matching tests are
+\[
+ xC f(X)c(W)-lv f(W)c(X),\qquad
+ xCv f(X)f(W)-c(X)c(W),
+\]
+respectively. Use opposite strict signs at the proposed lower
+and upper brackets, both with $0\le X<3$.
+This encloses the root since a negative sign requires $X<\pi^2/4$
+and the differences before clearing denominators increase up to the
+pole. The lower root is set to zero at $v=0$ or $z=0$, using limits.
+Round a proposed $x$ to the nearest multiple of $10^{-9}$ and
+expand by one unit on each side, truncating at zero. The proposal
+may be computed in floating point. Only the checked signs are
+used. For the final decimal tests bisect $42$ more times with
+checked signs. On rectangles use the two ordered corners to
+bound each $x$ by monotonicity. This applies to $x$ itself
+by the Rayleigh quotient, as in Theorem~\ref{th:capfree}.
+
+Evaluate \eqref{eq:stepmom} using $p_0=h^2v\phi(-h^2v^2)$,
+$vm=1/\phi(-e^2v^2)$, where $\phi=f/c$ is increasing.
+Use $p_0/k^2=C\phi(k^2C^2)$ if the box includes $k^2=0$,
+and clear $v^2$ in the upper moment at zero.
+In the small-$z$ tests use
+$R(t)=(1+c(t)f(t))/(2c(t)^2)$ at ordered argument bounds.
+For $R'(X)$ evaluate the derivative at the upper bound of $X$,
+using $f'(t)\le-1/6+t/60$ on $[0,1]$.
+For differentiation, write $\lambda=x+z$, $g=p_0$ or $m$, and
+$M=U$ or $Y$ at the corresponding match. Then
+\[
+ \begin{split}
+ b&=(g+v(l-g^2))/(2l),\qquad
+ \lambda_v=2\lambda/M,\qquad \lambda_z=1+2b/M,\\
+ \dd g&=(l-g^2)\dd v+b\dd l,\qquad
+ M=(1-2v+g^2(C/x+v/l))/2+zg/(xl).
+ \end{split}
+\]
+Here $b$ is the negative-interval square integral. The formulas
+follow by differentiating the hyperbolic side and the matching
+condition. Apply the ordinary product and quotient rules, using
+$(\log\lambda_v)_v=(2-M_v)/M$.
+
+The table gives the sign, closed ranges and counts of terminal
+rectangles. For the last column the initial depth is zero. If
+the sign is undecided on $[l,h]\times[c,f]$, bisect $z$ when
+$h-l>(f-c)(1+4l)$ and otherwise bisect $v$. The end and downward
+tests refer to $B R'(X)/4-Y$ at $1/2$ and the left side of
+\eqref{eq:capdown}, respectively. The small-$z$ rows at $z=0$
+use continuous upper or lower bounds only.
+\[
+\begin{array}{c|cc|rr}
+ \text{test}& z&v&\text{count}&\text{depth}\\ \hline
+ Bv^2(1-2v)^2-zv^2Y>0 &[0,.0625]&[.18,.38]&5&3\\
+ \text{end}<0 &[0,.0625]&.5&1&0\\
+ \text{downward}<0 &[0,.0625]&[.38,.5]&8&4\\
+ D<0 &[.0625,.25]&[0,.06]&8&6\\
+ D<0 &[.0625,.25]&.5&6&3\\
+ J_v>0 &[.0625,.25]&[.06,.24]&1395&16\\
+ J_v<0 &[.0625,.25]&[.35,.5]&3722&15\\
+ J_z<0 &[.0625,.25]&[.24,.35]&531&11\\
+ J_{vv}<0 &[.0625,.25]&[.24,.35]&12999&15\\
+ D>0 &[.0625,.128]&.16&3&2\\
+ H_z>0 &[.0625,.128]&[.06,.16]&4&2\\
+ H_z>0 &[.128,.25]&[0,.38]&102&10\\
+ D<0 &[.25,4.5]&[0,.5]&1569&18
+\end{array}
+\]
+
+For the two transition brackets use the data
+\[
+\begin{array}{c|cc|c}
+ &z &\text{center of the switch bracket}&\text{radius}\\ \hline
+ c&.1269991546023315430&.139131365016002918189&5\cdot10^{-21}\\
+  &.1269991546023315433&.139131365016002918440&5\cdot10^{-21}\\
+ d&.2327519749452404820&.28953426204625459698 &10^{-20}\\
+  &.2327519749452404840&.28953426204625459742 &10^{-20}
+\end{array}
+\]
+For $c$ the signs of $D$ at the two switch ends are $-,+$ in
+each row, and those of $H$ on the switch brackets are $-,+$
+in row order. For $d$ the signs of $J_v$ at the switch ends
+are $+,-$, and those of $D$ on the brackets are $+,-$ in row
+order. Across the whole $z$ interval of the first pair,
+$D$ has signs $-,+$ at $.139131365016002915$ and
+$.139131365016002921$. Across the second, $J_v$ has signs
+$+,-$ at $.289534262046254550$ and $.289534262046254650$.
+These checks, $\xi=2\sqrt z$ and the gap at $v=1/2$ give the
+stated enclosures.
+
 \subsection{Finite exponents at small background}\label{sec:small}
 
 For finite $p>1$ one can also resolve the outer minimization at
@@ -10140,6 +10585,20 @@ growth estimates given the moment and speed bounds, and
 the monotonicity and unique strict minimum implication in
 \texttt{quotient} and \texttt{switch}. The matching equations,
 input estimates and rational enclosures remain outside Lean.
+
+For Theorem~\ref{th:capphase}, \texttt{CapPhase} proves
+\eqref{eq:capvirial} for the integrated identities and derives
+\eqref{eq:capd} given the Poincar\'e comparison.
+Theorems \texttt{cumulative} and \texttt{energy} prove the
+first bound in \eqref{eq:capenergy} from the primitive and
+$p_0^2\le2(A+z)V$. The second uses the integrated ground test
+and the pointwise bounds for $u$. The module also checks the
+exclusion implications in \eqref{eq:capangle} and
+\eqref{eq:capbox}, the algebra at small background, the sign
+of the gap derivative from the level velocities and the
+downward crossing test from the moment derivatives.
+The angle substitution and finite enumerations remain analytic
+and external to Lean.
 
 For Theorems~\ref{th:small} and \ref{th:signcurve}, the namespace
 \texttt{Small} checks the sign of the combined deficit in
