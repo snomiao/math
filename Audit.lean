@@ -178,6 +178,14 @@ import Spectral
 #print axioms Spectral.Step.velocity
 #print axioms Spectral.Step.quotient
 #print axioms Spectral.Step.switch
+#print axioms Spectral.Small.defect
+#print axioms Spectral.Small.weighted_square
+#print axioms Spectral.Small.weighted_integral
+#print axioms Spectral.Small.uniqueness
+#print axioms Spectral.Small.chord
+#print axioms Spectral.Small.endpoint
+#print axioms Spectral.Small.covariance
+#print axioms Spectral.Small.order
 #print axioms Spectral.Threshold.pole_factor
 #print axioms Spectral.Threshold.regular_factor
 #print axioms Spectral.Threshold.passage_length

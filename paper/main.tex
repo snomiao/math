@@ -49,7 +49,9 @@ restriction alone a single transition at $a/q\simeq2.504921$
 separates a positive grid from a zero-mean optimizer, where $q$
 counts passages between peaks. For $p>1$ a first-level constraint
 gives a unique short-interval profile. At the sup norm and
-$a/q\le1/2$, a unique step with positive mean gives the least gap.
+$a/q\le1/2$, a step with positive mean gives the least gap.
+For finite $p>1$ and small $a/q$ two distinct mean thresholds
+govern the change of sign of the gap and ratio optimizers.
 For two finite Robin ends and nonnegative
 mean the least gap from the first level admits a smooth signed
 optimizer exactly at $p=1+1/(2j+1)$, $j=0,1,\ldots$.
@@ -157,6 +159,10 @@ with mean near $0.82779799$ in the limit
 (Corollary~\ref{cor:capdigits}). Theorems~\ref{th:halfcap}
 and \ref{th:capfree} give the switching equations and the
 small-background classification.
+At finite $p>1$ the small-background results in
+Theorems~\ref{th:small} and \ref{th:signcurve} include a mean
+interval on which the gap optimizer changes sign and the ratio
+optimizer stays positive.
 
 For the single-level problem see Theorem~\ref{th:periodic},
 Corollaries~\ref{cor:robinone} and \ref{cor:partition}, and
@@ -5405,6 +5411,520 @@ The arguments lie in $[0,3/2]$. The script
 comparisons in Theorem~\ref{th:capfree}.
 \end{proof}
 
+\subsection{Finite exponents at small background}\label{sec:small}
+
+For finite $p>1$ one can also resolve the outer minimization at
+small background. The comparison must allow the limiting profile
+to vanish at a node. We include this case, even when the inverse
+of the linearized power has a nonintegrable singularity there.
+
+As above set $z=(a/(2q))^2$, use the half interval rescaled to
+$[0,1]$, and divide the weight by $r$. Write $s=s_0/r$.
+For each $0\le s<1$ define $B_s$ as the minimum of the first
+Dirichlet--Neumann level of $-Y''=B wY$ with
+$\int w=s$, $\norm w_p\le1$. The unique optimizer $w_s$ and
+positive normalized mode $Y_s(1)=1$ will be justified below.
+Put
+\begin{equation}\label{eq:smalldata}
+ M_s=\int w_s Y_s^2,\qquad P_s=\frac{\int Y_s^2}{M_s},\qquad
+ D_s=\int_0^1\left(\int_0^x(w_s-s)\dd t\right)^2\dd x .
+\end{equation}
+Unless indicated otherwise integrals in this subsection are on
+the rescaled interval. Set $\nu=1/(p-1)$ and
+$f(t)=\operatorname{sgn}(t)|t|^\nu$. A single distinguished mean
+$s_p\in(0,1)$ is given by
+\begin{equation}\label{eq:sp}
+ \begin{split}
+ K&=\int_0^1\frac{\dd t}{\sqrt{1-t^{2\nu+2}}},\qquad
+ C_p=(\nu+2)^{1/p},\qquad
+ Y'=K\sqrt{1-Y^{2\nu+2}},\quad Y(0)=0,\quad Y(1)=1,\\
+ w_{s_p}&=C_p Y^{2\nu},\qquad s_p=\int w_{s_p},\qquad
+ B_{s_p}=(\nu+1)K^2/C_p,\qquad M_{s_p}=C_p/(\nu+2).
+ \end{split}
+\end{equation}
+
+\begin{theorem}[Unique minima at small background]\label{th:small}
+Let $1<p<\infty$. For every fixed $0\le s<1$ and all sufficiently
+small $z>0$, the relaxed minimizing weight for the principal gap is
+unique up to rotation. The same holds for the ratio when $s>0$.
+The conclusions are uniform on compact subsets of the indicated
+mean ranges. On the rescaled interval the weights increase strictly
+and converge uniformly to $w_s$ as $z\to0$. At fixed $s<s_p$ they
+change sign once in the interior. At fixed $s>s_p$ they are
+strictly positive. The next subsection resolves the boundary
+case $s=s_p$. With $G=r\inf\mathcal G/(4q^2)$,
+\begin{equation}\label{eq:smallvalues}
+ \begin{split}
+ G&=B_s+z(P_s-1/s)+o(z),\qquad s>0,\\
+ G&=B_0-\sqrt{z/D_0}+o(\sqrt z),\qquad s=0,\\
+ \inf\mathcal R&=sB_s/z+sP_s+B_sD_s/s+o(1),\qquad s>0.
+ \end{split}
+\end{equation}
+
+With the mean free to be nonnegative the gap minimizer is again
+unique up to rotation for sufficiently small $z$. Its mean tends
+to $s_p$ in the rescaled variables. The first line of
+\eqref{eq:smallvalues} holds with $s=s_p$ and $P_{s_p}<1/s_p$.
+The weight has a negative interval from the node to its unique zero
+$x_*$ and then is strictly positive. Writing
+$\omega=M_{s_p}/(s_p^2 B_{s_p})$, we have
+\begin{equation}\label{eq:smallnode}
+ x_*\sim\sqrt{\omega z}/K,\qquad
+ \int w^-\sim \frac{C_p}{K}(\omega z)^{\nu+1/2}
+                           \int_0^1(1-t^2)^\nu\dd t .
+\end{equation}
+All infima here are also sharp for smooth sign-changing densities at
+the prescribed norm. At fixed $s<s_p$ and in the free-mean gap
+problem the small-background minimum is attained by such a density
+exactly at odd integral $\nu$.
+\end{theorem}
+
+\begin{proof}
+\emph{The limiting problem.}
+At $z=0$ maximize $\int w Y^2$ subject to $Y(0)=0$, $Y'\ge0$,
+$\int Y'^2\le1$ and the specified mean and norm ball.
+There is a positive maximum by compactness and a test with $Y=x$
+and a suitable increasing affine weight. As in the case $u=0$
+in Theorem~\ref{th:halfsys}, the maximizing weight is a
+nondecreasing function of $Y$ and the projection gives $Y'>0$
+on $[0,1)$, $Y'(1)=0$. This argument for $\pi$ also works with
+$a=0$. After normalizing $Y(1)=1$ the system is
+\begin{equation}\label{eq:smalllimit}
+ -Y''=B wY,\qquad w=C f(Y^2-\eta),\quad C>0,\quad \norm w_p=1 .
+\end{equation}
+The comparison \eqref{eq:halfcal} with $g=0$, $a=0$ and a
+single traversal from zero to modulus one proves that this is
+the unconstrained Dirichlet--Neumann minimum with respect to
+the mode. In this use take $\mathcal L(v)=B(\eta v+C^{1-p}|v|^p/p)$
+and $P(t)=\sup_v(Bt^2v-\mathcal L(v))$. Equality forces the
+increasing traversal and the indicated weight. Thus the minimizer
+is unique. If the mean constraint is removed, $\eta=0$, giving
+\eqref{eq:sp} by one integration. In particular
+$\int Y^{2\nu+2}=1/(\nu+2)$ by integration by parts.
+The weight is increasing and positive away from zero, so
+$0<s_p<1$ and the strict integral comparison of $Y^2$ and $w$
+gives $P_{s_p}<1/s_p$.
+
+Both $w_s$ in $L^p$ and $Y_s$ in $C^1$ depend continuously on $s<1$.
+Indeed for a converging sequence of means one may approximate the
+limiting weight at the nearby means by mixing with a constant in
+$[-1,1]$. Weak compactness and uniqueness then give convergence of
+the values and weak convergence of the weights, hence strong
+convergence by uniform convexity and equality of norms.
+Convergence of the modes follows from the equation and normalization.
+The heights $Y_s^2$ converge uniformly, so the mean multiplier
+$\eta$ and the normalizing constant $C$ in \eqref{eq:smalllimit}
+are continuous as well. Explicitly, for any nonconstant continuous
+height $H$ the normalized profile
+$f(H-\eta)/\norm{f(H-\eta)}_p$ has continuous mean decreasing
+strictly from $1$ to $-1$ as $\eta$ increases. This follows by
+strict convexity of $\norm{H-\eta}_{\nu+1}$ as a function of
+$\eta$ and differentiation. This argument is uniform for heights
+converging uniformly to $H$. In particular the only mean with
+$\eta=0$ is $s_p$. At $s=0$ necessarily $\eta>0$. As $s\to1$,
+$w_s\to1$ in $L^p$ by uniform convexity and $Y_s$ converges to
+the normalized constant-weight profile. Thus $\eta<0$ near one,
+which proves the sign assertions for the limiting profiles.
+
+
+\smallskip\noindent\emph{Compactness and normalization.}
+Use Theorem~\ref{th:half} on the rescaled interval.
+Write $A,B$ for the Neumann ground and upper Dirichlet--Neumann
+levels at an optimizer, $V(0)=1$ for the positive ground mode and
+$Y(1)=1$ for the upper mode. These letters now refer to the
+rescaled problem. If $s$ varies, pass to a sequence converging
+to some $s<1$. For a ratio assume the limit positive.
+The gap test with $w_s$, adjusted to the nearby mean, bounds
+$B-A$ from above by $B_s+o(1)$. The ratio $B/A$ tends uniformly
+to infinity in the gap problem by \eqref{eq:env}. Indeed, for
+each fixed $T>1$ take $d=1/\xi^2$ there with background $\xi$,
+and use that the reciprocal of the trace has integral tending
+to infinity. For a ratio optimizer use $A\le z/\int w$ and the
+same trial, whose first level is asymptotic to $z/s$.
+For this last fact the constant test gives $A=O(z)$, whence
+$V=1+O(z)$ in $C^1$ by its equation, and integrating the equation
+gives the equivalent. Thus in either case $B\le B_s+o(1)$.
+For the free-mean gap use $w_{s_p}$ as trial, giving this bound
+with $s=s_p$. Compactness and \eqref{eq:smalllimit} now give
+\[
+             A\to0,\quad B\to B_s,\quad
+             w\to w_s\ \text{in }L^p,\quad Y\to Y_s\ \text{in }C^1.
+\]
+Indeed the positive normalized modes have bounded second derivative
+in $L^p$, and every limit attains the limiting value, also in the
+free-mean problem. In particular the mean there is interior for
+small $z$. This reasoning applies as well to trial weights $w_s$
+when evaluating their first Dirichlet--Neumann level. Even
+reflection gives the corresponding upper test by the nodal count.
+
+We record ground estimates, valid also on a whole segment between
+two minimizing weights converging to the same limit. On such a
+segment the first level still tends uniformly to zero. For example
+for every fixed small $t>0$ at $z=0$ the test $1+\epsilon H$ gives
+$\int(\epsilon H')^2-t\int w_s(1+\epsilon H)^2<0$ for some
+$H\in H^1$ and $\epsilon>0$, since $w_s$ is nonzero of
+nonnegative mean. This persists along the segment.
+Write $\sigma=\int w$, $m=\int wV^2$, $M=\int wY^2$ and
+$P=V'/V$. Then
+\begin{equation}\label{eq:smallground}
+ \begin{split}
+  z&=A\sigma+\int P^2,\qquad
+  V=1+O(A)\ \text{in } C^1,\qquad
+  P(x)=-A\int_0^x(w-\sigma)\dd t+O(A^2),\\
+  z&=A\sigma+A^2(D_s+o(1)),\qquad
+  m=\sigma+2A(D_s+o(1))+O(\sigma A).
+ \end{split}
+\end{equation}
+Indeed the first identity follows from the logarithmic derivative.
+Integrating the original equation first gives $V=1+O(z+A)$,
+so $z\le A+O((z+A)^2)$ gives $z=O(A)$. Integrate the
+logarithmic derivative again to obtain the expansion for $P$.
+For $m$ integrate by parts to get
+\[
+ \int (w-\sigma)V^2=-2\int_0^1 V(x)V'(x)
+                    \int_0^x(w(t)-\sigma)\dd t\dd x .
+\]
+The term $O(\sigma A)$ comes from $\sigma\int(V^2-1)$.
+In all cases $m\asymp\sigma+A$, since $D_s>0$.
+
+At an optimizer put $c=1$ for the gap and $c=B/A$ for the ratio,
+and normalize the lower comparison function as
+\[
+        u=\sqrt{c M/m}\,V .
+\]
+By Corollary~\ref{cor:halfcritical} the weight has the form
+\begin{equation}\label{eq:smallgraph}
+    w=C f(H-\eta),\qquad
+    H=Y^2-\delta(V^2-1),\qquad
+    \delta=\frac{A c M}{B m}.
+\end{equation}
+In the free-mean problem $\eta=\delta$ by unconstrained
+first variation. We have $\delta=O(1)$, so $H\to Y_s^2$
+uniformly. Consequently $\eta,C$ converge to the corresponding
+parameters in \eqref{eq:smalllimit}, and $w\to w_s$ uniformly.
+In particular $Y\to Y_s$ in $C^2$. Since $Y_s'(0)>0$,
+$Y_s'>0$ on $[0,1)$ and $Y_s''(1)<0$, we have
+\begin{equation}\label{eq:smallbounds}
+ \begin{split}
+ Y(x)&\asymp x,\qquad Y'(x)\asymp1-x,\qquad
+      |V'(x)|\lesssim A x(1-x),\\
+ H'(x)&\asymp x(1-x),\qquad
+ \left|\frac{u'(x)}{Y'(x)}\right|
+        \lesssim A\sqrt{c/m}=o(1).
+ \end{split}
+\end{equation}
+The estimate on $V'$ uses both Neumann ends and bounded second
+derivative of order $A$. This proves strict increase and the
+stated sign tests. In particular no assumption about a transversal
+zero in the limiting profile is needed.
+
+
+\smallskip\noindent\emph{Uniqueness by comparison at equal heights.}
+Suppose two distinct optimal profiles exist along a sequence
+$z\downarrow0$. Index them by $i=1,2$. In the ratio problem
+$c$ is common because both ratios are optimal. For the gap it is
+one. Thus in either case $B_1-B_2=c(A_1-A_2)$.
+Put
+\[
+ \psi=Y_1^{-1}\circ Y_2,\qquad
+ E=\int\big(Y_2'-Y_1'(\psi)\big)^2,\qquad
+ N=\int\mathcal D(w_2,w_1(\psi)),
+\]
+where
+$\mathcal D(v,w)=(|v|^p-|w|^p)/p-|w|^{p-2}w(v-w)$.
+The square comparison in \eqref{eq:halfcal}, keeping both
+deficits, gives
+\begin{equation}\label{eq:smalldef}
+ E+N\lesssim |A_2-A_1|
+       \left|c M_2-\int w_2 u_1(\psi)^2\right|.
+\end{equation}
+To check the signs and constants, use the comparison curve
+$g(Y_1)=u_1$ and the penalty $\mathcal L$ for the first profile.
+Its coefficient on $|v|^p/p$ is $B_1 C_1^{1-p}$, bounded away
+from zero. The two penalty integrals agree by the common norm
+and mean, or by the zero coefficient on the mean when it is
+free. The pointwise duality deficit at $Y_2$ is
+$B_1 C_1^{1-p}\mathcal D(w_2,w_1(\psi))$. The square deficit
+is $(1-g'(Y_2)^2)(Y_2'-Y_1'(\psi))^2$, whose first factor is
+at least $1/2$ by \eqref{eq:smallbounds}. The additional terms
+on the lower side of the comparison are
+\[
+ (B_1-B_2)M_2+\int\big((g(Y_2))'^2+
+                       (z-A_1 w_2)g(Y_2)^2\big)
+ \ \ge\ (A_1-A_2)\left(cM_2-\int w_2 g(Y_2)^2\right)
+\]
+by the ground inequality at $A_2$. The passage term is the same
+for both profiles, so \eqref{eq:smalldef} follows.
+
+For a fixed mean take $\chi(x)=x$ and $d=\int\chi|w_2-w_1|$.
+For a free mean take $\chi=1$ and the same definition of $d$.
+We claim
+\begin{equation}\label{eq:smallweight}
+       d^2\lesssim
+       \begin{cases}E+N,&\text{fixed mean},\\
+                     E+z^{-1/2}N,&\text{free mean}.
+       \end{cases}
+\end{equation}
+First, $1-\psi(x)\asymp1-x$ by \eqref{eq:smallbounds} integrated
+to the endpoint. Thus $\psi'$ and its reciprocal are bounded
+above and below by positive constants, and $\psi(x)\asymp x$.
+Integration and Cauchy--Schwarz give
+\[
+ |\psi(x)-x|\le
+ \sqrt E\left(\int_0^x\frac{\dd t}{Y_1'(\psi(t))^2}\right)^{1/2}
+      \lesssim \sqrt{E x/(1-x)} .
+\]
+The same bound holds for the inverse by substitution.
+Consequently $\norm{Y_2-Y_1}_\infty\lesssim\sqrt E$.
+The first weight is increasing, with bounded variation and
+uniformly bounded derivative near $1$ by \eqref{eq:smallgraph}.
+Integrating the difference of the increasing functions gives
+\[
+       \int |w_1(\psi)-w_1|
+           =\int|\psi^{-1}(t)-t|\dd w_1(t)\lesssim\sqrt E .
+\]
+Here the last integral is with respect to the Stieltjes measure
+of the function $w_1$.
+
+For bounded arguments, $\mathcal D(v,w)\gtrsim |v-w|^2$ if
+$p\le2$, and $\mathcal D(v,w)\gtrsim |w|^{p-2}|v-w|^2$
+if $p>2$, by integrating the second derivative along the segment.
+In the latter case Cauchy--Schwarz for the remaining difference
+$w_2-w_1(\psi)$ requires a bound for
+$\int\chi^2 |w_1|^{2-p}$ by the change of variables above.
+Near one this weight stays positive. Off that neighborhood the
+integrand is bounded by a constant times
+$\chi(x)^2|H_1(x)-\eta_1|^{\nu-1}$.
+For $\chi(x)=x$ the integral is uniformly bounded by
+substituting $H_1$, since
+$H_1'(x)\gtrsim x$ there. For $\chi=1$,
+$\eta_1=\delta_1\asymp z$, so the zero $x_*$ is comparable to
+$\sqrt z$. On this interval
+$|H_1(x)-\eta_1|\gtrsim |x^2-x_*^2|\ge x_*|x-x_*|$.
+The integral is therefore $O(z^{-1/2})$. This proves
+\eqref{eq:smallweight}.
+
+For fixed mean put $\sigma=\int w_i$ and $A=A_1$.
+Equation~\eqref{eq:smallground} gives first levels comparable to
+$A$ on the segment and $m\asymp\sigma+A$ there. The ground
+variation along it is $-A\int(w_2-w_1)V^2/m$ using the current
+level and mode. Subtract one from $V^2$ in this integral.
+The bound $|V^2-1|\lesssim A x$ gives
+\[
+       |A_2-A_1|\lesssim \frac{A^2}{\sigma+A}\,d .
+\]
+Moreover,
+\[
+ \left|c M_2-\int w_2 u_1(\psi)^2\right|\lesssim c(d+\sqrt E).
+\]
+Indeed the corresponding expression at $w_1,Y_1$ vanishes.
+The function $t\mapsto c t^2-g(t)^2$ is Lipschitz with constant
+$O(c)$ by \eqref{eq:smallbounds} and $A/m=O(1)$.
+For the change in the weight subtract its value at $t=0$ and
+use $Y_1(x)\lesssim x$. For the change in the mode use the uniform
+bound just proved. Combining \eqref{eq:smalldef} and
+\eqref{eq:smallweight} yields
+\[
+         E+N\lesssim \frac{cA^2}{\sigma+A}(E+N).
+\]
+The coefficient tends to zero, including when $\sigma\to0$ in
+the gap problem. For a free mean the same two estimates hold
+with $z d$ in the first and $d+\sqrt E$ in the second, since
+$A\asymp z$, $m$ is bounded below and no constants need be
+subtracted. Now $E+N\lesssim\sqrt z(E+N)$.
+Both cases imply $d=0$, a contradiction. The sequence argument
+proves the indicated uniformity.
+
+
+\smallskip\noindent\emph{The expansions.}
+At the minimizing weights and at the fixed trial $w_s$ the change
+of the Dirichlet--Neumann level from background zero to $z$ is
+$z(P_s+o(1))$. This follows by testing the quotient at the two
+normalized modes, both of which converge in $C^1$ to $Y_s$.
+At zero background every feasible weight has level at least
+$B_s$, and the trial gives equality. By \eqref{eq:smallground},
+at fixed $s>0$,
+\[
+              A=z/s+o(z),\qquad
+              1/A=s/z+D_s/s+o(1).
+\]
+At $s=0$ the equivalent is $A\sim\sqrt{z/D_0}$.
+Combining the upper and lower tests yields \eqref{eq:smallvalues}.
+For the free-mean gap, $\sigma\to s_p$ gives $A=z/s_p+o(z)$
+and the same argument applies.
+
+Finally for that gap, $\eta=\delta\sim\omega z$ and
+$H(x)=Y'(0)^2x^2+o(x^2)$ as $z,x\downarrow0$ by
+\eqref{eq:smallbounds}, with $Y'(0)\to K$.
+Rescaling $x=x_*t$ in \eqref{eq:smallgraph} proves both assertions
+of \eqref{eq:smallnode}. The smooth statements follow by
+Theorems~\ref{th:forward} and \ref{th:holder} and
+Corollary~\ref{cor:cone}.
+\end{proof}
+
+\subsection{Where the minimizers change sign}\label{sec:signcurve}
+
+For the fixed-mean problems of Theorem~\ref{th:small} one can
+resolve the transition at $s_p$ itself. The two transition curves
+are different, even to first order in $z$.
+
+\begin{theorem}[Two mean thresholds]\label{th:signcurve}
+For each fixed $1<p<\infty$ there are real analytic functions
+$s_G(z),s_R(z)$ near zero with
+\begin{equation}\label{eq:signcurve}
+ \quad s_G(z)=s_p-\kappa_G z+O(z^2),\qquad
+ s_R(z)=s_p-\kappa_R z+O(z^2),\qquad
+                   0<\kappa_G<\kappa_R .
+\end{equation}
+On any compact subinterval of $[0,1)$ for the gap, or $(0,1)$
+for the ratio, take $z>0$ sufficiently small. The unique rescaled
+minimizer changes sign precisely for $s$ below the corresponding
+threshold. At equality it vanishes only at the node, and above
+it the weight is strictly positive. In particular the open
+interval $(s_R(z),s_G(z))$ gives a signed gap minimizer and a
+strictly positive ratio minimizer at the same mean and norm.
+The constants are given in \eqref{eq:signcoef} below.
+\end{theorem}
+
+\begin{proof}
+In a fixed closed neighborhood of $s_p$ inside $(0,1)$,
+the optimal weight and the parameters of \eqref{eq:smallgraph}
+vary continuously with $s$ for every sufficiently small $z>0$.
+Indeed a competitor at the limiting mean can be approximated at
+nearby means by mixing with constants. Weak compactness and
+uniqueness on the half interval identify the limit, and the
+equations and the normalized graph then give continuity as in
+the proof of Theorem~\ref{th:small}. Between the two ends of
+the neighborhood $\eta$ changes sign, so there is a solution
+with $\eta=0$. By the limiting signs every such solution at
+an optimum has $s\to s_p$ as $z\downarrow0$.
+
+\smallskip\noindent\emph{Local uniqueness of the transition.}
+Use $A=z b$, $V=1+z W$. At $\eta=0$ the equations are
+\[
+ \begin{split}
+ W''&=(1-bw)(1+zW),\qquad Y''=(z-Bw)Y,\\
+ w&=C\big(Y^2-z\delta W(2+zW)\big)^\nu,\\
+ W(0)&=W'(0)=Y(0)=0,\qquad Y'(0)=d .
+ \end{split}
+\]
+Determine $b,B,C,\delta,d$ by
+\[
+  Y(1)=1,\quad Y'(1)=W'(1)=0,\quad
+  \int w^p=1,\quad
+  \delta=\begin{cases}
+   z b M/(B m),&\text{gap},\\ M/m,&\text{ratio}.
+  \end{cases}
+\]
+Here $M=\int wY^2$, $m=\int wV^2$. These are analytic shooting
+equations near the limiting solution, including for fractional
+$\nu$. To see this at the left end use $Y/x,W/x^2$ as unknowns.
+The bracket in the power divided by $x^2$ is uniformly positive
+at the limiting solution and on a neighborhood. In the integral
+equations with kernel $(x-t)$ the power contributes the fixed
+factor $t^{2\nu}$ times an analytic function of the two unknowns
+and parameters. On a sufficiently short interval the resulting
+map on pairs of continuous functions is a contraction in a small
+closed ball about the limiting pair. For $W/x^2$ the Lipschitz
+bound is $O(x^2+x^{2\nu})$ and for $Y/x$ it is $O(x^2)$.
+The map is analytic by the uniformly convergent power series
+about the positive bracket. The analytic implicit function
+theorem now applies. Away from zero the usual analytic dependence
+of the integral equations applies in the same way on successive
+short intervals. This also treats the integrals in the shooting
+conditions.
+
+At $z=0$ first determine $d,BC$ from $Y(1),Y'(1)$. The maximum
+height $R$ and its time $l$ are nonsingular coordinates, since
+$d=KR/l$ and $BC=(\nu+1)K^2/(l^2 R^{2\nu})$ have invertible
+Jacobian there. The height and derivative at time one have
+nonsingular Jacobian in $R,l$ at $R=l=1$, since $Y''(1)<0$.
+The norm fixes $C$ with nonzero derivative. Next $W'(1)=0$
+determines $b=1/s_p$ and the last equation fixes $\delta$.
+The resulting triangular system is nonsingular. All transition
+solutions at optimizers approach these data, by
+\eqref{eq:smallground}--\eqref{eq:smallbounds}. This proves
+existence and uniqueness of the analytic transition and the
+claimed sign test.
+
+\smallskip\noindent\emph{Separating the first derivatives.}
+Write $Y_0=Y_{s_p}$, $B_*=B_{s_p}$ and $h=2\nu$.
+Use the probability measure
+\[
+          \dd\rho(t)=\frac{\dd t}{K\sqrt{1-t^{h+2}}},\quad
+      \mu_j=\int_0^1 t^j\dd\rho,\quad
+      [f]_j=\frac1{\mu_j}\int_0^1 t^j f(t)\dd\rho .
+\]
+Let $W_0(0)=W_0'(0)=0$,
+$W_0''=1-Y_0^h/\mu_h$. For each observable take $\delta_0=0$
+for the gap and $\delta_0=M_{s_p}/s_p$ for the ratio. Set
+\[
+ D(t)=\frac{2\delta_0 W_0(Y_0^{-1}(t))}{t^2},\qquad
+ J(t)=\frac{\displaystyle\int_t^1
+          \left(\nu D(r)+\frac{r^{-h}}{B_* C_p}\right)r^{h+1}\dd r}
+          {\displaystyle\int_t^1 r^{h+1}\dd r}.
+\]
+Use continuous limits at the endpoints. Then
+\begin{equation}\label{eq:signcoef}
+  \frac{\kappa}{s_p}=
+  \nu\big([D]_h-[D]_{h+2}\big)
+  -\frac12\big([J]_h-p^{-1}[J]_{h+2}-(1-p^{-1})[J]_0\big) .
+\end{equation}
+Indeed in the height variable $t=Y(x)$ the weight is
+$C t^h(1-z\nu D(t)+o(z))$ uniformly by the divided equations
+at zero and convergence of the inverses. Moreover
+\[
+          Y'(x)^2=2\int_t^1 r\big(B w(Y^{-1}(r))-z\big)\dd r .
+\]
+Factor out $2BC(1-t^{h+2})/(h+2)$ from the right hand side.
+The remaining factor is $1-z J(t)+o(z)$ uniformly. Thus normalizing
+the length gives $\dd x=(1+z(J-[J]_0)/2+o(z))\dd\rho(t)$.
+Expanding $\int w/\norm w_p$ gives \eqref{eq:signcoef}.
+
+For the ratio, $D$ is strictly decreasing. To prove this, consider
+$W_0'/(Y_0^2)'$ at any interior $x$. Both derivatives are positive
+in the interior and vanish at both ends. Write $d_*$ for their
+ratio at $x$. The function
+\[
+ W_0''-d_*(Y_0^2)''
+  =1-t^h/\mu_h-2K^2 d_*\big(1-(\nu+2)t^{h+2}\big),
+       \qquad t=Y_0 ,
+\]
+integrates to zero on both $[0,x]$ and $[x,1]$ in the spatial
+coordinate. Its derivative in $t$ has at most one zero inside,
+changing from negative to positive. Hence the function has a
+root on each side and is strictly negative at $x$. The derivative
+ratio therefore decreases strictly. Integrating once gives
+the same property for $W_0/Y_0^2$. Consequently the first term
+in \eqref{eq:signcoef} is positive for the ratio, and zero for
+the gap. Also $J$ for the gap and the difference between the
+two functions $J_R-J_G$ are strictly decreasing, since each
+is a tail average of a strictly decreasing function.
+
+For any continuous strictly decreasing $J$, the expression
+in parentheses in the second term of \eqref{eq:signcoef} is
+strictly negative. Indeed it is the covariance of $J$ with
+\[
+       \phi(t)=t^h/\mu_h-p^{-1}t^{h+2}/\mu_{h+2}.
+\]
+This function first increases and then decreases, and its value
+at one exceeds its mean $1-1/p$. The last assertion is equivalent
+to $\mu_h<1/(\nu+1)$ since $\mu_{h+2}=1/(\nu+2)$.
+For a proof put $r=1/(h+2)\in(0,1/2)$ and
+$B(x)=\int_0^1 u^{x-1}(1-u)^{-1/2}\dd u$. Then
+$\mu_h=B(1-r)/B(r)$. On $[0,1/2]$ the function $B(1-r)$
+is strictly convex whereas
+\[
+        2r B(r)=2+\int_0^1\frac{1-u^r}{(1-u)^{3/2}}\dd u
+\]
+is strictly concave, using integration by parts and extension
+at zero. The endpoint values agree. This proves the strict
+inequality. Thus $\phi-\int\phi\dd\rho$ changes sign once,
+from negative to positive, proving the covariance assertion.
+Applying it to $J_G$ and $J_R-J_G$ proves
+$0<\kappa_G<\kappa_R$.
+\end{proof}
+
 \section{Inverse budgets and asymptotic regimes}\label{sec:inversebudget}
 \subsection{Inverting the forward bounds at fixed mean}
 
@@ -7421,6 +7941,31 @@ domain. Relative differences from the rescaled shooting values
 were below $10^{-10}$. These tests concern stationary profiles,
 without certifying the minimum over the first level.
 
+For Theorem~\ref{th:small}, \texttt{numerics/small.py} uses
+two intervals meeting at the unknown zero of the free-mean
+weight. The distance from that point on each side is proportional
+to the fourth power of the computational coordinate. At
+$p=4/3,2,3,4$ and $z=10^{-2},10^{-3},10^{-4}$ it solves the
+two equations with their normalization and moment conditions.
+At the smallest $z$ the relative errors in the two equivalents
+in \eqref{eq:smallnode} and in the leading gap \emph{change}
+were below $0.0012$. For the fixed-mean problems at $p=2$
+it independently computes the limiting quantities in
+\eqref{eq:smalldata} after the substitution $Y=\sin\theta$.
+For $s=0,0.1,0.9,s_p$ the relative errors at $z=10^{-5}$ in
+the second terms of \eqref{eq:smallvalues} were below $0.0013$
+for the zero-mean gap and $0.00013$ in the other six cases.
+These tests compare solutions of the critical equations, with
+no estimate of the range of uniqueness in $z$.
+
+For Theorem~\ref{th:signcurve} the script compares
+\eqref{eq:signcoef} by quadrature on $8192$ panels with an
+independent solution at $\eta=0$. The relative errors in
+$(s_p-s_G(z))/z$ and $(s_p-s_R(z))/z$ against the two coefficients
+were below $0.00012$ at $z=10^{-4}$ for the same four exponents.
+At $p=2$ the quadratures give $s_p\simeq0.791455$,
+$\kappa_G\simeq0.011085$ and $\kappa_R\simeq0.018818$.
+
 At $25$ cells with $M=1$, \texttt{numerics/cone.py} compares
 \eqref{eq:coneint} with direct integration of both weighted
 squares in Theorem~\ref{th:meanends}. The maximum absolute
@@ -7654,6 +8199,17 @@ growth estimates given the moment and speed bounds, and
 the monotonicity and unique strict minimum implication in
 \texttt{quotient} and \texttt{switch}. The matching equations,
 input estimates and rational enclosures remain outside Lean.
+
+For Theorems~\ref{th:small} and \ref{th:signcurve}, the namespace
+\texttt{Small} checks the sign of the combined deficit in
+\eqref{eq:smalldef} from the cost, square and ground tests. It
+proves the weighted integral bound from pointwise control and
+the final uniqueness implication given smallness of the coefficient.
+It checks the chord comparison given strict convexity and concavity,
+the endpoint implication for $\phi$, the covariance sign from a
+single sign change after pulling the measure back to the unit
+interval, and the final coefficient ordering. The uniform input
+bounds, analytic shooting and integral expansions are proved on paper.
 
 For Theorems~\ref{th:meanends} and \ref{th:transition},
 \texttt{Phase} checks the endpoint implication assuming exclusion

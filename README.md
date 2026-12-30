@@ -278,6 +278,29 @@ with stationary steps when the mean varies in an interval.
 
 ### Attainment and asymptotics
 
+For every fixed $1<p<\infty$ write $z=(a/(2q))^2$ and normalize
+the mean by the norm. For sufficiently small $z$ the minimizing
+profiles above are unique at fixed mean, with the ratio restricted
+to positive mean. Uniqueness here includes the choice of first level
+and allows rotation on the circle. There are two analytic thresholds
+for a change of sign, given locally by
+
+$$
+s_G(z)=s_p-\kappa_G z+O(z^2),\qquad
+s_R(z)=s_p-\kappa_R z+O(z^2),\qquad 0<\kappa_G<\kappa_R .
+$$
+
+These statements hold uniformly for normalized means in compact
+subintervals of $[0,1)$ for gaps and $(0,1)$ for ratios.
+For $s_R(z)<s_0/r<s_G(z)$, the minimizing gap uses a signed
+profile while the ratio optimizer is strictly positive. At $p=2$
+the limiting mean is about $0.791455$ and the two coefficients
+are about $0.011085$ and $0.018818$. The paper gives quadratures
+for all three constants. If the mean is free to be nonnegative,
+the gap minimizer has normalized mean tending to $s_p$. The
+negative interval shrinks like $\sqrt z$ on each rescaled half
+interval and its negative mass like $z^{1/(p-1)+1/2}$.
+
 For general $p$ with $\int w\ge0$, the principal ratio range for
 $T_n>1$ is $(T_n,\infty)$ and the gap infimum is $C^+_{n,p}/r$.
 For two finite Robin ends, including Neumann, a continuous signed
@@ -354,6 +377,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
 [the sup-norm optimum](numerics/caps.py),
+[the finite-exponent sign thresholds](numerics/small.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
 [short-interval profiles at four norm exponents](numerics/rates.py)
@@ -401,6 +425,7 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
 | [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
 | [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
+| [Small](Spectral/Small.lean) | Two-profile deficit, weighted integral bound, uniqueness under the comparison estimates, chord and covariance tests for the ordering of sign thresholds |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
