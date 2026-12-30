@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.05in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
   pdfauthor={},pdftitle={Sharp principal ratios and gaps of signed Robin strings}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -37,6 +37,15 @@ When the longest gap is unique, the minimizing ratio
 increases by $C\rho^3/k^2$ to leading order if the
 negative support is limited to $k$ points. We give
 the coefficient and a relative error uniform in $k$.
+For the first two positive levels we solve the ratio
+problem for every mass balance by scalar equations.
+The sharp gap is a minimum over one real variable.
+With unequal ends two different ratios can give the
+same global minimum, even with a strictly convex
+$L^p$ budget. For $a=1/2$ and Robin coefficients $0,25$,
+this occurs at some positive mean for every
+$1\le p\le1.0001$. The minimizers are smooth
+sign-changing densities if $1/(p-1)$ is an odd integer.
 \end{abstract}
 
 \section{The problem}
@@ -62,12 +71,13 @@ We seek sharp lower bounds for
         \lambda_n/\lambda_1
 \]
 at masses $P=\int w_+$ and $N=\int w_-$ with $P\ge N$,
-$P>0$. For the ratio we require $P>N$. This amounts
-to fixing both the variation $P+N$ and the mean $P-N$.
-The results below give the infima for smooth signed
-densities when $N>0$ and describe the minimizers in
-the measure relaxation. The ratio at zero mean is a
-separate threshold problem.
+$P>0$. The two masses fix both the variation $P+N$
+and the mean $P-N$. The ratio at zero mean for $n>2$
+is outside the scope of this article. The statements
+about fixed masses give sharp infima for smooth
+sign-changing densities when $N>0$. We study attainment
+in the measure relaxation. At $n=2$ we also consider
+the gap at fixed mean and $L^p$ budget for $p$ near one.
 
 The choice $a=1/2$ occurs for the Camassa--Holm equation
 with $w=-m$ in the convention of \cite{cmz}.

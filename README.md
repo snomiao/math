@@ -466,6 +466,49 @@ $8\times10^{-28}$. The third gap is longest. The
 checks the predicted width $0.01829388\rho$ and leading loss
 $0.17155342\rho^3/k^2$ using direct transfer for the point masses.
 
+### The first two positive Robin levels at every mass balance
+
+Write $\rho=N/P$ and $T=\lambda_2/\lambda_1$. For $0<\rho\le1$
+the sharp lower ratio decreases strictly with $\rho$. At positive
+mean there is a **unique** optimizing measure. At zero mean it
+exists precisely when both Robin coefficients are strictly positive.
+The exact masses fix the scale. With a variation ceiling at zero
+mean any smaller positive multiple gives the same ratio.
+It has positive atoms at both ends and negative density on one
+interval. With unequal coefficients that interval can lie entirely
+on one side of the second mode’s zero. The
+[interval calculation](numerics/robin_pair_cert.py) certifies
+four ratios to width $10^{-20}$. For instance, when $a=1/2$,
+$(b_0,b_1)=(0,25)$ and $\rho=1/10$, the ratio lies strictly between
+$1.21463182560611734289$ and $1.21463182560611734290$.
+
+At each ratio ceiling between the sharp ratio and the ratio
+minimizing the second level, scalar equations give the least
+scaled first level $A_\rho(T)=P\lambda_1$. The sharp gap is
+
+$$
+\frac{1}{P}\min_T (T-1) A_\rho(T).
+$$
+
+The minimum for $\rho>0$ is interior. Every minimizing measure
+has two positive atoms separated by a negative density interval.
+Only the atom at the end with strictly larger Robin coefficient
+can move inward. A geometric grid in $T-1$ brackets the global
+minimum with the same multiplicative accuracy as the mesh.
+The [shooting check](numerics/robin_pair.py) reproduces the figure
+and locates three stationary candidates in one example.
+
+**Two different global minimizers can coexist.** With $a=1/2$
+and $(b_0,b_1)=(0,25)$, for every $1\le p\le1.0001$ there is a
+mean in $(89/111,91/109)$ at which the minimum gap for unit
+$L^p$ budget is realized both at a ratio below $1.30$ and at
+one above $1.50$. No minimizing ratio lies between those cutoffs.
+For $p=1$ these are measures. For $p>1$ the minimizers are
+continuous and change sign, and they are smooth if $1/(p-1)$
+is an odd integer. The [interval proof](numerics/robin_switch.py)
+uses explicit step competitors and inequalities valid for all
+weights, independently of the computed stationary points.
+
 ### A sharp transition at nonnegative mean
 
 Fix $\int w\ge0$ and $\lVert w\rVert_1=R>0$. There is a universal
@@ -1197,6 +1240,9 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [near-full-mean expansions](numerics/near.py),
 [the unequal Robin ratio and grid](numerics/robin_sites.py),
 [the first negative interval and the cost of point masses](numerics/robin_signed.py),
+[the two-mode Robin search](numerics/robin_pair.py),
+[certified ratios](numerics/robin_pair_cert.py),
+[coexistence at fixed mean](numerics/robin_switch.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1230,6 +1276,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | --- | --- |
 | [RobinSites](Spectral/RobinSites.lean) | Dimension bound from the form tests, isolated atom inequalities, site count, common residual and sign at a longest midpoint |
 | [Quantile](Spectral/Quantile.lean) | Sharp step error bounds given quantile slope bounds, cubic excess identity and leading loss coefficient |
+| [RobinPair](Spectral/RobinPair.lean) | Mode matching, crossing sign, exterior envelope and the integrated support inequality from the two spectral tests and the arc hypotheses |
+| [RobinSwitch](Spectral/RobinSwitch.lean) | Chord bound, scaling, exclusion on a rectangle and existence of two optimal ratios from closedness, coverage and exclusions for a compact graph |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

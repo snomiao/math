@@ -46,6 +46,12 @@ $8n+15$ analytic density intervals, with the separate
 zero-mean ratio rule. In the limit of vanishing negative
 mass the least ratio determines a unique positive grid.
 The negative density first appears in its longest gaps.
+For the first two positive levels the ratio selects a
+unique measure at positive mean. A scalar minimization
+gives the gap. With unequal ends two global gap minimizers
+can have different ratios, even for smooth sign-changing
+weights at fixed mean and fixed $L^p$ norm for a sequence
+$p\downarrow1$.
 
 For Neumann and lower periodic and antiperiodic indices
 a short interval determines the principal minima. At fixed
@@ -6941,6 +6947,9 @@ positive intervals and the nonnegative half-line.\\
 Principal minima at $p=1$ &
 Theorems~\ref{th:robinfinite}--\ref{th:robink} give
 a finite search for Robin ends and the limit near full mean.
+Theorems~\ref{th:robinpair} and \ref{th:robinswitch}
+give the first pair for all mass balances and an example
+of two different gap minimizers.
 Theorems~\ref{th:cell}, \ref{th:meanends}, \ref{th:transition},
 \ref{th:apends} and \ref{th:aptransition} give the cell and
 the change of optimal mean.\\
@@ -8872,6 +8881,1024 @@ a sufficiently small fraction of that atom there
 strictly improves the ratio by its first variation
 and adds only one site.
 \end{proof}
+
+\subsection{Both sharp bounds for the first pair at unequal Robin ends}
+\label{sec:robinpair}
+Take $n=2$ and arbitrary $b_0,b_1\ge0$, finite. We now
+give scalar equations for the sharp ratio and reduce
+the sharp gap to a scalar minimization. The construction
+also identifies all optimizing measures. It allows a
+negative interval entirely to one side of the node
+of the second mode, and a free region between a positive
+atom and the nearest boundary.
+
+\paragraph{Notation.}
+Write $\rho=N/P$. Normalize a measure by its first
+level $\alpha$, putting $W=\alpha w$. Its two sign
+masses are denoted by $A,B$ in this subsection. Thus
+$A=\alpha P$, $B=\alpha N$. As before, a representation
+by two positive measures with possible cancellation
+is allowed. Put
+\[
+  C(l)=a\coth(al),\qquad S(l)=a/\sinh(al),\qquad
+  e_i(t)=a\frac{b_i+a\tanh(at)}{a+b_i\tanh(at)},\quad i=0,1.
+\]
+Set $d_i=a^{-1}\operatorname{arctanh}(a/b_i)$ for
+$b_i>a$ and $d_i=\infty$ otherwise. Denote the pure
+minimum ratio on length $l$ by $T_{\rm p}(l)$. From
+Theorem~\ref{th:robinpure} by rescaling,
+\begin{equation}\label{eq:pairpure}
+ T_{\rm p}(l)=\frac{1+\delta(l)}{1-\delta(l)},\qquad
+ \delta(l)=\frac{S(l)}{\sqrt{(C(l)+b_0)(C(l)+b_1)}}.
+\end{equation}
+This decreases strictly in $l$. Write $T_{\rm p}=T_{\rm p}(1)$.
+
+For the other reference value solve
+\begin{equation}\label{eq:pairnodal}
+ 2L+\sum_i(L-d_i)_+=1,\qquad
+ C=C(L),\qquad e_i^*=\min(b_i,C),\qquad K=2C+e_0^*+e_1^* .
+\end{equation}
+At $T>1$ put
+\begin{equation}\label{eq:pairat}
+ A_{\rm at}(T)=K/T,\qquad
+ B_{\rm at}(T)=\sum_{i=0,1}
+        \left(\frac{(C^2-a^2)T}{(T-1)(C+e_i^*)}-C\right).
+\end{equation}
+Define $T_{\rm at}$ by $B_{\rm at}(T_{\rm at})=\rho A_{\rm at}(T_{\rm at})$.
+There is a unique such $T>1$ since $B_{\rm at}/A_{\rm at}$ decreases
+from infinity to minus infinity. Indeed the coefficient
+of $T^2/(T-1)$ in $K B_{\rm at}/A_{\rm at}$ is less than $2C$.
+
+\begin{theorem}[Two Robin ends, arbitrary mass balance]\label{th:robinpair}
+Use $0\le\rho\le1$ and the trial equations
+\eqref{eq:pairangle}--\eqref{eq:pairmass} below in
+$T,M,\eta$. The parameter $M$ is the upper value of
+the difference of two squared modes, after setting
+its lower value equal to $-1$.
+\begin{enumerate}
+\item For $0<\rho<1$, and also for $\rho=1$ if
+$b_0 b_1>0$, there is exactly one solution with
+\[
+         1<T<T_{\rm p},\qquad M=-\rho,\qquad B=\rho A .
+\]
+This $T$ is the sharp ratio and at the exact masses
+the minimizing measure is unique. At zero mean with a
+variation ceiling, all positive scalar multiples within
+the ceiling give equality as well. The measure
+has positive atoms at $0,1$ and negative
+density on one interval. That interval fills $[0,1]$
+exactly at $\rho=1$.
+At $\rho=0$ use Theorem~\ref{th:robinpure}. The
+ratio bound decreases strictly and continuously to
+the zero-mean bound as $\rho$ increases to one.
+If $b_0 b_1=0$ that last bound is unattained even
+by measures. Call the ratio bound $T_{\min}$.
+\item For $T_{\min}<T<T_{\rm at}$ there is a solution with
+\[
+                         M>-\rho,\qquad B=\rho A.
+\]
+It gives the unique measure with least first level
+at ratio at most $T$ for the prescribed masses.
+Its first level is $A/P$, its ratio is $T$.
+For $\rho>0$ the solution parameters are unique.
+For $\rho=0$ a zero-length density interval is allowed.
+Write $A_\rho(T)=A$. At $T_{\rm at}$ use $A_{\rm at}(T_{\rm at})$
+from \eqref{eq:pairat}, and at an attained $T_{\min}$
+use the mass of the ratio solution in the same scaling.
+\item The sharp gap is
+\begin{equation}\label{eq:pairmin}
+ \frac1P\min_{T_{\min}\le T\le T_{\rm at}}
+                             (T-1)A_\rho(T),
+\end{equation}
+omitting an unattained left endpoint. For $\rho>0$
+each minimum is strictly interior. Every gap minimizer
+then has two positive atoms with one negative density
+interval between them. The trial equations give them
+all. At $\rho=0$ one can also use the two-site problem
+in Theorem~\ref{th:robinpure}.
+\end{enumerate}
+The signed infima at $\rho>0$ are sharp over smooth
+densities of the two exact masses.
+\end{theorem}
+
+\subsubsection*{The trial equations}
+Use $T>1$, $\tau=T-1$, $M\ge-1$ and $\eta>0$. Allow
+$M=-1$ only if both $b_i>0$. Put $s=\sqrt{1+M}$ and
+$\theta_*=\operatorname{arctanh}(1/\sqrt T)$.
+On $-\theta_*<\theta<\theta_*$ use
+\begin{equation}\label{eq:pairangle}
+ D=1-\tau\sinh^2\theta,\quad
+ k=\sqrt{1+\eta/D},\quad
+ d=\operatorname{arsinh}(s\sqrt{D/\eta}),\qquad
+ J=a^2\big(1+(1+\eta)/T\big).
+\end{equation}
+Here $d$ is a dimensionless length. Define
+\begin{equation}\label{eq:pairfree}
+ \begin{pmatrix}U&V\\ P_1&Q_1\end{pmatrix}
+ =
+ \begin{pmatrix}\cosh d&\sinh d\\ \sinh d&\cosh d\end{pmatrix}
+ \begin{pmatrix}\cosh\theta&\sinh\theta\\
+              k\sinh\theta&k\cosh\theta\end{pmatrix}.
+\end{equation}
+Use $Y=V/\sqrt T$. Here $P_1,Q_1$ denote terminal
+derivatives divided by $a$.
+At each end first set $e=b_i$ and solve one equation
+\begin{equation}\label{eq:paireq}
+                 V(P_1+eU/a)=k/\tau,\qquad U,V>0 .
+\end{equation}
+Accept this solution with exterior length $t_i=0$
+unless
+\[
+              Y^2>U^2,\qquad
+                  (e^2-a^2)(Y^2-U^2)>J .
+\]
+In that event decrease $e$ using \eqref{eq:paireq}
+until
+\begin{equation}\label{eq:pairtail}
+       (e^2-a^2)(Y^2-U^2)=J,\qquad e>a,\quad Y>U,
+       \qquad e_i(t_i)=e .
+\end{equation}
+Use subscripts $i$ on the final values, in particular
+$\theta_i$ on the two outward angles. Require
+\begin{equation}\label{eq:pairlen}
+ \theta_0+\theta_1\ge0,\qquad
+ \sum_i (t_i+d(\theta_i)/a)
+          +\int_{-\theta_0}^{\theta_1}
+                   \frac{\dd\theta}{ak(\theta)}=1 .
+\end{equation}
+The masses are
+\begin{equation}\label{eq:pairmass}
+ A=\sum_i A_i,\qquad
+ A_i=\frac{ak(\theta_i)}{\tau U_i V_i},\qquad
+ B=a\eta\int_{-\theta_0}^{\theta_1}
+             \frac{\dd\theta}{k(\theta)D(\theta)^2}.
+\end{equation}
+The one-end equations have unique solutions, and
+there is at most one admissible $\eta$ for given
+$T,M$ satisfying \eqref{eq:pairlen}. The proof below
+also gives the ranges and limiting tests needed for
+the scalar searches.
+
+Put mass $A_i$ at distance $t_i$ from end $i$.
+Going inward from each atom leave length $d(\theta_i)/a$
+free. In the intervening interval, oriented left to
+right, set
+\begin{equation}\label{eq:pairmodes}
+  \theta'=ak,\qquad W=-a^2\eta/D^2,\qquad
+          u=\cosh\theta,\quad \sqrt T y=\sinh\theta
+             \quad(-\theta_0\le\theta\le\theta_1).
+\end{equation}
+There is zero weight elsewhere. Use $w=PW/A$ at
+a solution. In particular only the ratio of the
+masses enters the searches.
+
+\subsubsection*{Proof of the one-end rule}
+Write $h=\tanh d$, $x=kh$, $z=h/k$,
+$B_\theta=\tau\sinh\theta\cosh\theta/D$. With subscript
+$\theta$ on functions denoting differentiation, direct
+calculation gives
+\begin{align}
+ &V^2-U^2=M,\qquad UQ_1-VP_1=k,\qquad
+ k_\theta=k B_\theta(1-1/k^2),\quad d_\theta=-B_\theta h ,
+          \label{eq:pairid}\\
+ &U_\theta=V(1-B_\theta z),\qquad
+ V_\theta=U(1-B_\theta z),\qquad
+ (P_1)_\theta=Q_1(1-B_\theta z)
+                  +k_\theta\sinh\theta/\cosh d .\nonumber
+\end{align}
+For $s>0$ the set $U,V>0$ is an interval containing
+zero. Indeed both are positive for $\theta\ge0$
+and, for negative $\theta$, both increase wherever
+positive by \eqref{eq:pairid}. For $s=0$ use
+$0<\theta<\theta_*$. Write
+\[
+                f=V(P_1+eU/a)-k/\tau .
+\]
+At the lower end $f$ is negative nearby. At $V=0$
+this is immediate and at $U=0$ use the determinant.
+If the lower end is $-\theta_*$, divide by $k$ and
+use $P_1/k\to-\sinh\theta_*$. At the upper end the
+limit of $f/k$ is
+$s\cosh\theta_*\sinh\theta_*>0$ if $s>0$.
+For $s=0$ one has
+$f=-kD/\tau+(e/a)\sinh\theta\cosh\theta$, positive
+near the upper end since $e>0$.
+At a zero let $r=V/U>0$. By \eqref{eq:pairid},
+$Q_1+eV/a=Tk/(\tau U)$. Hence
+\begin{equation}\label{eq:pairder}
+ \frac{\tau f_\theta}{k}
+ =(1-B_\theta z)(1/r+Tr)
+ -B_\theta D(1-1/k^2)(1-B_\theta x).
+\end{equation}
+If $\theta\le0$ this is positive. For $\theta>0$
+put $v=\tanh\theta$. The inequality $VP_1\le k/\tau$
+gives, on multiplication by $(1-v^2)(1-h^2)$ after
+division by $k$,
+\[
+   1-Tv^2\ge\tau v(x+z)+(T-v^2)xz .
+\]
+Thus $B_\theta(x+z)\le1$ and $B_\theta z\le1/2$.
+The first term of \eqref{eq:pairder} is at least
+$\sqrt T$ and the subtracted term is strictly less
+since $B_\theta D<\sqrt T$. This proves strict crossing
+and uniqueness. Increasing $e$ decreases $\theta$.
+Since $U_\theta>0$ at every root, $Y^2-U^2=
+(M-\tau U^2)/T$ increases with $e$. The switch
+\eqref{eq:pairtail} is therefore uniquely determined
+when needed, as $e_i$ decreases to $a$ for $b_i>a$.
+All choices depend continuously on the inputs,
+including at a switch.
+
+\subsubsection*{Comparison with an arbitrary measure}
+First allow the right side in \eqref{eq:pairlen} to
+be any length $l>0$. Continue $u,y$ from
+\eqref{eq:pairmodes} by free transfer, using $-y$
+instead of $y$ for the outward coordinate on the left.
+On the central interval they solve the equations at
+$1,T$ by differentiation, since
+$\theta''=-\tau W\sinh\theta\cosh\theta$.
+At peak $i$, $u=U_i$ and $|y|=Y_i$. From
+\eqref{eq:paireq} and the determinant, their outward
+logarithmic derivatives before the jump are respectively
+$A_i-e$ and $TA_i-e$. Thus the two atoms give the
+Robin conditions after continuation by the same positive
+free multiplier on each exterior tail, with initial
+logarithmic derivative $-e$. The solution $u$ is
+strictly positive by free interpolation. Between the
+two peaks $y$ is strictly increasing since $Q_1>0$
+throughout each free piece and $\theta'>0$ on contact.
+In particular it has exactly one zero. The two levels
+are therefore $1,T$, also in the case
+$\theta_0+\theta_1=0$.
+
+Define $g$ on $[-Y_0,Y_1]$ by $g(y)=u$ between the
+peaks. It satisfies
+\begin{equation}\label{eq:paircurve}
+ \begin{split}
+  &|g'|<1,\qquad -1\le T y^2-g(y)^2\le M,\\
+  &(1-g'(y)^2)y'^2=J+a^2(y^2-g(y)^2).
+ \end{split}
+\end{equation}
+Indeed $g'=\sqrt T\tanh\theta$ on contact and, in
+outward coordinates, the free slope $\sqrt T P_1/Q_1$
+increases by the positive determinant. At the peak,
+$P_1/Q_1<V/U$ if $s>0$ since
+$VQ_1-UP_1=(k^2-1)\sinh d\cosh d>0$.
+Also $T V P_1\le UQ_1$ by \eqref{eq:paireq}.
+Together these give the strict slope bound. The
+difference of squares along the free piece is
+$-1+(k^2-1)\sinh^2(at)$ at outward distance $t$ from
+the cut. The last identity in \eqref{eq:paircurve}
+follows on contact by substitution and is preserved
+on the free pieces.
+
+Let a competitor on the same interval have first level
+one, ratio at most $T$, and masses $A',B'$. We claim
+\begin{equation}\label{eq:pairsupport}
+             M A'+B'\ \ge\ M A+B
+\end{equation}
+with equality only for the constructed measure. Take
+a second mode $q$, rescaling its two nodal pieces to
+have extrema $-Y_0,Y_1$, respectively. On the segment
+between chosen extrema set $f=g(q)$. On each exterior
+piece we specify $f$ below so that
+$-1\le Tq^2-f^2\le M$ still holds. The Rayleigh bound
+on $f$ and testing the separate nodal pieces give
+\begin{equation}\label{eq:paircompare}
+ M A'+B'\ \ge\ \int (Tq^2-f^2)\dd W'
+             \ \ge\ \E(q)-\E(f).
+\end{equation}
+Here $W'$ denotes the competing measure. The second
+inequality is strict for a smaller ratio, since the
+weighted square on each nodal piece is positive.
+In the segment between extrema add $J$ per unit length
+to the energy difference. The integral is at least
+\[
+   2\int_{-Y_0}^{Y_1}
+       \sqrt{(1-g'(v)^2)(J+a^2(v^2-g(v)^2))}\dd v ,
+\]
+by completing the square and using variation of a
+primitive. Equality requires the precise monotone
+traversal of the constructed solution, including
+its length, by \eqref{eq:paircurve}.
+For either exterior piece write $U=U_i$, $Y=Y_i$,
+$\sigma=(-1)^{i+1}$, $Z=Y^2-U^2$. If $Z\le0$ use
+$f=h(|q|)$, where
+\[
+ h(v)=\sqrt{v^2+\max\left(0,\min_{v\le t\le Y}
+                         (g(\sigma t)^2-t^2)\right)} .
+\]
+Then $h(Y)=U$. Since for $t\ge v$ the minimized
+quantity is at least $\tau v^2-M$, and by testing
+$t=v$ for the upper estimate,
+\[
+          \tau v^2-M\le h(v)^2-v^2\le 1+\tau v^2 .
+\]
+The running minimum is Lipschitz. Where $h>0$,
+its derivative $h'$ almost everywhere is either
+$v/h$ or the derivative of $g(\sigma v)$, according
+as the added term is locally constant or attained
+at the moving point. This follows also by equality of
+derivatives almost everywhere on coincidence sets.
+Thus $h$ is $1$-Lipschitz, using continuity at zero.
+By \eqref{eq:paircurve}
+$J>a^2(h(v)^2-v^2)$ everywhere. The integral of the
+energy difference plus $J$ per unit length is therefore
+strictly positive for any nonempty exterior, and its
+boundary term is at least $b_i Z$ by testing $t=Y$.
+The optimal length is zero in this case.
+
+If $Z>0$ take $f=U|q|/Y$. Then
+$Tq^2-f^2=M q^2/Y^2$ with $M>0$.
+For exterior length $t$, the energy difference there
+including its boundary term, plus $Jt$, is at least
+\[
+                         Jt+Z e_i(t) .
+\]
+Indeed the free Robin extension minimizes the energy
+at given initial trace.
+Since $e_i'=a^2-e_i^2$, the unique minimizing length
+is precisely the choice in \eqref{eq:pairtail} or
+zero as specified. The free extension realizes equality
+and decreases in modulus on a nonempty tail.
+
+Adding these bounds and subtracting $Jl$ proves
+\eqref{eq:pairsupport}, since every comparison is an
+equality for the trial itself. In the equality case the
+exterior lengths and profiles and the middle traversal
+are fixed. The function $f$ is the ground state and
+its equation recovers $W'$ uniquely by division by $f$.
+Thus distinct trial measures for the same $T$ and length
+give strict comparisons. In particular for fixed $T,M$
+and length the parameter $\eta$ is unique. A nonempty
+negative interval determines $\eta$ from the modes:
+the normalized equality $T y^2-u^2=-1$ fixes both
+multipliers by linear independence of the squares
+on that interval. Proportionality would contradict
+their equations since $W\ne0$ there. One then reads
+$\eta$ from \eqref{eq:pairmodes}. If the interval has
+zero length, the atom positions determine the inner
+span. At the common cut $k$ takes the same value on
+both sides. Thus the two free lengths $d/a$ agree
+and the cut is their midpoint. The cut is a strict
+minimum of the difference of squares if the span is
+positive. Its value $-1$ and derivative zero determine
+the two mode multipliers uniquely in modulus, since
+$u>0$ and $y'$ is nonzero. Indeed the two linear tests
+on their squares have nonzero determinant if $y$ does
+not vanish there. If $y=0$ the value fixes $u$ and
+the upper value $M$ then fixes $y$.
+The case $s=0$ has a positive contact length since
+both angles are positive.
+
+\subsubsection*{The ratio}
+We first solve the length problem at fixed $T<T_{\rm p}$
+and $-1<M<\infty$. As $\eta\to\infty$, the two angles
+are positive, the trial length tends to zero and the
+tails vanish. In fact $d\to0$ uniformly in $\theta$,
+$k\sinh d\to s$ and $k\to\infty$. After dividing by
+$k$, \eqref{eq:paireq} gives the limiting relation
+\[
+       (\sinh\theta+s\cosh\theta)\sinh\theta=1/\tau .
+\]
+Since $V$ is positive this forces a positive angle.
+The quantities $U,V$ stay bounded, so $J\to\infty$
+precludes tails. As $\eta\downarrow0$, both angles
+tend to $-\theta_*$. Indeed for every fixed interior
+angle $d\to\infty$ and $k\to1$, so $U,V,P_1$ are
+positive large and $f>0$ in the one-end test. The
+crossing is to the left of that angle even at $e=0$.
+Both arguments are uniform for $T,M$ in compact
+subsets of $T>1,M>-1$.
+
+Starting from large $\eta$ and decreasing until the
+sum of the angles first vanishes therefore gives a
+continuous family ending with two positive atoms alone.
+There the trial length must be greater than one, by
+\eqref{eq:pairpure} and $T<T_{\rm p}$. Hence a unique
+trial has length one, and it has positive contact length.
+Its parameters depend continuously on $T,M$ by these
+bounds and uniqueness. At $M=-1$ with $b_0 b_1>0$
+both angles are strictly positive and there are no
+tails or inner free arcs. As $\eta\downarrow0$ the
+root of $kD/\tau=(b_i/a)\sinh\theta\cosh\theta$
+tends to the interior root for $k=1$ by strict
+crossing. The limiting trial is again purely positive.
+As $\eta\to\infty$ its length tends to zero by
+$k\ge\sqrt{1+\eta}$. The same length argument gives
+a unique solution continuous in $T$ in this case too.
+
+Fix $\rho>0$ with $M=-\rho$ allowed. For these trials,
+$B-\rho A$ is positive when $T$ is near one. Otherwise
+there are measures of nonnegative mean with ratio
+arbitrarily close to one, impossible by the uniform
+separation used in Theorem~\ref{th:forward}. For
+$T$ near $T_{\rm p}$ it is negative. To see this,
+start with the pure ratio optimizer of positive mass
+one and add a negative atom of mass in $(0,\rho)$
+at the node of the second mode. Its level and index
+are unchanged by the zero count. The first level
+increases strictly since every first mode is positive.
+Use this competitor in \eqref{eq:pairsupport} for
+$T$ above its ratio. A root $B=\rho A$ follows by
+continuity. By \eqref{eq:pairsupport} no smaller ratio
+is possible at the prescribed masses, since it would
+make $0>0$. Equality determines the scaled measure
+uniquely. The prescribed mean fixes its physical scale
+when nonzero. At mean zero use the exact positive mass
+to fix the scale. With only a variation ceiling the
+choice of scale remains free within that ceiling.
+This proves uniqueness of the root and the assertions
+on the support.
+
+The same addition at a node proves strict decrease
+of the sharp ratio under every increase in $\rho$
+up to one, using a minimizer at the smaller value
+and allowing cancellation. Continuity from the left
+at positive $\rho$ follows by reducing the negative
+mass of fixed trials and then taking the infimum.
+On $[0,1)$ lower semicontinuity follows by compactness,
+since the constant test keeps the first reciprocal
+away from zero. At one, any zero-mean competitor can
+be recovered at exact sign masses by smoothing, an
+argument independent of attainment.
+
+To see nonattainment at $\rho=1$ if $b_0 b_1=0$,
+observe that any nonzero mean-zero measure with
+the two levels rescales to the exact masses. Thus
+a minimizer would be stationary for \emph{every}
+mean-zero variation. With the normalization of
+Theorem~\ref{th:robinfinite} at $c=T$ this makes
+$F=v^2-u^2$ constant, necessarily negative by the
+node of $v$. Again set $H=Tv^2-u^2$.
+From the constant difference at either endpoint,
+$H(i) W\{i\}=b_i F\le0$. If $H$ has a zero,
+\eqref{eq:flux}--\eqref{eq:constantflux} and bounded
+derivatives give $H\dd W=0$ in the interior, contrary
+to $\int H\dd W=T^2-T>0$. Thus $H<0$ throughout.
+At a Neumann end the mass and both derivatives
+vanish. Consequently $R=v'^2-u'^2+a^2F<0$ at that
+end, hence throughout by constancy of $RH$. This
+again contradicts the integral of $H$. The ratio
+assertions follow.
+
+\subsubsection*{A bound on the second level and its equality case}
+For every measure in question,
+\begin{equation}\label{eq:pairone}
+                         \lambda_2 P\ge K .
+\end{equation}
+Indeed, let $l_i$ be the two nodal lengths of a second
+mode. Test on each piece divided by its peak modulus.
+The minimum energy for trace one at distance $t$ from
+the physical end and zero at the node is
+$e_i(t)+C(l_i-t)$. This gives the bound by the sum
+of the two minima over $0\le t<l_i$. The minimizing
+$t$ is $(l_i-d_i)_+/2$, since $e_i'=a^2-e_i^2$
+and $C'=a^2-C^2$.
+Thus the derivative of each minimum in $l_i$ is
+$a^2-C(l_i-t)^2$, strictly increasing. The sum
+is minimized exactly when $l_i-t=L$ on both
+sides, by \eqref{eq:pairnodal}. This proves
+\eqref{eq:pairone}.
+Equality forces the two free minimizing profiles,
+all positive mass on their peaks, and all negative
+mass at the node. At ratio $T$ the required scaled
+positive masses are $(C+e_i^*)/T$. Viewed outward
+from the node, the ground mode has logarithmic
+derivative $p_i=(C+e_i^*)/T-e_i^*<C$ just before
+the corresponding atom. The free extension is
+positive from the peak back to the node by $p_i<C$.
+The logarithmic derivative at the node on that side
+is
+\begin{equation}\label{eq:pairp}
+       \frac{p_i-a^2/C}{1-p_i/C}
+            =\frac{(C^2-a^2)T}{(T-1)(C+e_i^*)}-C .
+\end{equation}
+The sum is exactly the required magnitude of the
+negative atom. Thus \eqref{eq:pairat} both specifies
+the unique equality measure at the given masses
+and shows it exists. No larger ratio can yield as
+small a gap since
+$\lambda_2-\lambda_1=\lambda_2(1-1/T)$.
+For $\rho>0$ this equality measure minimizes neither
+objective. At its negative atom $v=0$ in the notation
+of Theorem~\ref{th:robinfinite}. Thus $H<0$,
+contrary to the necessary direction of the corner
+of $F$ at a negative atom. In particular
+$T_{\min}<T_{\rm at}$ for $\rho>0$.
+
+\subsubsection*{The large $M$ end of the search}
+Fix $1<T<T_{\rm at}$. We prove that all sufficiently
+large $M$ give a length-one solution of
+\eqref{eq:pairlen} with positive contact length and
+\begin{equation}\label{eq:pairlimit}
+               (A,B)\longrightarrow(A_{\rm at}(T),B_{\rm at}(T)).
+\end{equation}
+Put $\eta=s^2\omega$ and first hold $\omega$ in a
+small compact neighborhood of $\omega_0=1/\sinh^2(aL)$.
+Define
+\[
+ l=\operatorname{arsinh}(1/\sqrt\omega)/a,\qquad
+ C_l=C(l),\quad c_l=\cosh(al),\quad h_l=\sinh(al).
+\]
+For a proposed $0\le e\le b_i$, substitute $\theta=\xi/s$
+in \eqref{eq:pairfree}. Uniformly for bounded $\xi$,
+\[
+ U\to c_l+\xi,\quad V/s\to1,\quad
+ aP_1\to a h_l+C_l\xi,\quad ak/s\to a/h_l .
+\]
+Thus the root in \eqref{eq:paireq} satisfies
+\begin{equation}\label{eq:pairxi}
+ s\theta=
+    \frac{h_l}{a}\left(
+      \frac{(C_l^2-a^2)T}{(T-1)(C_l+e)}-C_l
+                              \right)+o(1).
+\end{equation}
+Indeed after division by $s$, the root equation limits
+to a strictly increasing affine equation with
+$c_l+\xi>0$ at its zero. Bracket this zero on either
+side and use uniqueness. The estimates are uniform
+also in $e$.
+Since $J/s^2\to a^2\omega/T$ and
+$(Y^2-U^2)/s^2\to1/T$, the final exterior choices
+have
+\[
+        e\to\min(b_i,C_l),\qquad
+        t_i\to(l-d_i)_+.
+\]
+These limits follow directly from \eqref{eq:pairtail},
+including at equality by continuity. Substitution of
+\eqref{eq:pairxi} into \eqref{eq:pairmass} gives limits
+$A_{\rm at},B_{\rm at}$ as in \eqref{eq:pairat} with $l$ in place of
+$L$. In the integral for $B$ the integrand including
+the factor $a\eta$ is $(as/h_l)(1+o(1))$.
+Since $B_{\rm at}(T)>\rho A_{\rm at}(T)$ at $l=L$, the sum of the
+angles is strictly positive for large $s$ throughout
+a small neighborhood. The trial length tends uniformly
+to $2l+\sum_i(l-d_i)_+$, crossing one at $l=L$. This
+brackets a solution for large $s$ with $\omega\to\omega_0$
+and proves \eqref{eq:pairlimit}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:robinpair}]
+We give the continuation argument to ensure the
+scalar equations cannot skip an admissible mass
+balance. Fix $T_{\min}<T<T_{\rm at}$. For $M>-1$
+the set of $M$ admitting a trial of length one
+with positive contact length is open. In fact, near
+such a solution at fixed $M$, the length is continuous
+and injective in $\eta$. Indeed equal lengths force
+equal $\eta$ by \eqref{eq:pairsupport} on the common
+length. Thus nearby values bracket length one, and
+the bracketing persists for nearby $M$. This also
+proves continuous dependence along the branch.
+At any finite lower endpoint $M_c>-1$ of its component
+from infinity, $\eta$ stays in a compact subset of
+$(0,\infty)$ by the uniform end limits used for the
+ratio. Hence the branch ends with zero contact length,
+uniquely by the same comparison. In particular $B=0$
+at such an end.
+
+Start at large $M$ where $B-\rho A>0$ by
+\eqref{eq:pairlimit}. Decrease $M$ towards $-\rho$.
+If the component ends earlier we have a root on or
+before its end. Otherwise choose a fixed competitor
+with strictly smaller ratio, scaled to have first
+level one and masses $A',\rho A'$. If no root has
+been reached then \eqref{eq:pairsupport} gives
+\[
+               (M+\rho)(A'-A)>0 .
+\]
+Thus $A<A'$ and $B$ is bounded as $M\downarrow-\rho$.
+In fact \eqref{eq:paircompare} supplies a uniform
+strict margin in \eqref{eq:pairsupport} here. Both
+trial peak values $Y_i$ stay away from zero, since
+$U_iV_i\ge a/(\tau A')$ and $V_i^2-U_i^2=M$.
+The excess in the second inequality of
+\eqref{eq:paircompare} is at least the difference
+of the two ratios times the weighted square of the
+rescaled second mode. Its two nodal contributions
+are fixed positive constants times $Y_i^2$.
+This contradicts $(M+\rho)A'\to0$ and proves existence
+with $M>-\rho$, including the case $\rho=1$.
+
+At such a root the trial gives level $A/P$. For any
+competitor at ratio at most $T$ with the prescribed
+masses, \eqref{eq:pairsupport} gives
+$(M+\rho)(A'-A)\ge0$ and determines equality uniquely.
+For $N>0$ the two multipliers are
+fixed as above on contact, giving also uniqueness of
+$M,\eta$. At $\rho=0$ a root has $B=0$, so the same
+measure comparison suffices. This proves the formula
+for the gap by relaxed existence and the bound beyond
+$T_{\rm at}$.
+
+It remains to exclude a ratio minimizer
+as a gap minimizer when $\rho>0$. On an open negative
+density interval vary the weight by smooth zero-integral
+additions in either direction. By \eqref{eq:mat},
+stationarity of both objectives forces both level
+derivatives to vanish separately. In particular
+the squared ground mode would be constant there.
+This contradicts strict convexity of the ground mode
+in the negative interval. Together with the argument
+at $T_{\rm at}$ this proves interiority. The support
+statements now follow by equality in
+\eqref{eq:pairsupport} and smooth sharpness follows
+from recovery as in Theorem~\ref{th:forward}.
+\end{proof}
+
+\begin{corollary}[Peak locations and global search]\label{cor:pairbracket}
+Take $\rho>0$. At a gap optimizer let
+$m_y=\int y^2\dd W$, $m_u=\int u^2\dd W$
+using the trial modes. Then
+\begin{equation}\label{eq:paircritical}
+       m_y=m_u,\qquad
+                (M+\rho)A=(T-1)m_y.
+\end{equation}
+A positive atom can be strictly interior only at the
+end with \emph{strictly larger} Robin coefficient.
+
+For any grid $T_{\min}=t_0<\cdots<t_k=T_{\rm at}$,
+put $a_j=A_\rho(t_j)$ for $1\le j\le k$ and
+$R=\max_j (t_j-1)/(t_{j-1}-1)$. Then
+\[
+ \min_j (t_{j-1}-1)a_j
+    \ \le\ P\inf(\lambda_2-\lambda_1)\
+    \le\ \min_j(t_j-1)a_j
+    \ \le\ R\min_j(t_{j-1}-1)a_j .
+\]
+\end{corollary}
+\begin{proof}
+The negative gap gradient in the scaling of
+Theorem~\ref{th:robinfinite} is
+$Ty^2/m_y-u^2/m_u$.
+It must be constant on the negative interval, as is
+$Ty^2-u^2=-1$. Since $u$ varies, the two integrals
+are equal. Integrating the difference of squares against
+$W$ yields the second identity in \eqref{eq:paircritical}.
+On the negative interval $u^2>y^2$, so at least
+one $Y_i^2-U_i^2$ is strictly negative.
+The final $e$ in the one-end rule is nondecreasing
+in $b_i$. Indeed the switch clips it at a common
+value if the unconstrained test fails. The difference
+$Y_i^2-U_i^2$ is increasing in $e$ as proved above.
+Thus only the larger coefficient can require a tail.
+For the grid estimate any competing ratio in
+$[t_{j-1},t_j]$ requires scaled positive mass at least
+$a_j$. The trial at $t_j$ realizes that mass. The
+larger ratios were excluded in Theorem~\ref{th:robinpair},
+proving the bounds.
+\end{proof}
+
+\begin{corollary}[Numerical ratio enclosures]\label{cor:pairdigits}
+At $a=1/2$ the minimum ratios are strictly between
+the displayed number and that number plus $10^{-20}$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$(b_0,b_1)$ & $\rho$ & Lower endpoint\\
+\midrule
+$(3/5,4/5)$ & $3/4$ & $1.74374289019550042150$\\
+$(3/5,4/5)$ & $1$   & $1.45842101429930350484$\\
+$(0,25)$    & $1/10$ & $1.21463182560611734289$\\
+$(0,25)$    & $11/100$ & $1.20143840047093145909$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last two rows the negative interval is strictly
+to the left of the node of the second mode.
+\end{corollary}
+\begin{proof}
+Use $M=-\rho$ and $s=\sqrt{1-\rho}$, so there are
+no exterior lengths. For the unknowns take
+$(T,\eta,x,y)$ with $x=\sinh\theta_0$, $y=\sinh\theta_1$.
+The two equations \eqref{eq:paireq}, the length and
+$B=\rho A$ give four residuals $F$. Substitute
+$v=\sinh\theta$ in the two integrals. With
+$D=1-(T-1)v^2$, the integrands in length and mass are
+\[
+ \frac{D}{a\sqrt{D(D+\eta)(1+v^2)}},\qquad
+ \frac{a\eta}{D\sqrt{D(D+\eta)(1+v^2)}}.
+\]
+The 220-bit calculation in \texttt{robin\_pair\_cert.py}
+uses $v=-x+(x+y)t$. It encloses both integrals at each
+proposed center $c$ by validated complex quadrature
+on $0\le t\le1$. The Jacobian on the box with radii
+$r=10^{-26}(1,32,2,2)$ uses interval differentiation
+of the integrands on $4096$ equal subdivisions,
+including the affine change of variable. All square roots
+use the positive branch and all denominators stay
+away from zero, checked using $D>0$ at the ends and
+interval evaluation. For $H$ the inverse of the
+midpoint Jacobian the code verifies
+\[
+ |(HF(c))_i|+\sum_j |(I-HF')_{ij}|r_j<r_i/4
+\]
+in every row, with $F'$ the box enclosure. Thus
+$z\mapsto z-HF(z)$ is a self-map and a contraction
+in the scaled maximum norm. The boxes satisfy the
+admissibility tests of Theorem~\ref{th:robinpair}
+and give $y<0$ in the last two cases.
+\end{proof}
+
+\subsection{Two global gap minimizers with different ratios}
+\label{sec:robinswitch}
+For unequal Robin coefficients the outer minimization
+in \eqref{eq:pairmin} can have more than one solution.
+The difference persists with a strictly convex cost,
+even for smooth sign-changing minimizers. We give
+an interval certificate using trial curves, without
+requiring isolation of stationary points.
+Figure~\ref{fig:robinswitch} illustrates the minimization
+at one parameter value.
+
+\begin{theorem}[Separated ratios at a common minimum]
+\label{th:robinswitch}
+Set $a=1/2$, $b_0=0$, $b_1=25$. For every
+$1\le p\le 1+10^{-4}$ there is a mean
+\[
+          89/111<s_p<91/109
+\]
+at which the least gap $\lambda_2-\lambda_1$ at unit
+$L^p$ budget has at least two distinct minimizers.
+One gives $\lambda_2/\lambda_1<1.30$, another
+$\lambda_2/\lambda_1>1.50$, and none gives a ratio
+in $[1.30,1.50]$. For $p=1$ these are measures and
+both solve \eqref{eq:pairmin}. For $p>1$ every minimizer
+is a continuous sign-changing density of norm one.
+For $p=1+1/j$ with odd $j\ge10001$ every minimizer
+is smooth. At every stated $p$ the same infimum holds
+for smooth sign-changing densities of exact norm.
+The conclusions persist in a neighborhood of the
+given coefficients relative to $a>0$, $b_0,b_1\ge0$,
+with possibly different means.
+\end{theorem}
+
+We first give a bound usable with rounded trial
+parameters. All symbols in the next lemma refer
+to the geometry of \eqref{eq:pairangle}--\eqref{eq:pairfree}.
+In particular $T$ in this test is a ceiling for the
+competing ratio $t$.
+
+\begin{lemma}[Trial curves]\label{lem:robintrial}
+Take $T>1$, $M>-1$, $\eta>0$ and angles
+$-\theta_*<\theta_i<\theta_*$ with sum positive.
+Assume at each end
+$U,V,Q_1>0$ and $T P_1^2<Q_1^2$.
+Define
+\[
+ \begin{split}
+ I(\theta)&=\frac aT\big[
+    -(T\cosh^2\theta-\sinh^2\theta)(hc-d)
+    +(D+\eta)(hc+d)\\
+   &\hspace{37mm}{}-2k\tau\sinh\theta\cosh\theta\,h^2\big],
+                  \qquad h=\sinh d,\quad c=\cosh d ,\\
+ Z_i&=Y_i^2-U_i^2,\qquad
+ E_i=\min_{r\ge0}\{Jr+Z_i e_i(r)\}\quad\text{if }Z_i>0,
+                   \qquad E_i=b_i Z_i\quad\text{otherwise},\\
+ \mathcal L&=\frac{2a}T\int_{-\theta_0}^{\theta_1}
+                  \sqrt{D(D+\eta)}\dd\theta+
+                     \sum_i(I(\theta_i)+E_i)-J .
+ \end{split}
+\]
+For any measure on the unit interval represented with
+sign masses $1,\rho$ and $t\le T$,
+\begin{equation}\label{eq:pairdual}
+                \lambda_1(M+\rho)\ge\mathcal L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use just the arc between peaks in the proof of
+\eqref{eq:pairsupport}. The two slope assumptions
+give \eqref{eq:paircurve} by monotonicity on the
+free pieces. No matching or length equation is needed
+for the inequality in \eqref{eq:paircompare}.
+By \eqref{eq:paircurve} the central traversal bound
+is twice the integral of $y'^2-u'^2$ on the trial
+arc. On contact this integrand before doubling is
+$a^2(D+\eta)/T$. On a free piece integrate the
+hyperbolic squares in \eqref{eq:pairfree} from zero
+to $d$ in the dimensionless length to obtain
+$I(\theta)$. The exterior bounds are $E_i$, and one
+subtracts $J$ for the \emph{competing} length of one.
+This gives \eqref{eq:pairdual}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:robinswitch}]
+Allow $0.09\le\rho\le0.11$ and use the convex class with
+\[
+           \int w=1-\rho,\qquad \norm w_p\le1+\rho ,
+\]
+allowing measures at $p=1$. Dividing by $1+\rho$ at
+the end gives the unit budget. Every member has variation
+at most $1+\rho$, so the representation for
+\eqref{eq:pairdual} is available by padding. Denote the
+least gap by $G_p(\rho)$.
+
+\smallskip\noindent\emph{Certified exclusions.}
+The following are strict, with verification detailed
+below.
+\begin{enumerate}
+\item At $0.09$ a gap below $5.49$ is feasible,
+and $t\le1.36$ requires gap above $5.49$.
+\item At $0.11$ a gap below $5.17$ is feasible,
+and $t\ge1.36$ requires gap above $5.17$.
+\item Throughout the interval $G_p(\rho)<5.52$ and
+every competitor with $1.30\le t\le1.50$ has gap
+strictly above $G_p(\rho)$.
+\end{enumerate}
+
+In addition no nonnegative competitor minimizes. A
+positive measure of mass one has ratio at least
+$T_{\rm p}>1.36$. The lower bounds in the second
+exclusion use $M>0$ or \eqref{eq:pairone}, so the
+same lower bound $5.17$ holds at positive mass one
+and zero negative mass. At mass $1-\rho$ this gives
+a gap above $5.17/0.91>5.52$.
+
+Here are the details of the certificate, implemented
+in \texttt{robin\_switch.py} with 160-bit ball
+arithmetic. All terminating decimal inputs denote
+rationals. The upper trials use intervals of width
+$h=10^{-5}$ and slack $c=0.00065$. Put total positive
+mass $1-c$ in fractions $v,1-v$ on two intervals
+starting at $0,z$, and total negative mass $\rho-c$
+equally on the intervals starting at the listed
+interior sites. The density is constant on each
+interval and zero elsewhere.
+\[
+\begin{array}{cccc}
+ \rho & v & z & \text{interior starts}\\
+ \hline
+ 0.090,0.095,0.098,0.100,0.102,0.103 &0.175&0.873&0.419\\
+ 0.104,0.105,0.106,0.108,0.110 &0.06059&1-h&
+                         0.3301,0.3843,0.4580,0.5490
+\end{array}
+\]
+The $p$-norm is at most
+$(1+\rho-2c)h^{-10^{-4}}<1+\rho$ by the finite
+sum norm inequality. To verify the gap, start with
+data $(1,0)$ and use exact constant-coefficient transfer,
+checking the signs of $u'(1)+25u(1)$ at $0$, a middle
+level and $35$.
+The signs are $+,-,+$ with middle levels $8,27$
+respectively. These bracket exactly two positive levels
+below $35$. On the codimension two space of tests
+vanishing at both positive starts, the weighted square
+is at most $h\E(f)$ by Cauchy--Schwarz, and $35h<1$.
+Bisect both intervals $24$ times with sign checks and
+subtract the lower first bracket end from the upper
+second bracket end. Denote the result at each listed
+$l$ by $g_l$. It is below the stated upper bounds at
+the two endpoints. On a span $l\le\rho\le r$ between
+successive listed values we can multiply the left
+trial by $(1-\rho)/(1-l)$. This gives the upper bound
+$g_l(1-l)/(1-r)<5.52$ on this span.
+
+For the lower bounds use Lemma~\ref{lem:robintrial}.
+The chord sum on $32$ equal subintervals bounds its
+integral below since $D$ is concave and
+$x\mapsto\sqrt{x(x+\eta)}$ is increasing and concave
+for $x>0$. Write $\underline L$ for the resulting
+lower bound on $\mathcal L$. At $\rho=0.09$ the
+row
+\[
+              (T,M,\eta,\theta_0,\theta_1)
+                       =(1.222,-0.09,22,1.10,-0.4)
+\]
+has $\underline L>0.10$ and therefore excludes
+$t\le1.222$. For $t\ge2.5$ use
+$K(1-1/2.5)>5.2$ in \eqref{eq:pairone}.
+
+For a box $t_0\le t\le T$, $l\le\rho\le r$
+the check is
+\[
+    M+l>0,\qquad \underline L>0,\qquad
+        \lambda_2-\lambda_1\ge
+                    \frac{(t_0-1)\underline L}{M+r}.
+\]
+The three tables in the script specify the five trial
+coordinates at breakpoints. Linearly interpolate them
+at each right subdivision point. At every such point
+the script checks the trial hypotheses as well.
+\begin{itemize}
+\item At $\rho=0.09$ use the first row of
+\texttt{LEFT} on $[1.222,1.23]$, then $20$ equal
+subintervals per span in that table through $1.36$.
+The first bound exceeds $5.52$, and the next $100$
+exceed $5.49+0.01$.
+\item At $\rho=0.11$ use $20$ subdivisions per span
+of \texttt{RIGHT} from $1.36$ to $2.5$. All $140$
+bounds exceed $5.17+0.01$.
+\item Use $90$ subdivisions per span of \texttt{MIDDLE}
+from $1.30$ to $1.50$. On each of the $2700$ rectangles
+from these and the ten mass spans, the lower bound
+exceeds $g_l(1-l)/(1-r)+0.01$.
+\end{itemize}
+This proves all three exclusions. The finitely many
+strict inequalities persist for nearby $a,b_0,b_1$.
+In particular the transfer signs at the actual
+bisection points persist by continuity using the
+new Robin conditions. The exterior energy minima
+in the lower trials and $K$ in \eqref{eq:pairone}
+are continuous as well.
+
+\smallskip\noindent\emph{Coexistence.}
+For fixed $p$ minimizers exist and their graph is
+compact for weak convergence of measures. Indeed,
+at $p>1$ bounded sets admit weakly convergent subsequences
+in $L^p$ and the limiting norm is lower semicontinuous.
+At $p=1$ use compactness at bounded variation. The
+constant test and the gap bound keep both reciprocal
+levels of a minimizing sequence bounded away from zero.
+For the upper limit of the minimum as the parameter
+varies, mix a fixed optimizer with a small fraction of
+the constant $1-\rho$ for strict budget slack. One
+can then adjust the mean by a small constant. Taking
+limits and then letting the fraction decrease to zero
+gives upper semicontinuity. Compactness and continuity
+of reciprocal levels give the result.
+
+Project the minimizers with $t\le1.30$ and with
+$t\ge1.50$ onto the parameter interval. Both images
+are closed and they cover the interval. The left
+endpoint belongs only to the second image, the right
+only to the first. They intersect in the interior
+by connectedness. At such a common parameter the
+third exclusion separates the two ratios strictly.
+
+Finally for $p>1$ use the first variation at a
+minimum along segments in the convex class. The
+weight maximizes $\int F w$ there with $F$ of
+Theorem~\ref{th:robinfinite} at $c=1$. This $F$
+is nonconstant by its positive pairing and its
+negative value at the node. Thus the norm is saturated,
+and for some real $\gamma$ and $C>0$
+\[
+      w=C\operatorname{sgn}(F-\gamma)
+                       |F-\gamma|^{1/(p-1)} .
+\]
+Indeed the optimal linear value as a function of
+the mean on the fixed ball is concave. Subtract a
+supporting slope at the given interior mean and
+use H\"older equality. This gives continuity and,
+at odd integer powers, smoothness by the differential
+equation. Both signs occur by the exclusion of
+nonnegative weights. To recover a continuous optimizer
+smoothly at exact norm, take smooth approximations
+at the same mean and rescale their differences from
+the mean by factors tending to one. Such factors
+exist since the norm along the positive ray from
+the mean is strictly increasing by strict convexity,
+and both signs persist under uniform approximation.
+Use Theorem~\ref{th:forward} at $p=1$. Dividing by
+$1+\rho$ preserves the ratios and gives the claim.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.25cm,y=17cm,font=\small]
+\fill[orange!17] (1.30,5.36) rectangle (1.50,5.616);
+\foreach \g in {5.40,5.45,5.50,5.55,5.60} {
+  \draw[black!12] (1.187,\g) -- (2.61,\g);
+  \draw (1.179,\g) -- (1.187,\g) node[left=2pt] {$\g$};
+}
+\draw[->] (1.187,5.36) -- (2.648,5.36) node[right] {$T$};
+\draw[->] (1.187,5.36) -- (1.187,5.635)
+     node[above right] {Gap $(T-1)A_\rho(T)$};
+\foreach \t in {1.3,1.5,1.7,1.9,2.1,2.3,2.5}
+  \draw (\t,5.36) -- (\t,5.355) node[below] {$\t$};
+\draw[blue!56!black,line width=1.1pt,line join=round] plot coordinates {
+ (1.215000,5.424584) (1.215647,5.420918) (1.216000,5.421501)
+(1.217000,5.424195) (1.218000,5.426853) (1.220000,5.432059)
+(1.230000,5.456017) (1.240000,5.476791) (1.250000,5.494721)
+(1.260000,5.510107) (1.280000,5.534279) (1.300000,5.551107)
+(1.330000,5.565650) (1.360000,5.570593) (1.365142,5.570689)
+(1.380000,5.569949) (1.400000,5.566912) (1.450000,5.552061)
+(1.500000,5.531280) (1.540000,5.512968) (1.580000,5.494553)
+(1.620000,5.476893) (1.660000,5.460566) (1.700000,5.445953)
+(1.750000,5.430445) (1.800000,5.418226) (1.850000,5.409382)
+(1.900000,5.403892) (1.960000,5.401609) (2.010000,5.403142)
+(2.070000,5.408875) (2.130000,5.418592) (2.190000,5.432009)
+(2.240000,5.445817) (2.300000,5.465311) (2.360000,5.487762)
+(2.400000,5.504257) (2.450000,5.526482) (2.500000,5.550383)
+(2.550000,5.575849) (2.600000,5.602781)
+};
+\foreach \x/\y in {1.215647/5.420918,1.365142/5.570689,1.96/5.401609}
+  \fill[blue!56!black] (\x,\y) circle[radius=1.85pt];
+\node[anchor=west] at (1.236,5.419) {$5.4209$};
+\node[anchor=south] at (1.365,5.574) {$5.5707$};
+\node[anchor=north] at (1.96,5.399) {$5.4016$};
+\end{tikzpicture}
+\caption{A portion of the scalar search for $a=1/2$,
+$(b_0,b_1)=(0,25)$, $P=1$, $\rho=0.10$.
+The line joins computed values from \texttt{robin\_pair.py}.
+The dots mark three numerical stationary candidates.
+The shaded ratio interval is excluded for global minimizers
+by Theorem~\ref{th:robinswitch} over the whole mass range
+$0.09\le\rho\le0.11$. The exclusion uses separate inequalities.}
+\label{fig:robinswitch}
+\end{figure}
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -26300,6 +27327,19 @@ a matching upper bound for equal lengths under the
 opposite slope bound, and the coefficient identity.
 The variational equations, support description and
 the transfer estimates are proved in the text.
+For Theorem~\ref{th:robinpair}, \texttt{RobinPair}
+verifies the free transfer identities, matching,
+angle derivative sign and exterior envelope bounds.
+It proves the support inequality with a margin from
+the two spectral tests, the pointwise range, the
+passage hypotheses and the exterior estimates.
+For Theorem~\ref{th:robinswitch}, \texttt{RobinSwitch}
+checks the chord inequality given concavity of $D$,
+the rectangle and scaling bounds and coexistence
+given the compact graph, coverage and exclusions.
+The differential equations, continuation and compactness
+arguments are analytic. The strict numerical exclusions
+are verified separately with ball arithmetic.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the
