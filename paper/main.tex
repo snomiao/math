@@ -32,10 +32,11 @@
 We study the positive spectrum of a Sturm--Liouville equation with
 a signed weight and a fixed positive background. At prescribed mean
 and $L^p$ norm we give sharp forward ranges for gaps and ratios,
-with grid error estimates for the compact extrema. For the first
-and any higher Neumann level, and for lower periodic levels relative
-to the first, we reduce the two-mass minima at nonnegative mean to a
-strictly convex graph. The gap has a unique minimizing ratio and
+with grid error estimates for the compact extrema. For Neumann
+and lower periodic levels relative to the first, the sharp minima
+at nonnegative mean reduce by reflection to one short interval.
+At two prescribed sign masses we obtain a strictly convex graph.
+The gap has a unique minimizing ratio and
 quadratic growth there. An integral comparison determines the positive
 atoms and the intervening negative density, with sharp stability.
 We compute the leading growth of the least norm near the open
@@ -46,7 +47,9 @@ When the mean ranges over a nonnegative interval, the least gap
 in these variation problems occurs at an endpoint. Under the sign
 restriction alone a single transition at $a/q\simeq2.504921$
 separates a positive grid from a zero-mean optimizer, where $q$
-counts passages between peaks.
+counts passages between peaks. For $p>1$ a first-level constraint
+gives a unique short-interval profile. At the sup norm and
+$a/q\le1/2$, a unique step with positive mean gives the least gap.
 For two finite Robin ends and nonnegative
 mean the least gap from the first level admits a smooth signed
 optimizer exactly at $p=1+1/(2j+1)$, $j=0,1,\ldots$.
@@ -67,7 +70,7 @@ uniformly positive denominator for separated ends.
 
 \setcounter{tocdepth}{1}
 \begingroup
-\small
+\footnotesize
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.2em}}
 \makeatother
@@ -125,6 +128,10 @@ can prescribe any ratio above one at any two positive sign masses
 sizes of both masses at nonnegative mean leaves a strict threshold
 $T_n>1$ for ratios to the first level (Theorem~\ref{th:groundratio}).
 Theorem~\ref{th:forward} gives the complete range table.
+In the Neumann and lower periodic cases the principal infima for
+all exponents reduce to the first two Neumann levels after rescaling
+(Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
+\ref{th:halfsys} give a boundary value test for $p>1$.
 The perturbations and endpoint tests in Theorems~\ref{th:open},
 \ref{th:holder} and \ref{th:upperholder} distinguish exact smooth
 attainment from approximation of a relaxed extremum.
@@ -143,6 +150,13 @@ varies and locate the change from the grid to a signed cell.
 Near the open ratio threshold a
 short interval dominates the cost. Theorems~\ref{th:rise},
 \ref{th:rates} and \ref{th:constant} quantify this effect.
+
+At unit sup norm with the same background $a=1/2$ and nonnegative
+mean, the least first Neumann gap is about $9.83876263$,
+with mean near $0.82779799$ in the limit
+(Corollary~\ref{cor:capdigits}). Theorems~\ref{th:halfcap}
+and \ref{th:capfree} give the switching equations and the
+small-background classification.
 
 For the single-level problem see Theorem~\ref{th:periodic},
 Corollaries~\ref{cor:robinone} and \ref{cor:partition}, and
@@ -2936,6 +2950,7 @@ selects $\int w\le0$. Allowing strictly negative means of $w$ gives
 the full ranges above $1$ and $0$ at every positive cost, by case 1
 of Theorem~\ref{th:forward}. The coincidence criterion is unchanged.
 
+\section{Principal gaps and ratios at fixed variation}\label{sec:mass}
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
 in \eqref{eq:cone} explicitly. In particular this covers every
@@ -4656,6 +4671,741 @@ $\tanh(\xi/2)$, to enclose $\Phi_1$. The resulting intervals
 lie strictly above and strictly below one, respectively.
 \end{proof}
 
+\section{A first-level constraint for general exponents}\label{sec:half}
+For $1<p\le\infty$ the positive atoms of the preceding construction
+are unavailable. Nevertheless the same reflection pattern gives
+the exact lower bounds. The key is to fix a lower bound on the
+first eigenvalue before minimizing the higher one.
+
+Take $q\ge1$ and $n=q+1$ for Neumann conditions, or even $q\ge2$
+and $n=q$ on the circle. Fix $0\le s_0<r$. Use the mean and norm
+ball $K_r$ of Theorem~\ref{th:forward} and define
+\[
+ \alpha_{\max}=
+ \begin{cases}a^2/s_0,&s_0>0,\\+\infty,&s_0=0,\end{cases}
+ \qquad
+ b(\alpha)=\min\{\la_n(w):w\in K_r,\ \la_1(w)\ge\alpha\}.
+\]
+Use $+\infty$ for an absent level. The parameter $\alpha$ runs over
+$0<\alpha<\alpha_{\max}$, with the finite right endpoint also
+allowed. On $I=[0,L]$, $L=1/(2q)$, put
+$\E_I(h)=\int_I(h'^2+a^2h^2)\dd x$ and let $K_I$ be the class
+\[
+ \int_I w\dd x=Ls_0,\qquad \norm{w}_{L^p(I)}\le L^{1/p}r .
+\]
+The power $1/p$ is zero at infinity. Write $Q_{\alpha,I}\ge0$
+for $\alpha\int_I w h^2\dd x\le\E_I(h)$ for \emph{every}
+$h\in H^1(I)$.
+
+\begin{theorem}[A monotone half interval]\label{th:half}
+For $1<p\le\infty$ and the indicated parameters,
+\begin{equation}\label{eq:halfmin}
+ \frac1{b(\alpha)}
+ =\max_{\substack{w\in K_I,\ Q_{\alpha,I}\ge0\\
+            y(0)=0,\ y'\ge0,\ \E_I(y)\le1}}\int_I w y^2\dd x .
+\end{equation}
+Here $y\in H^1(I)$. The optimal weight on $I$ is unique. Reflect
+it evenly across the two ends to fill $[0,1]$. This gives the
+unique optimizer for $b(\alpha)$, up to rotation on the circle.
+At $\alpha=\alpha_{\max}<\infty$ the weight is constant $s_0$ and
+$b(\alpha)=(a^2+q^2\pi^2)/s_0$.
+Otherwise the reflected weight is nonconstant and the two
+levels are simple. The upper solution increases strictly from zero
+at the left end of $I$ to a Neumann maximum at the right.
+
+The function $b$ is continuous. It is constant up to the first
+level of the unconstrained minimizer of $\la_n$, and strictly
+increasing thereafter. In particular
+\begin{equation}\label{eq:halfouter}
+ \inf\mathcal G=\min_\alpha (b(\alpha)-\alpha),\qquad
+ \inf\mathcal R=\inf_\alpha b(\alpha)/\alpha .
+\end{equation}
+All relaxed optimizers of these two problems are the corresponding
+reflections at minimizing parameters. At positive mean both minima
+are attained. At zero mean the ratio $b(\alpha)/\alpha$ decreases
+strictly to $T_n$ as $\alpha\to\infty$.
+\end{theorem}
+
+The following equations also give a sufficient test for a cell,
+avoiding a global search in \eqref{eq:halfmin}.
+
+\begin{theorem}[A boundary value characterization]\label{th:halfsys}
+Suppose $0<\alpha<\alpha_{\max}$. The value $\beta=b(\alpha)>\alpha$
+and the optimizer in \eqref{eq:halfmin} are determined by the following
+conditions. Take $w\in K_I$ with $Q_{\alpha,I}\ge0$ and set $T=\beta/\alpha$.
+There are solutions $u,y$ of
+\begin{equation}\label{eq:halfsys}
+ \begin{split}
+ u''&=(a^2-\alpha w)u,\qquad u'(0)=u'(L)=0,\qquad
+                        u>0\ \text{or}\ u\equiv0,\\
+ y''&=(a^2-\beta w)y,\qquad y(0)=y'(L)=0,\qquad y'\ge0,\ y\not\equiv0.
+ \end{split}
+\end{equation}
+With $F=Ty^2-u^2$, the weight maximizes $\int_I F w$
+over $K_I$. Equivalently, if $F$ is nonconstant, then for suitable
+$\gamma\in\R$ and, at finite $p$, $\kappa>0$,
+\begin{equation}\label{eq:halfgraph}
+ \begin{cases}
+ F=\gamma+\kappa |w|^{p-2}w,\quad \int_I|w|^p=Lr^p,&1<p<\infty,\\
+ w\in r\,\operatorname{Sign}(F-\gamma),&p=\infty ,
+ \end{cases}
+\end{equation}
+where $\operatorname{Sign}(0)=[-1,1]$ and elsewhere it is the
+ordinary sign. If $F$ is constant the weight is strictly positive
+and given by \eqref{eq:halfconstant} below. In all cases
+\begin{equation}\label{eq:halfslope}
+              0\le u'<y'\qquad(0<x<L).
+\end{equation}
+Conversely any solution of these conditions gives the unique
+optimal weight and the optimal value. For sufficiency one may impose
+\eqref{eq:halfslope} explicitly.
+\end{theorem}
+
+\smallskip\noindent\emph{Optimization on the half interval.}
+At the finite extreme $\alpha_{\max}$ the constant test is an
+equality in the nonnegative form, forcing $w=s_0$ by polarization,
+both on the half interval and on the whole domain. The first
+Dirichlet--Neumann mode on $I$ gives \eqref{eq:halfmin} there.
+For the remainder assume $\alpha<\alpha_{\max}$.
+
+Write $b_I$ for the reciprocal of the right side of
+\eqref{eq:halfmin}. The maximum exists by weak compactness
+(weak star for $w$ at infinity), compact embedding for $y$ and
+closedness of the constraints. It is positive. At positive mean
+use the constant weight. At zero mean take a small positive
+multiple of $x-L/2$ and test with $y$ proportional to $x$.
+The form constraint holds by the continuous embedding.
+Fix an optimizer $w,y$, put $\beta=b_I$, $T=\beta/\alpha$
+and note $\E_I(y)=1$. Then $\beta>\alpha$ by the ground inequality,
+since a nonzero null vector of $Q_{\alpha,I}$ satisfies a Neumann
+condition at zero and cannot vanish there.
+
+At fixed $y$, removing the form constraint by a multiplier gives
+either $u=0$ or a positive Neumann null solution $u$ at $\alpha$,
+such that $w$ maximizes $\int_I(Ty^2-u^2)w$ over $K_I$.
+Here are details. On $K_I$ use the continuous convex constraint
+\[
+ c(v)=\alpha\sup_{\E_I(h)\le1}\int_I v h^2\dd x-1\le0 .
+\]
+It is strict at $s_0$. For $d$ near zero the maximum of
+$\int_I T y^2 v$ under $c(v)\le d$ is finite, concave and
+nondecreasing in $d$. A supporting slope at zero is nonnegative
+and gives the multiplier by concavity on the whole feasible
+$d$ interval. When $c(w)<0$ take multiplier zero. At $c(w)=0$
+the null vector is simple by separated uniqueness and has one
+sign by the ground-state argument. The directional derivative of
+$c$ is integration against $\alpha$ times its squared
+energy-normalized vector. This follows also by taking limits of
+the maximizing tests on a short segment. The first variation of the
+penalized linear functional on segments in $K_I$ gives the assertion
+after scaling that vector by the square root of the product of
+$\alpha$ and the multiplier.
+
+At nonconstant $F$, H\"older duality with the scalar mean multiplier
+gives \eqref{eq:halfgraph} as in Proposition~\ref{prop:endpoint}.
+At infinity minimize $\gamma Ls_0+r\int_I|F-\gamma|$.
+The two one-sided derivatives allow filling the level set to
+the required mean, and equality in the pointwise bound gives the
+displayed graph for every maximizing weight. These arguments also
+give sufficiency for the linear test. In particular at ordered
+\emph{distinct} values of $F$ the weights have the same weak order
+outside a null set.
+
+\smallskip\noindent\emph{Removal of the monotonicity constraint.}
+At fixed $w$ vary $y$ in the cone $y(0)=0$, $y'\ge0$, using the
+homogeneous quotient. Put
+\[
+       \pi(x)=\int_x^L(\beta w-a^2)y\dd t .
+\]
+For every $h(0)=0$ with $h'\ge0$ the polarized form gives
+$\int_I(y'-\pi)h'\ge0$, with equality for $h=y$.
+Indeed $Q_{\beta,I}$ is nonnegative on this cone and vanishes at
+$y$. Since $h'$ is an arbitrary nonnegative $L^2$ function,
+\begin{equation}\label{eq:halfproject}
+   y'=\max(\pi,0),\qquad \pi'=(a^2-\beta w)y,\qquad \pi(L)=0 .
+\end{equation}
+In particular $y$ is $C^1$, and $\pi(0)>0$. Otherwise uniqueness
+for this Lipschitz system with integrable coefficients gives
+$y\equiv0$. Hence $y>0$ on $(0,L]$.
+
+First suppose $u>0$. Write $p_0=u'/u$. If $p_0<0$ on a component
+$(c,d)$ then $F$ increases strictly there, so $w$ is nondecreasing
+there up to null sets. The identity
+$p_0'=a^2-\alpha w-p_0^2$ precludes such a component. In fact
+$a^2-\alpha w$ is nonincreasing. If it is positive anywhere
+in the essential sense, $u''>0$ on an initial subinterval, contrary
+to $u'(c)=0$ and $u'<0$. Otherwise $u''\le0$ throughout and
+$u'(d)=0$ is impossible. This also covers constant $F$ since then
+strict increase is already impossible. Thus $p_0\ge0$.
+For $x>0$ set $m=\pi/y$ and $R=m-Tp_0$. Cancellation of the
+weight gives a continuous derivative
+\[
+       R'=-(T-1)a^2-m\max(m,0)+T p_0^2 .
+\]
+At every zero, including $L$, this derivative equals
+$-(T-1)(a^2+T p_0^2)<0$. Since $R(L)=0$, we have $R>0$ on
+$(0,L)$. Thus $y'=\pi>0$ there, proving the upper equation
+and strict increase of $y/u$.
+
+If $u=0$, then $F=Ty^2$. At finite $p$ the weight is nondecreasing.
+The same holds at infinity except possibly on the set $F=\gamma$.
+Before that set $w=-r$, so $\pi$ increases from a strictly positive
+value and $y$ cannot have a plateau upon entry. If the set begins
+at zero the same conclusion follows from $\pi(0)>0$.
+Thus the level set has measure zero at infinity as well.
+For nondecreasing $w$ the function $\pi$ is first nondecreasing
+then nonincreasing. Since $\pi(0)>0$ and $\pi(L)=0$, it is positive
+in the interior. Indeed a terminal interval with $\pi=0$ would
+have $w=a^2/\beta$ there and $w\le a^2/\beta$ earlier, a contradiction.
+This gives \eqref{eq:halfsys} and \eqref{eq:halfslope} in this case.
+
+
+\smallskip\noindent\emph{Strict comparison of the two derivatives.}
+Let $u>0$. On any open interval where $y'-u'<0$, the inequality
+$y'/y>Tu'/u$ implies $u>Ty$. Also $F'<0$, so $w$ is nonincreasing.
+There
+\begin{equation}\label{eq:halfdiff}
+  (y'-u')'=(u-Ty)
+       \left\{\alpha w-a^2\frac{1-y/u}{1-Ty/u}\right\}.
+\end{equation}
+The expression in braces is strictly decreasing since $y/u$
+increases. Thus $y'-u'$ is first nondecreasing and then
+nonincreasing, allowing either part to be empty. A negative component
+is impossible, since $y'(0)>0$, $u'(0)=0$ and both derivatives
+vanish at $L$. If $y'=u'$ at an interior point, their common value
+is positive. Again $u>Ty$ and $F'<0$ on a neighborhood, and
+\eqref{eq:halfdiff} precludes an interior minimum there.
+This proves \eqref{eq:halfslope} even for the set-valued graph.
+
+When $F$ is constant, write $u^2=K+Ty^2$ with $K=u(0)^2>0$ and
+$Y=y(L)$. Then $D=u^2-T^2 y^2>0$ in the interior.
+Constancy of $y'^2-u'^2-a^2(y^2-u^2)$ by the equations gives
+\[
+           D\,y'^2/u^2=a^2(T-1)(Y^2-y^2).
+\]
+If $D(L)=0$, cancellation would give a positive limiting
+$y'(L)$, impossible. Differentiating $F$ twice now yields
+\begin{equation}\label{eq:halfconstant}
+                  \alpha w=a^2 K D(L)/D^2>0 .
+\end{equation}
+
+\smallskip\noindent\emph{Comparison on the whole domain.}
+We prove sufficiency directly. Reflect the half interval using
+$u$ even at both ends, $y$ odd at $0$ and even at $L$, and $w$
+even at both ends. This gives a feasible weight on the full domain.
+The ground inequality sums over its half intervals. By the nodal
+count $y$ has index $n$ on the Neumann interval and $q$ or $q+1$
+on the circle. In particular $\la_n\le\beta$ in either case.
+
+Set $Y=y(L)$ and define the even function $g$ on $[-Y,Y]$ by
+$g(y(x))=u(x)$. It is Lipschitz, with $0\le g'<1$ on $[0,Y)$
+and $g'(0)=0$. Write $F_0(t)=Tt^2-g(t)^2$.
+At finite $p$ and nonconstant $F$, let
+$\mathcal L(v)=\alpha\gamma v+\alpha\kappa |v|^p/p$.
+At $p=\infty$ take $\mathcal L(v)=\alpha\gamma v$ for $|v|\le r$,
+infinite outside. With
+\[
+      P(t)=\sup_v\{\alpha F_0(t)v-\mathcal L(v)\}
+\]
+we have equality at $t=y(x)$, $v=w(x)$ by \eqref{eq:halfgraph}.
+For constant $F$ take $\mathcal L(v)=\alpha Fv$ on all of $\R$,
+so $P=0$. In all cases the reflected weight maximizes
+$\int\mathcal L(w)$ on $K_r$.
+The function $P$ is Lipschitz, and
+$(P(y))'=\alpha w F'$ almost everywhere, including the level
+set at infinity where $F'=0$ almost everywhere.
+The two equations therefore give a constant
+\[
+ J=y'^2-u'^2-a^2(y^2-u^2)+P(y),\qquad
+ V(t)=J+a^2(t^2-g(t)^2)-P(t).
+\]
+We have $V(y)=(1-g'(y)^2)y'^2$, strictly positive away from
+the peak. The function $D_0(t)=\sqrt{(1-g'(t)^2)V(t)}$ extends
+continuously by zero at both endpoints, since $V(\pm Y)=0$.
+
+For a competitor $\widetilde w\in K_r$ with first level at least
+$\alpha$ and $\la_n\le\beta$, form $h$ from its upper mode by
+rescaling each nodal piece to peak modulus $Y$ as in
+\eqref{eq:calibrate}. Then
+\begin{align}
+ \int\mathcal L(w)\dd x
+ &\ge\int\mathcal L(\widetilde w)\dd x
+ \ge\int\{\alpha F_0(h)\widetilde w-P(h)\}\dd x\nonumber\\
+ &\ge\E(h)-\E(g(h))-\int P(h)\dd x\nonumber\\
+ &\ge2\int D_0(h)|h'|\dd x-J
+ \ge4q\int_0^Y D_0(t)\dd t-J .\label{eq:halfcal}
+\end{align}
+Here the third inequality uses the ground and upper form tests,
+strictly if $\la_n<\beta$. The fourth is a square completion.
+One needs no value of $g'$ at the peaks, since $h'=0$ almost
+everywhere on either peak level set. The last inequality counts
+the $q$ passages between opposite peaks. Equality throughout holds
+for the reflected cell tested with its reflected $y$, without
+needing to know which periodic index it has. This proves
+$b(\alpha)=b_I=\beta$ and \eqref{eq:halfmin}.
+
+In equality the strict increase of the primitive of $D_0$ forces
+monotonicity on each traversal. Away from the peaks the square
+completion gives
+\[
+                    |h'|=y'(y^{-1}(|h|))
+\]
+almost everywhere, with the inverse taken on $I$. Separation of
+variables on compact interior height intervals followed by a limit
+gives traversal length at least $2L$. Since $2qL=1$, there is no
+room for a plateau or an exterior interval. Thus $h$ agrees
+with the reflected solution up to sign and rotation.
+If $u>0$, equality in the ground test recovers the weight from
+the equation for $g(h)>0$. If $u=0$, the linear test determines
+it from $F_0(h)$ by \eqref{eq:halfgraph}, also at infinity since
+the threshold set is null. This proves the full equality assertion
+and uniqueness on $I$ by using the Neumann construction there.
+At an interior $\alpha$ the optimizer cannot be constant.
+Indeed \eqref{eq:halfconstant} is nonconstant and otherwise
+\eqref{eq:halfgraph} excludes a constant of magnitude less than
+$r$, since at infinity this would force $F=\gamma$ everywhere.
+A double upper periodic level would allow a real eigenfunction
+vanishing at any prescribed point. Applying equality with each
+such function makes that point a midpoint of the reflected weight.
+Invariance under all translations would make the weight constant.
+Thus the upper level is simple.
+
+\smallskip\noindent\emph{The outer parameter.}
+The function $b$ is nondecreasing by inclusion of feasible sets
+and lower semicontinuous by compactness. Mixing with a small
+proportion of the constant $s_0$ gives strict slack in the ground
+constraint at every interior $\alpha$, proving right continuity.
+For sufficiently small $\alpha$ this constraint is inactive
+uniformly by the form bound, so the unconstrained minimizer is
+unique up to rotation. Let $\alpha_c$ be its first level. For
+$\alpha\le\alpha_c$ it remains optimal. Above $\alpha_c$ every
+optimizer has first level exactly $\alpha$. Indeed if the
+constraint were slack, the multiplier would vanish, and the
+comparison with $u=0$ uses no lower test. This would give the
+unconstrained optimum. Equality of $b$ at two distinct parameters
+above $\alpha_c$ is therefore impossible by uniqueness at the
+smaller parameter.
+
+For any competitor use its actual first level as $\alpha$. Conversely
+a minimizing weight for $b(\alpha)$ has first level at least
+$\alpha$, so its gap and ratio are no larger than $b(\alpha)-\alpha$
+and $b(\alpha)/\alpha$. This proves \eqref{eq:halfouter} and its
+equality assertion by Theorem~\ref{th:forward}. Neither observable
+can minimize at the finite right endpoint since the constant weight
+has norm slack and admits the perturbations of Theorem~\ref{th:open}.
+At zero mean take $\alpha_2>\alpha_1$ and multiply the weight for
+$\alpha_1$ by $\alpha_1/\alpha_2$. This gives
+$b(\alpha_2)/\alpha_2\le b(\alpha_1)/\alpha_1$. Equality would give
+an optimizer of strict norm slack at zero mean, impossible by
+\eqref{eq:halfgraph} and \eqref{eq:halfconstant}. The limit
+is $T_n$ by \eqref{eq:halfouter}. This completes both proofs.
+
+\begin{corollary}[An additional scalar equation]\label{cor:halfcritical}
+For the gap, and for the ratio when $s_0>0$, one may restrict
+\eqref{eq:halfouter} to solutions of \eqref{eq:halfsys},
+\eqref{eq:halfgraph} with $u>0$, nonconstant $F$ and
+\begin{equation}\label{eq:halfcritical}
+             \int_I w u^2\dd x=c\int_I w y^2\dd x ,
+ \qquad c=1\ \text{for the gap},\qquad c=T\ \text{for the ratio}.
+\end{equation}
+Take the smallest objective among these solutions. Every minimizing
+parameter $\alpha$ is in $[\alpha_c,\alpha_{\max})$.
+\end{corollary}
+\begin{proof}
+An optimizer of the original problem on the ball must solve the
+constrained problem at its actual first level. Below $\alpha_c$
+both outer objectives are strictly decreasing, and the finite
+right endpoint was excluded above. The two levels are simple.
+Normalize the positive ground solution and the upper mode by
+\eqref{eq:halfcritical}. On a segment from $w$ to any $v\in K_I$,
+reflect the weights and differentiate $\la_n-c\la_1$ with $c$
+fixed at its starting value. The sign of this derivative is the
+sign of the derivative of the objective, and the derivative is
+\[
+       -\frac{\alpha}{\int_I w y^2\dd x}
+             \int_I (Ty^2-u^2)(v-w)\dd x .
+\]
+Thus $w$ maximizes the linear test for this normalization.
+A constant $F$ would equal $-u(0)^2$ and give
+$-Ls_0 u(0)^2=(T-c)\int_I w y^2\dd x$, impossible in both
+cases. This proves necessity. Conversely every solution as stated
+is feasible and optimal at its own first-level constraint by
+Theorem~\ref{th:halfsys}. Taking the least value therefore suffices.
+\end{proof}
+
+\begin{corollary}[Index scaling]\label{cor:halfscale}
+For all $1\le p\le\infty$ and $0\le s_0<r$, the two principal
+infima in these index families are obtained from the first two
+Neumann levels at background $a/q$ and the same $p,r,s_0$.
+The ratio infimum is unchanged and the gap infimum is multiplied by
+$q^2$. The same relations hold at nonnegative mean. For the
+periodic upper member $n=q+1$ the gap infimum is strictly larger.
+At prescribed $s_0>0$ its ratio infimum is also strictly larger.
+\end{corollary}
+\begin{proof}
+Rescale the reflected intervals to the first two Neumann levels.
+The mean and normalized norms are unchanged and both levels pick
+up the factor $q^2$. For measures transfer the masses by the same
+repetition, dividing by $q$ and adding the two incident halves
+at shared sites. Use Theorems~\ref{th:cell} and \ref{th:half},
+and take the infimum over the allowed means for the sign restriction.
+For strict comparison, any tie at a relaxed optimizer would force
+a nonsimple lower member. This contradicts the equality description
+and simplicity at a minimizing parameter. At $p=1$ use the
+positive atom count instead. The compactness required for attainment
+is supplied by Theorem~\ref{th:forward} and Corollary~\ref{cor:cone}.
+\end{proof}
+
+\subsection{Switches at the sup norm}\label{sec:halfcap}
+
+At $p=\infty$ the differential characterization has a finite
+description. A contact interval below means an interval of constancy
+of $F$ at $\gamma$. All specifications of a weight are up to null sets.
+We use $c,b$ for positions in this subsection.
+
+\begin{theorem}[At most three intervals]\label{th:halfcap}
+Let $p=\infty$ and $0<\alpha<\alpha_{\max}$. Every optimizer
+on $I$ has, in order, the following intervals, some possibly empty:
+\begin{enumerate}
+\item a contact interval $[0,c]$ with a density of one sign or zero,
+given by \eqref{eq:capdensity} below,
+\item $w=-r$ on $(c,b)$,
+\item $w=r$ on $(b,L)$.
+\end{enumerate}
+The case $c=L$ gives the strictly positive profile
+\eqref{eq:halfconstant}. With $c=0$ one has the step
+\begin{equation}\label{eq:capstep}
+                b=\frac{L}{2}(1-s_0/r).
+\end{equation}
+This step is optimal exactly for $\alpha\le\alpha_c$, where
+$\alpha_c$ is its first Neumann level. For $\alpha>\alpha_c$
+one has $c>0$. If $0<c<L$ the last interval is nonempty.
+The contact density has strictly increasing modulus away from
+zero unless it vanishes identically.
+\end{theorem}
+
+\begin{proof}
+With $u=0$ the strict increase of $F$ and the mean condition give
+\eqref{eq:capstep}. This applies to the unconstrained minimum
+by taking $\alpha$ sufficiently small. The assertion on exactly
+which constraints give this step follows by feasibility and
+uniqueness. Suppose now $u>0$ and $F$ is nonconstant.
+Put
+\[
+ A=\alpha r,\quad W=\alpha w,\quad k^2=A-a^2,\quad j^2=TA-a^2,
+ \quad p_0=u'/u,\quad m=y'/y .
+\]
+Here $k^2>0$ since otherwise $u''\ge0$ with strict inequality on
+a set of positive measure, contrary to the Neumann conditions.
+We already have $m>Tp_0\ge0$ in the interior. A sharper comparison
+comes from
+\begin{equation}\label{eq:capwronskian}
+ \big[y(k^2m-j^2p_0)\big]'
+  =-y\big[(T-1)a^2(A-W)+j^2p_0(m-p_0)\big]\le0 .
+\end{equation}
+This follows by differentiating with $m'=a^2-TW-m^2$ and
+$p_0'=a^2-W-p_0^2$. The bracketed expression on the left before
+differentiation vanishes at $L$. Consequently $k^2m\ge j^2p_0$.
+
+On a component of $F>\gamma$ one has $W=A$. There $u'>0$
+since $u''=-k^2u<0$ and $u'\ge0$. Thus
+\begin{equation}\label{eq:capturn}
+       \left(\log\frac{Ty y'}{u u'}\right)'
+       =m-p_0+\frac{k^2}{p_0}-\frac{j^2}{m}>0 .
+\end{equation}
+Such a component cannot start at zero, since $u'(0)=0$.
+Its left end has $F'\ge0$, so \eqref{eq:capturn} makes $F'>0$
+throughout the component. It must run to $L$.
+
+On a component of $F<\gamma$ one has $W=-A$. The function
+$Z=F'$ is smooth there and satisfies
+\begin{equation}\label{eq:capneg}
+           Z''=4(a^2+TA)Z+8(T-1)A u u' .
+\end{equation}
+This component cannot run to $L$, since $u''>0$ there would
+contradict $u'\ge0$ and $u'(L)=0$. At its left end $Z\le0$,
+including at zero. Somewhere inside $Z>0$, since $F$ must
+rise to $\gamma$. By \eqref{eq:capneg} a positive maximum of
+$Z$ cannot occur inside, so at the right end $Z>0$. This gives
+immediate entry into the terminal positive interval. There is
+therefore at most one component of $F<\gamma$, and the remaining
+initial interval is a contact. The same conclusion holds when
+there is no component of $F<\gamma$.
+
+On a contact of positive length normalize $u(0)=1$ and put
+$d=y'(0)^2>0$. Then $\gamma=-1$ and
+\begin{equation}\label{eq:capdensity}
+ \begin{split}
+ u^2&=1+Ty^2,\qquad D=u^2-T^2 y^2=1-T(T-1)y^2,\\
+ \frac{D}{u^2}y'^2&=d-a^2(T-1)y^2,\qquad
+                  W=\frac{a^2-Td}{D^2}.
+ \end{split}
+\end{equation}
+Indeed $D>0$ before $L$ by the strict slope comparison.
+The equations give the first integral as in the proof of
+\eqref{eq:halfconstant}, then differentiating $F$ twice gives
+the last identity. Since $D$ decreases strictly the assertion
+on the modulus follows. If the contact fills $I$, use
+\eqref{eq:halfconstant} including the endpoint. In particular
+a contact of positive length cannot be a piece of the step
+\eqref{eq:capstep}.
+\end{proof}
+
+\paragraph{Finite equations for the constrained search.}
+For $0<c<L$, start with \eqref{eq:capdensity}. Recover $c$ and
+the contact mass by integrating
+\[
+   \frac{\dd x}{\dd y}
+    =\frac{\sqrt{1-T(T-1)y^2}}
+      {\sqrt{(1+Ty^2)(d-a^2(T-1)y^2)}} .
+\]
+Use positive radicands up to the cut and check $|W(c-)|\le A$.
+On $[c,b]$ continue by the constant-coefficient equations with
+$W=-A$, using hyperbolic functions. Require
+\[
+ F(b)=-1,\quad
+ \frac{u'(b)}{u(b)}=k\tan(k(L-b)),\quad
+ \frac{y'(b)}{y(b)}=j\tan(j(L-b)),\quad 0<j(L-b)<\frac\pi2,
+\]
+together with $\int_0^c W\dd x + A(L-2b+c)=\alpha Ls_0$.
+The first equation is automatic when $c=b$. Complete the two
+profiles by cosines with derivative zero at $L$. These tests suffice.
+Indeed both profiles increase on $(c,L)$ and the positive ground
+solution gives the nonnegative form. If $b>c$, then $Z(c)=0$ and
+$\int_c^b Z=0$. Equation~\eqref{eq:capneg} precludes a positive
+interior maximum and $Z$ cannot vanish on an interval. Thus $Z$ is
+negative then positive, $F<-1$ inside and $Z(b)>0$. For $c=b$
+one has $Z(b)=0$. On the last interval \eqref{eq:capturn}
+applies directly by the two cosine formulas, since
+$\tan t/t$ increases on $(0,\pi/2)$. Hence $F>-1$ there.
+This verifies the graph, so Theorem~\ref{th:halfsys} applies.
+The option $c=L$ cannot give either minimum of
+Corollary~\ref{cor:halfcritical}.
+
+\subsection{A positive optimal mean at the sup norm}
+The distinction between variation and the sup norm persists even
+when only the sign of the mean is prescribed. In order to compare
+different indices let
+\[
+    \xi=a/q,\qquad z=\xi^2/4,\qquad v=b/L,\qquad C=1-v .
+\]
+In the rest of this subsection $A,B$ are the two levels of the
+step on the unit interval in the variable $x/L$, with background
+$z$ and cap one. Thus on the original domain the levels are
+$4q^2 A/r,4q^2 B/r$. Write
+\[
+ k^2=A-z,\quad h^2=A+z,\quad j^2=B-z,\quad e^2=B+z .
+\]
+The matching conditions are
+\begin{equation}\label{eq:steps}
+       p_0=k\tan(kC)=h\tanh(hv),\qquad
+       m=j\tan(jC)=e\coth(ev),
+       \qquad 0< kC< jC<\pi/2 .
+\end{equation}
+Use $A=z,B=z+\pi^2/4$ at $v=0$. At $z=0$ only $B$ will be used.
+
+\begin{theorem}[Interior mean and the small-background optimum]\label{th:capfree}
+Let $p=\infty$ and $a>0$. For an allowed interval of means
+$[s_-,s_+]\subset[0,r]$ with $s_-<s_+$, the relaxed minimum
+of the principal gap is the least among the following values:
+\begin{enumerate}
+\item the two fixed-mean minima, using the constant at $r$,
+\item the values $4q^2(B-A)/r$ at the finitely many critical
+points of $B-A$ with $r(1-2v)\in(s_-,s_+)$.
+\end{enumerate}
+Each interior-mean optimizer is a step. The same infimum holds
+for smooth sign-changing densities at exact norm.
+
+For $\xi\le1/2$ and all nonnegative means allowed, the sharp gap
+infimum is
+\begin{equation}\label{eq:capfree}
+ \frac{4q^2}{r}\big(B(v_*)-A(v_*)\big)
+ <\frac{q^2\pi^2}{r},\qquad
+ A'(v_*)=B'(v_*),\qquad 0<v_*<9/50 .
+\end{equation}
+The equation has exactly one root in that interval and the
+reflected step is the only relaxed minimizer up to rotation.
+Its mean is $r(1-2v_*)>0$. As $\xi\downarrow0$,
+\begin{equation}\label{eq:capasymp}
+ v_*\sim \frac{\sqrt2}{\pi^2}\xi,\qquad
+ \frac r{q^2}\inf\mathcal G=
+ \pi^2-\frac{4\sqrt2}{3\pi^2}\xi^3+o(\xi^3).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At an interior mean the graph in Corollary~\ref{cor:halfcritical}
+can be taken with $\gamma=0$. Indeed a short segment to any weight
+in the norm ball is allowed. Since $u(0)>0$, the contact at zero
+is impossible. Theorem~\ref{th:halfcap} leaves only the step.
+For a step the two separated eigenvalues in \eqref{eq:steps} are
+simple, positive and real analytic in $v$ up to both ends. One
+can use the analytic transfer matrices, whose eigenvalue derivative
+at the boundary zero is nonzero by the positive weighted square
+integral. This also covers $v=0$. At zero the derivative of $B-A$
+is $-2z$ as verified below. There are therefore only finitely many
+critical points. Compactness and Theorem~\ref{th:forward} prove
+the first assertion. At $s_+=r$ the constant is approached by
+taking means slightly below $r$ before using smooth recovery.
+
+We now suppose $0<\xi\le1/2$. First exclude zero mean. In the
+rescaled first two Neumann levels the ratio threshold exceeds
+$27/8$. Here is a short rational verification from
+\eqref{eq:env} with $d=4$. By monotonicity in the background it
+suffices to take $\xi=1/2$. Put
+\[
+   T=27/8,\quad a_1=(T-1)/4,\quad a_2=T(T-1)/4,\qquad
+   R(H,K,x)=\frac2{H+K+\sqrt{(H-K)^2+T^2 x^2}} .
+\]
+On a quadrant substitute $x=\tan\theta$ and then invert $x$ on
+the tail. The expression in \eqref{eq:env} at this $d$ becomes
+\[
+   \int_0^1\{R(1+a_1x^2,a_2 x^2,x)+R(x^2+a_1,a_2,x)\}\dd x .
+\]
+Both functions decrease by entrywise comparison of nonnegative
+matrices. The right sum with $32$ equal parts is greater than
+$1.005$, even rounding each square root up to a multiple of
+$10^{-5}$. Thus the ratio bound follows. For the second level,
+the zero-mean minimum without a constraint on the first level
+is the step at $v=1/2$. At $z=0$ its $j$ satisfies
+$\tan(j/2)\tanh(j/2)=1$, so $j>15/8$ by substitution.
+Increasing $z$ increases $B$ by the Rayleigh quotient.
+Consequently the normalized gap at zero mean satisfies
+\[
+           r\mathcal G/q^2\ \ge\ 4(15/8)^2(1-8/27)>\pi^2 .
+\]
+A constant at the positive cap gives $\pi^2$. It remains to
+compare the steps.
+
+For the two step profiles normalized to one at $v>0$, let $U,Y$
+denote the two integrals of the signed weighted square, respectively.
+By the elementary cosine and hyperbolic integrals,
+\begin{equation}\label{eq:stepmom}
+ U=\frac{1-2v+p_0^2(C/k^2+v/h^2)}2+\frac{z p_0}{k^2 h^2},
+ \qquad
+ Y=\frac{1-2v+m^2(C/j^2+v/e^2)}2+\frac{z m}{j^2 e^2}.
+\end{equation}
+Differentiating the matching conditions gives
+\begin{equation}\label{eq:stepder}
+        A'=2A/U,\qquad B'=2B/Y .
+\end{equation}
+In fact the partial derivative of the tangent side minus the
+hyperbolic side with respect to the spectral parameter is the
+signed integral. The derivative in $v$ at fixed parameter is
+minus twice the parameter at a match. One also has $U\ge1-2v$
+by monotonicity of the profiles, with $U\to1$ at zero, and
+$Y\to\infty$ there.
+
+Here is an exclusion of $9/50\le v\le1/2$ using only
+\eqref{eq:steps}. For either level the level minus $z$ is
+nondecreasing in $z$ by the Rayleigh quotient on the half interval,
+since the weight is at most one. Both levels increase in $v$ by
+\eqref{eq:stepder}. For successive entries $l,t$ of the first
+row below, the entry $D$ under $l$ satisfies
+\[
+        4(A(t,1/16)-1/16)<D<4B(l,0)-9.87.
+\]
+\[
+\begin{array}{c|cccccccccc}
+ v & .18&.20&.22&.25&.30&.35&.40&.45&.47&.50\\ \hline
+ D & .17&.21&.28&.40&.65&1.0&1.7&2.4&3.3& -
+\end{array}
+\]
+For reproducibility the two inequalities are just
+\[
+ \begin{split}
+ k\tan(k(1-t))&>h\tanh(ht),\qquad k^2=D/4,\quad h^2=D/4+1/8,\\
+ \tan(j(1-l))\tanh(jl)&<1,\qquad j^2=(9.87+D)/4 .
+ \end{split}
+\]
+The matching differences are strictly increasing up to the
+first tangent pole, since the cosine integral is at least $C$
+and the hyperbolic integral is at most $v$. Clear positive
+denominators in these tests and in the test at $15/8$ above.
+Taylor polynomials through degree $16$ with absolute remainders
+$5(3/2)^{17}/17!$ suffice, since all arguments are below $3/2$.
+Thus $4(B-A)>\pi^2$ on every one of the displayed intervals.
+
+Finally $B'/A'$ is strictly increasing on $0<v\le9/50$. To see
+this, differentiate $U$ as the difference of the two squared
+integrals normalized at the switch. At fixed $v$ its partial
+derivative in $A$ is nonnegative. The cosine profile normalized
+at $v$ increases pointwise with $k$, and the normalized hyperbolic
+cosine decreases with $h$. Its partial derivative in $v$ at fixed
+$A$, evaluated at a match, is $-2-2p_0 U$ by differentiating the
+two normalizing factors. Thus
+\[
+       (\log A')'\le4/U+2p_0<7 .
+\]
+Indeed $U\ge1-2v$, and $p_0\le(A+z)v$ with $A\le z/(1-2v)$
+by the constant test.
+
+For $B$ we give explicit estimates to control the singular
+normalization at zero. From $jC<\pi/2$ one has $e^2<4$.
+The function $m=e\coth(ev)$ has partial derivative in $e^2$
+equal to the integral of the squared hyperbolic sine normalized
+at $v$, at most $v/3$ by convexity. Hence
+\[
+ \begin{gathered}
+ 1/v\le m\le 1/v+4v/3<1.05/v,\qquad Y\ge1/(10v^2),\\
+ B'\le80v^2,\qquad m'\le4-1/v^2+80v^3/3<-0.86/v^2 .
+ \end{gathered}
+\]
+Set $H=C/j^2+v/e^2$. It decreases since $B'>0$ and $j\le e$.
+Using $H>1/4$ and $j^2\ge\pi^2/4$ in \eqref{eq:stepmom},
+\[
+ \frac{2Y}{Hm^2}\le1+4v^2+\frac{2zv}{j^2}<1.2,\qquad
+             Y'\le Hm m'.
+\]
+It follows that $(\log B')'\ge-Y'/Y\ge-5m'/(3m)>4/(3v)>7$.
+Thus $B'/A'$ grows strictly from zero. Since the value at $9/50$
+exceeds the value at zero, there is exactly one critical point,
+a strict minimum with positive second derivative. This proves
+\eqref{eq:capfree} and uniqueness.
+
+As $z\to0$, the minimum must tend to $v=0$ since on every
+closed subinterval away from zero in $[0,9/50]$ the first level
+tends uniformly to zero and $B(v,0)>\pi^2/4$. As $(z,v)\to(0,0)$
+at positive parameters, the constant test, the normalized profiles
+and \eqref{eq:stepmom} give $A/z\to1$, $U\to1$,
+$B\to\pi^2/4$ and $Y v^2\to2/\pi^2$. Hence $A'\sim2z$ and
+$B'\sim\pi^4 v^2/4$. Equating these derivatives and integrating
+their difference up to $v_*$ gives \eqref{eq:capasymp}.
+\end{proof}
+
+\begin{corollary}[The first Neumann pair at $a=1/2$]\label{cor:capdigits}
+At unit sup norm and nonnegative mean,
+\[
+ \begin{split}
+   0.82779798535078447385&<\int w_*\dd x<0.82779798535078447386,\\
+   9.83876263423615266318&<\inf\mathcal G<9.83876263423615266319 .
+ \end{split}
+\]
+Here $w_*$ is the unique relaxed minimizer.
+\end{corollary}
+\begin{proof}
+The following rational instructions give the enclosures. At
+$v=0.0861010073246077630708$ and $0.0861010073246077630711$,
+respectively, bisect the increasing matching differences in
+\eqref{eq:steps} $78$ times, using initial brackets
+$[0.063,0.09]$ for $A$ and $[2.52,2.58]$ for $B$.
+The signs of $BU-AY$ by \eqref{eq:stepmom} are negative and
+positive, respectively. Enclose both levels between their
+respective brackets by monotonicity and use $4(B-A)$.
+For arithmetic, round interval endpoints outward to multiples of
+$10^{-31}$, also for square roots by integer comparison. Use
+reciprocal intervals before multiplication for division by
+variable intervals. For the four trigonometric and hyperbolic
+functions start with term one, successively multiply by the
+argument and divide by $i$ at step $i$, summing the even and
+odd terms separately with the appropriate signs through degree
+$40$. Enlarge by $5(3/2)^{41}/41!$ for each remainder.
+The arguments lie in $[0,3/2]$. The script
+\texttt{numerics/caps.py} implements these tests and the rational
+comparisons in Theorem~\ref{th:capfree}.
+\end{proof}
+
+\section{Inverse budgets and asymptotic regimes}\label{sec:inversebudget}
 \subsection{Inverting the forward bounds at fixed mean}
 
 \begin{corollary}[Exact cost above the relaxed minimum]\label{cor:budget}
@@ -6658,6 +7408,19 @@ successive orders between $1.997$ and $2.001$ for the ratio excess.
 At the zero-mean gap minimum the analogous gap orders were between
 $1.998$ and $2.001$.
 
+For Theorems~\ref{th:half} and \ref{th:halfsys},
+\texttt{numerics/half.py} solves the boundary equations with
+\eqref{eq:halfcritical} at $r=1$, $p=2,4/3$ and $a/q=1/2,2$.
+It takes $s_0=0,0.1$ for the gap and $s_0=0.1,0.9$ for the
+ratio. The oscillation of the conserved expression $J$ on $4096$
+midpoints was below $2\cdot10^{-9}$ in all $16$ examples.
+Reflecting to Neumann $q=1,3$ and periodic $q=2,4$, it computes
+the two levels independently with $80q$ cosine or $40q$ positive
+Fourier frequencies and $4096$ midpoint samples on the full
+domain. Relative differences from the rescaled shooting values
+were below $10^{-10}$. These tests concern stationary profiles,
+without certifying the minimum over the first level.
+
 At $25$ cells with $M=1$, \texttt{numerics/cone.py} compares
 \eqref{eq:coneint} with direct integration of both weighted
 squares in Theorem~\ref{th:meanends}. The maximum absolute
@@ -6867,6 +7630,30 @@ the gap derivative identity, and the two monotonicity assertions
 from the positive second derivative at every critical point.
 The differentiations of moving cells, the bounds on their
 individual derivatives and the stability argument are analytic.
+
+For Theorems~\ref{th:half} and \ref{th:halfsys}, namespace
+\texttt{Half} checks the cancellation and the projected
+logarithmic slope comparison given the continuous derivative
+of the difference. Theorems \texttt{ground} and \texttt{slope}
+exclude a negative ground derivative and a nonpositive interior
+derivative difference, respectively. They use the integrated
+equations and ordering of a representative on distinct graph
+values. One may select such a representative directly from
+\eqref{eq:halfgraph}. Theorem \texttt{equality} extracts the
+equalities in \eqref{eq:halfcal} from the individual tests.
+Existence, the multiplier argument, construction of $g$ and
+identification of the reflected spectrum are analytic.
+
+For Theorems~\ref{th:halfcap} and \ref{th:capfree}, namespace
+\texttt{Step} checks the flux identity, the comparison given
+its integrated form, the two signs in \eqref{eq:capturn} and
+\eqref{eq:capneg}, and the contact formula given the first
+integral and the twice differentiated constraint. It also checks
+the exclusion from the two lower bounds at zero mean, the final
+growth estimates given the moment and speed bounds, and
+the monotonicity and unique strict minimum implication in
+\texttt{quotient} and \texttt{switch}. The matching equations,
+input estimates and rational enclosures remain outside Lean.
 
 For Theorems~\ref{th:meanends} and \ref{th:transition},
 \texttt{Phase} checks the endpoint implication assuming exclusion

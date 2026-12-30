@@ -229,6 +229,55 @@ For $a=1/2$ with Neumann ends, $P=0.55$ and $N=0.45$,
 
 ### Other exponents
 
+For $1<p\le\infty$ the same Neumann and lower periodic indices
+admit a reduction to a single interval of length $1/(2q)$.
+At fixed mean $0\le s_0<r$ define
+
+$$
+b(\alpha)=\min\{\lambda_n(w)\mid
+\lambda_1(w)\ge\alpha,\ \int w=s_0,\ \lVert w\rVert_p\le r\}.
+$$
+
+For each feasible $\alpha>0$ the minimizing weight is unique
+up to rotation on the circle. The paper gives necessary and sufficient
+boundary equations on the short interval. Reflecting the solution
+gives the whole weight. The sharp lower bounds are the infima of
+$b(\alpha)-\alpha$ and $b(\alpha)/\alpha$, respectively.
+This leaves one scalar parameter after solving the boundary equations.
+For every $1\le p\le\infty$ the ratio bound equals that for the
+first two Neumann levels at $a/q$, and the gap bound is $q^2$
+times the corresponding first gap.
+
+### Sharp gap at the sup norm
+
+For $\lVert w\rVert_\infty=r$, $\int w\ge0$ and $a/q\le1/2$,
+the least gap for these indices comes from a **step of positive mean**.
+Between neighboring peaks $i/q$ and $(i+1)/q$, put $-r$ on the
+central fraction $v_*$ of the interval and $r$ elsewhere.
+The step is unique up to rotation on the circle. No continuous
+sign-changing density attains this lower bound.
+
+Write $z=(a/(2q))^2$. On the unit interval let $A(v),B(v)$ be
+the first positive Neumann and Dirichlet–Neumann levels, respectively,
+for the weight equal to $-1$ up to $v$ and $1$ afterwards, with
+background $z$. Then $A'(v_*)=B'(v_*)$ has a unique solution in
+$(0,9/50)$ and the sharp gap is $4q^2(B(v_*)-A(v_*))/r$.
+For the first Neumann pair with $a=1/2$ and $r=1$,
+[rational enclosures](numerics/caps.py) give
+
+| Quantity | Strict lower bound | Strict upper bound |
+| --- | ---: | ---: |
+| Mean of the optimal step | 0.82779798535078447385 | 0.82779798535078447386 |
+| Gap infimum | 9.83876263423615266318 | 9.83876263423615266319 |
+
+At arbitrary $a>0$ and fixed mean the optimal half-interval profiles
+for the first-level constraint have at most three pieces. An explicit
+density can precede the negative and positive steps. The manuscript
+gives matching equations and shows how to compare endpoint means
+with stationary steps when the mean varies in an interval.
+
+### Attainment and asymptotics
+
 For general $p$ with $\int w\ge0$, the principal ratio range for
 $T_n>1$ is $(T_n,\infty)$ and the gap infimum is $C^+_{n,p}/r$.
 For two finite Robin ends, including Neumann, a continuous signed
@@ -303,6 +352,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [near-full-mean expansions](numerics/near.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
+[the half-interval equations and reflected spectra](numerics/half.py),
+[the sup-norm optimum](numerics/caps.py),
 [the polynomial inequalities for a range of means](numerics/cone.py),
 [the two formulas for the threshold cost](numerics/threshold_cost.py),
 [short-interval profiles at four norm exponents](numerics/rates.py)
@@ -348,6 +399,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [Peaks](Spectral/Peaks.lean) | Two-peak cost, scalar cutoff, both branches given the transfer and energy bounds, negative mass estimate and cell energy comparison |
 | [Calibration](Spectral/Calibration.lean) | Integrated passage lower bound with right derivatives, peak sums, support from spectral tests, strict convexity, tangency and interval exclusion rules |
 | [Crossing](Spectral/Crossing.lean) | Cut geometry, integrated bound on the density derivative, comparison of weighted squares given the differential estimates, and unimodality from the crossing test |
+| [Half](Spectral/Half.lean) | Projected slope comparison, exclusion of interior minima via integrated equations, strict slope test for an ordered graph and equality in the cost bounds |
+| [Step](Spectral/Step.lean) | Sup-norm flux identity, switch and contact tests, moment growth estimates and uniqueness from the derivative comparison |
 | [Phase](Spectral/Phase.lean) | Endpoint rule given exclusion of local minima, hyperbolic multiplier, strict derivative comparison and uniqueness of the transition given a bracket |
 | [Threshold](Spectral/Threshold.lean) | Angular slack identities, integral comparison on a limiting profile and sharp scalar estimates for the variation constant |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
