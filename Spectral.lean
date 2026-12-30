@@ -19,6 +19,9 @@ import Spectral.Regularity
 import Spectral.UpperRegularity
 import Spectral.Peaks
 import Spectral.Calibration
+import Spectral.EdgeFront
+import Spectral.EdgeCut
+import Spectral.EdgeIndex
 import Spectral.EdgeSign
 import Spectral.EdgeAction
 import Spectral.EdgeFlux

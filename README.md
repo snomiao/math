@@ -150,6 +150,52 @@ two levels independently, including at double antiperiodic edges.
 
 Run `make edges` for a focused PDF of this part of the manuscript.
 
+## Both sign masses fixed, with Neumann or periodic conditions
+
+Let $p,n$ denote the positive and negative masses of $w$. A fixed
+variation and mean prescribe them as $(r+s)/2,(r-s)/2$.
+Use $L=a$ for Neumann ends and $L=a/2$ for periodic conditions.
+The sharp interval of $T=\beta/\alpha$ for smooth or integrable
+weights is given below. The function $Q_L(C)$ decreases strictly
+from $T_*$ to zero as $C$ increases from one to infinity.
+
+| Sign masses | Exact ratio range |
+| --- | --- |
+| $p>n$ | $T>1/Q_L(p/n)$ |
+| $p=n$ | $1/T_*<T<T_*$ |
+| $p<n$ | $0<T<Q_L(n/p)$ |
+
+For unequal masses the missing finite positive endpoint occurs
+for a unique signed measure up to symmetry. Write $C$ for the
+larger mass divided by the smaller. The shape changes at
+
+$$
+2\tanh^2 L = 1-1/C.
+$$
+
+* If the left side is smaller or equal, opposite atoms optimize
+  the ratio and the gap simultaneously. Then
+  $Q_L(C)=4/(d+\sqrt{d^2+4})^2$ with $d=(C-1)/(\sqrt C\tanh L)$.
+* If the left side is larger, the smaller mass is one atom and
+  the larger is spread over an interval opposite it. This strictly
+  improves the ratio bound. Two atoms still give the least gap.
+
+For example, with Neumann ends at $a=1/2$ and $p=1.1,n=1$, the
+least ratio is about $1.07601925$, whereas the least gap occurs
+at ratio $1.22870484$. The paper gives the entire interval of
+gaps at **each** admissible ratio. At $T=1.32$ the gap runs from
+about $1.03324$ to $2.81081$. The endpoints require measures.
+The [quadratures and data for the figure](numerics/edge_front.py)
+include independent propagation of both spectral solutions.
+[Ball arithmetic](numerics/edge_front_cert.py) certifies six
+sharp ratios to intervals of width $10^{-20}$.
+
+The proof also evaluates the minimum variation for any feasible
+pair and mean. It reduces to one monotone scalar root with
+one-dimensional quadrature. The paper gives the leading constants
+in the variation growth at both singular boundaries and the
+$3/4$ power law of $T_*-Q_L(1+h)$ at balance.
+
 ## Dirichlet ratios and gaps
 
 For the sign-changing version of Remark 5.6, a strictly negative
@@ -1005,6 +1051,8 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [periodic transfer, inverse costs and two-sided stability](numerics/cross.py),
 [opposite levels on nonuniform meshes](numerics/opposite.py),
 [four certified zero-mean thresholds](numerics/opposite_cert.py),
+[joint gap and ratio boundaries at prescribed masses](numerics/edge_front.py),
+[six certified nonzero-mean thresholds](numerics/edge_front_cert.py),
 [the endpoint curvature certificate](numerics/curvature.py),
 [Neumann maximizing sites and transfer equations](numerics/attractive.py),
 [the positive-floor interval proof](numerics/floor.cpp),
@@ -1075,6 +1123,9 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [EdgeBalance](Spectral/EdgeBalance.lean) | Strict monotonicity and recovery of the mean under two simultaneous sharp bounds at a realized balance |
 | [EdgeAction](Spectral/EdgeAction.lean), [EdgeRays](Spectral/EdgeRays.lean) | Comparison from Rayleigh tests, completion of squares, gap conversion and exact recovery from two bracketing rays with continuous convex radial data |
 | [EdgeFlux](Spectral/EdgeFlux.lean), [EdgeSign](Spectral/EdgeSign.lean) | Differential and jump identities for the independence proof, multiplier signs and the integral comparison near a change of sign |
+| [EdgeIndex](Spectral/EdgeIndex.lean) | Second variation on a plane from the comparison of dual costs, exclusion of two positive separated diagonal entries |
+| [EdgeCut](Spectral/EdgeCut.lean) | Flux jump, angular growth along free arcs, contact density, monotonicity factors and transition at a given balance |
+| [EdgeFront](Spectral/EdgeFront.lean) | Monotonicity from the optimal linear costs, mass slack, uniqueness of a threshold from the one-sided sign property, and convexity of the set of reciprocal levels |
 | [CrossBounds](Spectral/CrossBounds.lean) | Exact smooth inverse range at prescribed mean, evaluation-vector variance and cancellation given the mixed difference bound |
 | [Attractive](Spectral/Attractive.lean) | Cut inequality, centering and concentration of the mass, large-budget upper rise and deficit under the residual bounds |
 | [AtomicCurvature](Spectral/AtomicCurvature.lean) | Interior Hessian comparison, integral ground estimate, endpoint change of variables and final exclusion given the integer certificate and analytic inputs |

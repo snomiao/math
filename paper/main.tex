@@ -70,6 +70,10 @@ For the two levels nearest zero on opposite sides,
 we characterize every admissible pair at fixed mean.
 With finite Robin ends or any phase on the circle the
 cost at a boundary of the region has exponent $4/3-1/p$.
+For periodic and Neumann conditions we also compute
+the joint range of gap and ratio at fixed sign masses.
+The optimizer for the ratio changes from two atoms
+to an atom opposite an interval.
 For attractive Neumann potentials with a mass budget a single
 atom maximizes every gap from the first level.
 \end{abstract}
@@ -129,6 +133,12 @@ range and the regularity test in Theorem~\ref{th:oppcost},
 including double antiperiodic levels. The one-dimensional
 actions and their quadratures cover arbitrary phases on
 the circle.
+For Neumann and periodic problems Theorem~\ref{th:front}
+determines the ratio at every pair of sign masses. The
+optimizers change from two atoms to an atom opposite an
+interval. Theorem~\ref{th:frontnorm} gives the corresponding
+inverse cost and Corollary~\ref{cor:frontjoint} gives the
+joint range of gap and ratio.
 
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
@@ -978,8 +988,9 @@ then forces the indicated two atoms.
 
 \section{Prescribing both edges at a fixed mean}\label{sec:opposite}
 
-We prescribe the first eigenvalue on each side of zero. In this section the mean is fixed and there is
-no norm budget. The two constraints together restrict the ratio even
+We prescribe the first eigenvalue on each side of zero. We begin
+with fixed mean and no norm budget. The two constraints together
+restrict the ratio even
 at mean zero. The boundary will involve a cusp and is inaccessible
 to finite measures.
 
@@ -2157,6 +2168,965 @@ $24$ through $192$ per piece the errors in the mean and
 positive edge each fell by a factor below $0.6$, while
 the variation grew by factors between $1.8$ and $2.2$.
 These convergence checks are separate from the enclosures.
+
+\subsection{The ratio with both sign masses prescribed}
+\label{sec:edgefront}
+
+We now specialize to Neumann ends and the periodic circle.
+For these two problems we give the sharp ratio at every
+balance of the signs, an explicit evaluation of the least
+variation for a given pair of levels and mean, and the full
+range of the gap at a given ratio and variation.
+No optimization over functions is needed in the formulas.
+
+Retain $T=\beta/\alpha$ and use the two constants
+\[
+ (L,\sigma)=
+ \begin{cases}
+   (a,a)&\text{Neumann},\\
+   (a/2,2a)&\text{periodic}.
+ \end{cases}
+\]
+Write $p,n$ for the total positive and negative masses of
+$w$, both strictly positive. Thus $s=p-n$. In particular
+a variation and a mean prescribe exactly these data.
+
+\begin{theorem}[Ratio at fixed masses]\label{th:front}
+There is a continuous strictly decreasing function $Q_L$
+on $(1,\infty)$, with limits $T_*$ at one and zero at
+infinity. For smooth sign-changing weights with given $p,n$
+the possible ratios are precisely
+\begin{equation}\label{eq:frontrange}
+  \begin{array}{c|c}
+      n>p & 0<T<Q_L(n/p)\\
+      n=p & 1/T_*<T<T_*\\
+      n<p & 1/Q_L(p/n)<T<\infty .
+  \end{array}
+\end{equation}
+The same ranges hold for integrable weights. Signed measures
+also attain the finite positive endpoint for unequal masses.
+
+Set $C$ equal to the larger sign mass divided by the smaller
+and put $d=(C-1)/(\sqrt C\tanh L)$. If
+\begin{equation}\label{eq:frontcrit}
+              2\tanh^2 L\le 1-1/C,
+\end{equation}
+then
+\[
+          Q_L(C)=\left(\frac{2}{d+\sqrt{d^2+4}}\right)^2.
+\]
+The optimizing measure consists of two atoms at opposite
+ends or antipodes. If \eqref{eq:frontcrit} fails, $Q_L(C)$
+is strictly larger than this expression. The smaller mass
+is a single atom. The larger has a density on a single
+interval at the opposite end, or centered at the antipode.
+There is uniqueness up to reflection or translation,
+respectively. Equations \eqref{eq:frontsupport}--\eqref{eq:frontmasses}
+below specify the scalar root and the density.
+\end{theorem}
+
+Thus at a fixed positive mean and variation the best lower
+ratio can require an interval of positive weight even though
+the best lower gap uses two points. The threshold
+\eqref{eq:frontcrit} determines when both bounds can be sharp
+simultaneously. The ratio alone is unchanged under a common
+scaling of $p,n$.
+
+\subsection{Reduction to a family of linear costs}
+
+Change coordinates to $x=at$ and push forward $W=\beta w$,
+dividing by $a$. For Neumann ends extend by even reflection
+from $[0,L]$ to a circle of length $2L$, counting any endpoint
+masses twice. Denote the resulting measure in either case by
+$\mu$. Use $E$ and $X$ with background one on this circle.
+The two reciprocal levels satisfy $X(\mu)=T$, $X(-\mu)=1$.
+This follows by changing variables, and for reflection by
+testing both halves separately and extending an interval
+maximizer evenly. Write
+\[
+     P=\mu^+(\mathbf{1})/2=\beta p/\sigma,\qquad
+     N=\mu^-(\mathbf{1})/2=\beta n/\sigma .
+\]
+Here $\mathbf{1}$ denotes the constant function one.
+On the full circle, without imposing symmetry, define
+\begin{equation}\label{eq:frontsupport}
+  J(C,T)=\min_{X(\mu)=T,\ X(-\mu)=1}(CP-N),
+   \qquad C>1,\qquad J(C,Q_L(C))=0.
+\end{equation}
+The last equality will follow in the proof of Theorem~\ref{th:front}.
+Testing $X(-\mu)$ by a constant gives $P-N\ge-L$.
+Consequently the minimization has bounded variation on
+sublevel sets. Weak star compactness gives existence by
+continuity of the two levels and lower semicontinuity of
+$CP-N=(C-1)P+(P-N)$.
+
+A useful comparison is the pair of antipodal atoms with
+half-masses $P_0,N_0$ uniquely specified by
+\begin{equation}\label{eq:frontatom}
+   P_0-N_0=(T-1)\tanh L,\qquad P_0N_0=T .
+\end{equation}
+Indeed the periodic Green kernel at circular distance
+$b\le L$ is $g(b)=\cosh(L-b)/(2\sinh L)$ by the jump
+condition. For two atoms at distance $b$ the trace and
+negative determinant of the form operator on the span of
+the two point representers are
+\[
+  2g(0)(P-N),\qquad 4\big(g(0)^2-g(b)^2\big)PN.
+\]
+They must equal $T-1,T$ respectively. Since the coefficient
+of $PN$ is at most one, with equality only for $b=L$,
+among two atoms only the antipodal pair can minimize.
+
+\begin{theorem}[Minimum of the linear cost]\label{th:frontsupport}
+Put
+\begin{equation}\label{eq:frontchange}
+    C_*(L,T)=1+(1+N_0^2/T)\sinh^2 L.
+\end{equation}
+For $C\ge C_*(L,T)$ the minimizer is the antipodal pair
+\eqref{eq:frontatom}. For $1<C<C_*(L,T)$ there is one
+positive atom and one interval of negative density centered
+at its antipode, described by
+\eqref{eq:frontcut}--\eqref{eq:frontmasses} below. In either
+case the minimizer is unique up to translation. Its restrictions
+to the two half-periods, splitting the endpoint masses equally,
+give the Neumann minimizers.
+\end{theorem}
+
+\subsection{First and second variations of the cost}
+
+Fix a minimizing $\mu$. There are strictly positive, simple
+principal solutions $u,v$ at $1/T,-1$ respectively.
+For example absolute value preserves the two integrals for
+a real maximizer. At a zero of the nonnegative solution
+the derivative has no jump and vanishes, contradicting
+uniqueness. A second independent solution would give a
+combination with a zero. Use the equations
+\[
+     -u''+u=u\mu/T,\qquad -v''+v=-v\mu .
+\]
+Here and below equality between a distribution and a function
+uses length measure for the latter.
+
+\begin{lemma}\label{lem:frontmult}
+There are constants $A>0$, $B\in\R$ for which
+\[
+        F=A u^2+B v^2,\qquad 1\le F\le C,\qquad
+        F|_{\operatorname{supp}\mu^+}=C,\qquad
+        F|_{\operatorname{supp}\mu^-}=1 .
+\]
+If $B\le0$ the minimizer has just two atoms.
+\end{lemma}
+\begin{proof}
+In any finite family of signed directions the extreme
+eigenvalues are smooth near $\mu$, with derivatives
+$\int u^2\dd\zeta/E(u)$ and $-\int v^2\dd\zeta/E(v)$ for
+$X(\mu),X(-\mu)$ in direction $\zeta$. Indeed the equations
+for an energy-unit eigenvector and its eigenvalue have
+invertible linearization, by the spectral gap on the
+orthogonal complement. Differentiating gives the stated
+formulas. The two derivatives are independent on the span
+of $\mu^+,\mu^-$. The integral of $u^2$ is larger on the
+positive part and that of $v^2$ is larger on the negative
+part. All four integrals are positive, giving a nonzero
+determinant. We can thus correct small perturbations by
+scaling the two masses, preserving both levels exactly.
+
+Choose $A,B$ so the integrals of $F$ against $\mu^+,\mu^-$
+are $2CP,2N$ respectively. Thus the derivative of twice
+the cost on the two correction directions is integration
+against $F$. Add a small positive or negative atom at any
+point and make the corrections. The cost computed before
+cancellation is an upper bound on the true cost, since
+$C>1$. Its right derivative must be nonnegative, giving
+$C-F\ge0$ and $F-1\ge0$. The integral equalities now give
+the support conditions. A maximum of $u$ lies on the
+positive support, since on its complement $u''\ge u>0$.
+Similarly a maximum of $v$ lies on the negative support.
+If $A\le0$, necessarily $B>0$, and comparison at these
+two maxima contradicts $C>1$.
+
+For any $\zeta$ with bounded density relative to $|\mu|$
+and with $\int u^2\dd\zeta=\int v^2\dd\zeta=0$, the
+corrections are of second order. The signs stay unchanged
+and the cost is linear on these perturbations. Differentiating
+twice at zero, with double primes denoting second directional
+derivatives in $\zeta$, yields
+\begin{equation}\label{eq:frontsecond}
+         A E(u) X(\mu)''\le B E(v) X(-\mu)'' .
+\end{equation}
+For a direct calculation let $D_u(f)=E(f)-\int f^2\dd\mu/T$
+and $D_v(f)=E(f)+\int f^2\dd\mu$. Then
+\begin{equation}\label{eq:frontinverse}
+ E(u)X(\mu)''=\frac2T\sup_f\left(2\int uf\dd\zeta-D_u(f)\right),
+ \qquad
+ E(v)X(-\mu)''=2\sup_f\left(2\int vf\dd\zeta-D_v(f)\right).
+\end{equation}
+Indeed the derivative of the first eigenvector satisfies
+$D_u(\dot u,f)=\int u f\dd\zeta/T$ using the polarized
+form. Thus $T\dot u$ maximizes the first expression and
+$E(u)X(\mu)''=2\int u\dot u\dd\zeta$. For the second use
+$-\dot v$. Both suprema are strictly positive for a nonzero
+direction since the solutions never vanish. If the support
+contains three points, bounded densities on disjoint
+neighborhoods give a nonzero direction annihilating the
+two moments. Hence $B\le0$ requires two atoms.
+\end{proof}
+
+Assume henceforth $B>0$ and put $U=\sqrt A\,u$, $V=\sqrt B\,v$.
+In particular $F=U^2+V^2$. The next test is useful because
+it applies at arbitrary points of the support, including
+endpoints of intervals of density.
+
+\begin{lemma}[A test on a finite set of points]\label{lem:frontindex}
+Choose distinct points $x_i$ in $\operatorname{supp}|\mu|$,
+in cyclic order, and use subscripts for point values. Define
+quadratic forms on the vectors $z=(z_i)$ by
+\[
+  \mathcal A(z)=T\min_{U_i f_i=z_i}D_U(f),\qquad
+  \mathcal B(z)=\min_{V_i f_i=z_i}D_V(f),
+\]
+where $D_U=D_u,D_V=D_v$. Then $\mathcal B-\mathcal A$
+cannot be positive definite on any two-dimensional subspace.
+\end{lemma}
+\begin{proof}
+The minima exist. For example, testing the equation for
+$U$ by $f^2/U$ gives
+\begin{equation}\label{eq:fronttrace}
+ D_U(f)=\int U^2((f/U)')^2\dd x,\qquad
+ \mathcal A(z)=T\sum_i
+ \frac{(z_{i+1}/U_{i+1}^2-z_i/U_i^2)^2}
+      {\int_{x_i}^{x_{i+1}} U^{-2}\dd x},
+\end{equation}
+by Cauchy--Schwarz with equality on each arc. Likewise for
+$\mathcal B$ use $V$ and omit $T$. The kernels are spanned
+by the respective vectors $U^2,V^2$ of squared point values.
+
+For any vector $e$ orthogonal to both kernels take
+$\zeta=\sum_i e_i\delta_{x_i}$. Inequality
+\eqref{eq:frontsecond} continues to hold. Indeed approximate
+the atoms by normalized restrictions of $|\mu|$ to shrinking
+neighborhoods and correct the two moments by vanishing
+multiples of $\mu^\pm$. The approximations converge in
+form operator norm, so the derivatives converge as well by
+the isolated eigenvalue calculation or \eqref{eq:frontinverse}
+on the orthogonal complements. In the latter formula replace
+$u,v$ by $U,V$ and rescale $f$ by $T$ in the first supremum.
+Consequently
+\[
+    \sup_z(2e\cdot z-\mathcal A(z))
+          \le \sup_z(2e\cdot z-\mathcal B(z)).
+\]
+If the asserted restriction failed, take a nonzero $z$
+in the two-dimensional subspace satisfying
+$\mathcal B(z,U^2)=0$ and use the vector representing
+$e\cdot y=\mathcal B(z,y)$. This vector annihilates both
+kernels. The right supremum equals $\mathcal B(z)$, but
+testing the left at $z$ gives
+$2\mathcal B(z)-\mathcal A(z)>\mathcal B(z)$.
+\end{proof}
+
+\subsection{One point and one connected set}
+
+Write
+\[
+  H=U^2/T-V^2,\quad n_1=UU'+VV',\quad j=U'V-UV',\quad
+  R=U'^2+V'^2+F.
+\]
+These are functions of position. Use traces for derivatives
+at atoms. The equations imply
+\begin{equation}\label{eq:frontflux}
+   F'=2n_1,\quad \dd n_1=R\dd x-H\dd\mu,\qquad
+   \dd j=-(1+1/T)UV\dd\mu .
+\end{equation}
+There is a further condition from moving the sites. Push
+$\mu$ forward by $x\mapsto x+\epsilon\rho(x)$ for an
+arbitrary smooth real periodic $\rho$ and correct the two
+levels by the same mass scalings. To justify differentiation
+pull tests back by the same map. The weight integrals are
+fixed and the derivative of the energy at $f$ is
+$\int(f^2-f'^2)\rho'\dd x$ in operator norm. Thus the
+derivatives of the two reciprocal levels before correction
+are $-T\int(U^2-U'^2)\rho'\dd x/E(U)$ and
+$-\int(V^2-V'^2)\rho'\dd x/E(V)$, respectively.
+Since only the corrections change the cost, stationarity gives
+\[
+  \int \big(TU^2-V^2-TU'^2+V'^2\big)\rho'\dd x=0.
+\]
+The expression in parentheses is constant almost everywhere.
+Across an atom of mass $m$ its jump equals
+$m(n_1^++n_1^-)$ by the derivative jumps of $U,V$. Hence
+\begin{equation}\label{eq:frontjump}
+                n_1^+=-n_1^- \quad\text{at every atom}.
+\end{equation}
+
+At each point of the positive support $H>0$. In fact $F=C$
+there, so $n_1^-\ge0\ge n_1^+$. A strictly negative $H$
+would make $n_1$ strictly increasing nearby, since there is
+no negative measure nearby and $R\ge1$. For $H=0$ the two
+traces vanish. Over a distance $l$ to the right the integral
+of $H\dd\mu$ is $o(l)$ by the Lipschitz bound on $H$ and
+the vanishing mass of the punctured neighborhood in the
+limit. Then $n_1>0$ just to the right, again impossible.
+
+The positive support is finite. Otherwise choose five ordered
+points close to an accumulation point $x_0$ in the positive
+support. For a unit coordinate vector at the second or
+fourth point the diagonal of $\mathcal B-\mathcal A$ is
+\[
+  \left(\frac1{V(x_0)^2}-\frac T{U(x_0)^2}+o(1)\right)
+                         (1/l_-+1/l_+)>0
+\]
+by \eqref{eq:fronttrace}, where $l_\pm$ are the adjacent
+spacings. The cross term between these two coordinates is
+zero. This contradicts Lemma~\ref{lem:frontindex}.
+
+Every gap between successive positive atoms meets the
+negative support. To see this, on a free arc $j$ is constant
+and
+\[
+ n_1^2=F^2-j^2+kF
+\]
+for a constant $k$. Indeed $n_1^2+j^2=F(U'^2+V'^2)$ and
+$U'^2+V'^2-F$ is constant there. If a whole gap is free,
+$F''>0$ there and its minimum $m_0$ lies in $[1,C)$.
+At either end $|n_1|=b$ on that arc, where
+\[
+      b^2=(C-m_0)(C+j^2/m_0)\le(C-1)(C+j^2).
+\]
+At an atom orient both incident arcs toward it and denote
+their incoming angular quantities by $j_1,j_2$. By
+\eqref{eq:frontflux} and \eqref{eq:frontjump} the incoming
+values of $n_1$ are equal to the same $b>0$ and
+\[
+      j_1+j_2=2b(1+1/T)UV/H>0 .
+\]
+Choose the end of the free gap where its incoming $j_1\le0$.
+Then $j_2>|j_1|$ and $b^2<(C-1)(C+j_2^2)$. The next gap
+must be free as well. Otherwise on first reaching the
+negative support from the atom the free identity at $F=1$
+would give $b^2=Cn_1^2+(C-1)(C+j_2^2)$. Continuing in
+the same direction now strictly increases the absolute
+angular quantity at each step, impossible with finitely
+many positive atoms.
+
+In each such gap the negative support is connected. A free
+interval between two of its points would have both end
+values $F=1$ and strict convexity, violating $F\ge1$.
+Use all the positive atoms and both extremes of every
+negative component as the finite set of Lemma~\ref{lem:frontindex},
+counting singleton components once. In $\mathcal B-\mathcal A$
+there are no cross terms between distinct positive sites.
+The diagonal at a positive atom of mass $m$ is
+\[
+  (\coth l_-+\coth l_+)(1/V_i^2-T/U_i^2)
+                           +m(1/V_i^2+1/U_i^2)>0 .
+\]
+Indeed on the two incident free arcs the energy with fixed
+traces is minimized by $f''=f$, giving $\coth l$ for a
+unit trace opposite a zero trace. All remaining arcs have
+zero traces for this diagonal and the minimum there is
+zero by the square identity. Equivalently the same formula
+follows directly from \eqref{eq:fronttrace} on using the
+two derivative jumps. A second positive atom would therefore
+contradict the lemma. This proves that there is exactly one.
+
+If the negative support is a singleton the two-atom argument
+applies. Otherwise $F=1$ on the entire negative interval,
+$n_1=0$ in its interior and $H\dd\mu=R\dd x$ there.
+Consequently $H<0$ throughout the closed interval.
+It cannot be positive, nor can it vanish even at an end,
+since $R\ge1$ and the Lipschitz bound at a zero would
+require infinite mass. At an endpoint of the interval an
+atom is impossible by \eqref{eq:frontflux}, since $F$ is
+minimal and the jump of $n_1$ would be negative. Thus the
+interval has a density $R/H$, smooth by the equations up
+to both ends from inside.
+
+\subsection{The cut equations and uniqueness}
+
+For a negative interval write $U=\sqrt F\sin\theta$,
+$V=\sqrt F\cos\theta$, with $0<\theta<\pi/2$, and
+$\theta_0=\arctan\sqrt T$, $c=\sin^2\theta_0$.
+Thus $j=F\theta'$. On each free arc oriented from the
+negative interval to the positive atom $j>0$, since
+$\theta<\theta_0$ at the start and $\theta>\theta_0$ at
+the end. Both arcs have the same $j$ by
+$b^2=(C-1)(C+j^2)$ at the atom and \eqref{eq:frontjump}.
+Starting with $F=1,n_1=0$, propagation by the free equation
+gives
+\[
+   F(x)=1+(1+j^2)\sinh^2 x,\qquad
+   \tan(\theta(x)-\theta(0))=j\tanh x.
+\]
+Thus the lengths $x$ and the starting angles $\theta$ on
+the two sides are equal. The condition at the atom is
+$b/j=H/((1+1/T)UV)$ there. With $D=b/j$, $\theta_e$ the
+terminal angle, the equations are
+\begin{equation}\label{eq:frontcut}
+ \begin{gathered}
+ D>\sqrt{C-1},\qquad j^2=\frac{C(C-1)}{D^2-(C-1)},\qquad
+ x=\operatorname{arsinh}\sqrt{\frac{C-1}{1+j^2}},\\
+ f(\theta_e):=\frac{\tan\theta_e-T\cot\theta_e}{1+T}=D,\qquad
+ \phi=\arctan\frac{C-1}{D},\qquad \theta=\theta_e-\phi .
+ \end{gathered}
+\end{equation}
+
+On the negative interval $\theta''>0$ by
+\eqref{eq:frontflux}. Its minimum is unique and centered,
+by uniqueness and reflection of the system there with
+$F=1$. In detail, $\theta''$ is a smooth function of $\theta$
+and $(\theta')^2$ since $R=1+(\theta')^2$. Put
+$U=\sqrt c\,u_0$ and let $r$ be the minimum of $u_0$.
+Constancy of $TU^2-V^2-TU'^2+V'^2$ gives
+\[
+    (\theta')^2=\frac{u_0^2-r^2}{1-u_0^2},
+    \qquad
+    \mu=-\frac{1-r^2}{(1-u_0^2)^2}\dd x .
+\]
+Here $x$ in the density denotes the length coordinate.
+In particular the angular speed at the cut determines $r$.
+With $s_1=\sin\theta$ and $\eta=c-s_1^2$, the conditions are
+\begin{equation}\label{eq:frontlength}
+ \begin{gathered}
+   \eta>0,\qquad cr^2=c-\eta(1+j^2)>0,\\
+   L=x+\ell,\qquad
+   \ell=\int_r^{s_1/\sqrt c}
+        \sqrt{\frac{T(1-t^2)}{1+T(1-t^2)}}
+                  \frac{\dd t}{\sqrt{t^2-r^2}} .
+ \end{gathered}
+\end{equation}
+Use this integral with upper limit $u_0$ to specify the
+profile by distance from its minimum. The boundary derivative
+jump and the negative density give
+\begin{equation}\label{eq:frontmasses}
+ \begin{aligned}
+    P&=T\frac{\tanh x+j\cot\theta}{1+j\cot\theta\tanh x},\\
+    N&=\sqrt T\int_0^j
+             \frac{1+y^2}{\sqrt{(r^2+y^2)(1+T(1-r^2)+y^2)}}\dd y .
+ \end{aligned}
+\end{equation}
+For the latter integrate the negative density using
+$y=\sqrt{(u_0^2-r^2)/(1-u_0^2)}$. In these same coordinates
+the length integrand is the integrand for $N$ multiplied by
+$(1-r^2)/(1+y^2)^2$.
+
+We prove that the length equation has at most one solution
+and identify its range. As $D$ increases, $j$ decreases
+strictly and $\theta$ increases strictly. At the initial
+limit $D=\sqrt{C-1}$ one has $0<\theta<\theta_0$.
+Indeed writing $\phi=\arctan D$ gives $f(\phi)<D$, while
+$f(\theta_0+\phi)>D$ if $\theta_0+\phi<\pi/2$, by the
+addition formula for the tangent. As $D\to\infty$ the angle
+$\theta$ tends to $\pi/2$. Stop at the unique $D_*$ with
+$\theta=\theta_0$. Before this point $c-\eta(1+j^2)$
+increases strictly from $-\infty$ to $c$. Hence the allowed
+values form an interval with limits $r=0$ and $r=1$.
+
+In this interval $x+\ell$ decreases strictly. For the
+details, in \eqref{eq:frontlength} change variable by
+$ct^2=cr^2+\eta y^2$. This gives
+\[
+   \ell=\int_0^j \frac{\eta\sqrt h}{\sqrt{b(1-b)}}\dd y,
+   \qquad h=1+j^2-y^2,\qquad b=c-\eta h .
+\]
+At fixed $\eta$ the integrand is strictly increasing in $h$,
+since its logarithmic derivative multiplied by $2h$ is
+$((b-c)^2+c(1-c))/(b(1-b))$. Thus $\partial_j\ell>0$.
+At fixed $j$ the negative derivative of the integrand
+with respect to $\theta$ is
+\[
+  \sqrt{\frac{s_1^2(1-s_1^2)h}{b(1-b)}}
+                \left(\frac cb+\frac{1-c}{1-b}\right)>1,
+\]
+since $s_1^2\ge b$, $h(1-s_1^2)\ge1-b$ and $b<c$.
+Hence $-\partial_\theta\ell>j$. On the other hand
+\[
+      \frac{\dd x}{\dd D}=\frac{j^3}{C(1+j^2)}
+      =-j\frac{\dd\phi}{\dd D}<j\frac{\dd\theta}{\dd D}.
+\]
+These inequalities give the claimed monotonicity.
+The total length decreases from infinity to $x_*=x(D_*)$,
+using the integral near $r=0$ and $\eta\to0$ at the other
+end.
+
+At $D_*$ the two free arcs alone, with their reflected
+derivatives at both ends, give an antipodal pair on the
+circle of half-length $x_*$. Indeed at either end the
+logarithmic derivatives in a common orientation satisfy
+$TU'/U+V'/V=0$, at the start by $\theta=\theta_0,n_1=0$
+and at the finish by \eqref{eq:frontcut}. Thus both
+derivative jumps are those of the same weight. The
+half-mass at the negative end is $\sqrt T\,j$. The
+solutions are positive and determine the principal levels
+by the square identity in \eqref{eq:fronttrace}. Consequently
+\[
+           C=1+(1+j^2)\sinh^2 x_*=C_*(x_*,T).
+\]
+For fixed $T$, $C_*(L,T)$ increases strictly from one to
+infinity. Indeed \eqref{eq:frontatom} gives
+$(\log N_0)'=-(T-1)\operatorname{sech}^2L/(P_0+N_0)$,
+so $N_0\sinh L$ increases strictly.
+This proves that the interval equations have a solution
+precisely for $1<C<C_*(L,T)$.
+
+It remains to exclude an antipodal minimizer in that open
+range. At the negative atom let $\lambda=A u(0)^2$,
+so $B v(0)^2=1-\lambda$ by Lemma~\ref{lem:frontmult}.
+A minimum of $F$ there requires a nonnegative slope jump,
+hence $\lambda/T\ge1-\lambda$, or $\lambda\ge c$.
+The two positive solutions have respective ratios of
+terminal to initial value
+\[
+    R_1=\cosh L+(N_0/T)\sinh L,\qquad
+    R_2=\cosh L-N_0\sinh L .
+\]
+Reflection in the atoms follows by simplicity. We have
+$R_1>1>R_2>0$ since the second solution is positive,
+convex between the atoms and has negative derivative
+at both ends in this orientation. Therefore
+\[
+    C=\lambda R_1^2+(1-\lambda)R_2^2
+          \ge cR_1^2+(1-c)R_2^2=C_*(L,T).
+\]
+This argument includes $B\le0$. Existence of a minimizer
+and the exhaustive alternatives now prove
+Theorem~\ref{th:frontsupport}. Every listed optimizer is
+even about both distinguished sites, so reflection gives
+the interval result including uniqueness. On an interval
+there are two choices for the positive end.
+
+\subsection{Recovering the ratio and distinguishing the two regimes}
+
+\begin{proof}[Proof of Theorem~\ref{th:front}]
+The function $J$ is continuous for $C>1,T>0$. For upper
+semicontinuity vary the two mass scalings of a minimizer
+by the invertible derivative in Lemma~\ref{lem:frontmult}.
+The compactness argument for existence then gives lower
+semicontinuity. For fixed $T$ it is strictly increasing in
+$C$, by evaluating the two objectives on the later
+minimizer. Further,
+\begin{equation}\label{eq:frontlimit}
+     \lim_{C\downarrow1}J(C,T)
+          =\inf(P-N)=\mathcal L(T)/\sigma=:\ell_0(T).
+\end{equation}
+Indeed this limit is bounded above by $P-N$ at every
+feasible measure. The infimum follows from
+Theorem~\ref{th:opposite}, on the circle and, by the
+symmetry of the minimizers for $C>1$, on the interval.
+In particular $\ell_0$ is strictly increasing and vanishes
+at $T_*$.
+
+Fix $C>1$. At small $T>0$ the antipodal comparison gives
+$J(C,T)<0$, since $P_0\to0$ and $N_0\to\tanh L$.
+At $T_*$ the minimum is strictly positive. Whenever
+$J(C,T)\le0$ one has $J(C,t)<0$ for every $0<t<T$.
+In fact reduce the positive part of a minimizer by a
+scalar factor going from one to zero. The ratio of the
+two positive Rayleigh suprema varies continuously from
+$T$ to zero. At any factor less than one the cost is
+strictly negative and remains so on dividing the measure
+by the new $X(-\mu)$. This proves the existence and
+uniqueness of the root $Q_L(C)$, with strict signs on
+either side. Continuity and strict decrease of $Q_L$ now
+follow by comparison, and \eqref{eq:frontlimit} gives its
+limit at one. For fixed $T>0$, $J(C,T)\to\infty$ by the
+antipodal formula, giving the other limit.
+
+Take $n/p=C>1$. Feasibility implies $J(C,T)\le0$.
+At equality exactly the minimizers, scaled to the desired
+masses, attain the bound. They have an atom. If $J(C,T)<0$,
+a minimizing measure has $N>CP$ and
+\[
+              P+N< (N-P)\frac{C+1}{C-1}.
+\]
+By Theorem~\ref{th:oppcost}, on returning to unit length,
+a smooth density with the same two levels and the same mean
+can realize the right side as its half-variation in these
+units. Thus its balance is exactly $C$. A final positive
+scaling gives the required $p,n$. For $p>n$ interchange
+the signs. For equal masses use Corollary~\ref{cor:oppgap}
+and scale to fix the variation.
+
+Finally the zero of $CP_0-N_0$ satisfies
+$P_0=\sqrt{T/C}$, $N_0=\sqrt{TC}$ and
+$1-T=d\sqrt T$. At this $T$ the condition
+$C\ge C_*(L,T)$ reads $C\ge1+(1+C)\sinh^2 L$,
+equivalent to \eqref{eq:frontcrit}. Otherwise the
+antipodal pair fails to minimize and $J$ is strictly
+negative at this test value. The root is then strictly
+larger.
+\end{proof}
+
+\subsection{Variation at a fixed pair and gap at a fixed ratio}
+
+\begin{theorem}[Least variation in one scalar parameter]\label{th:frontnorm}
+Given $\alpha,\beta>0$ and $s$ satisfying
+\eqref{eq:opprange}, put
+\[
+    T=\beta/\alpha,\qquad S=\beta s/\sigma,\qquad
+                    S_0=(T-1)\tanh L .
+\]
+If $S<S_0$, there is a unique $C\in(1,C_*(L,T))$ for
+which the masses in \eqref{eq:frontmasses} satisfy $P-N=S$.
+The least variation, attained by that measure in the
+original units, is
+\begin{equation}\label{eq:frontnorm}
+      R_1(T,\beta s)/\beta=\sigma(P+N)/\beta .
+\end{equation}
+If $S=S_0$ use $P_0,N_0$ instead. If $S>S_0$, apply
+the first rule with $(\alpha,\beta,s)$ replaced by
+$(\beta,\alpha,-s)$ and change the sign of the resulting
+measure. The equality cases are unique up to the symmetries
+in Theorem~\ref{th:front}. Every larger variation occurs
+for a smooth density.
+\end{theorem}
+\begin{proof}
+Write $P(C),N(C)$ for the optimal masses at fixed $T$.
+They vary continuously for $C>1$ by compactness and
+uniqueness. More explicitly, on taking a weak star limit
+of minimizers the signed mass converges, the minimum
+converges by continuity of $J$ and $C-1$ stays positive.
+Hence both masses converge. Comparison at two different
+$C$ shows that $P(C)$ is nonincreasing and $P(C)-N(C)$
+is nondecreasing, by evaluating the two affine functions
+of $C$ on both optimizers. Both monotonicities are strict
+up to $C_*(L,T)$. Indeed equality in either would require
+a common minimizer. In the interval regime the multipliers
+$A,B$ are determined by $F=1$ there, since $u/v$ is
+nonconstant on this interval by \eqref{eq:frontflux}.
+Thus $F=C$ determines $C$ uniquely. The antipodal regime
+has a different support.
+
+By \eqref{eq:frontlimit} the limit of $P-N$ at one is
+$\ell_0(T)$, by squeezing between this number and $J$.
+At the transition it is $S_0$. This proves the root
+assertion. At fixed $P-N$, minimizing $CP-N$ for any
+$C>1$ minimizes the variation. The upper side follows by
+the indicated interchange, which sends $(T,S,S_0)$ to
+$(1/T,-S/T,-S_0/T)$. Use Theorem~\ref{th:oppcost} for
+the larger variations.
+\end{proof}
+
+\begin{corollary}[The joint range]\label{cor:frontjoint}
+Fix $p,n>0$ and $T>0$. For a proposed gap $z>0$ put
+$\xi=(1+1/T)/z=1/\beta$. Use \eqref{eq:opprange} with
+$s=p-n$ and $\beta=1/\xi$, and impose for every $C>1$
+\begin{equation}\label{eq:frontjoint}
+   Cp-n\ge\sigma\xi J(C,T),\qquad
+   Cn-p\ge\sigma T\xi J(C,1/T).
+\end{equation}
+Together these conditions are necessary and sufficient for
+finite measures with that gap, ratio and masses. For smooth
+or integrable densities make both inequalities in
+\eqref{eq:frontjoint} strict.
+
+For every ratio interior to \eqref{eq:frontrange} the
+measure gaps constitute a nondegenerate closed interval
+in $(0,\infty)$ with strictly positive lower endpoint.
+It is bounded above precisely for $p\ne n$. The density
+gaps are its interior. For a ratio attained only by
+measures the interval reduces to one point.
+\end{corollary}
+\begin{proof}
+Necessity follows from the two linear minima, using
+$-\mu/T$ for the second. For sufficiency use the matching
+parameter of Theorem~\ref{th:frontnorm} in the appropriate
+inequality. The masses have the required difference and
+their sum is at least the minimum. Equality uses the
+optimal measure and strict inequality permits smooth
+recovery. Conversely equality in either linear bound forces
+the corresponding optimizer, which has an atom.
+
+All restrictions are linear in $\xi$ after multiplication
+of \eqref{eq:opprange} by $\xi$. Thus the set is an
+interval. The parameter $\xi$ is bounded above by the
+point evaluation bound for $X(-w)$. If $p\ne n$ then
+\eqref{eq:opprange} bounds it away from zero. At any finite
+positive limit of admissible $\xi$ use compactness of
+measures with bounded variation. Even if cancellation
+occurs, the limiting pair and mean satisfy the strict
+\eqref{eq:opprange} and \eqref{eq:frontjoint} passes to
+the limit. This proves relative closedness.
+For $p=n$ every smaller positive $\xi$ works whenever
+one value does, by \eqref{eq:frontjoint}.
+
+An interior ratio has a smooth realization, hence strict
+variation slack. By continuity and strict monotonicity in
+Theorem~\ref{th:frontnorm}, the minimum variation at fixed
+$T$ is continuous in $\xi$ wherever \eqref{eq:opprange}
+holds, including the two-atom transition. Thus the strict
+set is open and nonempty. A linear inequality strict at
+one point of an interval is strict throughout its interior
+if it holds on the whole interval. This proves the density
+assertion. At a measure-only ratio endpoint uniqueness in
+Theorem~\ref{th:front} fixes the gap.
+\end{proof}
+
+Here are direct brackets for the two gap endpoints when
+$p>n$, used in Figure~\ref{fig:front}. Set $R=p/n$,
+$q=1/T<Q_L(R)$, $d=(R-1)/(\sqrt R\tanh L)$ and
+$q_a=4/(d+\sqrt{d^2+4})^2$. Write $P(C,t),N(C,t)$ for
+the optimal masses at $(C,t)$, and
+$\rho(C,t)=N(C,t)/P(C,t)$. Then
+\begin{enumerate}
+\item For the upper endpoint solve $\rho(C,q)=R$ on
+$1<C<R$. The gap is $(1+T)\sigma P(C,q)/n$.
+\item For the lower endpoint when $q>q_a$ solve the same
+equation on $R<C<C_*(L,q)$. When $q=q_a$ use the
+antipodal masses at $q$.
+\item When $q<q_a$ the lower endpoint uses
+$\rho(C,T)=1/R$ on $1<C<C_*(L,T)$, with gap
+$(1+T)\sigma q N(C,T)/n$.
+\end{enumerate}
+To verify these rules, at fixed $t$ the ratio $\rho(C,t)$
+tends to one as $C\downarrow1$ by \eqref{eq:frontconstant}
+and its proof. Up to $C_*$ it increases strictly where
+$J(C,t)<0$ and decreases strictly where $J(C,t)>0$.
+Indeed the secant slope of $N$ against $P$ between two
+distinct parameters lies strictly between the parameters
+by optimality at each, and $P$ is decreasing. This gives
+the two assertions by comparing the secant slope to
+$N/P$. Beyond $C_*$ the constant value $N_0/P_0$ decreases
+strictly with $t$, by dividing the first equation of
+\eqref{eq:frontatom} by $\sqrt t$. Now $\rho(R,q)>R$ since
+$J(R,q)<0$, and the constant value at $q=q_a$ is $R$.
+These facts give the indicated unique roots. For each root,
+the optimizer realizes the data after scaling. In
+\eqref{eq:frontjoint} the active constraint after sign
+interchange has $Cn-p<0$ for the first root, giving an
+upper bound for the gap, and $Cn-p>0$ for the second,
+giving a lower bound. Without interchange $Cp-n>0$, again
+giving a lower bound. At $q_a$ use any sufficiently large
+$C$ in the second constraint.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=20cm,y=1.7cm]
+\fill[blue!7] plot coordinates {
+  (0.0760193,1.4196627) (0.0765193,1.3819463) (0.0780193,1.3459585)
+  (0.0800000,1.3176322) (0.0850000,1.2713011) (0.0950000,1.2131500)
+  (0.1100000,1.1558304) (0.1300000,1.1022913) (0.1600000,1.0447796)
+  (0.1900000,1.0017641) (0.2100000,0.9780723) (0.2287048,0.9585228)
+  (0.2500000,0.9749977) (0.2800000,0.9991542) (0.3200000,1.0332352)
+  (0.3700000,1.0791904) (0.4200000,1.1293622) (0.4700000,1.1843173)
+  (0.5200000,1.2446439) (0.5600000,1.2971578) (0.6000000,1.3537358)
+  (0.6000000,3.8535932) (0.5600000,3.7130926) (0.5200000,3.5703314)
+  (0.4700000,3.3882981) (0.4200000,3.2016747) (0.3700000,3.0095913)
+  (0.3200000,2.8108077) (0.2800000,2.6457089) (0.2500000,2.5173832)
+  (0.2287048,2.4233711) (0.2100000,2.3383433) (0.1900000,2.2443091)
+  (0.1600000,2.0951593) (0.1300000,1.9308091) (0.1100000,1.8056858)
+  (0.0950000,1.6945088) (0.0850000,1.6003800) (0.0800000,1.5360400)
+  (0.0780193,1.5005760) (0.0765193,1.4591816) (0.0760193,1.4196627)} -- cycle;
+\foreach \v in {1,2,3,4}{
+  \draw[gray!45] (.046,\v)--(.6,\v);
+  \node[left] at (.046,\v) {\small$\v$};
+}
+\draw[->] (.046,.55)--(.046,4.17) node[above] {$z$};
+\draw[->] (.046,.55)--(.621,.55) node[right] {$T$};
+\foreach \v/\t in {.1/1.1,.2/1.2,.3/1.3,.4/1.4,.5/1.5,.6/1.6}{
+  \draw (\v,.55)--(\v,.5) node[below] {\small$\t$};
+}
+\draw[blue!70!black,very thick] plot coordinates {
+  (0.0760193,1.4196627) (0.0765193,1.3819463) (0.0780193,1.3459585)
+  (0.0800000,1.3176322) (0.0850000,1.2713011) (0.0950000,1.2131500)
+  (0.1100000,1.1558304) (0.1300000,1.1022913) (0.1600000,1.0447796)
+  (0.1900000,1.0017641) (0.2100000,0.9780723) (0.2287048,0.9585228)
+  (0.2500000,0.9749977) (0.2800000,0.9991542) (0.3200000,1.0332352)
+  (0.3700000,1.0791904) (0.4200000,1.1293622) (0.4700000,1.1843173)
+  (0.5200000,1.2446439) (0.5600000,1.2971578) (0.6000000,1.3537358)};
+\draw[blue!70!black,very thick] plot coordinates {
+  (0.0760193,1.4196627) (0.0765193,1.4591816) (0.0780193,1.5005760)
+  (0.0800000,1.5360400) (0.0850000,1.6003800) (0.0950000,1.6945088)
+  (0.1100000,1.8056858) (0.1300000,1.9308091) (0.1600000,2.0951593)
+  (0.1900000,2.2443091) (0.2100000,2.3383433) (0.2287048,2.4233711)
+  (0.2500000,2.5173832) (0.2800000,2.6457089) (0.3200000,2.8108077)
+  (0.3700000,3.0095913) (0.4200000,3.2016747) (0.4700000,3.3882981)
+  (0.5200000,3.5703314) (0.5600000,3.7130926) (0.6000000,3.8535932)};
+\draw[densely dashed,black!70] (.32,1.033235)--(.32,2.810808);
+\node[right] at (.324,2.1) {\small admissible gaps};
+\draw[<-] (.076019,1.419663)--(.068,2.77)
+  node[above right] {\small least ratio};
+\draw[<-] (.228705,.958523)--(.26,.755)
+  node[right] {\small least gap};
+\fill[red!75!black] (.076019,1.419663) circle (2.3pt);
+\fill[red!75!black] (.228705,.958523) circle (2.3pt);
+\end{tikzpicture}
+\caption{Part of the joint region for Neumann ends,
+$a=1/2$, $p=11/10$ and $n=1$. The dashed segment gives
+the range at $T=1.32$. Its endpoints require measures.
+The least ratio uses an interval and an atom, the least
+gap two atoms. The polygonal boundaries interpolate
+$21$ numerical samples from \texttt{numerics/edge\_front.py}.}
+\label{fig:front}
+\end{figure}
+
+We also record the gap alone. For given $p,n$
+let $A_0,B_0>0$ solve
+\[
+         A_0-B_0=\frac{p-n}{\sigma\tanh L},
+         \qquad A_0B_0=\frac{pn}{\sigma^2}.
+\]
+The least gap is $1/A_0+1/B_0$, attained by the antipodal
+or endpoint pair. Indeed each reciprocal edge separately
+is maximal at that pair. To see this directly take its
+maximizing trial for an arbitrary weight, move the
+favorable mass to a maximum of the squared trial and the
+unfavorable mass to a minimum. This only increases the
+tested quotient. In the resulting two-site problem the
+trace is fixed and both absolute reciprocal edges increase
+with the negative determinant, maximal at antipodes.
+For Neumann use reflection before this comparison.
+For equality the original positive trial must also maximize
+the two-site problem. Its maxima and minima are unique
+at the two sites by the free equation and the derivative
+signs from the proof of Theorem~\ref{th:frontsupport}.
+Thus equality forces the original pair of masses. In the
+interval case reflection forces endpoint sites.
+All larger gaps occur for smooth densities. On either domain translate
+two smooth nonnegative bumps of masses $p,n$ from antipodes or opposite
+ends to adjacent disjoint positions near an interior point,
+letting their common width tend to zero. The initial gaps
+approach the minimum and the final gaps tend to infinity
+since one reciprocal edge tends to zero by cancellation.
+Continuity along each path gives the assertion.
+
+\subsection{Leading constants at the singular boundaries}
+
+Define $r_0\in(0,1)$ by \eqref{eq:frontlength} with $x=0$,
+upper integration limit one and $r=r_0$. It is the unique
+initial value from \eqref{eq:oppend} at length $L$,
+background one and $b=0$. Put
+\[
+                   K(T)=T^{3/4}\sqrt{1-r_0^2}.
+\]
+\begin{corollary}\label{cor:frontlimit}
+As $\delta=\beta s-\mathcal L(T)\downarrow0$ at fixed $T$,
+\begin{equation}\label{eq:frontconstant}
+    \delta^{1/3}R_1(T,\beta s)\ \longrightarrow\
+           \frac{2(\sigma K(T))^{4/3}}{3^{1/3}}.
+\end{equation}
+At the upper boundary use the distance to that boundary
+and multiply the constant at $1/T$ by $T^{4/3}$.
+For the approach to balance one has
+\begin{equation}\label{eq:frontbalance}
+     T_*-Q_L(1+h)
+     \ \sim\ \frac{4K(T_*)}{3\ell_0'(T_*)}\,h^{3/4}
+                                      \quad(h\downarrow0).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use $C=1+h$. In \eqref{eq:frontcut} the angle $\theta_0$
+lies between $\theta$ and $\theta_e$, and
+$0<\phi\le\arctan\sqrt h$. Hence $\eta\to0$. Necessarily
+$j\to\infty$, for on a subsequence with bounded $j$ both
+$x$ and $\ell$ would tend to zero by the integral formula
+used in the monotonicity proof. It follows
+that $D\sim\sqrt h$, $\phi\sim\sqrt h$ and
+$\theta_0-\theta\sim\sqrt h/2$ since $f'(\theta_0)=2$.
+Consequently
+\[
+     \eta/c\sim\sqrt{h/T},\qquad
+     r\to r_0,\qquad
+     j\sim T^{1/4}\sqrt{1-r_0^2}\,h^{-1/4}.
+\]
+For the middle limit use \eqref{eq:frontlength} with
+$s_1/\sqrt c\to1$, $x\to0$. A limit $r=0$ would give
+infinite length, and $r=1$ would give zero length by
+comparison with the integral to one. Passage to the limit
+for $r$ in a compact interior interval follows on putting
+$t=r\cosh y$. Since $j\tanh x=\tan\phi\to0$, we obtain
+\[
+               P(1+h)\sim K(T)h^{-1/4}.
+\]
+All these estimates are locally uniform in $T>0$, as is
+seen by the same argument along any converging sequence
+of parameters with positive limit.
+
+The derivative of $J(C,T)$ in $C$ is $P(C)$ by comparison
+of the affine costs at the two nearby optima and continuity.
+Integrating from one gives
+\[
+      J(1+h,T)=\ell_0(T)+\tfrac43K(T)h^{3/4}+o(h^{3/4}),
+      \qquad P-N-\ell_0(T)\sim\tfrac13 K(T)h^{3/4}.
+\]
+This gives \eqref{eq:frontconstant} by
+$\delta=\sigma(P-N-\ell_0)$ and $P+N\sim 2P$. The upper
+constant follows by dividing the distance and the norm by
+$T$ on interchanging the levels.
+
+Finally $\ell_0$ is differentiable with positive derivative.
+On the half-period it is the minimum of
+$\int_0^L(G_T(u)u'^2+Tu^2-1)\dd x$ at fixed peak at the
+right end. Comparing the two nearby minimizers gives the
+derivative by integrating $\partial_T G_T(u)u'^2+u^2$
+at the optimum. For continuity in this comparison,
+$r_0$ is continuous by the strict length equation. After
+$t=r_0\cosh y$ in the length integral, the potential
+integrals converge by dominated convergence. For the
+kinetic derivative use $G_T(u)u'^2=T(u^2-r_0^2)$ and
+continuity of $(\partial_T G_T)/G_T$ up to $u=1$.
+The derivative is strictly positive since $u\ge r_0>0$.
+The expansion at the root of $J$ now gives
+\eqref{eq:frontbalance}.
+\end{proof}
+
+\subsection{Certified examples with nonzero mean}\label{sec:frontdigits}
+
+\begin{corollary}\label{cor:frontdigits}
+The following strict lower bounds for $Q_L(C)$ become
+strict upper bounds on adding $10^{-20}$.
+\[
+\begin{array}{ccc}
+\toprule
+ L&C&\text{Lower bound on }Q_L(C)\\
+\midrule
+ 1/4&51/50&0.99428646514225863865\\
+ 1/4&11/10&0.68199601890213073053\\
+ 1/2&51/50&1.21730321725945659757\\
+ 1/2&11/10&0.92935139956812412677\\
+ 1/2&3/2&0.42774486636245000039\\
+ 1&2&0.47856282077654431228\\
+\bottomrule
+\end{array}
+\]
+In particular at $a=1/2$ and $p/n=11/10$ the sharp lower
+bound on $\beta/\alpha$ is between $1.07601925$ and
+$1.07601926$ for Neumann ends, and between $1.46628421$
+and $1.46628422$ for periodic conditions.
+\end{corollary}
+
+\begin{proof}
+All six rows fail \eqref{eq:frontcrit}. Use the equations
+$\ell+x-L=0$, $CP-N=0$ in the variables $T,k=1/j$
+with $k>0$. Put $d=\sqrt{C-1}$, $b=\sqrt{1+Ck^2}$,
+$e=((1+T)db+\sqrt{(1+T)^2d^2b^2+4T})/2$.
+Then $D=db$, $\tan\theta=(e-d/b)/(1+ed/b)$.
+Evaluate $\ell,N$ on $[0,1]$ after the substitution $y=jt$
+in the two integrals given with \eqref{eq:frontmasses}.
+The file \texttt{numerics/edge\_front\_cert.py} uses
+the contraction test of Corollary~\ref{cor:oppdigits}
+with the supplied decimal centers, radius $10^{-25}$,
+$200$ bits and $1024$ panels. The normalized image radius
+is less than $1/8$ in every row. The box satisfies
+$0<\tan\theta<\sqrt T$, $0<r^2<1$, $0<x<L$, $k>0$
+and projects strictly into the indicated $T$-interval.
+The cut equations have no solution in the two-atom regime,
+so the fixed point gives the unique root of $J$.
+Taking reciprocals gives the last assertion.
+\end{proof}
+
+The separate floating point test \texttt{numerics/edge\_front.py}
+uses the density to propagate the two principal solutions
+from the negative side, followed by the free transfer to
+the positive atom. It compares both terminal logarithmic
+derivatives to the required jumps and differences the
+optimal cost in $C$ to check the derivative $P$. For $140$
+choices of parameters, the worst relative mismatch in
+the jump tests was below $2\cdot10^{-12}$. It also checks
+both inequalities of \eqref{eq:frontjoint} on $160$
+signed atomic samples by diagonalizing their periodic Green
+matrices.
 
 \section{Higher levels and coupled pairs}\label{sec:part}
 For a subinterval $J$ put Dirichlet conditions at its new cuts and
@@ -22135,6 +23105,22 @@ treats the multiplier signs and the short-interval integral
 comparison for $p>2$. The variational minimization, analysis
 of the peak, spectral separation and norm estimates are
 proved in the text.
+
+For the linear cost in Theorem~\ref{th:frontsupport},
+\texttt{EdgeIndex} proves the obstruction on a plane from
+the comparison of dual quadratic forms, including the
+consequence for separated diagonal entries.
+\texttt{EdgeCut} verifies the flux jump, the estimates on
+free arcs, exclusion of a finite nonempty set of gaps with
+the successor property, the density identity and the scalar
+length factors. It checks the transition in
+\eqref{eq:frontcrit}. The file \texttt{EdgeFront} proves
+monotonicity of the positive mass and mean from strict
+comparison, the slack and threshold calculations, and
+convexity of the interval of reciprocal levels satisfying
+\eqref{eq:frontjoint}. Derivation of the second variation,
+classification of measures, propagation and asymptotic
+estimates use the analytic proofs above.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the

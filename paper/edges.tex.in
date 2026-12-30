@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
   pdfauthor={},pdftitle={Two spectral edges at a prescribed mean for indefinite Sturm-Liouville weights}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -30,8 +30,12 @@ $\delta^{-4/3+1/p}$ in normalized distance.
 For separated ends, including Dirichlet, and for either
 simple or double edges on the circle, every larger cost
 occurs for a smooth weight. We determine exactly when a
-smooth minimizer exists. At zero mean and $a=1/2$ we
-certify four sharp ratio thresholds.
+smooth minimizer exists. For Neumann and periodic conditions we give the joint
+range of gap and ratio at prescribed positive and negative
+masses. At unequal masses the optimizer for the ratio
+changes from two atoms to an atom opposite an interval.
+We compute the transition and certify examples by interval
+arithmetic.
 \end{abstract}
 
 \section{Introduction}
@@ -49,7 +53,8 @@ In the periodic Camassa--Holm problem the convention is
 $a=1/2$ and $w=-m$. The mean of the potential and the
 variation cost occur together in the reverse spectral
 problems of \cite{cmz}, including a prescribed first
-periodic eigenvalue. The first gap in \cite{qz} is the
+periodic eigenvalue. A related minimization in \cite{zz} allows variation
+of the potential as well. The first gap in \cite{qz} is the
 difference across zero. Its formulation involves a variation
 constraint and the two signs of an indefinite weight.
 Here we prescribe the \emph{individual} edges and the mean
@@ -57,6 +62,18 @@ simultaneously. Even with no cost ceiling, at zero mean an
 arbitrary gap permits only a bounded open interval of ratios.
 At a Dirichlet end the behavior changes, since a measure at
 that end can change the mean at no spectral cost.
+
+There is a second problem when both sign masses are fixed.
+Even at positive mean, a pair of opposite atoms that gives
+the smallest gap can fail to give the smallest ratio.
+For example with Neumann ends and $a=1/2$, if the positive
+mass is $11/10$ of the negative mass, the ratio has sharp
+lower bound about $1.07601925$. The equality measure has
+a positive interval and a negative atom. We find the exact
+change of optimizer by a second variation on finite sets
+of sites. The two opposite edges here have a different
+index convention from gaps and ratios within a single
+ordered spectrum, as in the Neumann problem of \cite{la}.
 
 The comparison uses the complementary amplitudes
 $u$ and $\sqrt{1-cu^2}$ in two Rayleigh quotients. At
@@ -70,6 +87,24 @@ pair in the feasible region, an optimization formula and a
 regularity test distinguish the different norm exponents.
 
 % INCLUDED BODY
+
+\section*{Scope of machine verification}
+The companion Lean files prove selected steps. In particular
+\texttt{EdgeRays} proves recovery from the radial comparison
+hypotheses. \texttt{EdgeAction}, \texttt{EdgeFlux} and
+\texttt{EdgeSign} check the action identity, the flux
+calculations, and sign and integral estimates in the
+regularity proof. \texttt{EdgeIndex} proves the obstruction
+on a plane from the comparison of dual quadratic costs in
+Lemma~\ref{lem:frontindex}. \texttt{EdgeCut} and
+\texttt{EdgeFront} include the free arc estimates,
+the scalar transition, and the interval property of the
+two supporting inequalities. The spectral analysis,
+differentiation with respect to the weight and the
+classification of minimizers are analytic arguments.
+The enclosures in
+Corollaries~\ref{cor:oppdigits} and~\ref{cor:frontdigits}
+use separate ball arithmetic programs.
 
 \begin{thebibliography}{9}
 % INCLUDED REFERENCES
