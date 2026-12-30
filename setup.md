@@ -95,6 +95,7 @@ build/floor
 .venv/bin/python numerics/robin_corner.py
 .venv/bin/python numerics/robin_layer_cert.py
 .venv/bin/python numerics/robin_layer.py
+.venv/bin/python numerics/robin_passage.py
 .venv/bin/python numerics/peaks.py
 .venv/bin/python numerics/cells.py
 .venv/bin/python numerics/half.py
@@ -169,6 +170,7 @@ from the repository root with the same virtual environment.
 | `robin_corner.py` | Two isolated global minimizers, one-sided gap derivatives and dependence of the crossing mass on the Robin coefficients |
 | `robin_layer_cert.py` | Interval proofs of the next coefficients on the two branches and at their switch as p decreases to one |
 | `robin_layer.py` | Finite-exponent collocation on both branches, moment and first-integral residuals, peak profiles and correction estimates |
+| `robin_passage.py` | Six positive levels, separate integrations across the two signs, matching, first integral and mass derivatives |
 | `peaks.py` | Variation bounds, stability exponents and a large-background trial |
 | `cells.py` | Unique gap minimum, independent shooting, second variations and length derivatives |
 | `half.py` | Half-interval equations at $p=2,4/3$ against Neumann and periodic spectra |
@@ -294,6 +296,15 @@ the two scaled costs and one Newton correction at each sample.
 If a finer mesh reaches its limit, the script reports this and
 applies the same checks to the converged continuation solution.
 The separate interval proof is independent of these solves.
+
+For the six-level density test run `robin_passage.py`. It uses the
+measure Jacobian to initialize the nonlinear iteration. The
+negative intervals use adaptive collocation and the remaining
+pieces use DOP853 with event detection. It checks all five
+counts of occupied gaps at exponents 1.00001 and 1.000001.
+At mass ratio 0.4 it checks the two slope formulas against
+centered differences for the ratio and the first level at
+ceiling 39.16. Small residuals are numerical diagnostics.
 
 For the shorter version on the two opposite edges run `make edges`.
 It reads the main section and its cited references from `paper/main.tex`,

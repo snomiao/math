@@ -610,8 +610,39 @@ The [interval proof](numerics/robin_layer_cert.py) checks the
 limiting coefficients. The [collocation calculation](numerics/robin_layer.py)
 solves the finite-exponent equations on the two stationary branches
 and compares the peaks, mass displacement and gap corrections.
-It supplies numerical diagnostics. Uniqueness of each density
-at the switch is left open for $p>1$.
+It supplies numerical diagnostics.
+
+### Uniqueness for exponents just above one
+
+For the least ratio at positive mean and the least first level
+at an interior ceiling, the measure solution gives two tests.
+
+* In every gap without negative mass the minimum of $F$ exceeds $-1$.
+* Each atom on a physical boundary satisfies $L_i>0$ in the paper's
+  formula for the peak profile.
+
+Where both tests hold, the measure solution depends analytically
+on the data. At a fixed interior ceiling the second derivative
+of $1/\mathcal A$ in $\rho$ is strictly negative. For $p>1$
+sufficiently close to one there is a **unique minimizing density**.
+The sharp values and each fixed order of derivatives in the mass
+balance and Robin coefficients converge locally to their measure
+counterparts. The same conclusion holds for the ceiling derivatives
+and locally at a gap minimum with positive second derivative in $T$.
+
+In the example at $(b_0,b_1)=(0,25)$, near $\rho_c$ this gives
+**exactly two minimizing densities at the switch and one everywhere
+else** for sufficiently small $p-1>0$. The switch moves to larger
+$\rho$ as $p$ increases. The explicit range through $1.0001$ above
+concerns coexistence. The uniqueness argument gives a neighborhood
+of one without an explicit endpoint.
+
+The [six-level calculation](numerics/robin_passage.py) solves the
+density equations for one through five occupied gaps. At $\rho=0.4$
+and $p=1.000001$ it gives a ratio near $39.127563$ with mass slope
+$-65.60686$. For a ceiling of $39.16$ the corresponding first
+level is near $2.598108$ with mass slope $-7.11626$. Centered
+differences check both slopes. These are floating point samples.
 
 ### A sharp transition at nonnegative mean
 
@@ -1352,6 +1383,7 @@ weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [the switch between two global gap minimizers](numerics/robin_corner.py),
 [two peak profiles and the finite-exponent gap](numerics/robin_layer.py),
 [enclosed coefficients as the exponent decreases to one](numerics/robin_layer_cert.py),
+[Robin density values and mass derivatives at six levels](numerics/robin_passage.py),
 [the peak configurations and their stability](numerics/peaks.py),
 [the two-mass construction](numerics/cells.py),
 [the half-interval equations and reflected spectra](numerics/half.py),
@@ -1393,6 +1425,8 @@ and [global enclosures and the transition](numerics/certificate.py).
 | [RobinCorner](Spectral/RobinCorner.lean) | Cell and Taylor comparisons, change of minimizing branch, unequal one-sided derivatives and boundary response identities |
 | [RobinLayer](Spectral/RobinLayer.lean) | Derivative of the density in mass coordinates, limiting quantiles, entropy integral, local minimum and integrated spreading cost |
 | [RobinMotion](Spectral/RobinMotion.lean) | Logarithmic remainder and displacement and value limits from the two transverse branch expansions |
+| [RobinPassage](Spectral/RobinPassage.lean) | Scalar Dirichlet maximum principle, uniqueness and exponential barrier with drift |
+| [RobinBranch](Spectral/RobinBranch.lean) | Existence and uniqueness from a derivative bound in a ball, mode projection, positive jump and scalar sensitivity identities |
 | [Green](Spectral/Green.lean) | Energy-space two-point comparison, equality vector, hyperbolic identities |
 | [Periodic](Spectral/Periodic.lean) | Sharp radius under diagonal and cross-kernel hypotheses, scalar cap test |
 | [Continuity](Spectral/Continuity.lean) | Finite-net convergence and stability of variational levels on compact test sets |

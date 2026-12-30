@@ -52,6 +52,11 @@ At all indices we determine the shapes of the positive
 peaks as $p$ decreases to one and the first two corrections
 to the sharp bounds. We obtain the displacement of the
 transition from these corrections.
+Under strict conditions on the limiting support
+we prove uniqueness of the optimizing densities
+for the ratio and for the first level at an interior
+ratio ceiling. At the transition there are exactly
+two minimizing densities for all sufficiently small $p-1>0$.
 \end{abstract}
 
 \section{The problem}
@@ -99,6 +104,11 @@ gap and gives its dependence on both end coefficients.
 For concentration near $p=1$ and the motion of the
 corner see Theorems~\ref{th:robinlayer}
 and~\ref{th:robinmotion}.
+Theorem~\ref{th:robinunique} and
+Corollary~\ref{cor:robintwo} give analytic dependence
+in the measure problem under strict support
+conditions and uniqueness on each of the two
+branches at exponents close to one.
 For the local support bound and the cost of restricting
 negative mass to points see Theorems~\ref{th:robinfinite}
 and~\ref{th:robink}.

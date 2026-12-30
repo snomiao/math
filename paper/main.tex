@@ -176,6 +176,10 @@ give the profiles and cost corrections as $p$ decreases
 to one at every Robin index. Theorem~\ref{th:robinmotion}
 uses these corrections to locate the transition at
 positive exponents $p-1$.
+Theorem~\ref{th:robinunique} proves uniqueness of
+the densities under strict support conditions,
+giving exactly two at the transition for $p>1$
+sufficiently close to one.
 In the Neumann and lower periodic cases the principal infima for
 all exponents reduce to the first two Neumann levels after rescaling
 (Corollary~\ref{cor:halfscale}). Theorems~\ref{th:half} and
@@ -12198,6 +12202,927 @@ we center at the median $x_{\rm med}$ of the right peak.
 The vertical scales agree.}
 \label{fig:robinlayer}
 \end{figure}
+
+\subsection{Uniqueness of the densities on stable support intervals}
+\label{sec:regularrobin}
+
+We now prove uniqueness for exponents close to one,
+in particular for each of the two branches at the
+corner. This requires control of variations of the
+profiles. Uniform convergence of the values alone
+would allow several nearby minima on either branch.
+
+Use the parameters of Theorem~\ref{th:robinlayer}
+for the ratio or the first level at a ceiling.
+Call the limiting measure \emph{strict} if
+\begin{enumerate}
+\item on every empty gap the minimum of $F$ is greater
+than $-1$,
+\item at every peak on a physical boundary $L_i>0$
+in \eqref{eq:layerphi}.
+\end{enumerate}
+A gap carrying negative mass has positive contact
+length by definition. An extreme peak away from
+the boundary has a positive exterior length.
+Both conditions of strictness can be tested on the
+measure solution.
+
+\begin{theorem}[Local uniqueness and smooth dependence]\label{th:robinunique}
+At a strict measure the following hold on a neighborhood
+of the data, relative to the allowed parameters.
+\begin{enumerate}
+\item The measure parameters and sharp value are real
+analytic in $\rho,a,b_0,b_1$ and, in the ceiling
+problem, also in the ceiling. The counts of empty
+gaps and the choice of peaks on the boundary
+are fixed. At a fixed interior ceiling
+\[
+           \partial_\rho M>0,\qquad
+           \partial_\rho^2(1/\mathcal A)<0 .
+\]
+\item For all sufficiently small $\epsilon=p-1>0$
+there is exactly one minimizing density. For each
+fixed integer $j\ge0$ the sharp values converge
+locally in $C^j$ in the listed data as $\epsilon\downarrow0$.
+Here the bound on $\epsilon$ may depend on $j$.
+The same convergence holds for the two levels, and
+for the multiplier and first integral normalized below.
+\item For the gap, suppose a minimizing measure ratio
+is strict and the second derivative in $T$ of
+$(T-1)\mathcal A(T,\rho)$ is positive there. In a
+small closed ratio interval about this ratio there
+is a unique minimizing density for all sufficiently
+small $\epsilon>0$. Its ratio and gap converge to the
+corresponding local measure values in the same $C^j$
+sense.
+\end{enumerate}
+At a boundary of the parameter range derivatives
+are taken from within that range.
+\end{theorem}
+
+\begin{corollary}[Exactly two minimizing densities]\label{cor:robintwo}
+In Theorem~\ref{th:robinmotion}, after shrinking $V$
+and the bound on $\epsilon$ if necessary, there are
+exactly two minimizing densities at $\rho_c(p)$ and
+just one at every other mass in $V$. The two ratios
+and the two slopes at the switch depend continuously
+on $p$ and tend to the corresponding one-sided data
+at $p=1$. The switch is locally a $C^1$ function of
+$p>1$ and the coefficients. At the indicated
+coefficients both partial derivatives in $b_i$ remain
+strictly negative for $p$ sufficiently close to one.
+\end{corollary}
+
+We first prove that the equations for the limiting
+measure have invertible differential. We then give
+equations of the same size for the densities and
+control their derivatives through both types of
+concentration region.
+
+\subsubsection*{Equations with separate contact angles}
+Let $r$ be the number of occupied gaps. Use as variables
+\begin{equation}\label{eq:regdata}
+ A,\ T,\ M,\ \eta,\quad
+ (\theta_j^-,\theta_j^+)_{j=1}^r,\quad d_0^e,d_1^e .
+\end{equation}
+Here $A$ is the first level in physical units,
+$\eta=TJ/a^2-T-1$, and the angles are in increasing
+order within each gap, with $v$ oriented to increase
+through that gap. The last variable at each end is
+the physical mass of a boundary atom, or the length
+of the exterior if the extreme peak is interior.
+We do not impose symmetry at the shared peaks in
+these equations.
+
+Start each contact by \eqref{eq:pairmodes} and
+continue freely on both sides until $F=M$. Use
+outward coordinates from the contact in each
+direction. At a peak write $B=F'/2$ on approach.
+Here $B>0$. Except at a physical end make the jump
+\begin{equation}\label{eq:regjump}
+          m=\frac{2B}{A H},\qquad
+          [u']=-A m u,\qquad [v']=-T A m v .
+\end{equation}
+Indeed $H>0$ at all these peaks, $J$ is preserved
+and $F'$ reverses sign. At a peak shared between
+two occupied gaps, make this jump from the left
+only and match the state with the data brought in
+from the right. Two residuals suffice, $u$ and its
+derivative in a common orientation. The nonzero value
+of $v$ follows from $F=M$ and its sign, and $v'$
+from $J$ and its nonzero sign. Use the sign change
+of the upper mode between successive gap conventions.
+Continue through any exterior run of empty gaps by
+free transfer to the next $F=M$ and the same jump
+rule. If there is a free tail, continue through
+it after the last jump. At a physical peak use
+the specified end mass for the jump instead.
+Impose both Robin conditions at each end, using
+the traces after the jump in the latter case.
+
+The other four residuals are length one,
+$\int w=1-\rho$, $\int|w|=1+\rho$, and either
+$\int F\dd w=0$ for the ratio or $T$ equal to the
+given ceiling. This makes $2(r-1)+4+4=2r+6$
+equations. In these integral conditions use the
+physical masses including the density in
+\eqref{eq:pairmodes} divided by $A$. Every piece
+is counted once. The equations are analytic near
+the given root. All hitting times have nonzero
+crossing derivative, and $D>0$ on the contacts.
+
+\begin{lemma}[Infinitesimal rigidity]\label{lem:robinrigid}
+The square system just described has nonsingular
+Jacobian in \eqref{eq:regdata} at the measure root.
+\end{lemma}
+
+\begin{proof}
+Consider a vector solving the linearized equations.
+We allow the balance to vary as $\rho_h=\rho+h\sigma$
+in the ceiling problem provided the variation of $M$
+is zero if $\sigma\ne0$. Use $\sigma=0$ for the
+ratio. We will show that $\sigma$ and the vector
+both vanish.
+
+Move the variables along this vector with parameter $h$.
+The residuals are $O(h^2)$. Concatenate the resulting
+pieces, dilate the total length to one and multiply
+the two sign parts separately to have masses $1,\rho_h$.
+These operations change lengths and masses by $O(h^2)$.
+Call the resulting physical measure $w_h$, its true
+first level $A_h$ and its true ratio $t_h$. Use
+$W_h=A_h w_h$. With corresponding points of the
+pieces identified, the true modes $u_h,v_h$ can be
+scaled so that they and their one-sided first
+derivatives differ from the constructed ones by
+$O(h^2)$. Also $A_h,t_h$ differ by $O(h^2)$ from
+the first two entries of the moving vector of data.
+
+Indeed, in coordinates on fixed pieces all the
+transfer matrices, including the jumps, are analytic
+in $h$ and the spectral parameter. Propagation
+starting at the left Robin end incurs only the
+finitely many $O(h^2)$ trace errors and $O(h^2)$
+changes of coefficients. At the right end the
+characteristic residuals are $O(h^2)$. Their
+derivatives in the respective levels are nonzero
+at zero by simplicity, equivalently by the
+Wronskian identity and positive weighted squares.
+This gives the assertions, with analytic dependence
+on $h$.
+
+Use $M_h,J_h$ from the construction,
+$y_h=v_h/\sqrt{t_h}$ and $m_{y,h}=\int y_h^2\dd W_h$.
+On each open piece, including every free exterior,
+\[
+           y_h'^2-u_h'^2-a^2(y_h^2-u_h^2)
+                              =J_h+O(h^2).
+\]
+At the positive sites $v_h^2-u_h^2=M_h+O(h^2)$
+and on negative support this difference is
+$-1+O(h^2)$. A dot denotes differentiation along
+the path. Pull back the two energy equations by
+piecewise affine identification of the pieces.
+Subtracting the ground variation from the upper
+variation gives
+\begin{equation}\label{eq:regdiff}
+      (M_h+\rho_h)\dot A_h+\sigma A_h
+                      +m_{y,h}\dot t_h=O(h^2).
+\end{equation}
+In detail the metric derivative on the energy side
+is the integral of the negative of the first
+integral above times the spatial derivative of
+the velocity. The latter integrates to zero by
+the fixed ends. On the weight side one gets
+$m_{y,h}\dot t_h$ plus the pairing of $v_h^2-u_h^2$
+with the derivative of the transported $W_h$.
+The latter has bounded variation in these fixed
+coordinates and sign components with differentiated
+masses $\dot A_h$ and $\frac{\dd}{\dd h}(\rho_h A_h)$.
+The mode derivatives cancel by the equations.
+
+Consider the nonnegative difference in
+\eqref{eq:chainsupport}, using the reference
+measure at zero as trial and $W_h$ as competitor.
+It is
+\begin{equation}\label{eq:regdefect}
+  (M+\rho_h)A_h-(M+\rho)A+(t_h-T)\E(q_h)/t_h
+                                                  =O(|h|^3).
+\end{equation}
+For the ratio, $M_h+\rho=O(h^2)$ by the last
+residual. Hence $\dot t_h=O(h^2)$, and $M+\rho=0$.
+For the ceiling, $t_h=T+O(h^2)$ and $\dot t_h=O(h)$.
+Also $(M-M_h)\dot A_h=O(h^2)$, since either
+$\sigma=0$ and $\dot A_0=0$ by \eqref{eq:regdiff},
+or $\dot M_0=0$. Integration of \eqref{eq:regdiff}
+gives \eqref{eq:regdefect}, using
+$m_{y,h}=m_y+O(|h|)$ and $\E(q_h)/t_h=m_y+O(|h|)$.
+The latter follows by the $O(|h|)$ changes of the peak heights
+and the simple zeros in the nodal rescaling. The comparison with its exact margin
+holds on either side of $T$.
+
+We spell out the coercivity needed from
+\eqref{eq:regdefect}. Between two consecutive
+peaks orient $q_h$ as in \eqref{eq:chainsupport}.
+For the reference curve $g$ put
+\[
+       V(s)=\sqrt{\frac{J+a^2(s^2-g(s)^2)}
+                                  {1-g'(s)^2}} .
+\]
+This is positive and Lipschitz, since $g'$ is
+continuous and piecewise Lipschitz on the closed
+arc and \eqref{eq:chainslope} holds. The square
+in the comparison bounds
+\[
+       \int (1-g'(q_h)^2)(q_h'-V(q_h))^2\dd x
+                                              \le C|h|^3 .
+\]
+The two values of $q_h$ at the peaks are fixed.
+Integrating the derivative of
+$\int^{q_h}\dd s/V(s)$ shows that this length
+differs from the reference length by $O(|h|^{3/2})$.
+The same estimate for each partial traversal
+gives uniform error $O(|h|^{3/2})$ in the values
+after affine identification. The square then
+gives the same bound in $H^1$.
+An exterior of positive length has $Z>0$, and
+the second derivative of $Jt+Z e_i(t)$ at its
+minimum is $2Ze_i(t)(e_i(t)^2-a^2)>0$. Thus its
+length has the same error bound. An absent tail
+stays absent. The rescaled upper mode on an
+exterior is exactly the free extension with
+prescribed trace.
+
+It follows that all peak positions have error
+$O(|h|^{3/2})$. Now identify the intervals between
+peaks and any exteriors affinely, without aligning
+the contact endpoints. In these coordinates the
+comparison function $f_h$ for the ground mode,
+given by $g(q_h)$ and the proportional extensions,
+differs from $u$ by $O(|h|^{3/2})$ in $H^1$.
+Its nonnegative Rayleigh error
+$\E(f_h)-\int f_h^2\dd W_h$ is another summand
+bounded by \eqref{eq:regdefect}. On the energy
+orthogonal complement of the true ground mode
+the form is bounded below by $(1-1/t_h)\E$, by
+the spectral theorem. Hence the true ground mode,
+after multiplication by a scalar, differs from $u$
+by $O(|h|^{3/2})$ in $H^1$ in these coordinates.
+
+This forces the first variation of the measure
+$W_h$ to be zero. In fact, writing $\tilde u_h$
+for the rescaled ground mode, test by
+$\zeta/\tilde u_h$ to get
+\[
+          \int\zeta\dd W_h=\E(\tilde u_h,\zeta/\tilde u_h).
+\]
+After the last identification the change of the
+metric coefficients is $O(|h|^{3/2})$. Inversion
+is locally Lipschitz in $H^1$ near the positive
+ground mode. The change of the displayed pairing
+is therefore $O(|h|^{3/2})\norm{\zeta}_{H^1}$
+for transported tests. In particular the derivative
+against fixed smooth tests vanishes as well.
+The positive masses are separated from the
+negative support, so $\dot A_0=0$ and $\sigma=0$.
+The contact endpoints have zero velocity since
+a moving endpoint would give a point mass in
+the derivative, with coefficient its velocity
+times the nonzero one-sided density up to sign.
+
+Finally the upper mode with fixed energy also
+has zero first variation, in the coordinates
+aligning only peaks. Indeed the operator norm
+variation is $O(|h|^{3/2})$ there by the pairing
+bound, the $H^1$ product estimate and the metric
+bound. Use simplicity. The two remaining scale
+variations vanish by $v_h^2-u_h^2=-1+O(h^2)$
+at two interior contact points where $u^2$ differs.
+Thus the variations of $M$, the endpoint angles
+and all end data vanish. So does that of $J$ by
+averaging on a compact subinterval between peaks.
+This proves the lemma.
+\end{proof}
+
+The analytic implicit function theorem now gives
+the measure branch. Strict inequalities persist,
+including absence of further contacts. The assembled
+modes have the required signs and nodal counts,
+and \eqref{eq:chainsupport} proves optimality and
+uniqueness. For the ceiling, if $\partial_\rho M$
+vanished then the proof of the lemma would apply
+with $\sigma=1$. Hence $\partial_\rho M>0$ by
+monotonicity in Theorem~\ref{th:robinfront}, and
+\[
+       \partial_\rho^2(1/\mathcal A)
+          =-\frac{\partial_\rho M}{(M+\rho)^2\mathcal A}<0 .
+\]
+This proves the first assertion of
+Theorem~\ref{th:robinunique}.
+
+\subsubsection*{The density equations}
+For every nearby optimizer normalize
+\eqref{eq:layermult} by scaling the two modes
+together so that $k_p-\gamma_p=1$. This is
+possible by the proved limits. Suppress the
+subscript $p$ and write
+\begin{equation}\label{eq:reglaw}
+       \beta=k_p=(1+M)/2,\qquad
+       \gamma=\beta-1,\qquad
+       w=\operatorname{sgn}(F-\gamma)
+                         \left|\frac{F-\gamma}\beta\right|^{1/\epsilon}.
+\end{equation}
+Here $M$ parametrizes the multiplier and need
+not be the maximum of $F$. Use
+\begin{equation}\label{eq:regenergy}
+ J=v'^2/T-u'^2-a^2(v^2/T-u^2)
+                       + A\beta\epsilon |w|^p/p .
+\end{equation}
+Differentiation shows that $J$ is constant.
+It converges to the measure value by evaluating
+in a fixed free piece. All the equations below
+are local in the data \eqref{eq:regdata} at the
+measure root. We prove convergence of their
+residuals together with their derivatives in
+the data to any fixed finite order. This includes
+$\rho,a,b_i$ and the prescribed ceiling as
+parameters, keeping $\epsilon$ fixed when taking
+such derivatives.
+
+Fix a small number $\delta>0$. At each occupied
+gap start with the portion where $w\le-\delta$.
+Use the angles at the two cuts $w=-\delta$ as
+variables. Proceed outwards to a first cut $w=\delta$.
+Across a positive peak use the whole passage back
+to $w=\delta$, except for a boundary peak, where
+we prescribe the mass from the incoming cut to the
+boundary as the last variable at that end.
+For a free tail the end variable gives its length
+from the outgoing cut. Match between occupied
+gaps at the outgoing cut of the passage from the
+left. Again $u,u'$ suffice because both $F$ and
+the last term of \eqref{eq:regenergy} are fixed
+at the cut and the signs of $v,v'$ there persist.
+On the empty gaps go from the outgoing cut to
+the next incoming cut. Impose the same end and
+integral conditions with $\int |w|^p=(1+\rho)^p$
+in place of the variation condition. For the ratio
+the identity $\int w F=0$ holds by homogeneity
+of the ratio derivative.
+
+We justify this prescription step by step.
+For each fixed finite derivative order the
+positive and negative powers through zero in
+\eqref{eq:reglaw} have that many continuous
+derivatives once $\epsilon$ is small enough.
+
+\subsubsection*{The interval of negative density}
+Near a limiting contact write
+\[
+     u=R_0\cosh\theta,\quad v=R_0\sinh\theta,\quad
+     f=-w=\left(1+\frac{R_0^2-1}{\beta}\right)^{1/\epsilon}.
+\]
+In this paragraph use a dot for differentiation
+in $\theta$, and $x$ for physical distance. Put
+$\tau=T-1$, $D=1-\tau\sinh^2\theta$. Direct
+substitution gives
+\begin{align}
+ Q=\theta_x^2 &=
+ \frac{J-a^2R_0^2(\cosh^2\theta-\sinh^2\theta/T)
+                         -A\beta\epsilon f^p/p}
+ { (R_0\cosh\theta+\dot R_0\sinh\theta)^2/T
+                   -(R_0\sinh\theta+\dot R_0\cosh\theta)^2},
+                                  \label{eq:regQ}\\
+ \ddot R_0 &= R_0(a^2/Q-1)+2\dot R_0^2/R_0+
+      \frac{Af}{Q}(R_0 D-\tau\dot R_0\sinh\theta\cosh\theta).
+                                  \label{eq:regrad}
+\end{align}
+Indeed the radial and angular equations are
+\[
+ (R_0)_{xx}=R_0(a^2+A f D-Q),\qquad
+ \theta_{xx}=A f\tau\sinh\theta\cosh\theta
+                       -2(R_0)_x\theta_x/R_0 .
+\]
+Elimination gives \eqref{eq:regrad}. Conversely
+that equation makes the residual vector of the
+two mode equations parallel to $(u_x,v_x)$.
+Constancy of \eqref{eq:regenergy} makes it orthogonal
+to this vector for the quadratic form
+$v_x^2/T-u_x^2$. This form is positive on the
+velocity here, so both equations hold.
+
+Set $R_0=1+\epsilon z$. Use an affine angle
+coordinate $s\in[0,1]$ with angle length $l>0$.
+As $\epsilon\downarrow0$ with $z$ bounded and
+$\epsilon z_s\to0$ the limits are
+\[
+      f\to e^{2z/\beta},\qquad
+      Q\to Q_0=a^2(1+\eta/D).
+\]
+These are smooth extensions in $(z,\epsilon z_s,
+\epsilon)$ near $\epsilon=0,\epsilon z_s=0$
+on every fixed bounded $z$ range, by the power
+series for the logarithm. Both numerator and
+denominator of \eqref{eq:regQ} are bounded away
+from zero there. Equation \eqref{eq:regrad} becomes
+\begin{equation}\label{eq:regdir}
+ \begin{split}
+  \epsilon z_{ss}&=B(s,z,\epsilon z_s,\epsilon),\\
+ B(s,z,0,0)&=\frac{l^2 A D}{Q_0}
+                  \left(e^{2z/\beta}-f_0\right),
+                   \qquad f_0=\frac{a^2\eta}{A D^2},\\
+ z(0)=z(1)&=z_\delta
+   =\frac{\sqrt{1+\beta(\delta^\epsilon-1)}-1}{\epsilon}.
+ \end{split}
+\end{equation}
+Here $B$ is $l^2$ times the right side of
+\eqref{eq:regrad}, in the indicated variables.
+Choose $\delta$ strictly below the minimum of $f_0$
+on all the limiting contacts, decreasing it further
+when needed.
+
+\begin{lemma}[Negative passage]\label{lem:regnegative}
+For small $\epsilon>0$ the problem \eqref{eq:regdir}
+has a solution with bounded $z,\sqrt\epsilon z_s$,
+unique among families with these bounds. These
+bounds hold also for every fixed number of data
+derivatives. The length and the integrals of $w$,
+$|w|^p$ and $w F$ converge with those derivatives
+to the contact quantities of \eqref{eq:pairmodes}
+in physical units. The cut states, including both
+spatial derivatives, converge in the same sense.
+\end{lemma}
+
+\begin{proof}
+On a large fixed interval in $z$, for small
+$|\epsilon z_s|$ and $\epsilon$, one has
+$B_z\ge c>0$. At $\epsilon z_s=0$ the signs of
+$B$ at the lower and upper ends are strictly
+negative and positive respectively. Interpolate
+the right side linearly from $z-z_\delta$ to $B$.
+While $z$ is in this interval and
+$|\epsilon z_s|$ is in the chosen small range,
+no first exit through a $z$ bound is possible by
+the test at an extremum. Also $|\epsilon z_{ss}|$
+is bounded. Taylor's formula on intervals of
+length $\sqrt\epsilon$ to one side gives
+$|\sqrt\epsilon z_s|\le C$, excluding exit by the
+derivative for small $\epsilon$.
+
+For fixed $\epsilon$ the continuation set is closed
+by these bounds and compactness in $C^1$, and open
+by the implicit function theorem. In fact the
+linear Dirichlet operators have the form
+\[
+       LZ=\epsilon Z_{ss}-\epsilon b Z_s-c_1 Z,
+             \qquad |b|\le C,\quad c_1\ge c>0 .
+\]
+They are invertible by the maximum principle and
+linear initial value theory. Applying the same
+argument to differences proves uniqueness.
+The maximum principle gives $z\ge z_\delta$ with
+strict inequality in the interior for the final
+equation, since $B(s,z_\delta,0,\epsilon)<0$.
+For the linear equations the maximum principle
+bounds $\norm Z_\infty$ by a constant times the
+sum of the boundary norm and $\norm{LZ}_\infty$.
+The one-sided Taylor estimate bounds also
+$\sqrt\epsilon\norm{Z_s}_\infty$ by that sum up
+to a constant, absorbing $C\epsilon\norm{Z_s}_\infty$.
+Repeated differentiation now gives the asserted
+bounds. Indeed each lower derivative enters
+through $Z$ or $\epsilon Z_s$ with smooth bounded
+coefficients.
+
+Write $z_*=(\beta/2)\log f_0$. Its equation error
+is $O(\epsilon)$. Linearizing by integration along
+the segment from $z_*$ to $z$, and using constant
+and exponential barriers, gives
+\begin{equation}\label{eq:regbarrier}
+  |z-z_*|\le C\left(\epsilon+
+     e^{-\nu s/\sqrt\epsilon}
+                +e^{-\nu(1-s)/\sqrt\epsilon}\right)
+\end{equation}
+for a fixed small $\nu>0$. Indeed the linear
+operator on each exponential is at most
+$-c/2$ times that exponential if $\nu$ and then
+$\epsilon$ are small. Thus integration with
+$\dd x=l\dd s/\sqrt Q$ gives the asserted limits.
+The cut states converge since $\epsilon z_s\to0$.
+The derivative bounds give convergence of every
+fixed number of derivatives of these finite
+dimensional maps by compactness on smaller parameter
+boxes and uniqueness of the limits.
+\end{proof}
+
+These passages capture every optimizing density
+near the given solution. On a small fixed neighborhood
+of the limiting contact, away from peaks, the
+modes converge in $C^1$ by their equations and the
+uniform negative density bound. There $F<\gamma$,
+$H<0$, $\theta_x>0$ in the chosen orientation
+and $U=v'^2-u'^2+a^2 F$ is strictly positive,
+since on the limiting contact $U=A|H| f_0$.
+Use $\delta$ small enough that $F''$ is uniformly
+positive whenever $-w\le\delta$ there. This rules
+out any intervening dip of $-w$ below $\delta$
+between two crossings. Local uniform convergence
+inside the limiting contact and exponential decay
+outside show there are exactly two outer cuts and
+they tend to the two endpoints. On that central
+interval $\delta\le -w\le C$ gives bounded $z$.
+The mode equations bound $(R_0)_{xx}$, so the
+one-sided Taylor estimate gives
+$|(R_0)_x|\le C\sqrt\epsilon$ there. Hence the
+optimizer uses precisely the solution in
+Lemma~\ref{lem:regnegative}.
+
+\subsubsection*{Leaving a negative cut}
+In the outward coordinate take a small fixed
+length $d>0$ from either cut. Here $F<\gamma$,
+$U\ge c>0$ and $F''\ge c$ for smaller $c$ if
+$\delta$ is small. In fact $F'$ starts nonnegative
+by $z\ge z_\delta$. While $-w\le\delta$ the
+acceleration is positive and the modes and
+their derivatives stay close to their starting
+values for small $d$, which continues these
+inequalities over the full length.
+Use $y=x/\sqrt\epsilon$ with origin at the cut
+and $E=(F-F(0))/\epsilon$. Then
+\begin{equation}\label{eq:regoutside}
+ E_{yy}=2(U+A H f),\qquad
+ f=-w=\delta\left(1-\frac{\epsilon E}
+                         {\beta\delta^\epsilon}\right)^{1/\epsilon},
+ \qquad c_2 y^2\le E\le C(y+y^2)
+\end{equation}
+on $0\le y\le d/\sqrt\epsilon$.
+The initial slope $E_y(0)$ is bounded with all
+fixed orders of parameter derivatives by
+Lemma~\ref{lem:regnegative}. The expression in
+parentheses is bounded below by $1/2$ by choice
+of $d$. In particular $f$ and $f^p$ have Gaussian
+upper bounds.
+
+Here are details for differentiating this passage.
+Treating $E$ as an independent variable, each
+fixed order of derivatives of the two powers in
+\eqref{eq:regoutside} in $E$ and the parameters
+is bounded by $C_j e^{-c_j y^2}$ with $c_j>0$.
+Indeed logarithmic differentiation costs at most
+polynomials in $1+E$, and the powers themselves
+are bounded by $C e^{-c_3 E}$. For
+$Z=(u,v,u_x,v_x)$ the first order equation in $y$
+has right side $\sqrt\epsilon$ times a smooth
+function of the state and parameters affine in $f$.
+For any parameter derivative of order $j\ge1$,
+write $P_j,Y_j$ for the derivatives of $Z,E$.
+Assume the lower order $P$ are bounded and the
+lower order $Y$ are $O((1+y)^2)$. Integration once
+for $Z$ and twice for $E$ bounds
+$|P_j(y)|+|Y_j(y)|/(1+y)^2$ by
+\[
+ C_j\left(1+\max_{0\le t\le y}|P_j(t)|
+ +\int_0^y\big(\sqrt\epsilon+(1+t)^2 e^{-c_j t^2}\big)
+       \left(|P_j(t)|+\frac{|Y_j(t)|}{(1+t)^2}\right)\dd t\right).
+\]
+For $|P_j|$ alone the maximum term is absent.
+Use its integral bound to remove that maximum.
+The kernel has bounded integral on this growing
+interval. Gronwall's inequality proves the induction.
+Thus the terms containing $f$ in the physical
+transfer, and the integrals of $w,|w|^p,wF$ here,
+are $O(\sqrt\epsilon)$ with all fixed orders of
+derivatives. This passage converges to free transfer.
+
+On every intervening piece a fixed distance from
+the contacts and peaks the transfer converges
+smoothly to free transfer by the strict inequalities
+and exponential decay in \eqref{eq:reglaw}. This
+includes the empty gaps. To meet a cut $w=\delta$
+on approach to a peak, use $t=(F-\gamma)/\beta$
+as coordinate on a short final piece starting at
+a fixed $t<1$ close to one. The derivative in
+space is bounded away from zero on the limiting
+piece. The added terms $t^{1/\epsilon}$ and
+$t^{p/\epsilon}$ integrate to $O(\epsilon)$ up
+to the fixed-in-data cut $t=\delta^\epsilon$.
+All remaining coefficients have bounded derivatives
+near the free solution. Integration of the state
+and variational equations gives the same smooth
+convergence, preserving transversality. Use this
+argument also on departure from a positive cut.
+
+\subsubsection*{Passing through a positive peak}
+Let $s$ now be physical mass starting at the cut
+$w=\delta$ on approach and $h=\epsilon w$.
+With $\lambda=A,TA$ for $y=u,v$ respectively, the
+equations here are
+\begin{equation}\label{eq:regmass}
+ \frac{\dd x}{\dd s}=\frac{\epsilon}{h},\qquad
+ \frac{\dd y}{\dd s}=\frac{\epsilon}{h}y_x,\qquad
+ \frac{\dd y_x}{\dd s}
+       =a^2\frac{\epsilon}{h}y-\lambda y,\qquad
+ \frac{\dd h}{\dd s}=\frac{2(vv_x-uu_x)}
+                         {\beta(h/\epsilon)^\epsilon}.
+\end{equation}
+These preserve $F=\gamma+\beta(h/\epsilon)^\epsilon$.
+The limiting passage keeps the values fixed,
+changes the derivatives linearly and has
+\begin{equation}\label{eq:regparabola}
+          h(s)=s(2B-cs)/\beta,\qquad
+          c=A H,\qquad 2B=F'_x(0)>0 .
+\end{equation}
+For a full passage the second zero at $2B/c$ is
+simple and gives \eqref{eq:regjump}. For a boundary
+peak of mass $m$, $2B=L+cm$ and the terminal
+value $mL/\beta$ is positive. Here the coordinate
+runs towards the boundary, reversing the mass
+in \eqref{eq:layerphi}.
+
+To prove smooth convergence, use $h$ as independent
+variable for $\epsilon\delta\le h\le h_0$ at entry
+and the reversed range at exit for a full passage.
+Take $h_0>0$ small and fixed. In these parts
+$|2(vv_x-uu_x)|$ is bounded away from zero on
+the limiting trajectory. The factor
+$(h/\epsilon)^\epsilon$ tends uniformly to one
+and $\int_{\epsilon\delta}^{h_0}\epsilon\dd h/h
+=O(\epsilon\log(1/\epsilon))$. The equations
+divided by $\dd h/\dd s$ therefore have coefficients
+converging in the integral norm with every fixed
+number of state and data derivatives on a small
+neighborhood of the limiting passage. The omitted
+interval $[0,\epsilon\delta]$ in the limiting $h$
+coordinate has length $O(\epsilon)$. Integration
+and Gronwall's inequality, followed by differentiation
+and induction, give convergence with the trajectory
+remaining in that neighborhood. Between these
+parts $h$ stays away from zero and \eqref{eq:regmass}
+is regular in $s$. For a full passage stop this
+middle part at the transverse downward crossing
+of $h_0$. At a boundary use the prescribed terminal
+mass, taking $h_0$ small enough that the limiting
+terminal value is above $h_0$. The integrals of
+$w,|w|^p,w F$ use $1,(h/\epsilon)^\epsilon,F$
+against $\dd s$ and converge with the same
+derivatives. In particular all the transfers
+converge to the jumps and the spatial lengths
+of the peaks tend to zero.
+
+For actual optimizers the positive cuts used here
+tend to the peaks. To see that the indicated
+crossings are the only ones, use the $C^1$
+convergence in mass in \eqref{eq:layerhp} on the
+shrinking neighborhoods. In a full passage the
+two limiting zeros are simple and elsewhere in
+the interior the limiting profile is positive.
+At a boundary there is just one simple zero,
+since $L>0$. The discarded part is below $\delta$.
+Thus the optimizer uses precisely these passages,
+and all its end variables converge to the limiting
+data.
+
+\begin{proof}[Completion of Theorem~\ref{th:robinunique}]
+We have a fixed number of smooth maps with
+$C^j$ convergence for each fixed $j$, on smaller
+data neighborhoods independent of $\epsilon$.
+Every optimizing density gives a root near the
+measure root by the cut and multiplier convergence.
+For varying data the same assertion follows along
+every convergent sequence. Nonsingularity in
+Lemma~\ref{lem:robinrigid} gives a unique nearby
+root. Explicitly, compose the residuals with the
+inverse limiting Jacobian at the base point and
+subtract from the identity. This is a contraction
+on a small closed ball mapping into its interior,
+uniformly for nearby data and sufficiently small
+$\epsilon$. The constructed solution is determined
+by the root, including its density. The implicit
+equations and convergence of their derivatives
+give $C^j$ convergence of the roots, using order
+at least one for the contraction and then
+differentiating inductively. For fixed small
+$\epsilon>0$ the maps also have joint continuous
+derivatives up to any required fixed order in
+the data and $p$, upon first restricting the bound
+on $\epsilon$ for that order. This follows locally
+at positive $\epsilon$ by the same invertibility
+and smooth powers, including through zero. No
+uniform estimate in $p$ derivatives is used here.
+
+At the specified gap minimum take a closed ratio
+interval small enough that the second derivative
+of $(T-1)\mathcal A$ is positive throughout, with
+opposite first derivative signs at the ends.
+These facts persist for $(T-1)\mathcal A_p$ by
+$C^2$ convergence. The stationary ratio is unique
+and converges with the indicated derivatives by
+the implicit function theorem. By activity of
+the ceiling every ratio in this interval realizes
+its least first level at that ratio. Thus the
+unique density at the stationary ratio is the
+unique gap minimizer in the interval.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:robintwo}]
+Each limiting gap has a single occupied intersite
+gap. At all physical peaks $L>0$ by the tests in
+Theorem~\ref{th:robinmotion}. Use
+\eqref{eq:cornerquad} and Theorem~\ref{th:robinunique}
+on the two intervals, shrinking them if necessary.
+All global minimizers are covered by compactness
+as in Theorem~\ref{th:robinmotion}. The two local
+values have different $\rho$ derivatives, including
+at their crossing. The implicit function theorem
+and convergence of the first derivatives in the
+coefficients and in $\rho$ give the assertions,
+using the strict signs in Theorem~\ref{th:robincorner}.
+\end{proof}
+
+\subsubsection*{Derivatives in mass and exponent}
+For a branch in Theorem~\ref{th:robinunique} use
+\eqref{eq:reglaw}, $R=1+\rho$, and put
+\[
+       K=\int wF=\gamma(1-\rho)+\beta R^p,\qquad
+       m_y=A\int wv^2/T .
+\]
+Let $X$ denote the sharp ratio, the least first
+level under a ceiling, or the local minimum gap,
+respectively. Write
+\begin{equation}\label{eq:regscale}
+        k_X=A/m_y,\qquad A/K,\qquad (T-1)A/K
+\end{equation}
+in the three cases. The last two have $K>0$
+by the strict interior ceiling in the limit.
+
+\begin{corollary}[Slopes at positive exponents]\label{cor:regslopes}
+In the neighborhoods above, for $p>1$ sufficiently
+close to one,
+\begin{align}
+   \partial_\rho X&=k_X(\gamma-\beta R^{p-1}),
+       &\partial_T\mathcal A_p&=-m_y/K,
+                                       \label{eq:regmassder}\\
+   \partial_p X&=\frac{k_X\beta}p
+         \left(\int |w|^p\log|w| - R^p\log R\right).
+                                       \label{eq:regpder}
+\end{align}
+The ratio has $\beta=(1-\rho)/(1-\rho+R^p)$.
+For a ceiling the reciprocal $1/\mathcal A_p$
+still has strictly negative second derivative in
+$\rho$. Using subscripts $*$ for the limiting
+measure quantities, locally uniformly
+\begin{equation}\label{eq:regslopeexp}
+   \partial_p X=k_{X,*}\beta_*
+        \big(\log(1/\epsilon)+S_*\big)+o(1).
+\end{equation}
+In particular both the mass and the value at the
+switch in Theorem~\ref{th:robinmotion} are strictly
+increasing with $p$ for $p>1$ close enough to one.
+With $L_\epsilon=(\log(1/\epsilon)-1)/2$,
+\begin{align*}
+ \rho_c'(p)&=(1-\rho_c)L_\epsilon
+        +\frac{C_--C_+}{\kappa_--\kappa_+}+o(1),\\
+ \frac{\dd}{\dd p}G_p(\rho_c(p))
+      &=g_c L_\epsilon+
+         \frac{\kappa_- C_+-\kappa_+ C_-}{\kappa_--\kappa_+}+o(1).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+The parameter dependence at fixed positive
+$\epsilon$ extends to the spatial solutions by
+initial value theory starting from the left end,
+using \eqref{eq:reglaw}. Thus we may differentiate
+the constraints using the actual densities.
+The weight derivative for the ratio is
+$-k_X F$ acting by integration. Its homogeneity
+gives $K=0$, proving the formula for $\beta$.
+For a ceiling, as in the proof of
+Theorem~\ref{th:robinlayer}, use the first level
+plus $\xi(\lambda_n-T\lambda_1)$, now with
+$\xi=m_y/(A K)$, holding $\xi$ fixed in the
+variation. This gives the stated weight derivative
+and the ceiling derivative $-A\xi$.
+For a gap multiply by $T-1$ at the stationary
+ratio, where the derivative in $T$ of the product
+vanishes. The differentiated constraints give
+\[
+ \int F\,\dd w
+  =(-\gamma+\beta R^{p-1})\dd\rho
+   -\frac{\beta}p\left(\int |w|^p\log|w|-R^p\log R\right)\dd p ,
+\]
+where $\dd w$ here denotes the differential of the
+density, integrated in space. This proves both
+formulas. The reciprocal curvature follows by
+$C^2$ convergence.
+
+For the accuracy in \eqref{eq:regslopeexp}, at
+fixed data the errors in the matching maps and
+in the two weighted squares are $O(\sqrt\epsilon)$.
+Indeed \eqref{eq:regbarrier} and the bound on
+$\sqrt\epsilon z_s$ give this accuracy in the
+central negative passage. The terms in
+\eqref{eq:regoutside} give the same accuracy.
+In the positive passage the integrated errors
+at fixed initial data are $O(\epsilon\log(1/\epsilon))$
+by \eqref{eq:regmass}. The other transfers are
+regular or exponentially close to free transfer,
+with $O(\epsilon)$ changes of the cut levels.
+These bounds apply also with smooth functions
+of the modes inserted in the mass integrals.
+The uniform contraction estimate transfers the
+error bound to the roots. For a local gap include
+$T$ as a variable and impose
+\[
+                 \int w(v^2/T-u^2)=0 .
+\]
+Indeed this is stationarity by \eqref{eq:regmassder}
+and the identity $AK=T m_y-m_u$ with $m_u=A\int w u^2$.
+The limiting equation after eliminating the
+other variables is $(M+\rho)\partial_T
+((T-1)\mathcal A)/A=0$. Its derivative at the
+root is nonzero by the positive second derivative
+hypothesis. Thus the same argument applies.
+
+Consequently the errors in $k_X,\beta$ and
+$\partial_\rho X$ are $O(\sqrt\epsilon)$.
+The integral difference in \eqref{eq:regpder}
+is $\log(1/\epsilon)+S_*+o(1)$ by the entropy
+estimates of Theorem~\ref{th:robinlayer}.
+In fact replacing $|w|$ by $|w|^p$ as multiplier
+of the logarithm has cost $O(\epsilon(1+
+\log^2(1/\epsilon)))$ by the uniform bound
+$|w|\le C/\epsilon$, the bounded variation budget
+and boundedness of $s\log^2s$ on $0<s\le1$.
+This proves \eqref{eq:regslopeexp}.
+
+At the switch the branch data may be evaluated at
+$\rho_c$ in the leading coefficients, since the
+displacement is $O(\epsilon\log(1/\epsilon))$
+and the measure data are smooth there. Differentiate
+the equality of the two branch values and use
+\[
+     \kappa_\pm\beta_\pm
+           =\big(g_c+(1-\rho_c)\kappa_\pm\big)/2 .
+\]
+The two $\rho$ slopes are $-\kappa_\pm+
+O(\sqrt\epsilon)$. Substitution gives the stated
+derivatives, including errors $o(1)$, since
+$\sqrt\epsilon\log(1/\epsilon)\to0$.
+\end{proof}
+
+\subsubsection*{Numerical check at six levels}
+Use the data of Theorem~\ref{th:chainchanges}.
+The script \texttt{robin\_passage.py} starts with
+one measure in each of five support configurations,
+all with boundary peaks at both ends. The following
+are numerical samples for the least ratio, followed
+by one for the least first level at ceiling $39.16$.
+The last three columns are derivatives in $\rho$.
+Put $p_j=1+10^{-j}$. Write $X(p)$ for the value and $X'(p)$
+for its derivative in the mass balance.
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccrrrrr}
+\toprule
+$\rho$ & $r$ & $X(1)$ & $X(p_6)$
+     & $X'(p_5)$ & $X'(p_6)$ & $X'(1)$\\
+\midrule
+0.05 & 1 & 63.279112 & 63.279628 & $-72.62985$ & $-72.62543$ & $-72.62481$\\
+0.14 & 2 & 56.836943 & 56.837405 & $-70.67363$ & $-70.66931$ & $-70.66872$\\
+0.40 & 3 & 39.127255 & 39.127563 & $-65.61142$ & $-65.60686$ & $-65.60625$\\
+0.57 & 4 & 28.381420 & 28.381625 & $-60.71481$ & $-60.71034$ & $-60.70974$\\
+0.72 & 5 & 19.609282 & 19.609403 & $-55.97324$ & $-55.96913$ & $-55.96859$\\
+\midrule
+0.40 & 3 & 2.598054 & 2.598108 & $-7.52707$ & $-7.11626$ & $-7.06494$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the negative central passages we solve
+\eqref{eq:regdir} by collocation at cut magnitude
+$0.54a^2\eta_*/A_*$. The positive passages use
+$\log w$ in the coordinate $x/\epsilon$, starting
+at $\log w=-15$. This is equivalent to
+\eqref{eq:regmass} and permits one integration
+through the maximum of the density. The trial thresholds
+for the two signs can be chosen independently.
+Outside these passages we integrate in physical
+distance to the next positive cut. The logarithm
+of the negative density is bounded above in the
+code to control steps taken beyond a stopping
+point. Powers below the working precision in the
+free regions are dropped.
+The iteration starts with a numerical Jacobian of
+the measure residuals and uses rank-one updates.
+In the sample run the maximum error in matching,
+moments and the first integral at the cuts was
+below $2\cdot10^{-9}$. At $\rho=0.4$ centered
+differences at distance $2\cdot10^{-6}$ agreed
+with both slope formulas to within $4\cdot10^{-5}$
+at both positive increments of the exponent.
+These diagnostics do not enclose the roots or
+give an explicit range of $p$ for the theorem.
 
 \subsection{A closed formula for the Neumann and periodic gaps}
 For the variation budget one can evaluate a family of the constants
@@ -29671,6 +30596,17 @@ transversality and convergence to the crossing,
 including the logarithmic remainder estimate.
 The derivation of the profiles from the mode equations
 and the spectral expansions are analytic.
+For Theorem~\ref{th:robinunique},
+\texttt{RobinPassage} proves the Dirichlet maximum,
+comparison and uniqueness principles and the
+exponential upper bound with drift.
+\texttt{RobinBranch} proves uniqueness and existence
+in a closed ball under a derivative bound on the
+preconditioned equations. It also checks the mode
+projection, jump, reciprocal curvature and some
+scalar derivative identities. The spectral rigidity
+argument, the construction of the maps and their
+convergence in the required norms are analytic.
 
 For Theorem~\ref{th:apends}, \texttt{SwitchCut} verifies the
 two polynomial sign tests and proves $x<14/25$ from the
