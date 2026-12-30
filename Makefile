@@ -28,6 +28,9 @@ numerical:
 	$(PYTHON) numerics/barriers.py
 	$(PYTHON) numerics/means.py
 	$(PYTHON) numerics/angles.py
+	$(PYTHON) numerics/forward.py
+	$(PYTHON) numerics/contrast.py
+	$(PYTHON) numerics/near.py
 
 paper:
 	mkdir -p build

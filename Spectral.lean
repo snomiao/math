@@ -11,3 +11,8 @@ import Spectral.Gap
 import Spectral.Cusp
 import Spectral.Orbit
 import Spectral.Transversality
+import Spectral.Forward
+import Spectral.ForwardGrid
+import Spectral.FreeBalance
+import Spectral.SecondOrder
+import Spectral.Regularity

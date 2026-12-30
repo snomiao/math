@@ -1,4 +1,4 @@
-# Reverse spectral optimization
+# Forward and reverse spectral optimization
 
 [Manuscript](paper/main.tex) · [Toolchain guide](setup.md) · [Lean entry point](Spectral.lean) · [Numerical checks](numerics/check.py)
 
@@ -21,11 +21,27 @@ continuous sign-changing weights, also valid for smooth weights.
 | $A\le s<1/4$ | $s$ |
 | $s\ge1/4$ | Empty feasible class |
 
-The paper treats the two-atom equality case, stability of the two signs
+The paper treats the two-atom equality case, stability of both signs
 near equality and smooth approximation preserving the spectral equality.
-[Qi and Zheng](https://doi.org/10.1016/j.jde.2026.114818) report removing
-the mean restriction in the measure theorem. The treatment here includes an
-independent proof and specifies feasibility and attainment conventions.
+[Qi and Zheng](https://doi.org/10.1016/j.jde.2026.114818) refer to
+§3 Remark 4 for the sign restriction in the periodic measure problem.
+Allowing both signs of a prescribed mean still keeps its value as data.
+To see this, write $P,N$ for the two masses of $w=-m$, $r=P+N$ and
+$\eta=N/r$. Then $\int w=r(1-2\eta)$ and
+$PN=r^2\eta(1-\eta)$. Substitution gives the pair of expressions
+$L(h),L(1-h)$ displayed at the start of their
+[§4](https://www.sciencedirect.com/science/article/abs/pii/S0022039626007254),
+up to swapping signs. At fixed $r$, varying $\eta$ over $(0,1)$
+varies the mean over $(-r,r)$. With just a norm ceiling, the
+fraction specifies the normalized mean. Maximizing the norm at
+fixed fraction minimizes the gap across zero by scaling. Varying
+the fraction as well gives the sharp infimum $8a/r$ for a norm
+ceiling $r$, at equal masses. The public preview omits the full
+definition (3.2) and Remark 4. The comparison uses the displayed
+formulas and leaves the orientation of their $h$ unspecified.
+It claims no priority for extending the sign range or for the bound
+on the gap across zero. The feasibility endpoint, attainment by class,
+stability estimate and smooth recovery are addressed explicitly here.
 
 The continuous and smooth **density** statements in this table are formalized
 in [Camassa.lean](Spectral/Camassa.lean). The positive spectrum is defined by
@@ -84,6 +100,56 @@ for each admissible ratio. For either coupled sign, a ratio of one or
 a gap of zero occurs precisely within a pair, at every norm strictly
 above the absolute mean.
 
+## Forward bounds at an exact norm and mean
+
+Our forward problem compares **two positive levels**. In the notation
+$-u''+a^2u=\lambda w u$, fix $s_0=\int w$, $r=\lVert w\rVert_p>|s_0|$
+and indices $m<n$. The two quantities below are prescribed separately.
+Every value strictly between the indicated bounds is realized by
+a smooth sign-changing density at that exact norm.
+
+| Conditions | Ratio bounds | Gap bounds |
+| --- | --- | --- |
+| Negative mean, any ends and exponent | $1,\infty$ | $0,\infty$ |
+| A Dirichlet end or $m>1$, with zero mean or $p=1$ | $1,\infty$ | $0,\infty$ |
+| $m=1$, no Dirichlet end, zero mean | $T_n,\infty$ | $C_{n,p}/r,\infty$ |
+| $m=1$, no Dirichlet end, positive mean and $p=1$ | $R_*,\infty$ | $G_*,\infty$ |
+| Positive mean and $p>1$, any ends | Two finite extrema | Two finite extrema |
+
+In the third and fourth rows the first antiperiodic pair has lower
+bounds $1,0$, attained at every allowed cost. Otherwise $C_{n,p}>0$,
+$R_*>T_n$ and $G_*>0$. The [forward section](paper/main.tex) expresses
+the compact extrema through the two reciprocal levels on a closed
+norm ball and bounds the grid error by a constant times the cell
+width. Some of these bounds
+require finite-dimensional global optimization.
+
+The perturbation argument treats repeated levels by comparing the
+entire two eigenspaces. For zero mean and two strictly positive finite
+Robin coefficients the first ratio threshold is attained in the
+measure problem by a weight with positive endpoint atoms. Every
+density lies strictly above it. The [proof guide](paper/contrast.md)
+summarizes this exception and the second-order comparison.
+
+If only $\int w\ge0$ is imposed, the principal ratio range for
+$T_n>1$ is $(T_n,\infty)$ and the gap infimum is $C^+_{n,p}/r$.
+For two finite Robin ends, including Neumann, a continuous signed
+weight attains this positive minimum exactly when $1<p<\infty$.
+Smooth attainment occurs exactly at $p=1+1/(2j+1)$ for integers
+$j\ge0$. For $p>2$ the best Hölder exponent at a sign-changing
+minimum is $1/(p-1)$. In the original convention $\int m\ge0$
+means $\int w\le0$. Allowing negative means of $w$ instead gives
+every ratio above one and every positive gap at any positive norm.
+
+As the positive mean approaches the norm, write $\delta=1-s_0/r$.
+For separated ends and fixed $1<p<\infty$ the four relaxed optimizers
+are unique and strictly positive for all sufficiently small
+$\delta>0$. The leading changes in the two extrema of each quantity
+are proportional to $\sqrt\delta$. For the sup norm the first variation
+is linear in $\delta$. For the coupled ends the formulas distinguish
+the two members of a pair and account for the interaction between
+frequencies when one divides the other.
+
 ## Other results in the manuscript
 
 * For translated and dilated finite lists the paper gives a construction
@@ -123,10 +189,13 @@ The build produces `build/main.pdf`, `build/arxiv.tar.gz` and
 `build/axioms.txt`. The source archive contains only the self-contained
 LaTeX file. The numerical scripts use no external data. In addition to the
 [basic checks](numerics/check.py), they test [coupled atomic and step
-weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py)
+weights](numerics/coupled.py), [double-level quadratures](numerics/radial.py),
 [Dirichlet ratios at prescribed masses](numerics/ratio.py),
-[exact rational enclosures for signed cells](numerics/barriers.py)
-and [fixed-mean level lists](numerics/means.py).
+[exact rational enclosures for signed cells](numerics/barriers.py),
+[fixed-mean level lists](numerics/means.py),
+[the cross-zero bounds and boundary atoms](numerics/forward.py),
+[the second-order comparison](numerics/contrast.py)
+and [near-full-mean expansions](numerics/near.py).
 
 ## What Lean checks
 
@@ -157,7 +226,13 @@ and [fixed-mean level lists](numerics/means.py).
 | [GapCompare](Spectral/GapCompare.lean), [GapTrial](Spectral/GapTrial.lean), [Gap](Spectral/Gap.lean) | Two-sided gap comparison and exact set of attainable costs |
 | [Pruefer](Spectral/Pruefer.lean), [Cusp](Spectral/Cusp.lean) | Integrated angular speed bound for continuous controls and injectivity of the three periodic quadratures |
 | [Orbit](Spectral/Orbit.lean) | Identities for the squared radius, common potential and sign on the contact set |
-| [Transversality](Spectral/Transversality.lean) | A conservation law for squared solutions at distinct levels and the sign obstruction in the [research note](paper/contrast.md) |
+| [Forward](Spectral/Forward.lean) | Exact Dirichlet forward ranges at fixed mass and variation, and the zero-mean ratio range for all exponents |
+| [ForwardGrid](Spectral/ForwardGrid.lean) | All four error constants for the observables in reciprocal coordinates, including the cone vertex |
+| [CrossGap](Spectral/CrossGap.lean), [CrossDensity](Spectral/CrossDensity.lean) | Periodic gap across zero with fixed sign masses, simultaneous atomic equality, strict density bounds and classical smooth recovery |
+| [FreeBalance](Spectral/FreeBalance.lean) | Optimization of the gap across zero over both masses on a variation ball and the quantitative mean estimate |
+| [Transversality](Spectral/Transversality.lean), [Wave](Spectral/Wave.lean) | Conservation of the squared-profile expression, auxiliary equation, intertwining identity and vanishing mixed first variations |
+| [SecondOrder](Spectral/SecondOrder.lean) | Wronskian trace sum and strict sign choice given the auxiliary solution pair, and the Robin square identity |
+| [Regularity](Spectral/Regularity.lean) | Maximum principle, angular and convexity bounds on a nonpositive interval given the boundary and profile tests |
 | [Optimization](Spectral/Optimization.lean) | Box zero lemma given the fixed-point property, nodal costs and scalar bounds |
 | [Scaling](Spectral/Scaling.lean) | Weak-mode scaling and zero ratio infimum given a feasible ordered spectrum |
 | [Coupled](Spectral/Coupled.lean) | Trace factorization, strict comparison and optimization over regular atomic configurations |

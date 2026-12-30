@@ -1,96 +1,86 @@
-# Perturbing two levels at fixed mean
+# Moving two spectral levels at fixed mean
 
-This is a research note for the next revision. The paper and its
-reproducible source bundle are independent of the proposed extension.
+The proof is in [the forward section of the manuscript](main.tex).
+This guide records where the argument needs additional care when a
+positive level is repeated or the weight has atoms.
 
-## Proven identity
+For $\alpha=\lambda_m<\lambda_n=\beta$, compare
+$\lambda_n-c\lambda_m$ with $D_0=\beta-c\alpha$. Choose $c=1$ for
+a gap and $c=\beta/\alpha$ for a ratio. The mean $s_0=\int w$ is
+nonnegative, with $-u''+a^2u=\lambda w u$.
 
-For a continuous weight $w$, take two triples of functions arising at
-positive levels $\alpha<\beta$. At a level $t$ a scalar solution gives
-$S=u^2$, $J=2uu'$, $K=(u')^2$. Linear combinations of triples satisfy
+## Why first order may fail
+
+In energy-orthonormal bases the first variation at $t$ in direction
+$h$ has entries $-t^2\int h u_i u_j$. To compare every branch of the
+upper cluster with every branch of the lower one, separate this
+linear image from the open cone where the smallest upper shift
+exceeds $c$ times the largest lower shift.
+
+A separating functional yields weighted sums of squares
+$Y=\beta^2\sum b_j v_j^2$, $X=c\alpha^2\sum a_i u_i^2$ with
+nonnegative coefficients of sum one in each block. Then
 
 $$
-S'=J,\qquad J'=2(K+(a^2-tw)S),\qquad K'=(a^2-tw)J.
+Y-X=k,\qquad k s_0=D_0,\qquad
+H=\beta Y-\alpha X,\qquad
+\int H\,dw=\beta^2-c\alpha^2>0 .
 $$
 
-Denote the two squared profiles by $X,Y$ and write
-$H=\beta Y-\alpha X$. If $Y-X$ is constant, let
-$F=K_Y-K_X+a^2(Y-X)$. The first two equations give $F=Hw$, and
-the last gives $F'=-wH'$. Hence $FH=H^2 w$ is constant. A change
-of sign forces that constant to be zero, implying $\int Hw=0$.
+In the interior the distributional identity is $H\,dw=F\,dx$ with
+$F=K_Y-K_X+a^2k$, where each $K$ replaces the solutions by their
+derivatives. On a component where $H\ne0$, $FH=H^2w$ is constant.
+At a finite Robin end $i$ the missing boundary contribution is
+$H(i)w\{i\}=b_i k$, using the Robin coefficient here.
 
-[Transversality.lean](../Spectral/Transversality.lean) constructs the
-triples and proves this identity and the contradiction for $\int Hw>0$.
-It requires continuity of the weight, without a derivative assumption.
+For $s_0>0$ a first-order obstruction requires coupled conditions,
+a smooth positive weight and a rank-two upper profile. The moment
+above fixes $H$ uniquely. The nonconstant antiperiodic example in
+the paper shows that this obstruction occurs.
 
-## Proposed application to gaps and ratios
+## The direction at second order
 
-Study $\lambda_n-c\lambda_m=D$, where $m<n$ and the levels are distinct.
-Use $c=1,D>0$ for a gap or $c>1,D=0$ for a ratio.
-The following steps require independent verification before inclusion
-as theorems. Use the paper's energy norm for the eigenfunctions.
+Use $G=H-\alpha\beta k/z$ at an auxiliary level $z>\alpha$. A
+Dirichlet cut at a lower zero, or an arbitrary cut if there is no
+zero, gives one auxiliary level between $\alpha$ and $\beta$ and
+another above $\beta$. The upper eigenspace has rank two, and the
+parity of Dirichlet indices supplies the intermediate level.
 
-1. For mean $s>0$, and also for $s=0$ with $D>0$, seek nearby
-   weights on both strict sides of the target at the same mean. Start
-   with all signs allowed and permit finite measures for $p=1$.
-   Separate the first variation matrices of the two eigenspaces from
-   the cone where all eigenvalues of one block exceed those of the other.
-   A possible obstruction is $Y-X=K_0$ with
-   $Y=\beta^2\sum r_i v_i^2$, $X=c\alpha^2\sum s_j u_j^2$,
-   where each family is orthonormal in energy and each set of
-   coefficients is nonnegative of sum one. Here $\alpha=\lambda_m$ and
-   $\beta=\lambda_n$. Then $s K_0=D$ and
-   $\int H\,dw=\beta^2-c\alpha^2>0$.
-2. For $s>0$, show that an obstruction forces $Y$ to have rank two.
-   A zero of a single upper solution forces $K_0=0$ and coincidence of
-   the squared profiles. Check proportionality, simplicity, endpoint
-   atoms and the seam. In rank two, $H=(\beta-\alpha)Y+\alpha K_0>0$.
-   Twice differentiating $Y-X$ should first give $H\,dw=F\,dx$, then
-   smoothness and $H^2w=\mathrm{const}>0$. The normalization of
-   $\int Hw$ determines $H$ uniquely. At zero mean and positive gap the
-   moment equation already excludes an obstruction. Keep the zero-mean
-   ratio separate, particularly with Robin endpoint atoms.
-3. In the remaining smooth positive coupled case try the operators
-   $\mathcal L f=f'''-4a^2 f'$ and $\mathcal D f=2wf'+w'f$.
-   A product of solutions at $t$ satisfies
-   $(\mathcal L+2t\mathcal D)f=0$. At $z>\alpha$, put
-   $G=H-\alpha\beta K_0/z$. Check that $G>0$ and solves this third
-   order equation at $z$. Then
-   $\Omega^2=GG''/2-(G')^2/4-(a^2-zw)G^2$ is constant.
-   Positivity should follow by testing against the absolute value of
-   a lower eigenfunction. For $\theta'=\Omega/G$, check the endpoint
-   limits of the phase, including a lower scalar solution with zeros.
-   Seek one $z$ between the levels and one above the upper level, each
-   with phase increment an integer multiple of $\pi$.
-4. For either $f=G\cos(2\theta)$ or $G\sin(2\theta)$ set
-   $h=\mathcal D f$. Its mean is zero by the third order equation.
-   At $t=\alpha,\beta$ verify
-   $(-\partial^2+a^2-tw)(fu'-f'u/2)=(t-z)hu$.
-   This should kill both first variation blocks. For the second order
-   coefficient pair against the obstructing matrices. The proposed
-   sum over the two choices of $f$ is
+The two solutions at $z$ can be chosen with $u^2+v^2=G$ and a
+common boundary sign. For $f=u^2-v^2$ or $f=2uv$ set
+$h=2wf'+w'f$. Both first variations vanish, including every mixed
+entry. The two second-order pairings sum to
 
-   $$
-   \frac{-4z}{(\beta-z)(\alpha-z)}
-        \int w G^3 (\theta')^2.
-   $$
+$$
+\frac{-4z}{(\beta-z)(\alpha-z)}
+   \int wG(uv'-u'v)^2\,dx .
+$$
 
-   Check both the factor and the sign. Use uniqueness of $H$ and a
-   second separation argument to find a smooth zero-mean correction
-   at order two giving a strict comparison for the full blocks.
-   Test numerically at a constant weight and at any nonconstant
-   stationary examples.
-5. If these comparisons hold, join smooth strict comparisons with
-   common sign witnesses and use the cost-raising lemma in the paper.
-   Establish compactness separately to exclude both reciprocal levels
-   tending to zero. For positive mean and $p>1$ the limit has a
-   positive part of positive measure. At $p=1$ use the explicit well
-   cases or a bound on the principal level. For a zero-mean principal
-   gap use the ratio threshold where it exceeds one. Handle the first
-   antiperiodic pair separately. Distinguish an infimum from attainment
-   throughout.
+For each auxiliary level at least one of the two directions has
+the required strict sign. Each individual pairing is independent of
+the normalized separator. Affine separation then supplies a smooth
+mean-zero correction at order two for the full matrices.
 
-The remaining work includes checking boundary cases and all multiple
-eigenvalue perturbations, extending the Lean coverage beyond the
-identity, and building independent numerical tests. No novelty or
-general smooth recovery claim is being made in this note.
+## The zero-mean boundary case
+
+A positive gap excludes an obstruction by the moment equation.
+For a ratio there is one measure exception, at the lower threshold
+for the first two levels with two strictly positive finite Robin
+coefficients. The maximizing angular control produces positive
+endpoint masses and a negative interior density. A smooth signed
+density cannot attain this threshold.
+
+## Verification
+
+* [Transversality](../Spectral/Transversality.lean) proves the
+  conservation law for continuous weights.
+* [Wave](../Spectral/Wave.lean) checks the auxiliary equation, its
+  invariant, the vanishing integral and the two mixed blocks.
+* [SecondOrder](../Spectral/SecondOrder.lean) checks the trace sum,
+  sign selection and Robin square identity. Existence of the
+  auxiliary solutions and the spectral reduction and separation
+  arguments are proved in the manuscript.
+* [contrast.py](../numerics/contrast.py) compares the integral
+  prediction with independently computed Fourier matrices and full
+  perturbed spectra. [forward.py](../numerics/forward.py) checks the
+  Robin measure, its cell approximations and the gap across zero.

@@ -2,7 +2,7 @@
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
-  pdfauthor={},pdftitle={Reverse spectral optimization for signed strings and attractive potentials}]{hyperref}
+  pdfauthor={},pdftitle={Forward and reverse spectral optimization for signed strings and attractive potentials}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -23,7 +23,7 @@
 \newcommand{\osc}{\operatorname{osc}}
 \numberwithin{equation}{section}
 \allowdisplaybreaks[2]
-\title{Reverse spectral optimization for signed strings\\and attractive potentials on an interval}
+\title{Forward and reverse spectral optimization\\for signed strings and attractive potentials}
 \author{}
 \date{}
 \begin{document}
@@ -49,8 +49,14 @@ weights realize every pair of strictly positive masses of the two signs.
 Without a mean constraint even the $L^\infty$ cost tends to zero.
 For nonnegative mean we give sharp ratio thresholds relative to
 the first positive level for finite Robin, periodic and antiperiodic
-conditions. Both coupled signs use the same length and mass
-equations and differ only in the prescribed angles.
+conditions. At prescribed mean and norm we determine the forward
+gap and ratio bounds, with first-order mesh estimates for the compact
+extrema. At nonnegative mean with two finite Robin ends the positive
+minimum gap from the first level admits a smooth signed optimizer
+exactly for $p=1+1/(2j+1)$, $j=0,1,\ldots$.
+A second-order variation separates two entire spectral
+clusters when the first variations fail. The exceptional zero-mean
+Robin threshold is attained only with endpoint atoms.
 For additive attractive potentials, every relaxed maximizer of a gap,
 or a ratio with uniformly positive denominator, under a positive mass
 budget has finite support for separated conditions. We give a convergent
@@ -76,10 +82,18 @@ also fix the mean, which breaks the symmetry at nonzero mean.
 
 The direct periodic comparison is due to Chu and Meng \cite{cm},
 and the Dirichlet comparison has a more general predecessor \cite{cmz23}.
-Qi and Zheng \cite{qz} explicitly address the sign restriction in
-\cite[Theorem 3.4]{cmz} and the gap across zero. We make no priority claim
-for removing that restriction. We give an independent argument that also
-distinguishes smooth densities, signed measures and the closed relaxation.
+The first gap in \cite{qz} is $\la_1(w)-\la_{-1}(w)$ across zero,
+where $\la_{-1}(w)=-\la_1(-w)$. Its introduction refers to
+\cite[Section 3, Remark 4]{qz} for the sign restriction in
+\cite[Theorem 3.4]{cmz}. Two questions must be distinguished. Allowing
+either sign of a prescribed mean still leaves its value as data.
+Optimizing over all sign balances at fixed norm is a different problem.
+We give the change of parameters in Corollary~\ref{cor:cross} below.
+We claim no priority for the sign extension or the cross-zero bound.
+Here we separate the feasibility endpoint, the two types of
+nonattainment and exact smooth recovery at a prescribed mean.
+Our forward results in Section~\ref{sec:forward} compare two
+\emph{positive} levels.
 For the strictly one-sided ratio problem see \cite{cmratio,cmz,xjz}.
 Related inverse problems with prescribed levels appear in \cite{zq}.
 Zhang and Zhang \cite{zz} allow variation of a potential as well as an
@@ -95,7 +109,9 @@ translates the spectrum.
 
 Our main results are Theorems \ref{th:periodic}, \ref{th:stab}, \ref{th:robin},
 \ref{th:partition}, \ref{th:coupled}, \ref{th:upper}, \ref{th:wells},
-\ref{th:range}, \ref{th:gaprange}, \ref{th:groundratio}, \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
+\ref{th:range}, \ref{th:gaprange}, \ref{th:groundratio},
+\ref{th:forward}, \ref{th:open}, \ref{th:holder}, Corollary~\ref{cor:cone}
+and Theorems \ref{th:atoms}, \ref{th:pairs} and \ref{th:pairinf}.
 Section~\ref{sec:dual} gives a common variational framework and
 Section~\ref{sec:pairp} treats the coupled shooting and quadrature
 problems. We use $+\infty$ for the infimum over an empty class.
@@ -341,6 +357,64 @@ $gs+(D-d_0^2\sinh^2(a\epsilon))PN=1$. For small $\epsilon$ their
 product stays bounded above and below by positive constants. The level
 is exact by \eqref{eq:B} and $\Delta$ is of order $\epsilon^2$.
 \end{proof}
+
+\subsection{Sign balance and the gap across zero}
+In this subsection use the unscaled weight $w$ and write $s_0=\int\dd w$,
+$r=\norm w_{\TV}$, $P=(r+s_0)/2$, $N=(r-s_0)/2$.
+
+\begin{corollary}\label{cor:cross}
+For periodic conditions and $r>|s_0|$ put
+$b=g s_0$, $d=DPN$ and $J=\sqrt{b^2+4d}$. At these prescribed masses,
+\[
+ \la_1(w)\ge\frac{J-b}{2d},\qquad
+ -\la_{-1}(w)\ge\frac{J+b}{2d},\qquad
+ \la_1(w)-\la_{-1}(w)\ge\frac Jd.
+\]
+The same antipodal measures $P\delta_x-N\delta_{x+1/2}$ attain all
+three bounds. Equality in any one forces this form. All bounds are
+strict for densities and simultaneously sharp among smooth densities.
+The gap is unbounded above even with both masses fixed.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:score} at $W=t w$ with $t=\la_1(w)$ to obtain
+$1\le bt+dt^2$. Interchange the signs for the other edge. Both
+positive roots are realized by \eqref{eq:B}, and the extremal sets
+argument following \eqref{eq:score} proves rigidity. Approximate the
+atoms by disjoint smooth unit bumps times their masses. For the upper
+assertion bring the centers together with the widths smaller than
+half their separation. The limit has at most one sign, so at least
+one of $\rho_1(\pm w)$ tends to zero.
+\end{proof}
+
+Here is an explicit comparison with the two expressions $L(h),L(1-h)$
+displayed at the start of \cite[Section 4]{qz}. In our orientation let
+$\eta=N/r$. Then
+\begin{equation}\label{eq:balance}
+  s_0=r(1-2\eta),\qquad PN=r^2\eta(1-\eta),\qquad
+  \frac{J\pm b}{r}=
+   \sqrt{g^2(1-2\eta)^2+\eta(1-\eta)/a^2}\ \pm g(1-2\eta).
+\end{equation}
+These are the two expressions with $(\alpha,\tau,h)=(g,a,\eta)$,
+interchanged if the signs are reversed. This algebraic comparison
+does not require choosing an orientation for the class in
+\cite[(3.2)]{qz}. Thus the balance parameter
+at fixed $r$ encodes the signed mean, with $1/2$ the zero-mean case.
+In particular it cannot be identified with the dimensional mean
+$h=\int m$ in \cite{cmz}, for which $s_0=-h$.
+Conversely the difference of the ordered expressions divided by
+$2g$ recovers $s_0/r$. On a ball a fixed fraction specifies this
+normalized mean. The dimensional mean still varies with the norm.
+For example, if $\eta$ is fixed and the variation is bounded by $R$,
+scaling to $r=R$ preserves $\eta$ and decreases the gap whenever
+$r<R$. Optimizing also over $\eta$ gives the infimum $8a/R$.
+In fact the gap $\Delta_0=\la_1(w)-\la_{-1}(w)$ satisfies
+\begin{equation}\label{eq:imbalance}
+  (8a)^2+\Delta_0^2 s_0^2\le \Delta_0^2 r^2\le \Delta_0^2 R^2 .
+\end{equation}
+Indeed $J\ge2\sqrt d$ gives $\Delta_0^2 PN\ge16a^2$ and
+$4PN=r^2-s_0^2$. Equal masses $R/2$ at opposite poles give
+equality. In particular every minimizing sequence uses the full
+budget in the limit and its mean tends to zero.
 
 \subsection{Robin endpoints}
 \begin{theorem}\label{th:robin}
@@ -1806,6 +1880,1072 @@ count locates the repeated level at the asserted pair.
 \end{proof}
 
 
+\section{Sharp forward bounds at fixed mean and norm}\label{sec:forward}
+Here $s_0=\int w$ is the mean of the weight in \eqref{eq:w}.
+Fix $1\le m<n$, $1\le p\le\infty$ and $r>|s_0|$. Consider
+\[
+ \mathcal R=\frac{\la_n}{\la_m},\qquad
+ \mathcal G=\la_n-\la_m,\qquad
+ \mathcal A=\{w\text{ smooth, sign-changing}\mid
+                   \textstyle\int w=s_0,\ \norm w_p=r\}.
+\]
+At $p=1$ this fixes both sign masses separately.
+For $r\le |s_0|$ the smooth signed class is empty. Define $K_r$ by the
+same mean, $\norm w_p\le r$ and no sign restriction. Use measures
+with variation at most $r$ for $p=1$. In the formulas below
+$x=\rho_m(w)$ and $y=\rho_n(w)$, so $x\ge y\ge0$.
+Call the indices a pair if $m=q$, $n=q+1$ and the conditions are
+coupled with sign $(-1)^q$. Call the case principal if $m=1$ and
+there is no Dirichlet end.
+
+\begin{theorem}[Forward ranges]\label{th:forward}
+The following are the sharp lower and upper bounds on $\mathcal A$.
+Every strictly intermediate value of either observable is attained.
+The same bounds and interior assertion hold with continuous densities
+or with $\norm w_p\le r$ in place of exact cost.
+\begin{enumerate}
+\item If $s_0<0$, or in a nonprincipal case with either $s_0=0$ or $p=1$,
+the bounds are $1,+\infty$ for $\mathcal R$ and $0,+\infty$
+for $\mathcal G$.
+\item In a principal case with $s_0=0$, the ratio bounds are
+$T_n,+\infty$ as in Theorem~\ref{th:groundratio}, with $T_2=1$
+for the first antiperiodic pair. For that pair the gap bounds are
+$0,+\infty$. Otherwise they are
+\begin{equation}\label{eq:gapfun}
+ \frac{1}{\max_{K_r} B(x,y)},\quad +\infty,\qquad
+ B(x,y)=\frac{xy}{x-y},\qquad B(0,0)=0 .
+\end{equation}
+The lower bound is strictly positive and scales as $1/r$.
+\item In a principal case with $s_0>0$, $p=1$, both upper bounds
+are infinite. For the first antiperiodic pair the lower bounds
+are $1,0$. Otherwise the gap bounds are \eqref{eq:gapfun} and
+the ratio infimum is
+\begin{equation}\label{eq:ratiofun}
+   \frac{1}{\max_{K_r}(y/x)}>T_n .
+\end{equation}
+\item If $s_0>0$ and $p>1$, all four bounds are finite. They are
+the minimum and maximum over $K_r$ of
+\begin{equation}\label{eq:finiteboth}
+                  x/y,\qquad 1/y-1/x,
+\end{equation}
+respectively. The lower bounds are $1,0$ for a pair, strictly larger
+otherwise. In a principal case with $T_n>1$ the ratio minimum
+is strictly greater than $T_n$.
+\end{enumerate}
+Equality of levels occurs exactly as in Corollary~\ref{cor:equal}.
+Other finite endpoints at $p=1$ or $\infty$ are excluded for
+continuous sign-changing weights. At intermediate exponents
+Proposition~\ref{prop:endpoint} gives the endpoint criterion.
+Proposition~\ref{prop:forwardgrid} gives convergent bounds on all
+the compact extrema in these statements.
+\end{theorem}
+
+\begin{proof}[Proof of the bounds and interior assertions]
+The first case follows by filling a strictly increasing list through
+the two indices, dilating for a ratio and translating for a gap, and
+applying Theorem~\ref{prop:means}. When its table shifts the list
+by one place, use indices $m-1,n-1$ in that list.
+Corollary~\ref{cor:equal} treats coincident levels throughout.
+
+The set $K_r$ is compact for the measure weak star topology at $p=1$,
+the weak topology for $1<p<\infty$, and the weak star topology of
+$L^\infty$ at the last exponent. All the $\rho_i$ are continuous
+by the finite-net argument in Section~1. Every element is a limit
+in operator norm of smooth signed weights at this same mean with
+cost strictly below $r$. First mix in an arbitrarily small proportion
+of $s_0\dd x$ for strict slack. Smooth as in the last paragraph of
+the proof of Theorem~\ref{th:recovery} and insert both signs on tiny
+intervals. Their locations and signs can be shared by any two such
+approximations. A segment between the two preserves both signs, the
+mean and strict slack. Along it $y$ stays positive since any open
+positive interval gives arbitrarily many positive directions.
+Consequently strict comparisons with a proposed intermediate value
+persist at the ends after raising the cost by Lemma~\ref{lem:raise}.
+The intermediate value theorem gives the desired weight.
+This argument also approximates either observable at any $w\in K_r$
+with $y>0$ by values at exact cost, by applying the lemma to singletons.
+
+For $s_0>0$ and $p>1$, every limit density has a positive part
+of positive measure. On $n$ disjoint intervals about positive
+Lebesgue points one can choose smooth test functions with positive
+weighted squares, by rescaling a fixed bump. Hence $y>0$ uniformly
+by compactness. This proves \eqref{eq:finiteboth}. For $p=1$ in a
+principal case with $s_0>0$, we still have $x\ge s_0/C$ from
+the constant test for Robin and periodic conditions. In the
+antiperiodic case use the two tests in
+Theorem~\ref{th:recovery} to get $x\ge s_0/(a^2+\pi^2)$.
+An interior atom of mass $s_0$ gives $x>0=y$. Its signed smooth
+approximations of exact cost give arbitrarily large values of both
+observables. At $s_0=0$ the same argument uses
+$\epsilon(\delta_u-\delta_v)$ at distinct interior points
+with $0<2\epsilon<r$. The two evaluations are independent.
+The zero-mean ratio statement is Theorem~\ref{th:groundratio}.
+
+In the remaining principal cases $T_n>1$. Passing to limits from the
+smooth approximations gives $x\ge T_n y$ throughout $K_r$.
+Thus $B$ is continuous there, since
+$0\le B\le T_n y/(T_n-1)$, and its strictly positive maximum occurs at
+$y>0$. With positive mean the ratio bound is strict even after
+relaxation. Indeed equality would give a smooth approximating sequence
+at bounded variation converging in ratio to $T_n$, contrary to
+Theorem~\ref{th:groundratio}. This also proves \eqref{eq:ratiofun}.
+Homogeneity of $B$ proves the cost scaling at zero mean.
+\end{proof}
+
+For example, in the zero-mean Neumann problem with $a=1/2$ and $n=2$,
+the positive lower gap at fixed norm contrasts with arbitrarily small
+positive gaps at the same norm and mean when one end is Dirichlet.
+The sign convention matters. Nonnegative mean of the original
+Camassa--Holm potential $m$ corresponds to $s_0\le0$ here.
+
+\subsection{Finite-dimensional enclosures}
+On a partition of maximum length $\ell$ let $K_{r,\ell}$ consist of
+the piecewise constant members of $K_r$. At $p=1$ we may instead
+place the signed mass of each cell at an arbitrary fixed point in it.
+Choose interior representatives for intervals. Set
+\[
+       E_\ell=2r(1+1/a)\sqrt{\ell},\qquad M=r(1+1/a)^2 .
+\]
+\begin{proposition}\label{prop:forwardgrid}
+Replace $K_r$ by $K_{r,\ell}$ in any extremum in
+\eqref{eq:gapfun}--\eqref{eq:finiteboth} before taking any final
+reciprocal. The absolute error is at most $L E_\ell$, where
+\[
+\begin{array}{c|c}
+\text{quantity}&L\\ \hline
+ B,\quad x\ge T_n y,\quad T_n>1 & (T_n^2+1)/(T_n-1)^2\\
+ y/x,\quad x\ge d>0 & 2/d\\
+ x/y,\quad y\ge d>0 & 1/d+M/d^2\\
+ 1/y-1/x,\quad y\ge d>0 & 2/d^2 .
+\end{array}
+\]
+In case 4 the last two rows hold with the explicit constant
+\begin{equation}\label{eq:uniformlower}
+ d=\frac{s_0}{4n\{4n(4r/s_0)^{p'}+a^2\}},
+ \qquad p'=\frac{p}{p-1}\quad (p'=1\text{ for }p=\infty).
+\end{equation}
+One can improve it by taking the larger of this value and
+$\min_{K_{r,\ell}}y-E_\ell$.
+\end{proposition}
+\begin{proof}
+On the energy unit ball, $\norm u_\infty\le 1+1/a$ and
+$|u(z)-u(z')|\le\sqrt{|z-z'|}$. Cell averaging or moving mass to the
+representative changes each reciprocal level by at most $E_\ell$,
+by oscillation of $u^2$ and min--max. Both levels lie in $[0,M]$.
+The displayed constants bound the sum of absolute partial derivatives
+on the indicated convex domains. For $B$ the derivatives away from
+the origin are $-y^2/(x-y)^2$ and $x^2/(x-y)^2$, and continuity gives
+the bound up to the origin. The grid is a subset of the full set,
+which gives the stated errors.
+
+To prove \eqref{eq:uniformlower}, split the interval into $2n$ cells
+of signed integral $s_0/(2n)$ by first crossings of successive
+multiples of that number by the indefinite integral, ending the last
+cell at $1$. On at least $n$ cells the local $L^p$ norm is at most
+$r/n^{1/p}$, by summing the $p$th powers, or on all cells for the
+sup norm. Fix such a cell and put $\delta=(s_0/(4r))^{p'}/(2n)$.
+Every subset of measure at most $2\delta$ in this cell has integral
+of $|w|$ at most $s_0/(4n)$ by H\"older. In particular the cell has
+length greater than $2\delta$. Use a trapezoid supported in the cell
+with height one, linear ramps of width $\delta$ at its ends and
+constant elsewhere inside. The weighted square has integral at least
+$s_0/(4n)$ and the energy is at most $2/\delta+a^2$. The $n$ tests
+have disjoint interiors and obey all form conditions. Min--max gives
+the claimed lower bound.
+\end{proof}
+
+There is also a first-order version of the grid error. Set
+$U=1+1/a$. For any $d_0>0$ and either index $j$, if the larger of
+the two reciprocal levels before and after cell approximation is at
+least $d_0$, their difference in absolute value is at most
+\begin{equation}\label{eq:lineargrid}
+       \min\{E_\ell,\ 2rU(1+a+rU/d_0)\ell\}.
+\end{equation}
+Indeed use the first $j$ eigenvectors for the larger level to make a
+trial space for the other form. Each energy unit vector $u$ in this
+space equals $T_\mu v$ for the corresponding weight $\mu$, with
+$\E(v)\le d_0^{-2}$. Thus $u''=a^2u\dd x-v\dd\mu$ in the interior,
+so the total variation of $u'$ there is at most $a+rU/d_0$.
+Since $\norm{u'}_2\le1$, $u$ is Lipschitz with constant at most
+$1+a+rU/d_0$. The oscillation estimate on this space proves
+\eqref{eq:lineargrid} by min--max.
+
+Use $d_0=d$ from \eqref{eq:uniformlower} for case 4.
+For the maximum of $B$, any positive feasible trial value $b$ gives
+$y\ge b(T_n-1)/T_n$ at the full maximizer. For the maximum of $y/x$,
+a positive trial value $b$ gives $y\ge b d$ there if $x\ge d$.
+These bounds work as $d_0$ in \eqref{eq:lineargrid} for both levels,
+since only the approximation of a full maximizer is needed.
+Thus every compact extremum admits an error of order $\ell$.
+
+The grid extrema still require global optimization. A finite feasible
+$\ell^1$-net of the cell mass vectors with radius $\epsilon$ adds at most
+$L(1+1/a)^2\epsilon$ in these estimates. If the lower bound on a
+denominator is obtained by the net, the corresponding level error
+must also be subtracted. Reciprocation of a positive enclosure
+reverses its ends.
+
+\subsection{Perturbing two distinct levels at a prescribed mean}
+For a weight with prescribed levels let
+\[
+ \alpha=\la_m(w)<\beta=\la_n(w),\qquad
+ 1\le c\le\beta/\alpha,\qquad D_0=\beta-c\alpha .
+\]
+The gap corresponds to $c=1$. For the ratio use $c=\beta/\alpha$.
+The next theorem concerns the affine space of fixed mean, without a
+norm constraint. This distinction allows a perturbation to increase
+the cost by an arbitrarily small amount.
+
+\begin{theorem}[Two strict comparisons]\label{th:open}
+Let $w$ be a finite real measure of mean $s_0\ge0$ with the indicated
+distinct positive levels. There are arbitrarily small smooth
+zero-integral additions to $w$ giving each of
+\[
+       \la_n-c\la_m<D_0,\qquad \la_n-c\la_m>D_0 .
+\]
+The additions tend to zero in every $C^j$ norm. Each comparison
+holds for every choice of a level from each of the two perturbed
+clusters. There is just one exception. At zero mean, with finite
+$b_0,b_1>0$, $m=1$, $n=2$, $c=\mathcal T_2(b_0,b_1)$ and $D_0=0$,
+the lower comparison is impossible. This threshold is attained by
+a measure with positive endpoint atoms, never by a density.
+\end{theorem}
+
+\begin{proof}
+Write $E_t$ for the nullspace at $t=\alpha,\beta$, with the energy
+inner product. A perturbation $w+\epsilon h\dd x$ has first-order
+level matrices
+\begin{equation}\label{eq:mat}
+       A_t(h)[u,u]=-t^2\int h u^2\dd x,\qquad u\in E_t.
+\end{equation}
+We also need the second-order matrices when both first blocks vanish.
+For the weight $w+(\epsilon h+\epsilon^2 l)\dd x$ they are
+\begin{equation}\label{eq:second}
+ A_t(l)+Z_t(h),\qquad Z_t(h)[u,u]=-t^2\int h u\chi_u\dd x,\qquad
+ Q_t(\chi_u,v)=t\int h u v\dd x\quad(v\in H).
+\end{equation}
+Here $Q_t$ is polarized. Solvability follows from the zero block,
+and the choice modulo $E_t$ does not affect the integral.
+For clarity, eliminate $E_t^\perp$ from
+$I-(t+\xi)(T_w+\epsilon T_h+\epsilon^2T_l)$ at a nearby level.
+The unperturbed complement is boundedly invertible and
+$\xi=O(\epsilon)$ by continuity with the min--max error bound.
+Multiplying the reduced matrix by $t$ gives
+$-\xi I+\epsilon A_t(h)+O(\epsilon^2)$.
+If $A_t(h)=0$, singularity implies $\xi=O(\epsilon^2)$.
+The eliminated component for a unit vector $u\in E_t$ is then
+$\epsilon\chi_u+O(\epsilon^2)$ with $\chi_u\perp E_t$.
+Substituting gives
+$-\xi I+\epsilon^2(A_t(l)+Z_t(h))+O(\epsilon^3)$.
+All errors are in operator norm. Thus the scaled shifts lie within
+$O(\epsilon)$ of the respective matrix spectra, enough for strict
+comparisons of whole clusters.
+
+\smallskip\noindent\emph{Separation.}
+For a pair of real symmetric matrices $(U,V)$ on $E_\alpha,E_\beta$,
+respectively, let
+\[
+ \mathcal C=\{(U,V)\mid \min\operatorname{spec} V>
+                                    c\max\operatorname{spec} U\}.
+\]
+This is an open convex cone. If the linear image $\mathcal V$ of
+smooth mean-zero $h$ under \eqref{eq:mat} meets it, use that direction
+and its negative. Otherwise there is a nonzero functional annihilating
+$\mathcal V$ and nonnegative on $\mathcal C$. Up to positive scaling
+every such functional has the form
+\[
+       \mathcal P(U,V)=\operatorname{tr}(B V)-c\operatorname{tr}(A U),
+       \qquad A,B\ge0,\qquad \operatorname{tr} A=\operatorname{tr} B=1 .
+\]
+Indeed the closed cone contains $(-U,0),(0,V)$ for $U,V\ge0$,
+and contains both signs of $(I,cI)$. These tests give positivity and
+the stated trace normalization. Diagonalize $A,B$ in energy-orthonormal
+bases $(u_i),(v_j)$, with eigenvalues $a_i,b_j$.
+For this paragraph the $b_j$ are matrix coefficients. Define
+\begin{equation}\label{eq:obstruction}
+ X=c\alpha^2\sum a_i u_i^2,\quad Y=\beta^2\sum b_j v_j^2,
+ \quad H_*=\beta Y-\alpha X .
+\end{equation}
+Annihilation is equivalent to $Y-X=k$ constant on the whole interval
+by testing against interior smooth functions of integral zero.
+The equations and normalization give
+\begin{equation}\label{eq:moments}
+  k s_0=D_0,\qquad \int H_*\dd w=\beta^2-c\alpha^2>0.
+\end{equation}
+This excludes an obstruction if $s_0=0$ and $D_0>0$.
+
+\smallskip\noindent\emph{Rigidity for measures.}
+Replace the squares in $X,Y$ by squared derivatives to define
+$K_X,K_Y$, with the same coefficients. The derivative representatives
+are bounded and of bounded variation. Twice differentiating the
+constant difference as a distribution gives
+\begin{equation}\label{eq:flux}
+ H_*\dd w=F\dd x,\qquad F=K_Y-K_X+a^2 k .
+\end{equation}
+Indeed for a square $u^2$ its second derivative is
+$2(u'^2+a^2 u^2)\dd x-2t u^2\dd w$. This includes the seam on the
+circle by the weak equations. On a separated interval
+\eqref{eq:flux} holds in the interior. At a finite end $i$ the
+one-sided derivative of the constant difference gives
+\begin{equation}\label{eq:endatom}
+       H_*(i)w\{i\}=b_i k
+\end{equation}
+with $b_i$ again the Robin coefficient. At a Dirichlet end both
+profiles vanish. On $\{H_*\ne0\}$ the density $w=F/H_*$ is locally
+bounded, whence the first derivatives of the solutions are locally
+absolutely continuous. The equations now bootstrap to smoothness.
+There $F'=-w H_*'$ since $X'=Y'$, so
+\begin{equation}\label{eq:constantflux}
+              F H_* = H_*^2 w=\text{constant}
+\end{equation}
+on each component. If $H_*$ has any zero, each component has a zero
+in its closure, and boundedness of $F$ forces all these constants
+to vanish. On the zero set $H_*\dd w$ already vanishes.
+Consequently a zero is impossible on the circle by \eqref{eq:moments},
+and also on an interval when $k\le0$ by \eqref{eq:endatom}.
+
+In the separated case $Y$ is a single square times a positive
+constant and must vanish somewhere, so $k\le0$. More generally this
+holds whenever $B$ has rank one. Indeed if an upper eigenfunction
+never vanishes, testing with $v^2/u$ in its equation gives
+$Q_\beta(v)=\int u^2((v/u)')^2\dd x\ge0$, contradicting the lower
+positive level. The test is admissible since there can be no
+Dirichlet end or antiperiodic sign in this situation.
+With $s_0>0$ we have $k\ge0$, so a zero of $Y$ would imply
+$k=0$ and $H_*=0$ there. Thus the obstruction for positive mean
+requires coupled conditions and rank two at the upper level.
+Then $Y>0$ by uniqueness for initial values and
+$H_*=(\beta-\alpha)Y+\alpha k>0$.
+The weight is smooth and strictly positive by
+\eqref{eq:constantflux} and \eqref{eq:moments}. Moreover every
+separating functional has the \emph{same} $H_*$, since it is a
+positive multiple of $w^{-1/2}$ with fixed integral against $w$.
+The functions $X,Y$ are therefore unique as well.
+
+\smallskip\noindent\emph{The zero-mean exception.}
+If $s_0=0$ and $D_0=0$, the coupled case is impossible since
+$H_*$ has no zero and \eqref{eq:constantflux} would give a nonzero
+one-sign weight. On an interval necessarily $k<0$ (otherwise
+$Y$ and $H_*$ have a common zero), with two finite ends. Since $Y$
+vanishes, $H_*<0$ everywhere. Equations \eqref{eq:moments}
+and \eqref{eq:endatom} force $w$ to be strictly negative inside.
+There are at most as many positive levels as positive endpoint
+atoms, by restricting to functions vanishing at those atoms.
+Hence $m=1,n=2$ and both atoms and both Robin coefficients are positive.
+
+We verify that this situation forces the angular threshold, including
+the endpoint contributions. Set $K=-k$, $T=\beta/\alpha$,
+$\tau=T-1$, $W=\alpha w$ and use scalar solutions $U,V$ with
+$X=U^2$, $Y=V^2$, $U>0$. Put $L=K-\tau V^2=-H_*/\alpha>0$.
+In the interior set $p=U'/U$, $v=V'-TpV$. Then
+\[
+ U^2=K+V^2,\qquad p=VV'/U^2=Vv/L,\qquad
+ vV'+\tau a^2V^2=a^2K-L^2W/K=:J>0 .
+\]
+The last identity follows by substituting $U'=VV'/U$ in
+\eqref{eq:flux}, and $J$ is constant by \eqref{eq:constantflux}.
+The ground form is $\mathcal B_p$ including its boundary terms,
+by testing the ground equation with a square divided by $U$.
+Thus $\int p^2=C$ and $(V,v)$ satisfy \eqref{eq:uv}. With
+$d=TK/J$, $A=\tau a^2$ and $B=T\tau$, completing the square gives
+for every $\xi\in\R$
+\begin{equation}\label{eq:robindeficit}
+ J(1+d\xi^2)-\{v^2+(A+B\xi^2)V^2+2T\xi Vv\}
+                  =TL(\xi-p)^2 .
+\end{equation}
+Indeed $J=v^2+AV^2+TLp^2$ and $Lp=Vv$. Dividing by
+$(V^2+v^2)(1+d\xi^2)$ proves that $p$ maximizes the angular
+quotient even on the axes. Equality holds in \eqref{eq:angbound}
+for this $d$, and the inequality holds for every $d$. This proves
+$T=\mathcal T_2$.
+
+Conversely, for $n=2$ and both $b_i>0$ the angular interval in
+\eqref{eq:env} lies strictly between $\pi/2$ and $3\pi/2$.
+The maximizing direction extends smoothly through $\pi$ with $p=0$
+there, since the first diagonal entry is then strictly greater.
+Thus the construction \eqref{eq:twoeq} yields a smooth control,
+with $p(0)<0<p(1)$. Integration by parts represents its form by
+\[
+ (a^2-p'-p^2)\dd x+(b_0-p(0))\delta_0+(b_1+p(1))\delta_1 .
+\]
+This has mean zero, two positive atoms and the threshold ratio.
+The bound extends to all measures with two positive levels by
+smooth approximation at fixed mean. Conversely any measure attaining
+it must admit the obstruction, since otherwise a first-order
+comparison would violate that bound. This proves the assertions
+about the exception, including nonattainment by densities.
+
+\smallskip\noindent\emph{Two auxiliary Dirichlet levels.}
+It remains to treat the positive smooth periodic weight with
+$s_0>0$ obtained by separation. This includes antiperiodic boundary
+conditions for the eigenfunctions. Define
+\[
+ \mathcal L f=f'''-4a^2 f',\qquad
+ \mathcal D f=2wf'+w'f .
+\]
+Products of two solutions at level $t$ satisfy
+$(\mathcal L+2t\mathcal D)f=0$ by differentiation.
+Equation \eqref{eq:constantflux} gives $\mathcal D H_*=0$. Using
+$\beta^2Y-\alpha^2 X=(\alpha+\beta)H_*-\alpha\beta k$ gives
+$\mathcal L H_*=2\alpha\beta k w'$. Thus, for $z>\alpha$,
+\begin{equation}\label{eq:Gz}
+ G=H_*-\frac{\alpha\beta k}{z}
+  =(\beta-\alpha)X+\beta k(1-\alpha/z)>0,\qquad
+ (\mathcal L+2z\mathcal D)G=0 .
+\end{equation}
+For $k=0$ positivity follows from $H_*>0$. Differentiating shows that
+\[
+ \Omega^2=\frac{GG''}{2}-\frac{(G')^2}{4}-(a^2-zw)G^2
+\]
+is constant. With $R=\sqrt G$ one has
+$-R''+(a^2-zw)R=-\Omega^2/R^3$. Consequently
+\[
+ Q_z(u)=\int G((u/R)')^2\dd x-\Omega^2\int u^2/G^2\dd x
+\]
+for the given coupled sign. Testing on any nonzero lower eigenfunction
+shows $\Omega^2>0$. Choose $\Omega>0$ and $\theta'=\Omega/G$.
+The functions $R\cos\theta,R\sin\theta$ are independent solutions at
+$z$, by substitution.
+
+We need two $z$ for which $\theta$ advances by an integral multiple
+of $\pi$. Use a cut $x_0$ at a zero of a lower eigenfunction if one
+exists, otherwise use any point. On $[x_0,x_0+1]$ the upper level
+$\beta$ is Dirichlet since its coupled eigenspace is two-dimensional.
+When the lower solution vanishes at the cut, $\alpha$ is also
+Dirichlet. The two Dirichlet indices have the same parity. Indeed
+the terminal derivatives relative to the initial derivatives have
+the same sign, and for index $j$ that sign is $(-1)^j$ by the nodal
+count. Thus there is a Dirichlet level strictly between. If the
+lower solution has no zero, it is periodic and the square identity
+with that solution gives strict positivity of $Q_\alpha$ on nonzero
+Dirichlet tests. The upper Dirichlet index is even, so the first
+Dirichlet level lies strictly between. Choose $z_-$ in this interval
+and $z_+$ any Dirichlet level above $\beta$. With $\theta(x_0)=0$,
+the Dirichlet solution is proportional to $R\sin\theta$, so both
+choices give the required advance. This reasoning includes a simple
+lower level at which $X$ has zeros.
+
+\smallskip\noindent\emph{Second-order comparison.}
+At either $z$ use the two periodic products
+\[
+ f_1=G\cos(2\theta),\qquad f_2=G\sin(2\theta).
+\]
+For either $f$, $h=\mathcal D f$ has zero integral since
+$2zh=-\mathcal L f$. For $u\in E_t$ let
+$S_f u=fu'-f'u/2$. This satisfies the original coupled sign, and
+direct differentiation gives
+\begin{equation}\label{eq:intertwine}
+   (-\partial_x^2+a^2-tw) S_f u
+     =(\mathcal L f/2+t\mathcal D f)u=(t-z)hu .
+\end{equation}
+Pairing with any vector in $E_t$ makes every entry of the first
+block vanish. In \eqref{eq:second} we may therefore take
+$\chi_u=tS_f u/(t-z)$.
+
+Let $D_z=(\beta-z)(\alpha-z)$. For every separating functional we
+have the same function
+\[
+   \frac{\beta Y}{\beta-z}-\frac{\alpha X}{\alpha-z}
+            =-\frac z{D_z}G.
+\]
+Using $2uS_f u=f(u^2)'-f'u^2$ in \eqref{eq:second} now gives
+\begin{align}
+ \mathcal P(Z_\alpha(h),Z_\beta(h))
+    &=\frac z{2D_z}\int h(fG'-f'G)\dd x ,\label{eq:trace2}\\
+ \sum_{j=1}^2\mathcal P(Z_\alpha(\mathcal D f_j),
+                      Z_\beta(\mathcal D f_j))
+    &=-\frac{4z}{D_z}\int wG^3(\theta')^2\dd x .\label{eq:sum2}
+\end{align}
+Indeed $\sum f_j^2=G^2$, $\sum f_j f_j'=GG'$ and
+$\sum (f_j')^2=(G')^2+4G^2(\theta')^2$.
+The sum is strictly positive for $z_-$ and strictly negative for
+$z_+$. Crucially, \eqref{eq:trace2} is independent of the choice of
+normalized separator, separately for each $j$. For $z_-$ choose
+one $j$ with a positive value. If
+$(Z_\alpha(h),Z_\beta(h))+\mathcal V$ missed $\mathcal C$,
+affine separation would give a normalized separator annihilating
+$\mathcal V$ and nonpositive on that pair, a contradiction.
+Choose the resulting smooth mean-zero $l$ in \eqref{eq:second}.
+For $z_+$ apply the same argument with the negative cone and the
+negative value. Small positive $\epsilon$ gives both strict
+comparisons by the reduced matrices, completing the proof.
+\end{proof}
+
+\subsection{A nonconstant obstruction at first order}
+The second-order step is needed even for nonconstant smooth weights
+if one asks for comparisons of both full clusters. We construct such
+an example with antiperiodic conditions, $c=1$ and $\beta=1$.
+For a parameter $1<b<3$ set
+\[
+ U=1+(b-1)\sin^2\phi,\qquad J(\phi)=\sqrt{\frac{U}{3-U}},\qquad
+ a=\int_0^\pi J(\phi)\dd\phi,\qquad
+ x=\frac1a\int_0^\phi J(v)\dd v .
+\]
+Regard $U$ also as a smooth one-periodic function of $x$ and put
+\[
+ M=\frac{\int U^{-1}\dd x}{\int U^{-2}\dd x},\quad
+ \alpha=M-1,\qquad
+ P(L)=\sqrt{\frac{(1-L)(b-L)(3-L)}{L}},\quad 0<L<1 .
+\]
+One can choose $b$ with $0<\alpha<1$ such that
+\begin{equation}\label{eq:examplephase}
+ \Psi(\alpha)=3\pi,\qquad
+ \Psi(L)= P(L)\int_0^\pi\frac{J(\phi)}{U-L}\dd\phi .
+\end{equation}
+Indeed $M$ is continuous, tends to one at $b=1$ and to three at
+$b=3$. In the last limit $\int J$ diverges logarithmically near
+$\pi/2$, while its contribution outside any neighborhood stays bounded.
+Approach the first $b$ at which $M=2$ from below. Then
+$\Psi(\alpha)\to\pi$. To see this, use
+$\int_0^\pi (U-L)^{-1}\dd\phi=\pi/\sqrt{(1-L)(b-L)}$
+by the tangent substitution. The normalized integrand concentrates
+at the ends as $L\uparrow1$, where $J=1/\sqrt2$. In contrast
+$\Psi(\alpha)\to\infty$ as $b\downarrow1$. This proves existence.
+
+Fix such a $b$ and set
+\[
+    w=\frac{3ba^2}{\alpha U^2},\qquad
+    k=\frac{1-\alpha}{\int w\dd x}.
+\]
+Direct differentiation gives
+\[
+ U'^2=4a^2(U-1)(U-b)(U-3)/U .
+\]
+Differentiating once more off the turning points and continuing by
+smoothness gives, for $z=\alpha/L$,
+\[
+ (U-L)U''/2-U'^2/4-(a^2-zw)(U-L)^2=a^2 P(L)^2 .
+\]
+Hence at $L=\alpha$ the two functions
+$\sqrt{U-\alpha}\cos\theta,\sqrt{U-\alpha}\sin\theta$ with
+$\theta'=aP(\alpha)/(U-\alpha)$ are independent antiperiodic
+solutions at $\beta$ by \eqref{eq:examplephase}. At $L=1$ the
+right side is zero and the signed square root
+$\sqrt{b-1}\sin\phi$ solves the equation at $\alpha$, with the same
+boundary sign. Its simple zeros cause no loss of regularity.
+
+Multiply each of these three solutions by $\sqrt{k/(1-\alpha)}$.
+The squared lower solution and the sum of the two upper squares are
+\[
+       X=\frac{k(U-1)}{1-\alpha},\qquad
+       Y=\frac{k(U-\alpha)}{1-\alpha}.
+\]
+The choice of $M$ gives $\int w X=\alpha$ and $\int wY=1$.
+In energy-orthonormal bases the coefficient vectors of the scaled
+solutions therefore have squared lengths summing to $\alpha^2$
+and $1$ in the respective spaces. Their outer products, divided
+by these totals, yield precisely the matrices in
+\eqref{eq:obstruction}. Since $Y-X=k$, no first-order direction
+can separate the two full blocks. The levels $z_\pm$ for
+\eqref{eq:sum2} may be chosen by $\Psi(L)=2\pi,4\pi$, respectively.
+
+\subsection{Endpoint regularity and exact inverse costs}
+\begin{proposition}\label{prop:endpoint}
+Consider a finite extremum in Theorem~\ref{th:forward} with
+$\alpha<\beta$. Use $c=1$ for a gap and $c=\beta/\alpha$ for a ratio.
+At $p=1$ or $\infty$ a continuous sign-changing weight cannot attain
+such an endpoint. For $1<p<\infty$ every optimizer of the compact
+problems \eqref{eq:gapfun} or \eqref{eq:finiteboth} at distinct levels
+has norm $r$ and a continuous representative. For some matrices as in
+\eqref{eq:obstruction} it is either strictly positive and smooth, or
+satisfies
+\begin{equation}\label{eq:feedback}
+ w=\frac{r\,\operatorname{sgn}(f-\gamma)|f-\gamma|^\nu}
+                 {\norm{f-\gamma}_{p'}^\nu},\qquad
+ \nu=\frac1{p-1},\qquad f=\pm(Y-X)
+\end{equation}
+with $f$ nonconstant. Use the plus sign for a minimum of the
+observable and minus for a maximum. Here $p'=p/(p-1)$ and $\gamma$
+enforces the mean.
+
+Consequently the endpoint is attained among continuous signed
+densities exactly when some compact optimizer takes both signs.
+For smooth signed densities one needs the profile in
+\eqref{eq:feedback} to be smooth as well. For $1<p\le2$, conditional
+on both signs, this is equivalent to $\nu$ being an odd integer.
+In particular, when $T_n>1$, the zero-mean principal gap in
+\eqref{eq:gapfun} has
+a smooth minimizer for $p=2$, and a continuous minimizer for every
+$1<p<\infty$.
+\end{proposition}
+\begin{proof}
+The lower zero-mean ratio threshold at distinct levels was dealt with
+in Theorem~\ref{th:groundratio}. In the other cases an attaining
+continuous signed weight is also extremal over $K_r$ where $y>0$,
+by the approximation in Theorem~\ref{th:forward}.
+For $p=1$ or $\infty$ choose a positive open interval with $w$ tending
+to zero at one end and $0<w<r$ throughout. It exists by continuity and
+the change of sign. Any smooth mean-zero direction compactly supported
+there is feasible in both directions for small parameters. Separation
+as in \eqref{eq:mat}--\eqref{eq:obstruction} makes $Y-X$ constant
+on this interval. The conservation law $H_*^2w=\mathrm{const}$
+holds locally even for continuous $w$, by differentiating $F H_*$
+using $F'=-wH_*'$ and $F=wH_*$. The constant is zero by the endpoint.
+Thus $H_*=0$ throughout and both $X,Y$ are constant. Neither can
+vanish identically by uniqueness. But $K_X'=(a^2-\alpha w)X'=0$
+and $0=X''=2K_X+2(a^2-\alpha w)X$ force $w$ constant, a contradiction.
+
+For the finite exponents in the statement, norm slack contradicts
+Theorem~\ref{th:open}. Its measure exception is unavailable to a
+density. At a minimum, the convex image of $K_r-w$ by the first
+variation matrices misses $-\mathcal C$. Indeed the comparison
+would hold on a short segment in $K_r$. The reduced-matrix argument
+uses only bounded perturbations of $T_w$, hence works also for these
+directions. Separation now gives a functional $\mathcal P$ of the
+same type, nonnegative on that image because the image contains
+zero. Thus $w$ maximizes $\int f w$ at fixed mean in the ball.
+A maximum of the spectral observable uses the other sign.
+If $f$ is constant, the rigidity argument in Theorem~\ref{th:open}
+gives a smooth strictly positive weight. Otherwise minimize
+$\gamma s_0+r\norm{f-\gamma}_{p'}$ over $\gamma\in\R$. The objective
+is coercive since $|s_0|<r$. Its derivative vanishes at a minimizer,
+so the H\"older equality vector in \eqref{eq:feedback} has precisely
+the desired mean. Strict convexity gives uniqueness for this linear
+optimization, and the formula gives continuity.
+
+Away from zeros, the equation and \eqref{eq:feedback} give smoothness
+by iteration. For $\nu$ an odd integer this works everywhere. For the
+converse when $\nu\ge1$, put $Z=Y-X\mp\gamma$, taking the matching
+sign, so $w$ is a nonzero constant times
+$\operatorname{sgn}(Z)|Z|^\nu$. The latter map is $C^1$, hence
+$w$ is $C^1$ and
+\[
+ Z'''=4a^2 Z'-4wH_*'-2w'H_* .
+\]
+Substitution gives a linear equation in $Z,Z'$ with continuous
+coefficients along the solution, using the continuous functions
+$|Z|^{\nu-1}$ and $\nu|Z|^{\nu-1}$ (both one for $\nu=1$).
+Uniqueness precludes a zero with $Z'=Z''=0$. Thus zeros are
+isolated and every crossing is simple. At such a crossing a smooth
+$w$ would give a smooth $Z$ with smooth local inverse, forcing
+$\operatorname{sgn}(t)|t|^\nu$ smooth at zero. This is possible only
+for odd integral $\nu$. At zero mean an optimizer in
+\eqref{eq:gapfun} has $y>0$, so its continuous representative has
+both signs.
+\end{proof}
+
+\begin{theorem}[Regularity at a lower endpoint]\label{th:holder}
+Let $1<p<\infty$ and suppose a compact minimizer of a ratio or gap
+in Proposition~\ref{prop:endpoint} at distinct levels changes sign.
+Then $Z=Y-X-\gamma$ in \eqref{eq:feedback} has a simple zero.
+For $p>2$ the weight is H\"older continuous of exponent $1/(p-1)$
+and of no larger exponent. For all $p$ in this theorem the weight
+is smooth exactly when $1/(p-1)$ is an odd integer.
+In particular, for the zero-mean principal gap with $T_n>1$ this
+last condition decides smooth attainment without a sign test.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:endpoint} covers $p\le2$. For $p>2$ write
+$w=c_0\operatorname{sgn}(Z)|Z|^{1/(p-1)}$ with $c_0>0$. The profiles
+are $C^2$ and are periodic in the coupled cases. Indeed, the squares
+and their first derivatives match at the seam, the formula for $w$
+then matches, and the equations give matching second derivatives.
+We use only that the profiles are positive linear combinations of
+squares, allowing either level to be multiple.
+
+Suppose there is no simple zero. Choose a point where $w<0$, take
+the maximal closed interval containing it on which $w\le0$, and
+trim any initial or terminal intervals identically zero. On a circle
+use a cut where $w>0$. Denote the resulting interval by $I$. At
+least one of its ends is an interior point of the domain. At every
+such end $Z=Z'=Z''=0$. Indeed $Z'=0$ by assumption and either a
+zero interval abuts the end or points of both signs approach it,
+precluding a nonzero second derivative.
+
+We claim that $H_*=\beta Y-\alpha X\le0$ at each such end. In
+coordinates directed into $I$ from that end,
+\[
+ Z''=4a^2Z-2wH_*-2\int_0^t w H_*'\dd x .
+\]
+This follows by integrating $K_Y'-K_X'=a^2Z'-wH_*'$ and using
+$Z''=2(K_Y-K_X)+2a^2(Y-X)-2wH_*$ at the end and at $t$.
+If $H_*(0)>0$, then $4a^2Z-2wH_*\ge c_1|w|$ near zero for some
+$c_1>0$, since $|Z|=c_0^{1-p}|w|^{p-1}$. Thus
+$Z'(t)\ge(c_1-2t\norm{H_*'}_\infty)\int_0^t |w|\dd x>0$
+for all sufficiently small $t>0$, impossible on $I$.
+
+Put $K=-\gamma$ and $W=X-Y=K-Z$. At an interior end
+$W=K$ and $(\beta-\alpha)Y\le\alpha K$. On $I$ the function $Y$
+is convex since $Y''=2K_Y+2(a^2-\beta w)Y$. Its maximum there
+is bounded by the values at the interior ends. Indeed at a physical
+left or right end the Robin derivative is $2b_0Y$ or $-2b_1Y$,
+respectively, and a Dirichlet value is zero. Since $Y$ cannot vanish
+on an interval, $K>0$. We have throughout $I$
+\[
+     W\ge K>0,\qquad H_*=(\beta-\alpha)Y-\alpha W\le0 .
+\]
+This also excludes a physical Dirichlet end in $I$.
+
+For the remaining comparison set
+\[
+ L=W(K_Y-K_X)+(W')^2/4,\qquad A_0=XY'-YX'.
+\]
+Differentiation gives
+\begin{align}
+ L'&=-(\beta-\alpha)w A_0,\qquad
+ A_0'=2(XK_Y-YK_X)-2(\beta-\alpha)wXY,\label{eq:LA}\\
+ 2WW''-(W')^2&=4(a^2W^2+wH_*W-L).\label{eq:Wconv}
+\end{align}
+At an interior end $L=a^2K^2$ by \eqref{eq:Wconv}. At a Robin end
+$L=0$ by the boundary conditions. Set $D=A_0/\sqrt{XW}$. Then
+\[
+ 2(XW)^{3/2}D'
+ =4X^2L+W^2(4XK_X-(X')^2)-4(\beta-\alpha)wX^2WY .
+\]
+Indeed $A_0=WX'-XW'$, and substitution gives the identity.
+Cauchy--Schwarz makes the middle term nonnegative. Thus $D'>0$
+where $L>a^2K^2$, even at zeros of $w$. If $(L-a^2K^2)e^{|D|}$
+had positive maximum, it would be interior. There the differentiable
+branch with exponent $D$ for $D\ge0$, or $-D$ for $D<0$, would
+have a local maximum as well. By \eqref{eq:LA} the first branch
+has strictly positive derivative in the first case and the
+second strictly negative derivative in the second case.
+Thus $L\le a^2K^2$. Equation \eqref{eq:Wconv} makes
+$W$ convex on $I$. It equals $K$ at the interior ends, and
+$W'=2b_0W$ or $W'=-2b_1W$ at any physical end. This forces
+$W\le K$ throughout, contrary to $W>K$ where $w<0$.
+
+Finally the signed power of exponent $\nu=1/(p-1)<1$ is
+$\nu$-H\"older, and $Z$ is Lipschitz. At a simple zero $x_0$,
+$|w(x)|/|x-x_0|^\nu$ has a finite strictly positive limit.
+This proves sharpness.
+\end{proof}
+
+\subsection{When only the sign of the mean is prescribed}
+Let $K^+_r$ consist of the same relaxed weights as $K_r$, now with
+$\int\dd w\ge0$ in place of equality. Fix $r>0$.
+
+\begin{corollary}[Nonnegative mean]\label{cor:cone}
+For smooth sign-changing weights of norm $r$ and nonnegative mean,
+all upper bounds are infinite. The lower bounds are $1,0$ in the
+nonprincipal cases and for the first antiperiodic pair, attained
+exactly for a pair. In every other principal case the ratio range
+is $(T_n,\infty)$ and the sharp gap infimum is
+\begin{equation}\label{eq:cone}
+ \frac{C^+_{n,p}}r,\qquad
+ C^+_{n,p}=\frac{1}{\displaystyle\max_{K^+_1}B(\rho_1,\rho_n)}>0 .
+\end{equation}
+Every larger gap occurs. The same bounds and interior assertions hold
+for strictly positive mean, and also for a norm bound in place of
+exact cost. The first row of Proposition~\ref{prop:forwardgrid}
+applies to \eqref{eq:cone}.
+
+For two finite Robin ends, including Neumann, the infimum in
+\eqref{eq:cone} at nonnegative mean is attained by a continuous
+sign-changing density exactly for $1<p<\infty$. It is attained by a
+smooth one exactly for $p=1+1/(2j+1)$, $j=0,1,\ldots$.
+\end{corollary}
+\begin{proof}
+Use the zero-mean results for both upper bounds, the nonprincipal
+cases and the ratios. The same cone inequality
+$\rho_1\ge T_n\rho_n$ holds for all of $K^+_r$ by approximation.
+Thus $B$ is continuous on this compact set, and its positive maximum
+scales linearly. To approximate with strictly positive mean and
+norm slack, mix first with a small proportion of the constant
+$r/2$. Smoothing and inserting sign witnesses can be done with
+the resulting mean held fixed. For any two strict comparisons
+the segment now has positive, possibly varying mean. Apply
+Lemma~\ref{lem:raise} to the segment as before. In particular
+zero-mean witnesses can be used to bracket values also for positive
+mean. For equality within a pair use Corollary~\ref{cor:equal}.
+Cell averaging preserves the inequality on the mean.
+
+At $p=1$ or $\infty$, an attaining continuous signed density would
+also minimize at its own mean, contrary to
+Proposition~\ref{prop:endpoint}. For the remaining exponents take
+a relaxed minimizer at $y>0$ for two finite Robin ends. It has full
+norm by scaling. At zero mean it takes both signs. At positive mean
+the mean inequality is inactive. In this case the two levels are
+simple, and testing the first derivative along segments to arbitrary
+points of the norm ball shows that the weight maximizes $\int (Y-X)w$
+over this entire ball. Here $\int (Y-X)w=\beta-\alpha>0$, and at an
+interior zero of the upper eigenfunction $Y-X=-X<0$ since the
+first eigenfunction is positive. H\"older equality therefore gives
+a continuous weight negative on an open interval. Its positive
+mean supplies the other sign. In both cases apply
+Theorem~\ref{th:holder} at the optimizer's own mean.
+\end{proof}
+
+For the convention of \cite{cmz}, a condition $\int m\ge0$ instead
+selects $\int w\le0$. Allowing strictly negative means of $w$ gives
+the full ranges above $1$ and $0$ at every positive cost, by case 1
+of Theorem~\ref{th:forward}. The coincidence criterion is unchanged.
+
+\subsection{Inverting the forward bounds at fixed mean}
+
+\begin{corollary}[Exact cost above the relaxed minimum]\label{cor:budget}
+Prescribe $\mathcal R=R>1$ or $\mathcal G=g_0>0$ at fixed mean $s_0$.
+Exclude infeasible principal ratios $R\le T_n$ when $s_0\ge0$ and
+$T_n>1$. For the prescribed observable write $(c,D_0)=(R,0)$ or
+$(1,g_0)$. Define
+\begin{equation}\label{eq:paircost}
+ r_*=\inf\{\norm w_p:\ \textstyle\int\dd w=s_0,\quad
+ y>0,\quad x-cy=D_0xy\},
+\end{equation}
+allowing either sign and measures at $p=1$. This equals the infimum
+over smooth sign-changing weights. Every $r>r_*$ occurs at exact cost.
+Equivalently $r_*$ is the infimum over $t>0$ of \eqref{eq:dual}
+with the two levels $(m,t),(n,ct+D_0)$ and the mean tests alone.
+
+In case 1 of Theorem~\ref{th:forward}, $r_*=|s_0|$. It is zero for
+admissible zero-mean ratios and for gaps in the zero-mean first
+antiperiodic pair. In all remaining cases the relaxed minimum exists.
+If $r_*=|s_0|$ the smooth signed lower endpoint is excluded.
+Otherwise it is governed by Proposition~\ref{prop:endpoint}.
+\end{corollary}
+\begin{proof}
+The explicit cases follow from the ranges already proved and the mean
+bound. The targets in the other cases are feasible by
+Theorems~\ref{prop:means} and \ref{th:groundratio}, using a lower
+exponent if needed for existence, since a smooth witness has all norms.
+Take a minimizing sequence of bounded cost. At positive mean for
+$p>1$, compactness keeps $y$ uniformly positive. In the principal
+case at positive mean for $p=1$, $x$ stays positive and
+$y=x/(c+D_0x)$. For a principal zero-mean gap with $T_n>1$,
+$x\ge T_n y$ gives $y\ge(1-1/T_n)/g_0$. Thus no limit loses
+the required level. Weak lower semicontinuity yields a minimizer.
+Given $r>r_*$, perturb it by Theorem~\ref{th:open} to both strict
+sides with cost below $r$, preserving $y>0$. Approximate, insert
+common sign witnesses, raise the cost and interpolate as in the proof
+of Theorem~\ref{th:forward}. This gives a smooth exact solution.
+At an attained relaxed minimum above $|s_0|$ the observable must be
+an endpoint over the ball. Otherwise mix two strict comparisons
+with a small proportion of the constant mean. With the resulting
+slack, smooth both and insert common sign witnesses as above.
+Their segment keeps $y>0$ and gives the target at smaller cost.
+Finally $y>0$ and the equation
+in \eqref{eq:paircost} are precisely the two level constraints for
+some $t>0$. Theorem~\ref{th:dual} proves the dual assertion.
+\end{proof}
+
+In the compact cases the grid bounds can also be used for inverse
+tests at a trial budget $r>|s_0|$. Use the extrema of the observable,
+or of its reciprocal in \eqref{eq:gapfun} and \eqref{eq:ratiofun}.
+For $r<r_*$ the target lies a positive distance outside the interval
+of possible values, by compactness and interpolation. For $r>r_*$
+it is strictly interior by the two comparisons. Thus refinement with
+vanishing optimization errors resolves every trial budget other than
+$r_*$ itself. When a reciprocal is used, zero corresponds to an
+unbounded upper endpoint.
+
+\subsection{Sharp expansions as the mean approaches the norm}
+The compact formulas give four finite extrema for $s_0>0$ and $p>1$.
+We next compute their leading variations, including the effect of
+multiplicity. Set $\delta=1-s_0/r$, $V=w/r$, and let
+$\delta\downarrow0$ with $p$ fixed. Write $L_j=\la_j(1)$ and consider
+either of the normalized observables
+\[
+   F(V)=\la_n(V)/\la_m(V)=\mathcal R(w),\qquad
+   F(V)=\la_n(V)-\la_m(V)=r\mathcal G(w).
+\]
+Use $F_0=F(1)$ and write $F_-,F_+$ for the infimum and supremum at
+the prescribed exact norm and mean. In these coordinates the compact
+set is $\norm V_p\le1$, $\int V=1-\delta$. Theorem~\ref{th:forward}
+allows us to work on that set, including its one-sign weights.
+
+\begin{theorem}[Separated ends near full mean]\label{th:near}
+For any separated conditions take real eigenfunctions $u_j$ of the
+unit weight normalized in $L^2$. Define the sensitivity $f$ by
+\[
+ f=F_0(u_n^2-u_m^2)\quad\text{for the ratio},\qquad
+ f=L_nu_n^2-L_mu_m^2\quad\text{for the gap}.
+\]
+Write $\bar f=\int f$, $M=\norm{f-\bar f}_2>0$.
+For $1<p<\infty$ the sharp expansions are
+\begin{equation}\label{eq:nearfinite}
+ F_\pm=F_0\pm M\sqrt{\frac{2\delta}{p-1}}+O(\delta).
+\end{equation}
+For sufficiently small $\delta>0$ each relaxed optimizer is unique,
+smooth and strictly positive. Both it and the corresponding extremum
+are analytic in $\sqrt\delta$ at zero, with
+\[
+ V_\pm=1\mp\frac{f-\bar f}{M}\sqrt{\frac{2\delta}{p-1}}+O(\delta)
+ \quad\text{in } C[0,1].
+\]
+In particular neither endpoint is attained by signed densities there.
+For $p=\infty$ the sharp expansions are
+\begin{equation}\label{eq:nearsup}
+ F_-=F_0+\delta\min f+O(\delta^2),\qquad
+ F_+=F_0+\delta\max f+O(\delta^2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We record two estimates also used for coupled ends. When $p$ is
+finite and $g$ is bounded with $\int g=0$, for $t>0$ small
+\begin{equation}\label{eq:holdernear}
+ \int g(V-1)\le\frac{\norm{1+tg}_{p'}-1+\delta}{t}
+ =\frac{\delta}{t}+\frac{t\norm g_2^2}{2(p-1)}+O(t^2).
+\end{equation}
+This is H\"older's inequality and Taylor expansion, uniformly for
+bounded $\norm g_\infty$. Taking $t=\sqrt\delta$ and $g$ equal to
+the sign of $V-1$ minus its mean gives
+$\norm{V-1}_1=O(\sqrt\delta)$. For $p=\infty$ we have
+$1-V\ge0$, $\norm{V-1}_1=\delta$.
+
+At the unit weight the pencil at $L_j$ has simple nullspace on
+a separated interval. The reduction in \eqref{eq:mat}, with
+energy unit vector $u_j/\sqrt{L_j}$, gives
+\begin{equation}\label{eq:sensitivity}
+ F(V)=F_0-\int f(V-1)+O(\norm{V-1}_1^2).
+\end{equation}
+The error is uniform because the perturbation of $T$ is bounded
+in operator norm by a constant times $\norm{V-1}_1$. The sensitivity
+is nonconstant. For a ratio a constant would imply $u_n^2=u_m^2$,
+impossible by the two different equations. For a gap its mean is
+positive while its value at an interior zero of $u_n$ is nonpositive.
+For the sup norm the linear term is between $\delta\min f$ and
+$\delta\max f$. For either extremum take $1-V$ twice the indicator
+of an interval of length $\delta/2$ containing the relevant point.
+Lipschitz continuity of $f$ proves \eqref{eq:nearsup}.
+
+Let $1<p<\infty$. Near the unit weight write $f_V$ for the
+sensitivity at $V$, so $F'(V)h=-\int f_V h$. This is analytic from
+an $L^1$ neighborhood into $C[0,1]$. Indeed $V\mapsto T_V$ is
+bounded linear, and integrating the Neumann series of its resolvent
+on small circles around the two simple reciprocal levels yields
+analytic spectral projections. Project the corresponding unit
+vectors and divide by their energy norms, then apply \eqref{eq:mat}
+and the chain rule. In particular $f_V\to f$ uniformly for every
+family of optimizers. By the first variation on segments in the
+compact set, any optimizer for $F_\pm$ maximizes the linear functional
+with profile $g_V=\mp f_V$ there. As in \eqref{eq:feedback},
+\[
+ V=\operatorname{sgn}(g_V-\gamma)|g_V-\gamma|^\nu/
+                \norm{g_V-\gamma}_{p'}^\nu,\qquad \nu=1/(p-1).
+\]
+Necessarily $\gamma\to-\infty$. A bounded subsequence would produce
+a nonconstant continuous limit with norm and mean both one, contrary
+to strict convexity. A subsequence tending to $+\infty$ gives negative
+mean. Thus $V\to1$ uniformly. With $t=-1/\gamma$ we have
+\begin{equation}\label{eq:analyticnear}
+ V=(1+t g_V)^\nu/\norm{1+t g_V}_{p'}^\nu.
+\end{equation}
+The right side is analytic near $(t,V)=(0,1)$ in
+$\R\times C[0,1]$, with zero derivative in $V$ there. The implicit
+function theorem gives a unique local analytic branch with
+$V'(0)=\mp\nu(f-\bar f)$. Since $\int V^p=1$, its mean satisfies
+\[
+  1-\int V=\frac{p-1}{2}\int(V-1)^2+O(t^3)
+           =\frac{\nu M^2}{2}t^2+O(t^3).
+\]
+The positive square root for $t>0$ extends analytically through zero
+with positive derivative. Inverting it proves uniqueness for each
+small positive $\delta$ and the claimed expansions by
+\eqref{eq:sensitivity}. The positive right side in
+\eqref{eq:analyticnear} gives smoothness by the differential equations.
+\end{proof}
+
+For instance, on the Neumann interval for $m=1,n=2$ the functions
+$f-\bar f$ are $F_0\cos(2\pi x)$ for the ratio and
+$(a^2+\pi^2)\cos(2\pi x)$ for the gap. Thus both finite-exponent
+optimizers for a given direction start with the same cosine variation.
+For the sup norm the two gap slopes in \eqref{eq:nearsup} are
+$-a^2$ and $a^2+2\pi^2$.
+
+\begin{theorem}[Coupled ends near full mean]\label{th:nearcoupled}
+For either coupled sign, a pair at frequency $q\ge1$ has indices
+$q,q+1$ and level $a^2+q^2\pi^2$ at unit weight. Attach
+$\sigma_j=-1,+1$ to its lower and upper index respectively and
+$q_j=q$ to both. Omit the simple periodic ground level in the
+following sum. Form the coefficient vector $c$ by adding the
+contributions at each frequency,
+\[
+\begin{array}{c|rr}
+ &q_n&q_m\\ \hline
+ \text{ratio}& F_0\sigma_n&-F_0\sigma_m\\
+ \text{gap}&L_n\sigma_n&-L_m\sigma_m .
+\end{array}
+\]
+Write $v_+$ for the componentwise positive part. Then
+\begin{align}
+ F_\pm &= F_0\ \pm\sqrt{\frac{\delta}{p-1}}\,\norm{(\pm c)_+}_2
+                       +O(\delta), && 1<p<\infty,\label{eq:couplednear}\\
+ F_\pm &= F_0+\delta\{b\pm S(\pm c)\}+O(\delta^2),
+                 && p=\infty,\label{eq:coupledsup}
+\end{align}
+where $b=0$ for the ratio and $b=F_0$ for the gap.
+For a vector $v$ on at most two frequencies define $S(v)$ as follows.
+If all entries have the same weak sign, $S(v)=\sum (v_q)_+$.
+For entries $A>0$ at $q$ and $-B<0$ at $k$,
+\begin{equation}\label{eq:moment}
+ S(v)=
+ \begin{cases}
+ A,& q\nmid k,\\
+ A\cos(\pi/(2d)),& k=dq,\ d\ge2 .
+ \end{cases}
+\end{equation}
+In the second line $A\le B$ automatically, by the coefficient
+table and $q<k$. The formulas include zero first-order coefficients. For example a
+coincident pair has exact lower endpoints $1,0$ at all costs.
+\end{theorem}
+\begin{proof}
+Put $h=V-1$ and $z_q=\int h(x)e^{2\pi iqx}\dd x$.
+In the real $L^2$-orthonormal cosine and sine basis, compression of
+multiplication by $h$ to the pair gives
+\[
+   -\delta I+
+   \begin{pmatrix}\Re z_q&\Im z_q\\\Im z_q&-\Re z_q\end{pmatrix}.
+\]
+Thus the ordered shifts of the two levels are
+$L_j(\delta+\sigma_j|z_q|)+O(\norm h_1^2)$. To see uniform ordering
+even at a very small split, eliminate the complement at the two
+nearby levels as in \eqref{eq:mat}. Equivalently compress $T_V$ to
+the perturbed spectral space in an orthonormal basis obtained by
+projecting the old one and multiplying by the inverse square root
+of its Gram matrix. The components outside the old space are
+$O(\norm h_1)$ and the components within it change by $O(\norm h_1^2)$,
+since the compression of an orthogonal projection differs from the
+identity by the Gram matrix of the discarded components.
+The old operator is scalar on that space. The matrix remainder after
+the linear term is therefore $O(\norm h_1^2)$ in operator norm, and
+min--max followed by reciprocation gives the stated shifts. The
+simple ground shift is $L_1\delta+O(\norm h_1^2)$. Hence
+\[
+ F(V)=F_0+b\delta+\sum c_q|z_q|+O(\norm h_1^2).
+\]
+
+For finite $p$, a unit vector $d$ with nonnegative components gives
+$\sum d_q |z_q|=\int gh$ with $g$ the sum of cosines of amplitudes
+$d_q$ and suitable phases. Its squared norm is $1/2$. Taking
+$t=2\sqrt{(p-1)\delta}$ in \eqref{eq:holdernear} proves
+$\norm{(|z_q|)_q}_2\le\sqrt{\delta/(p-1)}+O(\delta)$.
+Conversely take $V=1-\delta+s g$ with
+$s=2\sqrt{\delta/(p-1)}+O(\delta)$ chosen for norm one.
+Such a positive $s$ follows from
+$\int(1-\delta+sg)^p=1-p\delta+p(p-1)s^2/4+O(\delta^{3/2})$
+for $s=O(\sqrt\delta)$, bracketing by sufficiently large fixed
+multiples of $\delta$ on either side of the leading root.
+This realizes the corresponding direction, since $|z_q|=s d_q/2$.
+Choose $d$ along the positive part of the relevant vector or use
+the constant $V=1-\delta$ when this part is zero.
+
+For the sup norm, $(1-V)\dd x/\delta$ is a probability measure
+$\mu$ on the circle. It remains to maximize
+$\sum v_q|\widehat\mu(q)|$. For like signs use one point or normalized
+length. If $q\nmid k$ in the mixed case, equal masses at the $q$th
+roots of unity give the answer. If $k=dq$, rotate so that the mean
+of $e^{2\pi iqx}$ is real and nonnegative, say $u$. Write
+$t_0=\pi/(2d)$ and $u_0=\cos t_0$. For $u\le u_0$ the value is
+at most $Au_0$. For larger $u$ let $P_d(\cos t)=\cos(dt)$. Then
+\[
+ |\widehat\mu(k)|\ge\int P_d(\cos(2\pi qx))\dd\mu(x)\ge P_d(u)
+ \ge\frac d{\sin t_0}(u-u_0).
+\]
+For the second inequality replace this Chebyshev polynomial by $-1$
+on $[-1,\cos(\pi/d)]$. The resulting minorant is convex. Indeed
+$\cos(\pi/d)$ is the largest zero of $P_d'$ and all zeros of $P_d''$
+lie to its left by Rolle's theorem and the degree count. Apply Jensen's
+inequality and the tangent at $u_0$. Since $A\le B$ the value
+is again at most $Au_0$. Equality is realized by equal masses
+at two points with $q$th powers $e^{\pm it_0}$.
+This proves \eqref{eq:moment}. Every fixed atomic trial can be
+approximated by taking $1-V=2$ on disjoint arcs of lengths
+$\delta\mu\{x\}/2$ about its atoms and zero elsewhere. This changes
+each required moment of the probability by $O(\delta)$, which
+suffices for \eqref{eq:coupledsup}.
+\end{proof}
+
 \section{Attractive additive potentials}\label{sec:add}
 Let $\mu$ be a nonnegative finite measure of mass at most $M$. Write
 $\eta_j(\mu)$ for the ordinary eigenvalues with $L^2$ denominator and
@@ -2893,6 +4033,73 @@ in the script, were below $10^{-9}$. The tests check candidate
 profiles and do not certify global optimality. None of the
 floating-point tests is used as a proof.
 
+The script \texttt{numerics/forward.py} compares both extreme
+eigenvalues of a signed Green matrix with Corollary~\ref{cor:cross}
+for nine choices of $a,P,N$. For the zero-mean Robin exception in
+Theorem~\ref{th:open} it constructs the density and endpoint atoms
+from the angular direction. Shooting the original equation with the
+two endpoint jumps, the largest of the angle, mass and boundary
+residuals was below $10^{-8}$ in three tests.
+At $(a,b_0,b_1)=(0.5,0.4,0.7)$ the computed threshold was
+$1.56696768$. Replacing the measure by its cell averages on
+$128,512,2048$ equal cells and counting by exact interval elimination
+gave ratio excesses of approximately $0.00906,0.00145,0.000259$.
+
+For \eqref{eq:sum2}, \texttt{numerics/contrast.py} uses a constant
+periodic weight $w=1$, $a=1.5$, and the antiperiodic example in
+\eqref{eq:examplephase}, with $b\simeq1.47559543$,
+$a\simeq2.64453360$, $\alpha\simeq0.21122004$. It constructs the
+two first variations from the phase and scales both by a common
+factor so that the larger sup norm on the sample grid equals the
+mean weight. Independently, it diagonalizes the Fourier matrix for
+$T_w$ in energy coordinates and eliminates the complementary modes.
+The two traces in each sum use the same support matrices.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Weight & $z$ & Scaled sum in \eqref{eq:sum2} & Relative cluster error\\
+\midrule
+Constant & $12.11960$ & $14.83045$ & $5.2\cdot10^{-7}$\\
+Constant & $91.07644$ & $-8.80708$ & $2.8\cdot10^{-7}$\\
+Variable & $0.48821$ & $0.23656$ & $8.0\cdot10^{-5}$\\
+Variable & $1.71780$ & $-0.15251$ & $1.0\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Second-order checks with $36$ positive Fourier frequencies
+and $1024$ sample points. The last column gives rounded-up values in
+the test run. A mean-zero Fourier correction through frequency eight
+makes the second-order difference a scalar matrix $vI$. The error is
+the maximum of $|\Delta/(\epsilon^2v)-1|$ over both upper levels,
+where $\Delta$ is the change in the gap at $\epsilon=10^{-3}$.}
+\label{tab:contrast}
+\end{table}
+The eliminated sums agreed with the integral formula within relative
+error $10^{-9}$, also at $24$ positive frequencies. At both resolutions
+the two gap changes had the predicted sign for each of
+$\epsilon=0.004,0.002,0.001$.
+
+For Theorems~\ref{th:near} and \ref{th:nearcoupled},
+\texttt{numerics/near.py} tests the first two Neumann levels at
+$a=1/2$ for $\delta=10^{-3}/4^j$, $0\le j\le3$. It iterates the
+normalized sensitivity, solving the scalar mean equation at each
+step, using $14$ and $24$ cosine modes. At the smallest deficit
+the largest relative errors in the leading changes of both bounds
+for both observables were $0.00765$, $0.00735$ and $0.00871$ or
+less for $p=1.5,2,4$, respectively. The largest uniform error
+in the leading profile was below $0.000048$. For the sup norm
+the two single-interval trials tested by transfer matrices gave
+relative slope errors below $0.000024$ there.
+
+For periodic indices $2,4$ the mixed signs in the upper bound of
+\eqref{eq:coupledsup} give a factor $\cos(\pi/4)$.
+The trial takes value $-1$ on arcs of length $\delta/4$ about
+$\pm1/16$ and $1$ elsewhere. Exact integration of the arcs in a
+Fourier compression with $48$ positive frequencies gave maximum
+relative slope errors $0.00442$, $0.00111$ and $0.000276$ or less
+for $\delta=0.002,0.0005,0.000125$. These tests check the expansions
+and explicit trials, without certifying global numerical optimality.
+
 \subsection{Formal statements}
 The accompanying Lean 4 development uses Mathlib v4.24.0. It is a
 partial formalization. In namespace \texttt{Spectral},
@@ -2966,6 +4173,44 @@ in \eqref{eq:xy}--\eqref{eq:L} on $r>v>0$, $y>0$.
 The file \texttt{Orbit.lean} checks the polynomial and derivative
 identities in \eqref{eq:fact} and \eqref{eq:common}, the cancellation
 of the singular first derivatives and the sign at contact.
+For Corollary~\ref{cor:cross}, \texttt{CrossGap.minimum} uses the same
+two probability measures for both spectral edges. The theorems
+\texttt{strict\_width} and \texttt{smooth\_gap} establish strictness
+and the exact infimum over smooth periodic densities with both masses
+fixed, including the passage to the classical equations.
+Theorems \texttt{imbalance}, \texttt{all\_measures} and
+\texttt{all\_smooth} check \eqref{eq:imbalance}, the unrestricted
+minimum on the variation ball and the unattained smooth infimum.
+In the Dirichlet case \texttt{forward\_fixed} proves the two forward
+ranges and \texttt{forward\_zero\_ratio} handles all exponents at
+zero mean. Namespace \texttt{ForwardBounds} proves the four
+Lipschitz estimates of Proposition~\ref{prop:forwardgrid} from
+the reciprocal level errors, including the origin in the first row.
+
+For Theorem~\ref{th:open}, namespace \texttt{Contrast} formalizes
+the continuous conservation law, the auxiliary product equation,
+constancy of $\Omega^2$, \eqref{eq:intertwine} and vanishing of
+the full mixed integrals. Given a solution pair $u,v$ at $z$ with
+$G=u^2+v^2$, the directions use $u^2-v^2$ and $2uv$.
+The theorem \texttt{trace\_sum} proves \eqref{eq:sum2} in the
+equivalent form with $G(uv'-u'v)^2$ in place of $G^3(\theta')^2$.
+Theorem \texttt{choose\_direction} supplies a zero-mean perturbation
+with the indicated strict sign given these solutions, their boundary
+data and a nonzero Wronskian. The square in \eqref{eq:robindeficit}
+is checked by \texttt{robin\_deficit}. Measure regularity, selection
+of the auxiliary Dirichlet levels, the reduced spectral matrices
+and the two separation arguments are analytic steps outside these
+formal statements.
+
+For Theorem~\ref{th:holder}, \texttt{boundary\_max} proves the
+maximum principle with the exponential factor.
+Theorem \texttt{barrier\_bound} derives $L\le a^2K^2$ from
+the squared-profile system, the Cauchy--Schwarz bound and the
+endpoint tests. Given also $W\ge K>0$, $H_*\le0$ and the boundary
+alternatives for $W$, \texttt{width\_ceiling} proves $W=K$ on
+the interval. The selection of the interval and the deduction
+of these tests from the optimizing weight are proved above.
+
 The construction and relaxation of the controls,
 the higher coupled and nodal arguments, atomic
 splitting asymptotics, multivariable well construction and additive
